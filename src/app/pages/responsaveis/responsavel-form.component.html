@@ -1,0 +1,177 @@
+<div class="pv-page">
+  <app-page-header
+    [titulo]="editando() ? 'Editar responsável' : 'Novo responsável'"
+    [subtitulo]="editando() ? 'Atualize os dados de contato e endereço.' : 'Cadastre o responsável uma única vez. Os próximos atendimentos já abrem com estes dados.'"
+    [trilha]="[{ rotulo: 'Início', rota: '/inicio' }, { rotulo: 'Responsáveis', rota: '/responsaveis' }, { rotulo: editando() ? 'Editar' : 'Novo' }]" />
+
+  <!-- Etapas do fluxo de cadastro: Responsável → Paciente → Atendimento (cada etapa é uma rota própria) -->
+  @if (!editando()) {
+    <mat-stepper [selectedIndex]="0" class="etapas" aria-label="Etapas do cadastro">
+      <mat-step label="Responsável" [editable]="false" [completed]="false"></mat-step>
+      <mat-step label="Paciente" [editable]="false"></mat-step>
+      <mat-step label="Atendimento" [editable]="false"></mat-step>
+    </mat-stepper>
+  }
+
+  @if (carregando()) { <mat-progress-bar mode="indeterminate" aria-label="Carregando cadastro" /> }
+
+  @if (duplicado(); as d) {
+    <mat-card class="dup" role="status">
+      <mat-icon>warning</mat-icon>
+      <div class="grow">
+        <b>Já existe um responsável com este telefone</b>
+        <span>{{ d.nome }} · {{ form.controls.telefone.value }} · {{ d.municipio }} · {{ d.animais.length }} {{ d.animais.length === 1 ? 'paciente' : 'pacientes' }}@if (d.animais.length) { ({{ d.animais.join(', ') }}) }</span>
+      </div>
+      <div class="acts">
+        <a mat-flat-button class="amber" [routerLink]="['/responsaveis', d.id, 'editar']">Usar este cadastro</a>
+        <button mat-stroked-button type="button" class="amber" (click)="duplicadoDispensado.set(true)">É outra pessoa</button>
+      </div>
+    </mat-card>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="salvar(!editando())" class="cols" novalidate>
+    <div class="colA">
+
+      <mat-card>
+        <mat-card-header><mat-card-title>Identificação</mat-card-title></mat-card-header>
+        <mat-card-content class="grid">
+          <mat-form-field appearance="outline" class="span-all">
+            <mat-label>Nome completo</mat-label>
+            <input matInput formControlName="nome" autocomplete="name" required>
+            @if (form.controls.nome.invalid) { <mat-error>{{ erro('nome') }}</mat-error> }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>CPF</mat-label>
+            <input matInput inputmode="numeric" formControlName="cpf" placeholder="000.000.000-00" (input)="aplicarMascara('cpf', $event)" required>
+            <mat-hint>Obrigatório, válido e único</mat-hint>
+            @if (form.controls.cpf.invalid) { <mat-error>{{ erro('cpf') }}</mat-error> }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Data de nascimento</mat-label>
+            <input matInput type="date" formControlName="dataNascimento" required>
+            <mat-hint>18 anos ou mais</mat-hint>
+            @if (form.controls.dataNascimento.invalid) { <mat-error>{{ erro('dataNascimento') }}</mat-error> }
+          </mat-form-field>
+
+          @if (cpfEmUso(); as c) {
+            <div class="aviso-cpf span-all" role="alert">
+              <mat-icon>error</mat-icon>
+              <span>Este CPF já está cadastrado para <b>{{ c.nome }}</b>. Não é possível ter dois cadastros com o mesmo CPF.</span>
+              <a mat-button [routerLink]="['/responsaveis', c.id, 'editar']">Usar este cadastro</a>
+            </div>
+          }
+
+          <mat-form-field appearance="outline">
+            <mat-label>Telefone celular</mat-label>
+            <input matInput type="tel" inputmode="tel" formControlName="telefone" (input)="aplicarMascara('telefone', $event)" required>
+            <mat-icon matSuffix>smartphone</mat-icon>
+            <mat-hint>Usado para avisar sobre retornos</mat-hint>
+            @if (form.controls.telefone.invalid) { <mat-error>{{ erro('telefone') }}</mat-error> }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Outro telefone</mat-label>
+            <input matInput type="tel" inputmode="tel" formControlName="telefone2" placeholder="(00) 0000-0000" (input)="aplicarMascara('telefone2', $event)">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="span-all">
+            <mat-label>CNPJ da instituição (opcional)</mat-label>
+            <input matInput inputmode="numeric" formControlName="cnpj" placeholder="00.000.000/0000-00" (input)="aplicarMascara('cnpj', $event)">
+            <mat-hint>Para Prefeitura, ONG ou outra instituição. Pode haver vários responsáveis com o mesmo CNPJ</mat-hint>
+            @if (form.controls.cnpj.invalid) { <mat-error>{{ erro('cnpj') }}</mat-error> }
+          </mat-form-field>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Endereço</mat-card-title>
+          @switch (cepStatus()) {
+            @case ('ok') { <span class="cep ok" aria-live="polite"><mat-icon>check</mat-icon>Endereço preenchido pelo CEP</span> }
+            @case ('nao-encontrado') { <span class="cep warn" aria-live="polite">CEP não encontrado. Preencha o endereço à mão.</span> }
+          }
+        </mat-card-header>
+        <mat-card-content class="grid">
+          <mat-form-field appearance="outline">
+            <mat-label>CEP</mat-label>
+            <input matInput inputmode="numeric" formControlName="cep" (input)="aplicarMascara('cep', $event)" required>
+            <button mat-icon-button matSuffix type="button" aria-label="Buscar endereço pelo CEP" (click)="buscarCep()"><mat-icon>search</mat-icon></button>
+            <mat-hint>Preenche o endereço</mat-hint>
+            @if (form.controls.cep.invalid) { <mat-error>{{ erro('cep') }}</mat-error> }
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="span-2"><mat-label>Logradouro</mat-label><input matInput formControlName="logradouro"></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Número</mat-label><input matInput inputmode="numeric" formControlName="numero"></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Complemento</mat-label><input matInput formControlName="complemento" placeholder="Apto, bloco"></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Bairro</mat-label><input matInput formControlName="bairro"></mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Município</mat-label>
+            <input matInput formControlName="municipio" required>
+            @if (form.controls.municipio.invalid) { <mat-error>{{ erro('municipio') }}</mat-error> }
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>UF</mat-label>
+            <mat-select formControlName="uf" required>
+              @for (uf of dominios()?.ufs ?? []; track uf) { <mat-option [value]="uf">{{ uf }}</mat-option> }
+            </mat-select>
+            @if (form.controls.uf.invalid) { <mat-error>Informe a UF</mat-error> }
+          </mat-form-field>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title id="h-origem">Como conheceu a clínica?</mat-card-title>
+          <mat-card-subtitle>Ajuda a planejar a divulgação.</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-chip-listbox formControlName="origem" aria-labelledby="h-origem" [hideSingleSelectionIndicator]="false">
+            @for (o of dominios()?.origens ?? []; track o) { <mat-chip-option [value]="o">{{ o }}</mat-chip-option> }
+          </mat-chip-listbox>
+          @if (form.controls.origem.value === 'Outro') {
+            <mat-form-field appearance="outline" class="outro">
+              <mat-label>Qual?</mat-label>
+              <input matInput formControlName="origemOutro" placeholder="Ex.: evento da faculdade">
+            </mat-form-field>
+          }
+        </mat-card-content>
+        <div class="pv-form-actions">
+          <a mat-button routerLink="/responsaveis">Cancelar</a>
+          <span class="fim">
+            @if (editando()) {
+              <button mat-flat-button type="submit" [disabled]="salvando() || carregando()"><mat-icon>save</mat-icon>Salvar alterações</button>
+            } @else {
+              <button mat-stroked-button type="button" [disabled]="salvando()" (click)="salvar(false)">Salvar</button>
+              <button mat-flat-button type="submit" [disabled]="salvando()">Salvar e cadastrar paciente<mat-icon iconPositionEnd>arrow_forward</mat-icon></button>
+            }
+          </span>
+        </div>
+      </mat-card>
+    </div>
+
+    <aside class="colB" aria-label="Resumo do cadastro">
+      <mat-card>
+        <mat-card-header><mat-card-title>Antes de salvar</mat-card-title></mat-card-header>
+        <mat-list>
+          @for (p of pendencias(); track p.rotulo) {
+            <mat-list-item [class.ok]="p.ok">
+              <mat-icon matListItemIcon>{{ p.ok ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
+              <span matListItemTitle>{{ p.rotulo }}{{ p.ok ? '' : ' (pendente)' }}</span>
+            </mat-list-item>
+          }
+        </mat-list>
+      </mat-card>
+      @if (!editando()) {
+        <mat-card>
+          <mat-card-header><mat-card-title>Depois deste passo</mat-card-title></mat-card-header>
+          <mat-card-content><p class="muted">Você cadastra o paciente (espécie, raça, sexo, nascimento) e abre o atendimento com o número único.</p></mat-card-content>
+        </mat-card>
+      }
+      <mat-card class="privacy">
+        <mat-card-header><mat-card-title><mat-icon>lock</mat-icon> Privacidade</mat-card-title></mat-card-header>
+        <mat-card-content><p class="muted">Os dados do responsável são usados só para o atendimento e o contato sobre o paciente. Não aparecem em indicadores nem em exportações para pesquisa.</p></mat-card-content>
+      </mat-card>
+    </aside>
+  </form>
+</div>

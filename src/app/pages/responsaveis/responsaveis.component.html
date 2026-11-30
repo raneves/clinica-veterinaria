@@ -1,0 +1,51 @@
+<div class="pv-page">
+  <app-page-header titulo="Responsáveis" subtitulo="Cadastro das pessoas responsáveis pelos pacientes."
+                   [trilha]="[{ rotulo: 'Início', rota: '/inicio' }, { rotulo: 'Responsáveis' }]">
+    <a mat-flat-button routerLink="/responsaveis/novo"><mat-icon>add</mat-icon>Novo responsável</a>
+  </app-page-header>
+
+  <mat-card>
+    @let s = lista.estado();
+    <div class="pv-toolbar-busca">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput type="search" placeholder="Buscar por nome, telefone ou município" aria-label="Buscar responsável"
+               [value]="lista.termo()" (input)="lista.buscar($any($event.target).value)">
+      </mat-form-field>
+      <span class="muted num">{{ s.total }} {{ s.total === 1 ? 'responsável' : 'responsáveis' }}</span>
+    </div>
+    @if (s.carregando) { <mat-progress-bar mode="indeterminate" /> }
+
+    @if (s.erro) {
+      <div class="pv-state erro" role="alert"><mat-icon>error</mat-icon><p>Não foi possível carregar os responsáveis. Verifique se a API está rodando.</p>
+        <button mat-flat-button (click)="lista.recarregar()">Tentar novamente</button></div>
+    } @else if (!s.itens.length && !s.carregando) {
+      <div class="pv-state"><mat-icon>group_off</mat-icon>
+        <p>{{ lista.termo() ? 'Nenhum responsável encontrado para a busca.' : 'Nenhum responsável cadastrado.' }}</p>
+        <a mat-stroked-button routerLink="/responsaveis/novo"><mat-icon>add</mat-icon>Novo responsável</a></div>
+    } @else if (s.itens.length) {
+      <div class="pv-table-wrap">
+        <table mat-table [dataSource]="s.itens">
+          <ng-container matColumnDef="nome"><th mat-header-cell *matHeaderCellDef>Nome</th>
+            <td mat-cell *matCellDef="let r"><b>{{ r.nome }}</b>@if (r.cpf) { <span class="cell-sub num">CPF {{ r.cpf | cpf }}</span> }</td></ng-container>
+          <ng-container matColumnDef="telefone"><th mat-header-cell *matHeaderCellDef>Telefone</th>
+            <td mat-cell *matCellDef="let r" class="num">{{ r.telefone | telefone }}@if (r.telefone2) { <span class="cell-sub num">{{ r.telefone2 | telefone }}</span> }</td></ng-container>
+          <ng-container matColumnDef="local"><th mat-header-cell *matHeaderCellDef>Município</th>
+            <td mat-cell *matCellDef="let r">{{ r.municipio }}/{{ r.uf }}</td></ng-container>
+          <ng-container matColumnDef="origem"><th mat-header-cell *matHeaderCellDef>Como conheceu</th>
+            <td mat-cell *matCellDef="let r">{{ r.origem || '—' }}</td></ng-container>
+          <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
+            <td mat-cell *matCellDef="let r">
+              <a mat-icon-button [routerLink]="['/animais/novo']" [queryParams]="{ responsavelId: r.id }" matTooltip="Novo paciente" [attr.aria-label]="'Novo paciente de ' + r.nome"><mat-icon>pets</mat-icon></a>
+              <a mat-icon-button [routerLink]="['/responsaveis', r.id, 'editar']" matTooltip="Editar" [attr.aria-label]="'Editar ' + r.nome"><mat-icon>edit</mat-icon></a>
+              <button mat-icon-button (click)="excluir(r)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + r.nome"><mat-icon>delete_outline</mat-icon></button>
+            </td></ng-container>
+          <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+          <tr mat-row *matRowDef="let row; columns: colunas"></tr>
+        </table>
+      </div>
+    }
+    <mat-paginator [length]="s.total" [pageSize]="lista.tamanho()" [pageIndex]="lista.pagina() - 1"
+                   [pageSizeOptions]="[10, 25, 50]" (page)="lista.irPara($event)" showFirstLastButtons aria-label="Paginação" />
+  </mat-card>
+</div>

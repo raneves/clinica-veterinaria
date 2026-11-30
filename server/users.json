@@ -1,0 +1,9 @@
+[
+  { "id": 1, "nome": "Prof. Carlos Mendes", "usuario": "admin",         "email": "admin@clinica.com",         "senha": "123456", "perfil": "professor",  "clinicas": ["lda", "cbe", "apg"], "crmv": { "numero": "12345", "uf": "PR", "situacao": "ATIVO" } },
+  { "id": 2, "nome": "Ana Ribeiro",          "usuario": "recepcao",      "email": "recepcao@clinica.com",      "senha": "123456", "perfil": "recepcao",   "clinicas": ["lda"] },
+  { "id": 3, "nome": "Ana Lima",             "usuario": "aluno",         "email": "aluno@clinica.com",         "senha": "123456", "perfil": "aluno",      "clinicas": ["lda"] },
+  { "id": 4, "nome": "Profa. Helena Duarte", "usuario": "coord",         "email": "coord@clinica.com",         "senha": "123456", "perfil": "coord",      "clinicas": ["lda", "cbe", "apg"], "crmv": { "numero": "23456", "uf": "PR", "situacao": "ATIVO" } },
+  { "id": 5, "nome": "Dr. Roberto Salles",   "usuario": "rt",            "email": "rt@clinica.com",            "senha": "123456", "perfil": "rt",         "clinicas": ["lda"], "crmv": { "numero": "34567", "uf": "PR", "situacao": "ATIVO" } },
+  { "id": 6, "nome": "Dra. Paula Nunes",     "usuario": "pesquisador",   "email": "pesquisador@clinica.com",   "senha": "123456", "perfil": "pesquisador","clinicas": ["lda"] },
+  { "id": 7, "nome": "Marcos Oliveira",      "usuario": "administrador", "email": "administrador@clinica.com", "senha": "123456", "perfil": "admin",      "clinicas": ["lda", "cbe", "apg"] }
+]

@@ -1,0 +1,58 @@
+<div class="pv-page">
+  <app-page-header
+    [titulo]="gestao() ? 'Pacientes' : 'Ficha do animal'"
+    [subtitulo]="gestao() ? 'Cadastro dos animais atendidos pela clínica.' : 'Escolha o paciente para abrir o prontuário.'"
+    [trilha]="[{ rotulo: 'Início', rota: '/inicio' }, { rotulo: gestao() ? 'Pacientes' : 'Ficha do animal' }]">
+    @if (gestao()) { <a mat-flat-button routerLink="/animais/novo"><mat-icon>add</mat-icon>Novo paciente</a> }
+    @else { <a mat-stroked-button routerLink="/pacientes"><mat-icon>search</mat-icon>Busca avançada</a> }
+  </app-page-header>
+
+  <mat-card>
+    @let s = lista.estado();
+    <div class="pv-toolbar-busca">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput type="search" placeholder="Buscar por nome, espécie ou prontuário" aria-label="Buscar paciente"
+               [value]="lista.termo()" (input)="lista.buscar($any($event.target).value)">
+      </mat-form-field>
+      <span class="muted num">{{ s.total }} {{ s.total === 1 ? 'paciente' : 'pacientes' }}</span>
+    </div>
+    @if (s.carregando) { <mat-progress-bar mode="indeterminate" /> }
+
+    @if (s.erro) {
+      <div class="pv-state erro" role="alert"><mat-icon>error</mat-icon><p>Não foi possível carregar os pacientes. Verifique se a API está rodando.</p>
+        <button mat-flat-button (click)="lista.recarregar()">Tentar novamente</button></div>
+    } @else if (!s.itens.length && !s.carregando) {
+      <div class="pv-state"><mat-icon>pets</mat-icon>
+        <p>{{ lista.termo() ? 'Nenhum paciente encontrado para a busca.' : 'Nenhum paciente cadastrado.' }}</p>
+        @if (gestao()) { <a mat-stroked-button routerLink="/animais/novo"><mat-icon>add</mat-icon>Novo paciente</a> }</div>
+    } @else if (s.itens.length) {
+      <div class="pv-table-wrap">
+        <table mat-table [dataSource]="s.itens">
+          <ng-container matColumnDef="nome"><th mat-header-cell *matHeaderCellDef>Paciente</th>
+            <td mat-cell *matCellDef="let a">
+              <span class="paciente"><span class="av"><mat-icon>{{ icone(a) }}</mat-icon></span>
+                <span><b>{{ a.nome }}</b><span class="cell-sub num">{{ a.prontuario }}</span></span></span></td></ng-container>
+          <ng-container matColumnDef="especie"><th mat-header-cell *matHeaderCellDef>Espécie</th>
+            <td mat-cell *matCellDef="let a">{{ especie(a) }}@if (a.raca) { · {{ a.raca }} }<span class="cell-sub">{{ sexo(a) }}</span></td></ng-container>
+          <ng-container matColumnDef="responsavel"><th mat-header-cell *matHeaderCellDef>Responsável</th>
+            <td mat-cell *matCellDef="let a">{{ a.responsavel.nome }}<span class="cell-sub num">{{ a.responsavel.telefone | telefone }}</span></td></ng-container>
+          <ng-container matColumnDef="idade"><th mat-header-cell *matHeaderCellDef>Idade</th>
+            <td mat-cell *matCellDef="let a">{{ idade(a) }}</td></ng-container>
+          <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
+            <td mat-cell *matCellDef="let a">
+              <a mat-stroked-button [routerLink]="['/ficha-animal', a.id]"><mat-icon>assignment</mat-icon>Ficha</a>
+              @if (gestao()) {
+                <a mat-icon-button [routerLink]="['/animais', a.id, 'editar']" matTooltip="Editar" [attr.aria-label]="'Editar ' + a.nome"><mat-icon>edit</mat-icon></a>
+                <button mat-icon-button (click)="excluir(a)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + a.nome"><mat-icon>delete_outline</mat-icon></button>
+              }
+            </td></ng-container>
+          <tr mat-header-row *matHeaderRowDef="colunas()"></tr>
+          <tr mat-row *matRowDef="let row; columns: colunas()"></tr>
+        </table>
+      </div>
+    }
+    <mat-paginator [length]="s.total" [pageSize]="lista.tamanho()" [pageIndex]="lista.pagina() - 1"
+                   [pageSizeOptions]="[10, 25, 50]" (page)="lista.irPara($event)" showFirstLastButtons aria-label="Paginação" />
+  </mat-card>
+</div>

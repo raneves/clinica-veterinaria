@@ -1,0 +1,60 @@
+// Lista de pacientes (animais). Modo `gestao`: CRUD completo. Modo `ficha`: só escolher o paciente e abrir o prontuário.
+// O modo vem dos dados da rota (`data: { modo }`).
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { filter, switchMap } from 'rxjs';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { AnimalService } from '../../core/api/animal.service';
+import { AnimalComResponsavel } from '../../core/models/clinica.models';
+import { idadeCurta, iconeAnimal, nomeEspecie, sexoRotulo } from '../../core/util/animal.util';
+import { TelefonePipe } from '../../shared/formato.pipes';
+import { mensagemDeErro } from '../../core/util/http-error';
+import { DialogosService } from '../../shared/dialogs/dialogos.service';
+import { listaPaginada } from '../../shared/lista-paginada';
+import { PageHeaderComponent } from '../../shared/page-header.component';
+
+@Component({
+  selector: 'app-pacientes',
+  imports: [
+    RouterLink, MatButtonModule, MatCardModule, MatFormFieldModule, MatIconModule, MatInputModule, MatPaginatorModule,
+    MatProgressBarModule, MatSnackBarModule, MatTableModule, MatTooltipModule, PageHeaderComponent, TelefonePipe,
+  ],
+  templateUrl: './pacientes.component.html',
+  styleUrl: './pacientes.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class PacientesComponent {
+  private readonly service = inject(AnimalService);
+  private readonly dialogos = inject(DialogosService);
+  private readonly snack = inject(MatSnackBar);
+
+  readonly modo = input<'gestao' | 'ficha'>('gestao');
+  readonly gestao = computed(() => this.modo() === 'gestao');
+  readonly colunas = computed(() => (this.gestao() ? ['nome', 'especie', 'responsavel', 'idade', 'acoes'] : ['nome', 'especie', 'responsavel', 'acoes']));
+
+  readonly lista = listaPaginada(c => this.service.listarComResponsavel(c));
+
+  idade = idadeCurta;
+  icone = iconeAnimal;
+  especie = nomeEspecie;
+  sexo = sexoRotulo;
+
+  excluir(a: AnimalComResponsavel): void {
+    this.dialogos.confirmar({
+      titulo: 'Excluir paciente', mensagem: `Excluir ${a.nome} (prontuário ${a.prontuario})? Esta ação não pode ser desfeita.`,
+      confirmar: 'Excluir', perigo: true,
+    }).pipe(filter(Boolean), switchMap(() => this.service.remover(a.id))).subscribe({
+      next: () => { this.snack.open('Paciente excluído.', 'Fechar', { duration: 3000 }); this.lista.aposExcluir(); },
+      error: e => this.snack.open(mensagemDeErro(e), 'Fechar', { duration: 7000 }),
+    });
+  }
+}

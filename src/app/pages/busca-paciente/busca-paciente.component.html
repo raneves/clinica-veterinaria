@@ -1,0 +1,115 @@
+<!-- T03 · Busca de paciente. A mat-toolbar do app fica no layout principal (app.component). -->
+<div class="container">
+  <nav class="breadcrumb" aria-label="Caminho"><a routerLink="/inicio">Início</a> › Buscar paciente</nav>
+
+  <div class="pv-page-header">
+    <div>
+      <h1>Buscar paciente</h1>
+      <p>Procure antes de cadastrar. Assim o animal mantém um único histórico.</p>
+    </div>
+    <a mat-stroked-button routerLink="/responsaveis/novo"><mat-icon>person_add</mat-icon>Novo responsável</a>
+  </div>
+
+  <mat-card role="search" aria-label="Busca de responsável e animal">
+    <mat-card-content>
+      <mat-form-field appearance="outline" class="busca">
+        <mat-label>Buscar responsável ou animal</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput type="search" autocomplete="off" placeholder="Nome do responsável, nome do animal ou telefone"
+               [value]="termo()" (input)="termo.set($any($event.target).value)">
+        @if (termo()) {
+          <button mat-icon-button matSuffix type="button" aria-label="Limpar busca" (click)="limpar()"><mat-icon>close</mat-icon></button>
+        }
+        <mat-hint>Aceita parte do nome, sem acento. Telefone ou CPF com ou sem pontuação.</mat-hint>
+      </mat-form-field>
+
+      <div class="toggles">
+        <span id="lbl-escopo" class="lbl">Procurar em</span>
+        <mat-button-toggle-group [value]="escopo()" (change)="escopo.set($event.value)" aria-labelledby="lbl-escopo" hideSingleSelectionIndicator>
+          <mat-button-toggle value="all">Tudo</mat-button-toggle>
+          <mat-button-toggle value="responsavel"><mat-icon>person</mat-icon> Responsáveis</mat-button-toggle>
+          <mat-button-toggle value="pet"><mat-icon>pets</mat-icon> Animais</mat-button-toggle>
+          <mat-button-toggle value="tel"><mat-icon>call</mat-icon> Telefone</mat-button-toggle>
+          <mat-button-toggle value="cpf"><mat-icon>badge</mat-icon> CPF</mat-button-toggle>
+        </mat-button-toggle-group>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  @if (!buscaAtiva()) {
+    <p class="meta">Digite ao menos 2 letras ou 4 números do telefone.</p>
+    <section class="recent">
+      <h2>Atendidos recentemente</h2>
+      <mat-chip-listbox aria-label="Atendidos recentemente">
+        @for (n of recentes(); track n) {
+          <mat-chip-option [selectable]="false" (click)="usarRecente(n)"><mat-icon matChipAvatar>history</mat-icon>{{ n }}</mat-chip-option>
+        }
+      </mat-chip-listbox>
+    </section>
+  } @else if (carregando()) {
+    <p class="meta" role="status"><mat-spinner diameter="20" /> Buscando…</p>
+  } @else if (erro()) {
+    <mat-card class="empty" role="alert"><mat-icon class="big">error</mat-icon><h2>Não foi possível buscar</h2><p>Verifique se a API está rodando e tente de novo.</p></mat-card>
+  } @else {
+    <p class="meta" aria-live="polite">
+      <b>{{ resultados().length }}</b> {{ resultados().length === 1 ? 'responsável' : 'responsáveis' }} ·
+      <b>{{ totalAnimais() }}</b> {{ totalAnimais() === 1 ? 'animal' : 'animais' }}
+    </p>
+
+    @for (g of gruposDuplicados(); track g.telefone) {
+      <mat-card class="dup" role="status">
+        <mat-icon>warning</mat-icon>
+        <div class="grow">
+          <b>Possível cadastro duplicado</b>
+          <span>{{ g.nomes }} têm o mesmo telefone {{ g.telefone | telefone }}. Confira antes de abrir o atendimento.</span>
+        </div>
+        <a mat-stroked-button routerLink="/administracao/unificar"><mat-icon>merge</mat-icon>Pedir unificação ao administrador</a>
+      </mat-card>
+    }
+
+    @for (r of resultados(); track r.responsavel.id) {
+      <mat-card class="resp" [class.flag]="r.duplicadoCom.length > 0">
+        <div class="t-head">
+          <div class="who">
+            <span class="av"><mat-icon>person</mat-icon></span>
+            <div class="t-name">
+              <b>@for (p of destacar(r.responsavel.nome, escopo() !== 'pet'); track $index) { @if (p.destaque) { <mark>{{ p.texto }}</mark> } @else { {{ p.texto }} } }</b>
+              <span><span class="num">{{ r.responsavel.telefone | telefone }}</span> · CPF <span class="num">{{ r.responsavel.cpf | cpf }}</span> · {{ r.responsavel.municipio }}/{{ r.responsavel.uf }} · {{ r.ultimoAtendimento ? 'último atendimento ' + (r.ultimoAtendimento | date: 'dd/MM/yyyy') : 'sem atendimentos' }}</span>
+            </div>
+          </div>
+          <div class="acts">
+            @if (r.duplicadoCom.length) { <app-status-badge texto="Telefone repetido" tom="warning" /> }
+            <a mat-button [routerLink]="['/responsaveis', r.responsavel.id, 'editar']">Ver cadastro</a>
+          </div>
+        </div>
+
+        <mat-list>
+          @for (a of r.animais; track a.id; let last = $last) {
+            <mat-list-item lines="2">
+              <mat-icon matListItemIcon>{{ icone(a) }}</mat-icon>
+              <span matListItemTitle>@for (p of destacar(a.nome, escopo() === 'all' || escopo() === 'pet'); track $index) { @if (p.destaque) { <mark>{{ p.texto }}</mark> } @else { {{ p.texto }} } }</span>
+              <span matListItemLine>{{ descricao(a) }} · {{ a.ultimoAtendimento ? (a.ultimoAtendimento.data | date: 'dd/MM/yyyy') : 'sem atendimentos' }}</span>
+              <div matListItemMeta class="acts">
+                @if (statusAberto(a); as st) { <app-status-badge [texto]="st" /> }
+                <a mat-stroked-button [routerLink]="['/ficha-animal', a.id]"><mat-icon>folder_shared</mat-icon>Ficha</a>
+                @if (!statusAberto(a)) { <a mat-flat-button routerLink="/atendimentos/novo"><mat-icon>add</mat-icon>Abrir atendimento</a> }
+              </div>
+            </mat-list-item>
+            @if (!last) { <mat-divider /> }
+          }
+        </mat-list>
+
+        <mat-card-actions>
+          <a mat-button [routerLink]="['/animais/novo']" [queryParams]="{ responsavelId: r.responsavel.id }"><mat-icon>add</mat-icon>Cadastrar outro paciente para {{ primeiroNome(r.responsavel.nome) }}</a>
+        </mat-card-actions>
+      </mat-card>
+    } @empty {
+      <mat-card class="empty">
+        <mat-icon class="big">search_off</mat-icon>
+        <h2>Nenhum responsável ou animal encontrado para “{{ termo().trim() }}”</h2>
+        <p>Confira a grafia ou tente pelo telefone. Se for a primeira vez na clínica, cadastre o responsável e depois o paciente.</p>
+        <a mat-flat-button routerLink="/responsaveis/novo"><mat-icon>person_add</mat-icon>Cadastrar novo responsável</a>
+      </mat-card>
+    }
+  }
+</div>

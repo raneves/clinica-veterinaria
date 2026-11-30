@@ -1,0 +1,15 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0; font: 400 14px/1.5 Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--pv-text); background: var(--pv-bg);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; color: var(--pv-text); }
+h1 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.01em; }
+h2 { font-size: 18px; line-height: 26px; font-weight: 600; }
+a { color: var(--pv-primary-600); }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--pv-text-muted); }
+:focus-visible { outline: 2px solid var(--pv-primary-400); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

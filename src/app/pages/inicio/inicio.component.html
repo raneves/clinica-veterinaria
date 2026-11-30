@@ -1,0 +1,264 @@
+<!-- T02 · Início por perfil. A mat-toolbar do app fica no layout principal (app.component). -->
+@if (modoDemo) {
+  <div class="demo" role="region" aria-label="Controle do protótipo">
+    <span>Ver a tela como:</span>
+    <mat-button-toggle-group [value]="perfil()" (change)="perfil.set($event.value)" aria-label="Perfil" hideSingleSelectionIndicator>
+      <mat-button-toggle value="recepcao">Recepção</mat-button-toggle>
+      <mat-button-toggle value="aluno">Aluno</mat-button-toggle>
+      <mat-button-toggle value="professor">Professor</mat-button-toggle>
+      <mat-button-toggle value="coord">Coordenação</mat-button-toggle>
+      <mat-button-toggle value="pesquisador">Pesquisador</mat-button-toggle>
+      <mat-button-toggle value="rt">Resp. técnico</mat-button-toggle>
+      <mat-button-toggle value="admin">Administrador</mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+}
+
+<div class="container">
+  @let s = estado();
+  @if (s.dados; as d) {
+    @let saudacao = d.saudacao;
+    @let indicadores = d.indicadores;
+    @let atendimentosHoje = d.atendimentosHoje;
+    @let emAndamento = d.emAndamento;
+    @let retornos = d.retornos;
+    @let retornosHoje = d.retornosHoje;
+    @let filaRevisao = d.filaRevisao;
+    @let meusAtendimentos = d.meusAtendimentos;
+    @let continuar = d.continuar;
+    @let portfolio = d.portfolio;
+    @let especiesMes = d.especiesMes;
+    @let revisoesProfessor = d.revisoesProfessor;
+    <!-- saudação e ações rápidas -->
+    <div class="hello">
+      <div>
+        <h1>{{ periodo }}, {{ saudacao.nome }}</h1>
+        <p>{{ hoje | date: "EEEE, d 'de' MMMM 'de' y" }} · {{ saudacao.papel }}</p>
+      </div>
+      <div class="quick">
+        @if (perfil() !== 'coord' && perfil() !== 'pesquisador') {
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="busca">
+            <mat-icon matPrefix>search</mat-icon>
+            <input matInput type="search" [placeholder]="perfil() === 'recepcao' ? 'Responsável, animal ou telefone' : 'Buscar paciente'"
+                   [attr.aria-label]="perfil() === 'recepcao' ? 'Buscar por responsável, animal ou telefone' : 'Buscar paciente'"
+                   (keyup.enter)="buscar($any($event.target).value)">
+          </mat-form-field>
+        }
+        @switch (perfil()) {
+          @case ('recepcao') {
+            <a mat-stroked-button routerLink="/responsaveis/novo"><mat-icon>person_add</mat-icon>Novo responsável</a>
+            <a mat-flat-button routerLink="/atendimentos/novo"><mat-icon>add</mat-icon>Abrir atendimento</a>
+          }
+          @case ('aluno') {
+            @if (continuar) { <a mat-flat-button [routerLink]="['/atendimentos', continuar.numero]"><mat-icon>play_arrow</mat-icon>Continuar {{ continuar.animal }}</a> }
+          }
+          @case ('professor') { <a mat-flat-button routerLink="/revisao/proximo"><mat-icon>rate_review</mat-icon>Revisar próximo</a> }
+          @case ('coord') { <a mat-flat-button routerLink="/indicadores"><mat-icon>insights</mat-icon>Abrir painel de indicadores</a> }
+          @case ('pesquisador') { <a mat-flat-button routerLink="/indicadores"><mat-icon>insights</mat-icon>Abrir indicadores</a> }
+          @case ('rt') { <a mat-flat-button routerLink="/responsavel-tecnico"><mat-icon>workspace_premium</mat-icon>Gerenciar RT e ART</a> }
+          @case ('admin') { <a mat-flat-button routerLink="/responsavel-tecnico"><mat-icon>workspace_premium</mat-icon>Responsável técnico</a> }
+        }
+      </div>
+    </div>
+
+    <!-- indicadores do perfil -->
+    <div class="stats">
+      @for (i of indicadores; track i.id) {
+        <mat-card class="stat" [class.alert]="i.alerta">
+          <span class="ic"><mat-icon>{{ i.icone }}</mat-icon></span>
+          <div><b>{{ i.valor }}</b><span>{{ i.rotulo }}</span></div>
+        </mat-card>
+      }
+    </div>
+
+    <div class="cols">
+      <div class="colA">
+        @switch (perfil()) {
+          @case ('recepcao') {
+            <mat-card>
+              <mat-card-header><mat-card-title>Atendimentos de hoje</mat-card-title><a mat-button routerLink="/atendimentos">Ver todos</a></mat-card-header>
+              <div class="table-wrap">
+                <table mat-table [dataSource]="atendimentosHoje">
+                  <ng-container matColumnDef="hora"><th mat-header-cell *matHeaderCellDef>Hora</th><td mat-cell *matCellDef="let a" class="num">{{ a.hora }}</td></ng-container>
+                  <ng-container matColumnDef="animal"><th mat-header-cell *matHeaderCellDef>Animal</th><td mat-cell *matCellDef="let a"><b>{{ a.animal }}</b><span class="sub">{{ a.especie }}</span></td></ng-container>
+                  <ng-container matColumnDef="responsavel"><th mat-header-cell *matHeaderCellDef>Responsável</th><td mat-cell *matCellDef="let a">{{ a.responsavel }}</td></ng-container>
+                  <ng-container matColumnDef="tipo"><th mat-header-cell *matHeaderCellDef>Tipo</th><td mat-cell *matCellDef="let a">{{ a.tipo }}</td></ng-container>
+                  <ng-container matColumnDef="situacao"><th mat-header-cell *matHeaderCellDef>Situação</th>
+                    <td mat-cell *matCellDef="let a"><app-status-badge [texto]="situacaoTexto[a.situacao]" /></td></ng-container>
+                  <tr mat-header-row *matHeaderRowDef="colunasHoje"></tr>
+                  <tr mat-row *matRowDef="let row; columns: colunasHoje"></tr>
+                </table>
+              </div>
+            </mat-card>
+          }
+          @case ('aluno') {
+            <mat-card>
+              <mat-card-header><mat-card-title>Meus atendimentos</mat-card-title><a mat-button routerLink="/meus-atendimentos">Ver histórico</a></mat-card-header>
+              <mat-list>
+                @for (m of meusAtendimentos; track m.numero) {
+                  <mat-list-item lines="2">
+                    <mat-icon matListItemIcon [class.late]="m.situacao === 'dev'">{{ m.icone }}</mat-icon>
+                    <span matListItemTitle>{{ m.animal }}</span>
+                    <span matListItemLine>{{ m.detalhe }}</span>
+                    <div matListItemMeta class="meta">
+                      <app-status-badge [texto]="situacaoTexto[m.situacao]" />
+                      @if (m.acao) {
+                        @if (m.situacao === 'rasc') { <a mat-flat-button href="#">{{ m.acao }}</a> }
+                        @else { <a mat-stroked-button href="#">{{ m.acao }}</a> }
+                      }
+                    </div>
+                  </mat-list-item>
+                }
+              </mat-list>
+            </mat-card>
+            <ng-container *ngTemplateOutlet="listaRetornos; context: { $implicit: retornosHoje, titulo: 'Retornos dos meus pacientes', telefone: false }" />
+          }
+          @case ('professor') {
+            <mat-card>
+              <mat-card-header><mat-card-title>Fila de revisão</mat-card-title><a mat-button routerLink="/revisao">Ver fila completa</a></mat-card-header>
+              <div class="table-wrap">
+                <table mat-table [dataSource]="filaRevisao">
+                  <ng-container matColumnDef="animal"><th mat-header-cell *matHeaderCellDef>Animal</th><td mat-cell *matCellDef="let r"><b>{{ r.animal }}</b><span class="sub">{{ r.especie }}</span></td></ng-container>
+                  <ng-container matColumnDef="aluno"><th mat-header-cell *matHeaderCellDef>Aluno</th><td mat-cell *matCellDef="let r">{{ r.aluno }}</td></ng-container>
+                  <ng-container matColumnDef="enviado"><th mat-header-cell *matHeaderCellDef>Enviado</th><td mat-cell *matCellDef="let r" class="num">{{ r.enviado }}</td></ng-container>
+                  <ng-container matColumnDef="oQueRevisar"><th mat-header-cell *matHeaderCellDef>O que revisar</th><td mat-cell *matCellDef="let r">{{ r.oQueRevisar }}</td></ng-container>
+                  <ng-container matColumnDef="acao"><th mat-header-cell *matHeaderCellDef><span class="cdk-visually-hidden">Ação</span></th>
+                    <td mat-cell *matCellDef="let r"><a mat-stroked-button href="#">Revisar</a></td></ng-container>
+                  <tr mat-header-row *matHeaderRowDef="colunasFila"></tr>
+                  <tr mat-row *matRowDef="let row; columns: colunasFila"></tr>
+                </table>
+              </div>
+            </mat-card>
+            <mat-card>
+              <mat-card-header><mat-card-title>Atendimentos em andamento na clínica</mat-card-title></mat-card-header>
+              <div class="table-wrap">
+                <table mat-table [dataSource]="emAndamento">
+                  <ng-container matColumnDef="hora"><th mat-header-cell *matHeaderCellDef>Hora</th><td mat-cell *matCellDef="let a" class="num">{{ a.hora }}</td></ng-container>
+                  <ng-container matColumnDef="animal"><th mat-header-cell *matHeaderCellDef>Animal</th><td mat-cell *matCellDef="let a"><b>{{ a.animal }}</b><span class="sub">{{ a.especie }}</span></td></ng-container>
+                  <ng-container matColumnDef="aluno"><th mat-header-cell *matHeaderCellDef>Aluno</th><td mat-cell *matCellDef="let a">{{ a.aluno }}</td></ng-container>
+                  <ng-container matColumnDef="situacao"><th mat-header-cell *matHeaderCellDef>Situação</th>
+                    <td mat-cell *matCellDef="let a"><app-status-badge [texto]="situacaoTexto[a.situacao]" /></td></ng-container>
+                  <tr mat-header-row *matHeaderRowDef="colunasAndamento"></tr>
+                  <tr mat-row *matRowDef="let row; columns: colunasAndamento"></tr>
+                </table>
+              </div>
+            </mat-card>
+          }
+          @case ('coord') {
+            <mat-card>
+              <mat-card-header><mat-card-title>Atendimentos do mês por espécie</mat-card-title><a mat-button routerLink="/indicadores">Ver indicadores</a></mat-card-header>
+              <mat-card-content class="bars">
+                @for (b of especiesMes; track b.id) {
+                  <div class="bar-row"><span>{{ b.rotulo }}</span><mat-progress-bar mode="determinate" [value]="percentual(b, especiesMes)" [attr.aria-label]="b.rotulo" /><span class="num">{{ b.valor }}</span></div>
+                }
+              </mat-card-content>
+            </mat-card>
+            <mat-card>
+              <mat-card-header><mat-card-title>Revisões por professor</mat-card-title><a mat-button routerLink="/gestao-docente">Gestão docente</a></mat-card-header>
+              <div class="table-wrap">
+                <table mat-table [dataSource]="revisoesProfessor">
+                  <ng-container matColumnDef="professor"><th mat-header-cell *matHeaderCellDef>Professor</th><td mat-cell *matCellDef="let p">{{ p.professor }}</td></ng-container>
+                  <ng-container matColumnDef="pendentes"><th mat-header-cell *matHeaderCellDef>Pendentes</th><td mat-cell *matCellDef="let p" class="num">{{ p.pendentes }}</td></ng-container>
+                  <ng-container matColumnDef="validadosMes"><th mat-header-cell *matHeaderCellDef>Validados no mês</th><td mat-cell *matCellDef="let p" class="num">{{ p.validadosMes }}</td></ng-container>
+                  <ng-container matColumnDef="tempoMedio"><th mat-header-cell *matHeaderCellDef>Tempo médio até validar</th><td mat-cell *matCellDef="let p" class="num">{{ p.tempoMedio }}</td></ng-container>
+                  <tr mat-header-row *matHeaderRowDef="colunasDocentes"></tr>
+                  <tr mat-row *matRowDef="let row; columns: colunasDocentes"></tr>
+                </table>
+              </div>
+            </mat-card>
+          }
+          @case ('rt') { <ng-container *ngTemplateOutlet="cartaoRt; context: { $implicit: d.rt }" /> }
+          @case ('admin') {
+            <ng-container *ngTemplateOutlet="cartaoRt; context: { $implicit: d.rt }" />
+            <mat-card>
+              <mat-card-header><mat-card-title>Cadastros</mat-card-title></mat-card-header>
+              <mat-card-content class="atalhos">
+                <a mat-stroked-button routerLink="/responsaveis"><mat-icon>groups</mat-icon>Responsáveis</a>
+                <a mat-stroked-button routerLink="/animais"><mat-icon>pets</mat-icon>Pacientes</a>
+                <a mat-stroked-button routerLink="/responsavel-tecnico"><mat-icon>workspace_premium</mat-icon>Responsável técnico e ART</a>
+              </mat-card-content>
+            </mat-card>
+          }
+          @case ('pesquisador') {
+            <mat-card>
+              <mat-card-header><mat-card-title>Dados para pesquisa</mat-card-title></mat-card-header>
+              <mat-card-content><p class="muted">Você acessa apenas dados sem identificação pessoal, de pacientes cujo responsável autorizou o uso em pesquisa (TCLE).</p></mat-card-content>
+            </mat-card>
+          }
+        }
+      </div>
+
+      <div class="colB">
+        @switch (perfil()) {
+          @case ('recepcao') {
+            <ng-container *ngTemplateOutlet="listaRetornos; context: { $implicit: retornos, titulo: 'Retornos para contatar', telefone: true }" />
+          }
+          @case ('aluno') {
+            <mat-card>
+              <mat-card-header><mat-card-title>Meu portfólio no semestre</mat-card-title><a mat-button routerLink="/portfolio">Abrir portfólio</a></mat-card-header>
+              <mat-card-content class="bars">
+                @for (b of portfolio; track b.id) {
+                  <div class="bar-row"><span>{{ b.rotulo }}</span><mat-progress-bar mode="determinate" [value]="percentual(b, portfolio)" [attr.aria-label]="b.rotulo" /><span class="num">{{ b.valor }}</span></div>
+                }
+              </mat-card-content>
+            </mat-card>
+          }
+          @case ('professor') {
+            <ng-container *ngTemplateOutlet="listaRetornos; context: { $implicit: retornosHoje, titulo: 'Retornos de hoje', telefone: false }" />
+            <div class="info"><mat-icon>info</mat-icon><span>A fila mostra primeiro o que espera há mais tempo. Receitas controladas só são emitidas depois da sua validação e assinatura.</span></div>
+          }
+          @case ('pesquisador') { <div class="info"><mat-icon>lock</mat-icon><span>Esta visão não mostra nomes, telefones, CPF nem endereços de responsáveis.</span></div> }
+          @case ('rt') { <div class="info"><mat-icon>info</mat-icon><span>O responsável técnico precisa ser médico-veterinário com CRMV ativo e ter a ART registrada. Só há um RT vigente por clínica.</span></div> }
+          @case ('coord') {
+            <div class="info"><mat-icon>lock</mat-icon><span>Esta visão mostra só dados agregados. Nomes, telefones e endereços de responsáveis não aparecem para a coordenação.</span></div>
+          }
+        }
+      </div>
+    </div>
+  } @else if (s.erro) {
+    <mat-card class="estado" role="alert"><mat-icon>error</mat-icon><p>Não foi possível carregar a tela inicial. Verifique se a API está rodando.</p></mat-card>
+  } @else {
+    <div class="estado" role="status"><mat-spinner diameter="40" /><span>Carregando…</span></div>
+  }
+</div>
+
+<!-- lista de retornos reutilizada por recepção, aluno e professor -->
+<ng-template #listaRetornos let-lista let-titulo="titulo" let-telefone="telefone">
+  <mat-card>
+    <mat-card-header><mat-card-title>{{ titulo }}</mat-card-title>@if (telefone) { <a mat-button routerLink="/retornos">Ver lista</a> }</mat-card-header>
+    <ul class="retornos">
+      @for (r of lista; track r.animal) {
+        <li>
+          <mat-icon [class.late]="r.atrasado">{{ r.atrasado ? 'event_busy' : 'event' }}</mat-icon>
+          <div class="r-info">
+            <b>{{ r.animal }}</b>
+            <span>{{ r.responsavel }}</span>
+            <span>Retorno {{ r.quando }}</span>
+            @if (telefone) { <span class="tel">{{ r.telefone | telefone }}</span> }
+          </div>
+          <app-status-badge [texto]="r.atrasado ? 'Atrasado' : 'Hoje'" />
+        </li>
+      } @empty { <li class="vazio">Nenhum retorno.</li> }
+    </ul>
+    @if (telefone) { <p class="hint">Copie o telefone para ligar ou enviar mensagem ao responsável.</p> }
+  </mat-card>
+</ng-template>
+
+<!-- cartão do responsável técnico vigente (RT e administrador) -->
+<ng-template #cartaoRt let-rt>
+  <mat-card>
+    <mat-card-header><mat-card-title>Responsável técnico da clínica</mat-card-title><a mat-button routerLink="/responsavel-tecnico">Gerenciar</a></mat-card-header>
+    <mat-card-content>
+      @if (rt) {
+        <div class="rt">
+          <b>{{ rt.nome }}</b>
+          <span class="muted">{{ rt.crmv }} · vigente desde {{ rt.vigenciaInicio | date: 'dd/MM/yyyy' }}</span>
+          <span class="muted">ART {{ rt.artNumero }}@if (rt.artValidade) { · válida até {{ rt.artValidade | date: 'dd/MM/yyyy' }} }</span>
+          <app-status-badge [texto]="statusArt(rt.artValidade).texto" [tom]="statusArt(rt.artValidade).tom" />
+        </div>
+      } @else {
+        <p class="muted">Nenhum responsável técnico vigente nesta clínica.</p>
+      }
+    </mat-card-content>
+  </mat-card>
+</ng-template>

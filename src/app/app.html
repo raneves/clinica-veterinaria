@@ -1,0 +1,53 @@
+@if (auth.usuario(); as u) {
+  @if (!paginaPublica()) {
+  <header class="barra">
+    <a routerLink="/inicio" class="marca" aria-label="Ir para o início">
+      <span class="mark"><mat-icon>pets</mat-icon></span><span class="titulo">{{ nomeSistema }}</span>
+    </a>
+
+    <nav class="menu-largo" aria-label="Principal">
+      @for (i of itensMenu(); track i.rota) {
+        <a class="nav-link" [routerLink]="i.rota" routerLinkActive="ativo"><mat-icon>{{ i.icone }}</mat-icon>{{ i.rotulo }}</a>
+      }
+    </nav>
+
+    <span class="espaco"></span>
+
+    @if (auth.clinica(); as c) {
+      @if (auth.clinicas().length > 1) {
+        <button class="chip-barra" [matMenuTriggerFor]="mc" aria-label="Trocar de clínica"><mat-icon>location_on</mat-icon><span class="rot">{{ c.nome }}</span><mat-icon>arrow_drop_down</mat-icon></button>
+        <mat-menu #mc="matMenu">
+          @for (x of auth.clinicas(); track x.id) {
+            <button mat-menu-item (click)="auth.trocarClinica(x.id)" [disabled]="x.id === c.id"><mat-icon>{{ x.id === c.id ? 'check' : 'location_on' }}</mat-icon>{{ x.nome }}</button>
+          }
+        </mat-menu>
+      } @else {
+        <span class="chip-barra estatico"><mat-icon>location_on</mat-icon><span class="rot">{{ c.nome }}</span></span>
+      }
+    }
+
+    <button class="usuario" [matMenuTriggerFor]="mu" aria-label="Menu do usuário">
+      <span class="avatar">{{ iniciais() }}</span><span class="rot">{{ u.nome }}</span><mat-icon>arrow_drop_down</mat-icon>
+    </button>
+    <mat-menu #mu="matMenu" xPosition="before">
+      <div class="menu-usuario"><b>{{ u.nome }}</b><span>{{ u.email }}</span></div>
+      <button mat-menu-item (click)="sair()"><mat-icon>logout</mat-icon>Sair</button>
+    </mat-menu>
+
+    <button class="menu-curto" [matMenuTriggerFor]="mn" aria-label="Abrir menu"><mat-icon>menu</mat-icon></button>
+    <mat-menu #mn="matMenu">
+      @for (i of itensMenu(); track i.rota) {
+        <a mat-menu-item [routerLink]="i.rota"><mat-icon>{{ i.icone }}</mat-icon>{{ i.rotulo }}</a>
+      }
+    </mat-menu>
+  </header>
+  }
+}
+<div class="conteudo"><router-outlet /></div>
+@if (auth.usuario() && !paginaPublica()) {
+  <footer class="rodape">
+    <span class="marca-rodape"><b>{{ nomeSistema }}</b>@if (config()?.produto?.rodape; as r) { · {{ r }} }</span>
+    <span class="lgpd"><mat-icon>lock</mat-icon>Dados protegidos conforme a LGPD. Cada acesso a prontuários é registrado.</span>
+    <span class="copy">© {{ ano }} {{ nomeSistema }}</span>
+  </footer>
+}

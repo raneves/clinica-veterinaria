@@ -1,0 +1,4 @@
+:host { display: block; }
+.paciente { display: inline-flex; align-items: center; gap: 12px; }
+.av { width: 36px; height: 36px; border-radius: 50%; background: var(--pv-primary-50); color: var(--pv-primary-600); display: inline-flex; align-items: center; justify-content: center; flex: none;
+  mat-icon { font-size: 20px; width: 20px; height: 20px; } }

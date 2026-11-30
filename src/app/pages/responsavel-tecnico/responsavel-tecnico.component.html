@@ -1,0 +1,57 @@
+<div class="pv-page">
+  <app-page-header titulo="Responsável técnico"
+                   [subtitulo]="'Médico-veterinário responsável pela ' + (clinica()?.nome ?? 'clínica') + ', com a ART vigente.'"
+                   [trilha]="[{ rotulo: 'Início', rota: '/inicio' }, { rotulo: 'Responsável técnico' }]">
+    <button mat-flat-button (click)="registrar()"><mat-icon>swap_horiz</mat-icon>Registrar novo RT</button>
+  </app-page-header>
+
+  @let s = estado();
+  @if (s.carregando && !s.linhas.length) {
+    <div class="pv-state" role="status"><mat-spinner diameter="36" /><span>Carregando…</span></div>
+  } @else if (s.erro) {
+    <mat-card class="pv-state erro" role="alert"><mat-icon>error</mat-icon><p>Não foi possível carregar o responsável técnico. Verifique se a API está rodando.</p>
+      <button mat-flat-button (click)="carregar()">Tentar novamente</button></mat-card>
+  } @else {
+    <mat-card class="atual">
+      @if (vigente(); as rt) {
+        <div class="atual-corpo">
+          <div class="quem">
+            <span class="av"><mat-icon>workspace_premium</mat-icon></span>
+            <div><span class="rot">RT vigente</span><h2>{{ rt.nome }}</h2><span class="muted">{{ rt.crmv }} · desde {{ rt.vigenciaInicio | date: 'dd/MM/yyyy' }}</span></div>
+          </div>
+          <dl class="art">
+            <div><dt>ART</dt><dd class="num">{{ rt.artNumero }}</dd></div>
+            <div><dt>Emissão</dt><dd class="num">{{ rt.artEmissao ? (rt.artEmissao | date: 'dd/MM/yyyy') : '—' }}</dd></div>
+            <div><dt>Validade</dt><dd class="num">{{ rt.artValidade ? (rt.artValidade | date: 'dd/MM/yyyy') : '—' }}</dd></div>
+            <div><dt>Arquivo</dt><dd>@if (rt.artArquivo) { <span class="arquivo"><mat-icon>picture_as_pdf</mat-icon>{{ rt.artArquivo }}</span> } @else { — }</dd></div>
+          </dl>
+          <div class="acoes">
+            <app-status-badge [texto]="statusArt(rt.artValidade).texto" [tom]="statusArt(rt.artValidade).tom" />
+            <button mat-stroked-button (click)="atualizarArt(rt)"><mat-icon>edit</mat-icon>Atualizar ART</button>
+          </div>
+        </div>
+      } @else {
+        <div class="pv-state"><mat-icon>badge</mat-icon><p>Nenhum responsável técnico vigente nesta clínica.</p>
+          <button mat-flat-button (click)="registrar()"><mat-icon>add</mat-icon>Registrar RT</button></div>
+      }
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header><mat-card-title>Histórico de responsáveis técnicos</mat-card-title><mat-card-subtitle>O histórico não é apagado: um novo RT encerra a vigência do anterior.</mat-card-subtitle></mat-card-header>
+      <div class="pv-table-wrap">
+        <table mat-table [dataSource]="historico()">
+          <ng-container matColumnDef="nome"><th mat-header-cell *matHeaderCellDef>Responsável técnico</th>
+            <td mat-cell *matCellDef="let r"><b>{{ r.nome }}</b><span class="cell-sub">{{ r.crmv }}</span></td></ng-container>
+          <ng-container matColumnDef="art"><th mat-header-cell *matHeaderCellDef>ART</th><td mat-cell *matCellDef="let r" class="num">{{ r.artNumero }}</td></ng-container>
+          <ng-container matColumnDef="validade"><th mat-header-cell *matHeaderCellDef>Validade da ART</th>
+            <td mat-cell *matCellDef="let r" class="num">{{ r.artValidade ? (r.artValidade | date: 'dd/MM/yyyy') : '—' }}</td></ng-container>
+          <ng-container matColumnDef="vigencia"><th mat-header-cell *matHeaderCellDef>Vigência</th>
+            <td mat-cell *matCellDef="let r" class="num">{{ r.vigenciaInicio | date: 'dd/MM/yyyy' }} a {{ r.vigenciaFim ? (r.vigenciaFim | date: 'dd/MM/yyyy') : 'hoje' }}
+              @if (!r.vigenciaFim) { <app-status-badge texto="Vigente" tom="success" /> }</td></ng-container>
+          <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+          <tr mat-row *matRowDef="let row; columns: colunas"></tr>
+        </table>
+      </div>
+    </mat-card>
+  }
+</div>

@@ -1,0 +1,323 @@
+<!-- T06 · Ficha do animal (RF-27). A barra superior fica no layout principal (app.html). -->
+<div class="container">
+  @let s = estado();
+  @if (s.carregando) {
+    <div class="pv-state" role="status"><mat-spinner diameter="40" /><span>Carregando ficha…</span></div>
+  } @else if (s.erro) {
+    <mat-card class="pv-state erro" role="alert">
+      <mat-icon>error</mat-icon>
+      <p>{{ s.erro }}</p>
+      <div>
+        <button mat-flat-button (click)="tentarNovamente()">Tentar novamente</button>
+        <a mat-button routerLink="/ficha-animal">Escolher outro paciente</a>
+      </div>
+    </mat-card>
+  } @else if (s.dados; as f) {
+    @let animal = f.animal;
+    @let responsavel = f.responsavel;
+    @let atendimentos = f.atendimentos;
+    @let prescricoes = f.prescricoes;
+    @let exames = f.exames;
+    @let vacinas = f.vacinas;
+
+    <nav class="pv-breadcrumb" aria-label="Caminho">
+      <a routerLink="/inicio">Início</a> › <a routerLink="/ficha-animal">Ficha do animal</a> › {{ animal.nome }}
+    </nav>
+
+    <!-- Cabeçalho do paciente -->
+    <mat-card class="hero">
+      <div class="hero-main">
+        <div class="hero-top">
+          <div class="avatar"><mat-icon>pets</mat-icon></div>
+          <div>
+            <h1>{{ animal.nome }}</h1>
+            <p class="sub">Prontuário nº <span class="num">{{ animal.prontuario }}</span> · cadastrado em {{ animal.cadastro | date: 'dd/MM/yyyy' }}</p>
+          </div>
+        </div>
+        <div class="pv-tags" aria-label="Dados do paciente">
+          <span class="pv-tag">{{ especie(animal) }}</span>
+          @if (animal.raca) { <span class="pv-tag">{{ animal.raca }}</span> }
+          <span class="pv-tag">{{ sexo(animal) }}</span>
+          <span class="pv-tag">{{ f.idade }}</span>
+          @if (animal.pelagem) { <span class="pv-tag">Pelagem {{ animal.pelagem | lowercase }}</span> }
+          @if (animal.consentimento.tcle) {
+            <span class="pv-tag ok"><mat-icon>verified</mat-icon>TCLE · {{ animal.consentimento.pesquisa && animal.consentimento.ensino ? 'pesquisa e ensino autorizados' : 'autorização parcial' }}</span>
+          }
+        </div>
+        <div class="hero-actions">
+          <button mat-flat-button (click)="novo('atendimento')"><mat-icon>add</mat-icon>Novo atendimento</button>
+          <button mat-stroked-button (click)="novo('atendimento', { tipo: 'Retorno' })"><mat-icon>replay</mat-icon>Registrar retorno</button>
+          <a mat-button [routerLink]="['/animais', animal.id, 'editar']"><mat-icon>edit</mat-icon>Editar cadastro</a>
+        </div>
+      </div>
+      <dl class="hero-side">
+        <div><dt>Responsável</dt><dd><a [routerLink]="['/responsaveis', responsavel.id, 'editar']">{{ responsavel.nome }}</a></dd></div>
+        <div><dt>Telefone</dt><dd class="num">{{ responsavel.telefone | telefone }}</dd></div>
+        <div><dt>Município</dt><dd>{{ responsavel.municipio }}/{{ responsavel.uf }}</dd></div>
+        <div><dt>Outros pacientes do responsável</dt><dd>@for (o of f.outrosAnimais; track o.id) { <a [routerLink]="['/ficha-animal', o.id]">{{ o.nome }} ({{ especie(o) | lowercase }})</a> } @empty { — }</dd></div>
+      </dl>
+    </mat-card>
+
+    <!-- Resumo -->
+    <div class="stats">
+      <mat-card class="stat">
+        <span class="lbl"><mat-icon>monitor_weight</mat-icon>Último peso</span>
+        @if (f.ultimo; as ultimo) {
+          <span class="val num">{{ ultimo.pesoKg | number: '1.1-1' : 'pt-BR' }} kg</span>
+          <span class="sub">
+            @if (f.variacaoPeso !== null && f.penultimo) {
+              <span [class.down]="f.variacaoPeso < 0">{{ f.variacaoPeso > 0 ? '+' : (f.variacaoPeso < 0 ? '−' : '') }}{{ f.variacaoPesoAbs | number: '1.1-1' : 'pt-BR' }} kg</span> desde {{ f.penultimo.data | date: 'dd/MM/yyyy' }}
+            } @else { primeiro registro }
+          </span>
+        } @else {
+          <span class="val">—</span><span class="sub">sem atendimentos</span>
+        }
+      </mat-card>
+      <mat-card class="stat">
+        <span class="lbl"><mat-icon>event_note</mat-icon>Atendimentos</span>
+        <span class="val num">{{ atendimentos.length }}</span>
+        <span class="sub">@if (atendimentos.length) { desde {{ f.desde }} · {{ f.emAndamento }} em andamento } @else { nenhum registro }</span>
+      </mat-card>
+      <mat-card class="stat">
+        <span class="lbl"><mat-icon>medical_information</mat-icon>Problema atual</span>
+        @if (f.ultimo; as ultimo) {
+          <span class="val val-sm">{{ ultimo.diagnostico || '—' }}</span>
+          <span class="sub">{{ ultimo.data | date: 'dd/MM/yyyy' }}</span>
+        } @else {
+          <span class="val val-sm">—</span><span class="sub">sem atendimentos</span>
+        }
+      </mat-card>
+      <mat-card class="stat">
+        <span class="lbl"><mat-icon>event</mat-icon>Próximo retorno</span>
+        <span class="val num">{{ animal.proximoRetorno ? (animal.proximoRetorno | date: 'dd/MM/yyyy') : '—' }}</span>
+        <span class="sub">{{ animal.proximoRetorno ? 'a confirmar na validação' : 'não agendado' }}</span>
+      </mat-card>
+    </div>
+
+    <!-- Sinais vitais do último atendimento que os registrou (RF-42 v1.1: normal ou fora da faixa da espécie) -->
+    @if (f.sinaisVitais.atendimento; as at) {
+      <mat-card class="vitais">
+        <mat-card-header>
+          <mat-card-title>Sinais vitais</mat-card-title>
+          <mat-card-subtitle>Atendimento {{ at.numero }} · {{ at.data | date: 'dd/MM/yyyy' }} · comparado com a faixa de referência da espécie</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="vitais-grid">
+            @for (v of f.sinaisVitais.itens; track v.codigo) {
+              <div class="vital" [class]="'vital ' + (v.estado ?? 'VAZIO')">
+                <span class="v-nome">{{ v.nome }}</span>
+                @if (v.valor !== null) {
+                  <span class="v-valor num">{{ v.valor | number: '1.' + v.casasDecimais + '-' + v.casasDecimais : 'pt-BR' }}<small>{{ v.unidade }}</small></span>
+                  @switch (v.estado) {
+                    @case ('NORMAL') { <app-status-badge texto="Normal" tom="success" /> }
+                    @case ('ABAIXO') { <app-status-badge texto="Abaixo do normal" tom="info" /> }
+                    @case ('ACIMA') { <app-status-badge texto="Acima do normal" tom="danger" /> }
+                    @default { <app-status-badge texto="Sem referência" tom="neutral" /> }
+                  }
+                  <span class="v-ref">
+                    @if (v.minimo !== null && v.maximo !== null) { Referência: {{ v.minimo | number: '1.0-1' : 'pt-BR' }} a {{ v.maximo | number: '1.0-1' : 'pt-BR' }} {{ v.unidade }} }
+                    @else { Sem faixa cadastrada para esta espécie }
+                  </span>
+                } @else {
+                  <span class="v-valor muted">—</span><span class="v-ref">Não registrado</span>
+                }
+              </div>
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+
+    <!-- Histórico em abas -->
+    <mat-card class="abas">
+      <mat-tab-group mat-stretch-tabs="false" animationDuration="0ms" aria-label="Histórico do paciente">
+
+        <mat-tab label="Linha do tempo">
+          <div class="tab-body">
+            <mat-chip-listbox aria-label="Filtrar linha do tempo" [value]="filtro()" (change)="onFiltro($event)">
+              <mat-chip-option value="all">Tudo</mat-chip-option>
+              <mat-chip-option value="atend">Atendimentos</mat-chip-option>
+              <mat-chip-option value="presc">Prescrições</mat-chip-option>
+              <mat-chip-option value="exame">Exames</mat-chip-option>
+              <mat-chip-option value="vac">Vacinas</mat-chip-option>
+            </mat-chip-listbox>
+
+            @if (!eventosFiltrados().length) {
+              <p class="vazio">Nenhum registro para exibir.</p>
+            }
+            <ol class="timeline">
+              @for (e of eventosFiltrados(); track $index) {
+                <li class="tl-item">
+                  <span [class]="'tl-dot d-' + e.tipo"><mat-icon>{{ e.icone }}</mat-icon></span>
+                  <div class="tl-body">
+                    <div class="tl-top"><span class="tl-title">{{ e.titulo }}</span><span class="tl-date num">{{ e.data | date: 'dd/MM/yyyy' }}</span></div>
+                    @switch (e.tipo) {
+                      @case ('atend') {
+                        <div class="tl-row">
+                          <app-status-badge [texto]="asAtendimento(e).status" />
+                          <span class="pv-tag">{{ asAtendimento(e).pesoKg | number: '1.1-1' : 'pt-BR' }} kg</span>
+                          <span class="tl-sub">{{ e.detalhe }}</span>
+                        </div>
+                      }
+                      @case ('presc') {
+                        <div class="tl-row">
+                          <span class="tl-sub">{{ e.detalhe }}</span>
+                          @if (asPrescricao(e).receita === 'Controle especial') { <app-status-badge texto="Receita controlada" /> }
+                          @if (asPrescricao(e).desfecho) { <app-status-badge [texto]="asPrescricao(e).desfecho" /> }
+                        </div>
+                      }
+                      @default { <span class="tl-sub">{{ e.detalhe }}</span> }
+                    }
+                  </div>
+                </li>
+              }
+            </ol>
+          </div>
+        </mat-tab>
+
+        <mat-tab>
+          <ng-template mat-tab-label>Atendimentos <span class="pv-count">{{ atendimentos.length }}</span></ng-template>
+          <div class="tab-body">
+            <div class="tab-head"><span class="muted">Consultas e retornos registrados.</span>
+              <button mat-flat-button (click)="novo('atendimento')"><mat-icon>add</mat-icon>Novo atendimento</button></div>
+            @if (atendimentos.length) {
+              <div class="pv-table-wrap">
+                <table mat-table [dataSource]="atendimentos">
+                  <ng-container matColumnDef="data"><th mat-header-cell *matHeaderCellDef>Data</th><td mat-cell *matCellDef="let a" class="num">{{ a.data | date: 'dd/MM/yyyy' }}</td></ng-container>
+                  <ng-container matColumnDef="atendimento"><th mat-header-cell *matHeaderCellDef>Atendimento</th>
+                    <td mat-cell *matCellDef="let a"><b>{{ a.diagnostico || a.tipo }}</b><span class="cell-sub num">{{ a.numero }} · {{ a.tipo }}</span></td></ng-container>
+                  <ng-container matColumnDef="equipe"><th mat-header-cell *matHeaderCellDef>Equipe</th>
+                    <td mat-cell *matCellDef="let a">{{ a.aluno || '—' }}<span class="cell-sub">{{ a.professor }}</span></td></ng-container>
+                  <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>Situação</th><td mat-cell *matCellDef="let a"><app-status-badge [texto]="a.status" /></td></ng-container>
+                  <ng-container matColumnDef="peso"><th mat-header-cell *matHeaderCellDef class="right">Peso</th><td mat-cell *matCellDef="let a" class="num right">{{ a.pesoKg | number: '1.1-1' : 'pt-BR' }} kg</td></ng-container>
+                  <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
+                    <td mat-cell *matCellDef="let a">
+                      <button mat-icon-button (click)="editar('atendimento', a)" matTooltip="Editar" [attr.aria-label]="'Editar atendimento ' + a.numero"><mat-icon>edit</mat-icon></button>
+                      <button mat-icon-button (click)="excluir('atendimento', a, 'o atendimento ' + a.numero)" matTooltip="Excluir" [attr.aria-label]="'Excluir atendimento ' + a.numero"><mat-icon>delete_outline</mat-icon></button>
+                    </td></ng-container>
+                  <tr mat-header-row *matHeaderRowDef="colunasAtendimento"></tr>
+                  <tr mat-row *matRowDef="let row; columns: colunasAtendimento"></tr>
+                </table>
+              </div>
+            } @else { <p class="vazio">Nenhum atendimento registrado.</p> }
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Peso">
+          <div class="tab-body">
+            @if (f.grafico; as grafico) {
+              <svg class="chart" [attr.viewBox]="'0 0 ' + grafico.W + ' ' + grafico.H" role="img" aria-label="Peso do paciente ao longo dos atendimentos">
+                @for (g of grafico.grade; track g.v) {
+                  <line [attr.x1]="g.x1" [attr.x2]="g.x2" [attr.y1]="g.y" [attr.y2]="g.y" class="grid" />
+                  <text [attr.x]="g.x1 - 8" [attr.y]="g.y + 4" text-anchor="end">{{ g.v }} kg</text>
+                }
+                <path [attr.d]="grafico.area" class="area" />
+                <polyline [attr.points]="grafico.linha" class="line" />
+                @for (p of grafico.pontos; track $index) {
+                  <circle [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="p.ultimo ? 6 : 4" [class.last]="p.ultimo" class="dot" />
+                  <text [attr.x]="p.x" [attr.y]="p.y - 12" text-anchor="middle" [class.strong]="p.ultimo">{{ p.peso | number: '1.1-1' : 'pt-BR' }}</text>
+                  <text [attr.x]="p.x" [attr.y]="grafico.base" text-anchor="middle">{{ p.rotulo }}</text>
+                }
+              </svg>
+            } @else {
+              <p class="vazio">O gráfico aparece a partir de 2 atendimentos.</p>
+            }
+            @if (atendimentos.length) {
+              <div class="pv-table-wrap">
+                <table mat-table [dataSource]="atendimentos">
+                  <ng-container matColumnDef="data"><th mat-header-cell *matHeaderCellDef>Data</th><td mat-cell *matCellDef="let a" class="num">{{ a.data | date: 'dd/MM/yyyy' }}</td></ng-container>
+                  <ng-container matColumnDef="atendimento"><th mat-header-cell *matHeaderCellDef>Atendimento</th><td mat-cell *matCellDef="let a">{{ a.numero }} · {{ a.tipo }}</td></ng-container>
+                  <ng-container matColumnDef="peso"><th mat-header-cell *matHeaderCellDef class="right">Peso (kg)</th><td mat-cell *matCellDef="let a" class="num right">{{ a.pesoKg | number: '1.1-1' : 'pt-BR' }}</td></ng-container>
+                  <ng-container matColumnDef="ecc"><th mat-header-cell *matHeaderCellDef class="right">Escore corporal (1–9)</th><td mat-cell *matCellDef="let a" class="num right">{{ a.escoreCorporal }}</td></ng-container>
+                  <tr mat-header-row *matHeaderRowDef="colunasPeso"></tr>
+                  <tr mat-row *matRowDef="let row; columns: colunasPeso"></tr>
+                </table>
+              </div>
+            }
+          </div>
+        </mat-tab>
+
+        <mat-tab>
+          <ng-template mat-tab-label>Prescrições <span class="pv-count">{{ prescricoes.length }}</span></ng-template>
+          <div class="tab-body">
+            <div class="tab-head"><span class="muted">Medicamentos prescritos ao paciente.</span>
+              <button mat-flat-button (click)="novo('prescricao')"><mat-icon>add</mat-icon>Nova prescrição</button></div>
+            @if (prescricoes.length) {
+              <div class="pv-table-wrap">
+                <table mat-table [dataSource]="prescricoes">
+                  <ng-container matColumnDef="data"><th mat-header-cell *matHeaderCellDef>Data</th><td mat-cell *matCellDef="let p" class="num">{{ p.data | date: 'dd/MM/yyyy' }}</td></ng-container>
+                  <ng-container matColumnDef="medicamento"><th mat-header-cell *matHeaderCellDef>Medicamento</th>
+                    <td mat-cell *matCellDef="let p"><b>{{ p.medicamento }}</b><span class="cell-sub">{{ p.principioAtivo }}</span></td></ng-container>
+                  <ng-container matColumnDef="posologia"><th mat-header-cell *matHeaderCellDef>Posologia</th>
+                    <td mat-cell *matCellDef="let p">{{ posologia(p) }}</td></ng-container>
+                  <ng-container matColumnDef="receita"><th mat-header-cell *matHeaderCellDef>Receita</th>
+                    <td mat-cell *matCellDef="let p"><app-status-badge [texto]="p.receita === 'Controle especial' ? 'Receita controlada' : p.receita" [tom]="p.receita === 'Controle especial' ? 'brand' : 'neutral'" /></td></ng-container>
+                  <ng-container matColumnDef="desfecho"><th mat-header-cell *matHeaderCellDef>Desfecho</th>
+                    <td mat-cell *matCellDef="let p">@if (p.desfecho) { <app-status-badge [texto]="p.desfecho" /> } @else { — }</td></ng-container>
+                  <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
+                    <td mat-cell *matCellDef="let p">
+                      <button mat-icon-button (click)="editar('prescricao', p)" matTooltip="Editar" [attr.aria-label]="'Editar ' + p.medicamento"><mat-icon>edit</mat-icon></button>
+                      <button mat-icon-button (click)="excluir('prescricao', p, 'a prescrição de ' + p.medicamento)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + p.medicamento"><mat-icon>delete_outline</mat-icon></button>
+                    </td></ng-container>
+                  <tr mat-header-row *matHeaderRowDef="colunasPrescricao"></tr>
+                  <tr mat-row *matRowDef="let row; columns: colunasPrescricao"></tr>
+                </table>
+              </div>
+            } @else { <p class="vazio">Nenhuma prescrição registrada.</p> }
+          </div>
+        </mat-tab>
+
+        <mat-tab>
+          <ng-template mat-tab-label>Exames <span class="pv-count">{{ exames.length }}</span></ng-template>
+          <div class="tab-body">
+            <div class="tab-head"><span class="muted">Exames solicitados e laudos.</span>
+              <button mat-flat-button (click)="novo('exame')"><mat-icon>add</mat-icon>Novo exame</button></div>
+            @if (exames.length) {
+              <div class="pv-table-wrap">
+                <table mat-table [dataSource]="exames">
+                  <ng-container matColumnDef="data"><th mat-header-cell *matHeaderCellDef>Data</th><td mat-cell *matCellDef="let x" class="num">{{ x.data | date: 'dd/MM/yyyy' }}</td></ng-container>
+                  <ng-container matColumnDef="nome"><th mat-header-cell *matHeaderCellDef>Exame</th>
+                    <td mat-cell *matCellDef="let x"><span class="exame"><mat-icon [class.pendente]="x.pendente">{{ x.icone }}</mat-icon><span><b>{{ x.nome }}</b><span class="cell-sub">{{ x.info }}</span></span></span></td></ng-container>
+                  <ng-container matColumnDef="situacao"><th mat-header-cell *matHeaderCellDef>Situação</th>
+                    <td mat-cell *matCellDef="let x"><app-status-badge [texto]="x.pendente ? 'Aguardando' : 'Laudo disponível'" [tom]="x.pendente ? 'warning' : 'success'" /></td></ng-container>
+                  <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
+                    <td mat-cell *matCellDef="let x">
+                      <button mat-icon-button (click)="editar('exame', x)" matTooltip="Editar" [attr.aria-label]="'Editar ' + x.nome"><mat-icon>edit</mat-icon></button>
+                      <button mat-icon-button (click)="excluir('exame', x, 'o exame ' + x.nome)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + x.nome"><mat-icon>delete_outline</mat-icon></button>
+                    </td></ng-container>
+                  <tr mat-header-row *matHeaderRowDef="colunasExame"></tr>
+                  <tr mat-row *matRowDef="let row; columns: colunasExame"></tr>
+                </table>
+              </div>
+            } @else { <p class="vazio">Nenhum exame registrado.</p> }
+          </div>
+        </mat-tab>
+
+        <mat-tab>
+          <ng-template mat-tab-label>Vacinas <span class="pv-count">{{ vacinas.length }}</span></ng-template>
+          <div class="tab-body">
+            <div class="tab-head"><span class="muted">Vacinas aplicadas ou informadas pelo responsável.</span>
+              <button mat-flat-button (click)="novo('vacina')"><mat-icon>add</mat-icon>Nova vacina</button></div>
+            @if (vacinas.length) {
+              <div class="pv-table-wrap">
+                <table mat-table [dataSource]="vacinas">
+                  <ng-container matColumnDef="nome"><th mat-header-cell *matHeaderCellDef>Vacina</th><td mat-cell *matCellDef="let v"><b>{{ v.nome }}</b></td></ng-container>
+                  <ng-container matColumnDef="data"><th mat-header-cell *matHeaderCellDef>Data</th><td mat-cell *matCellDef="let v" class="num">{{ v.data | date: 'dd/MM/yyyy' }}</td></ng-container>
+                  <ng-container matColumnDef="lote"><th mat-header-cell *matHeaderCellDef>Produto / lote</th><td mat-cell *matCellDef="let v">{{ v.lote || '—' }}</td></ng-container>
+                  <ng-container matColumnDef="registro"><th mat-header-cell *matHeaderCellDef>Registrado em</th><td mat-cell *matCellDef="let v" class="num">{{ v.registroEm | date: 'dd/MM/yyyy' }} ({{ v.registroOrigem }})</td></ng-container>
+                  <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
+                    <td mat-cell *matCellDef="let v">
+                      <button mat-icon-button (click)="editar('vacina', v)" matTooltip="Editar" [attr.aria-label]="'Editar vacina ' + v.nome"><mat-icon>edit</mat-icon></button>
+                      <button mat-icon-button (click)="excluir('vacina', v, 'a vacina ' + v.nome)" matTooltip="Excluir" [attr.aria-label]="'Excluir vacina ' + v.nome"><mat-icon>delete_outline</mat-icon></button>
+                    </td></ng-container>
+                  <tr mat-header-row *matHeaderRowDef="colunasVacina"></tr>
+                  <tr mat-row *matRowDef="let row; columns: colunasVacina"></tr>
+                </table>
+              </div>
+            } @else { <p class="vazio">Nenhuma vacina registrada.</p> }
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </mat-card>
+  }
+</div>

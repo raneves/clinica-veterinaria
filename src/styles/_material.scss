@@ -1,0 +1,39 @@
+// Ajustes do Angular Material: superfícies neutras (sem tom rosado) e cor de marca nos controles.
+html {
+  --mat-sys-primary: var(--pv-primary-600);
+  --mat-sys-on-primary: #fff;
+  --mat-sys-primary-container: var(--pv-primary-100);
+  --mat-sys-on-primary-container: var(--pv-primary-900);
+  --mat-sys-secondary-container: var(--pv-primary-100);
+  --mat-sys-on-secondary-container: var(--pv-primary-900);
+  --mat-sys-surface-tint: transparent;
+
+  --mat-sys-background: var(--pv-bg);
+  --mat-sys-surface: #fff;
+  --mat-sys-surface-container-lowest: #fff;
+  --mat-sys-surface-container-low: #fff;
+  --mat-sys-surface-container: var(--pv-surface-alt);
+  --mat-sys-surface-container-high: #f3f1f4;
+  --mat-sys-surface-container-highest: #ece9ee;
+  --mat-sys-on-surface: var(--pv-text);
+  --mat-sys-on-surface-variant: var(--pv-text-muted);
+  --mat-sys-outline: var(--pv-border-strong);
+  --mat-sys-outline-variant: var(--pv-border);
+  --mat-sys-error: var(--pv-danger);
+
+  // cartões, botões, diálogos
+  --mat-card-elevated-container-color: #fff;
+  --mat-card-elevated-container-shape: var(--pv-radius-lg);
+  --mat-card-title-text-size: 16px;
+  --mat-card-title-text-weight: 600;
+  --mat-card-subtitle-text-size: 13px;
+  --mat-button-filled-container-shape: var(--pv-radius-sm);
+  --mat-button-outlined-container-shape: var(--pv-radius-sm);
+  --mat-button-text-container-shape: var(--pv-radius-sm);
+  --mat-button-tonal-container-shape: var(--pv-radius-sm);
+  --mat-dialog-container-shape: var(--pv-radius-lg);
+  --mat-dialog-container-color: #fff;
+  --mat-table-background-color: #fff;
+  --mat-tab-header-divider-color: var(--pv-border);
+  --mat-snack-bar-container-shape: var(--pv-radius-sm);
+}

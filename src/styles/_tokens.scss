@@ -1,0 +1,33 @@
+// Design tokens do Prontuário Vet. Use sempre var(--pv-*) nos componentes.
+:root {
+  // marca (vinho)
+  --pv-primary-50: #fbf1f4; --pv-primary-100: #f5dde5; --pv-primary-200: #ebbccb; --pv-primary-300: #dc91ab;
+  --pv-primary-400: #c4668a; --pv-primary-500: #a84469; --pv-primary-600: #8f3558; --pv-primary-700: #772a49;
+  --pv-primary-800: #5f213a; --pv-primary-900: #481a2d;
+  --pv-primary: var(--pv-primary-600);
+
+  // neutros
+  --pv-bg: #f6f5f7; --pv-surface: #fff; --pv-surface-alt: #faf9fb;
+  --pv-border: #e7e3e8; --pv-border-strong: #d3ced6;
+  --pv-text: #1e1a20; --pv-text-muted: #625d66; --pv-text-subtle: #8a858d;
+
+  // semânticas (fundo / texto / borda)
+  --pv-success-bg: #e8f5ee; --pv-success-fg: #1d6b4a; --pv-success-bd: #bfe3cf; --pv-success: #2a7a5c;
+  --pv-info-bg: #e8f0fb;    --pv-info-fg: #234f8f;    --pv-info-bd: #c2d6f2;    --pv-info: #2c5d9e;
+  --pv-warning-bg: #fff4de; --pv-warning-fg: #7a4b00; --pv-warning-bd: #f1d39b; --pv-warning: #a86400;
+  --pv-danger-bg: #fdecea;  --pv-danger-fg: #9c2219;  --pv-danger-bd: #f4c1bc;  --pv-danger: #b3261e;
+  --pv-neutral-bg: #efedf1; --pv-neutral-fg: #4a454e; --pv-neutral-bd: #dcd8de;
+
+  // forma e elevação
+  --pv-radius-sm: 6px; --pv-radius: 10px; --pv-radius-lg: 14px;
+  --pv-shadow-1: 0 1px 2px rgba(30, 20, 35, .05), 0 1px 3px rgba(30, 20, 35, .04);
+  --pv-shadow-2: 0 4px 12px rgba(30, 20, 35, .08), 0 2px 4px rgba(30, 20, 35, .05);
+
+  // aliases usados pelos estilos dos componentes anteriores
+  --primary: var(--pv-primary-600); --primary-50: var(--pv-primary-50); --primary-dark: var(--pv-primary-700);
+  --accent: var(--pv-info); --accent-50: var(--pv-info-bg);
+  --ok: var(--pv-success); --ok-50: var(--pv-success-bg);
+  --amber: var(--pv-warning-fg); --amber-50: var(--pv-warning-bg); --amber-line: var(--pv-warning-bd);
+  --warn: var(--pv-danger); --warn-50: var(--pv-danger-bg);
+  --muted: var(--pv-text-muted); --divider: var(--pv-border);
+}

@@ -1,0 +1,58 @@
+// T02 · Início por perfil.
+:host { display: block; }
+
+// faixa do protótipo ("Ver a tela como")
+.demo { background: var(--pv-surface-alt); border-bottom: 1px solid var(--pv-border); color: var(--pv-text-muted); padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px;
+  mat-button-toggle-group {
+    --mat-button-toggle-height: 34px; --mat-button-toggle-shape: 8px;
+    --mat-button-toggle-background-color: #fff; --mat-button-toggle-text-color: var(--pv-text);
+    --mat-button-toggle-selected-state-background-color: var(--pv-primary-600); --mat-button-toggle-selected-state-text-color: #fff;
+    --mat-button-toggle-divider-color: var(--pv-border); --mat-button-toggle-state-layer-color: var(--pv-primary-600);
+    border-color: var(--pv-border-strong); }
+  ::ng-deep .mat-button-toggle-checked .mat-button-toggle-label-content { color: #fff; } }
+
+.hello { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 16px;
+  h1 { margin: 0; }
+  p { margin: 2px 0 0; color: var(--pv-text-muted); }
+  p::first-letter { text-transform: uppercase; } }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.busca { width: 320px; max-width: 100%; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.stat { padding: 18px 20px; display: flex; flex-direction: row; align-items: center; gap: 16px;
+  .ic { width: 46px; height: 46px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: var(--pv-primary-50); color: var(--pv-primary-600); flex: none; }
+  div { display: flex; flex-direction: column; }
+  b { font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  span { font-size: 13px; color: var(--pv-text-muted); }
+  &.alert { border-color: var(--pv-danger-bd); .ic { background: var(--pv-danger-bg); color: var(--pv-danger); } b { color: var(--pv-danger); } } }
+
+.cols { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.colA { flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.colB { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+
+mat-card-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; }
+td b { display: block; font-weight: 500; }
+.sub { display: block; font-size: 12.5px; color: var(--pv-text-muted); }
+.meta { display: flex; align-items: center; gap: 8px; }
+.tel { font-variant-numeric: tabular-nums; font-weight: 500; user-select: all; white-space: nowrap; }
+mat-icon.late { color: var(--pv-danger); }
+.hint { margin: 0; padding: 0 20px 16px; font-size: 13px; color: var(--pv-text-muted); }
+
+.bars { display: flex; flex-direction: column; gap: 12px; }
+.bar-row { display: grid; grid-template-columns: 90px 1fr 36px; gap: 12px; align-items: center; span:last-child { text-align: right; color: var(--pv-text-muted); } }
+
+.info mat-icon { flex: none; }
+.info { background: var(--pv-info-bg); border: 1px solid var(--pv-info-bd); color: var(--pv-info-fg); border-radius: var(--pv-radius-lg); padding: 16px; display: flex; gap: 12px; font-size: 14px; }
+
+.retornos .tel { color: var(--pv-text); }
+.retornos { list-style: none; margin: 0; padding: 0 20px 8px;
+  li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--pv-border); &:last-child { border-bottom: 0; } }
+  mat-icon { color: var(--pv-text-subtle); margin-top: 2px; &.late { color: var(--pv-danger); } }
+  .r-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; b { font-weight: 500; } span { font-size: 13px; color: var(--pv-text-muted); } }
+  .vazio { color: var(--pv-text-muted); justify-content: center; } }
+
+.atalhos { display: flex; flex-wrap: wrap; gap: 8px; }
+.rt { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; b { font-size: 16px; font-weight: 600; } .muted { font-size: 13.5px; } app-status-badge { margin-top: 6px; } }
+.muted { color: var(--pv-text-muted); margin: 0; }

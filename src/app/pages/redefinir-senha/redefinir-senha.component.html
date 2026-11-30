@@ -1,0 +1,38 @@
+<main class="pv-auth">
+  <mat-card class="pv-auth-card">
+    @if (enviando()) { <mat-progress-bar mode="indeterminate" /> }
+    <div class="corpo">
+      <div class="pv-auth-brand"><span class="mark"><mat-icon>pets</mat-icon></span>{{ nomeSistema }}</div>
+      <h1>Definir nova senha</h1>
+
+      @if (!token()) {
+        <div class="aviso erro" role="alert"><mat-icon>link_off</mat-icon><span>Link inválido. Peça um novo link de recuperação.</span></div>
+        <a mat-flat-button class="cheio" routerLink="/recuperar-senha">Pedir novo link</a>
+      } @else {
+        <p class="sub">Escolha uma senha com pelo menos {{ senhaMinima() }} caracteres.</p>
+        <form [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+          @if (erro()) {
+            <div class="aviso erro" role="alert"><mat-icon>error</mat-icon><span>{{ erro() }} <a routerLink="/recuperar-senha">Pedir novo link</a></span></div>
+          }
+          <mat-form-field appearance="outline">
+            <mat-label>Nova senha</mat-label>
+            <mat-icon matPrefix>lock</mat-icon>
+            <input matInput [type]="mostrar() ? 'text' : 'password'" formControlName="novaSenha" autocomplete="new-password" required>
+            <button mat-icon-button matSuffix type="button" (click)="mostrar.set(!mostrar())" [attr.aria-label]="mostrar() ? 'Ocultar senha' : 'Mostrar senha'">
+              <mat-icon>{{ mostrar() ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            @if (form.controls.novaSenha.value.length < senhaMinima()) { <mat-hint>Mínimo de {{ senhaMinima() }} caracteres</mat-hint> }
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Confirmar nova senha</mat-label>
+            <mat-icon matPrefix>lock</mat-icon>
+            <input matInput [type]="mostrar() ? 'text' : 'password'" formControlName="confirmacao" autocomplete="new-password" required>
+            @if (form.hasError('diferentes') && form.controls.confirmacao.touched) { <mat-error>As senhas não conferem</mat-error> }
+          </mat-form-field>
+          <button mat-flat-button type="submit" class="cheio" [disabled]="enviando()">Salvar nova senha</button>
+          <a mat-button class="cheio" routerLink="/login">Cancelar</a>
+        </form>
+      }
+    </div>
+  </mat-card>
+</main>
