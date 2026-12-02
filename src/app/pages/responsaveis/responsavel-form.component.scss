@@ -3,7 +3,7 @@
 
 .cols { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
 .colA { flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-.colB { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 88px; }
+.colB { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 16px; }
 @media (max-width: 900px) { .colB { position: static; } }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; padding-top: 12px; }

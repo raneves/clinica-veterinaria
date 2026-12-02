@@ -1,9 +1,9 @@
-// Estrutura da página: barra no topo, conteúdo que cresce e rodapé no fim.
-:host { display: flex; flex-direction: column; min-height: 100vh; }
-.conteudo { flex: 1 0 auto; display: flex; flex-direction: column; }
+// Estrutura da página: barra fixa no topo, rodapé fixo embaixo e só o conteúdo do meio rola.
+:host { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+.conteudo { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; > * { flex-shrink: 0; } }
 
 // Barra superior do sistema.
-.barra { position: sticky; top: 0; z-index: 100; height: 60px; display: flex; align-items: center; gap: 4px; padding: 0 20px;
+.barra { flex: none; position: relative; z-index: 100; height: 60px; display: flex; align-items: center; gap: 4px; padding: 0 20px;
   background: var(--pv-primary-800); color: #fff; box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 2px 8px rgba(30, 10, 20, .18); }
 .marca { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; margin-right: 20px; font-weight: 600; font-size: 18px; letter-spacing: -.01em; }
 .mark { width: 34px; height: 34px; border-radius: 10px; background: #fff; color: var(--pv-primary-700); display: inline-flex; align-items: center; justify-content: center;
@@ -30,7 +30,7 @@
 @media (max-width: 1020px) { .menu-largo { display: none; } .menu-curto { display: inline-flex; } .usuario .rot { display: none; } }
 @media (max-width: 520px) { .titulo { display: none; } .barra { padding: 0 12px; } }
 
-.rodape { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding: 14px 24px; border-top: 1px solid var(--pv-border); background: #fff; color: var(--pv-text-muted); font-size: 12.5px;
-  b { color: var(--pv-text); font-weight: 600; }
-  .lgpd { display: inline-flex; align-items: center; gap: 6px; mat-icon { font-size: 16px; width: 16px; height: 16px; color: var(--pv-primary-500); } } }
+.rodape { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding: 14px 24px; background: var(--pv-primary-800); color: rgba(255, 255, 255, .8); font-size: 12.5px;
+  b { color: #fff; font-weight: 600; }
+  .lgpd { display: inline-flex; align-items: center; gap: 6px; mat-icon { font-size: 16px; width: 16px; height: 16px; color: #fff; } } }
 @media (max-width: 700px) { .rodape { flex-direction: column; align-items: flex-start; padding: 14px 16px; } }

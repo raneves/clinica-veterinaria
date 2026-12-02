@@ -1,5 +1,6 @@
+import { DOCUMENT } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { catchError, filter, map, of } from 'rxjs';
 import { MatButtonModule } from '@angular/material/button';
@@ -47,6 +48,14 @@ export class App {
     const partes = (this.auth.usuario()?.nome ?? '').split(' ').filter(p => /^\p{L}/u.test(p) && !p.endsWith('.'));
     return ((partes[0]?.[0] ?? '') + (partes.length > 1 ? partes.at(-1)![0] : '')).toUpperCase();
   });
+
+  private readonly doc = inject(DOCUMENT);
+
+  constructor() {
+    // o conteúdo rola dentro da área central; a cada troca de tela, volta ao topo
+    this.router.events.pipe(filter(e => e instanceof NavigationEnd), takeUntilDestroyed())
+      .subscribe(() => this.doc.querySelector('.conteudo')?.scrollTo({ top: 0 }));
+  }
 
   sair(): void {
     this.auth.logout();
