@@ -1580,6 +1580,25 @@
       "cnpj": "",
       "dataNascimento": "1983-03-03",
       "ativo": true
+    },
+    {
+      "nome": "Romulo Almeida Neves",
+      "telefone": "43996769575",
+      "telefone2": "",
+      "cpf": "02339249902",
+      "cnpj": "",
+      "dataNascimento": "1979-09-28",
+      "cep": "86041346",
+      "logradouro": "Rua Madre Henriqueta Dominici",
+      "numero": "750",
+      "complemento": "AP 302 BL 20",
+      "bairro": "Lagoa Dourada",
+      "municipio": "Londrina",
+      "uf": "PR",
+      "origem": "Outro",
+      "origemOutro": "faculdade",
+      "ativo": true,
+      "id": 15
     }
   ],
   "dominios": {

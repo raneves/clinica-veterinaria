@@ -3,7 +3,8 @@ import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { catchError, debounceTime, distinctUntilChanged, filter, of, switchMap } from 'rxjs';
+import { catchError, debounceTime, distinctUntilChanged, filter, of, startWith, switchMap } from 'rxjs';
+import { MatDialog } from '@angular/material/dialog';
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -14,15 +15,19 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { CepService, Endereco } from '../../core/api/cep.service';
+import { CnpjService, EmpresaCnpj, ResultadoCnpj } from '../../core/api/cnpj.service';
 import { DominioService } from '../../core/api/dominio.service';
 import { ResponsavelService } from '../../core/api/responsavel.service';
 import { NovoResponsavel } from '../../core/models/clinica.models';
 import { mensagemDeErro } from '../../core/util/http-error';
 import { mascara } from '../../core/util/mascaras';
-import { cpfValido, soDigitos, validarCnpj, validarCpf, validarMaioridade } from '../../core/util/validadores';
+import { cnpjValido, cpfValido, soDigitos, validarCnpj, validarCpf, validarMaioridade } from '../../core/util/validadores';
 import { PageHeaderComponent } from '../../shared/page-header.component';
+import { EmpresaDetalhesDialogComponent } from './empresa-detalhes-dialog.component';
+import { StatusBadgeComponent, TomBadge } from '../../shared/status-badge.component';
 
 const PADRAO_TELEFONE = /^\(\d{2}\) \d{4,5}-\d{4}$/;
 
@@ -30,7 +35,8 @@ const PADRAO_TELEFONE = /^\(\d{2}\) \d{4,5}-\d{4}$/;
   selector: 'app-responsavel-form',
   imports: [
     ReactiveFormsModule, RouterLink, MatStepperModule, MatCardModule, MatFormFieldModule, MatInputModule, MatSelectModule,
-    MatChipsModule, MatButtonModule, MatIconModule, MatListModule, MatProgressBarModule, MatSnackBarModule, PageHeaderComponent,
+    MatChipsModule, MatButtonModule, MatIconModule, MatListModule, MatProgressBarModule, MatProgressSpinnerModule, MatSnackBarModule,
+    PageHeaderComponent, StatusBadgeComponent,
   ],
   templateUrl: './responsavel-form.component.html',
   styleUrl: './responsavel-form.component.scss',
@@ -39,6 +45,8 @@ const PADRAO_TELEFONE = /^\(\d{2}\) \d{4,5}-\d{4}$/;
 export class ResponsavelFormComponent {
   private readonly fb = inject(FormBuilder).nonNullable;
   private readonly cep = inject(CepService);
+  private readonly cnpjService = inject(CnpjService);
+  private readonly dialog = inject(MatDialog);
   private readonly service = inject(ResponsavelService);
   private readonly snack = inject(MatSnackBar);
   private readonly router = inject(Router);
@@ -83,6 +91,16 @@ export class ResponsavelFormComponent {
     { initialValue: null },
   );
   readonly duplicado = computed(() => (this.duplicadoDispensado() ? null : this.existente()));
+
+  /** Empresa do CNPJ informado (só para conferência na tela; não é salva). `null` = nada a mostrar. */
+  readonly empresa = toSignal(
+    this.form.controls.cnpj.valueChanges.pipe(
+      debounceTime(400),
+      distinctUntilChanged(),
+      switchMap(v => (cnpjValido(v) ? this.cnpjService.consultar(soDigitos(v)).pipe(startWith('consultando' as const)) : of(null))),
+    ),
+    { initialValue: null as ResultadoCnpj | 'consultando' | null },
+  );
 
   /** CPF já cadastrado em outro responsável (único, RF-01 v1.1): impede salvar. */
   readonly cpfEmUso = toSignal(
@@ -131,6 +149,7 @@ export class ResponsavelFormComponent {
         }, { emitEvent: false });
         this.revisao.update(n => n + 1);
         this.carregando.set(false);
+        if (r.cnpj) this.form.controls.cnpj.setValue(mascara.cnpj(r.cnpj)); // dispara a consulta da empresa
       },
       error: e => {
         this.snack.open(mensagemDeErro(e, 'Não foi possível carregar o responsável.'), 'Fechar', { duration: 5000 });
@@ -143,6 +162,31 @@ export class ResponsavelFormComponent {
     const input = ev.target as HTMLInputElement;
     const fn = campo === 'cep' ? mascara.cep : campo === 'cpf' ? mascara.cpf : campo === 'cnpj' ? mascara.cnpj : mascara.telefone;
     this.form.controls[campo].setValue(fn(input.value), { emitEvent: true });
+  }
+
+  /** Abre os detalhes da empresa; se o usuário escolher, aplica o endereço da empresa ao cadastro. */
+  abrirDetalhes(empresa: EmpresaCnpj): void {
+    this.dialog.open<EmpresaDetalhesDialogComponent, EmpresaCnpj, boolean>(EmpresaDetalhesDialogComponent, { data: empresa, width: '640px', maxWidth: '95vw' })
+      .afterClosed().pipe(filter(Boolean)).subscribe(() => this.aplicarEnderecoEmpresa(empresa));
+  }
+
+  private aplicarEnderecoEmpresa(e: EmpresaCnpj): void {
+    // sem disparar a busca de CEP, para não sobrescrever com o endereço do ViaCEP
+    this.form.patchValue({
+      cep: mascara.cep(e.cep), logradouro: e.logradouro, numero: e.numero, complemento: e.complemento,
+      bairro: e.bairro, municipio: e.municipio, uf: e.uf,
+    }, { emitEvent: false });
+    this.cepStatus.set(null);
+    this.revisao.update(n => n + 1);
+    this.snack.open('Endereço da empresa aplicado ao cadastro.', 'Fechar', { duration: 4000 });
+  }
+
+  /** Cor do selo da situação cadastral: ativa, em alerta (suspensa/inapta) ou encerrada (baixada/nula). */
+  tomSituacao(situacao: string): TomBadge {
+    if (/ativ/i.test(situacao)) return 'success';
+    if (/suspens|inapt/i.test(situacao)) return 'warning';
+    if (/baix|nul/i.test(situacao)) return 'danger';
+    return 'neutral';
   }
 
   buscarCep(): void {

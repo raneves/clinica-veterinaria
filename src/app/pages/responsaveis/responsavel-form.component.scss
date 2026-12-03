@@ -33,3 +33,14 @@ mat-list-item.ok { color: var(--pv-text); --mat-list-list-item-leading-icon-colo
 
 .aviso-cpf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border-radius: var(--pv-radius); background: var(--pv-danger-bg); color: var(--pv-danger-fg); border: 1px solid var(--pv-danger-bd); font-size: 14px;
   mat-icon { color: var(--pv-danger); } span { flex: 1 1 260px; } }
+
+// CNPJ com a empresa ao lado
+.cnpj-linha { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 16px; }
+.cnpj-campo { flex: 0 1 340px; min-width: 240px; }
+.cnpj-info { flex: 1 1 280px; min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--pv-radius); background: var(--pv-surface-alt); border: 1px solid var(--pv-border); color: var(--pv-text-muted); font-size: 13.5px; }
+.empresa { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0;
+  b { color: var(--pv-text); font-weight: 600; font-size: 14.5px; }
+  app-status-badge { margin-top: 4px; }
+  small { color: var(--pv-text-subtle); font-size: 11.5px; } }
+.empresa-rodape { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 8px; }
+.aviso-cnpj { display: inline-flex; align-items: flex-start; gap: 8px; color: var(--pv-warning-fg); mat-icon { flex: none; color: var(--pv-warning); } &.neutro { color: var(--pv-text-muted); mat-icon { color: var(--pv-text-subtle); } } }

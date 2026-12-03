@@ -76,12 +76,39 @@
             <input matInput type="tel" inputmode="tel" formControlName="telefone2" placeholder="(00) 0000-0000" (input)="aplicarMascara('telefone2', $event)">
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="span-all">
-            <mat-label>CNPJ da instituição (opcional)</mat-label>
-            <input matInput inputmode="numeric" formControlName="cnpj" placeholder="00.000.000/0000-00" (input)="aplicarMascara('cnpj', $event)">
-            <mat-hint>Para Prefeitura, ONG ou outra instituição. Pode haver vários responsáveis com o mesmo CNPJ</mat-hint>
-            @if (form.controls.cnpj.invalid) { <mat-error>{{ erro('cnpj') }}</mat-error> }
-          </mat-form-field>
+          <div class="span-all cnpj-linha">
+            <mat-form-field appearance="outline" class="cnpj-campo">
+              <mat-label>CNPJ da instituição (opcional)</mat-label>
+              <input matInput inputmode="numeric" formControlName="cnpj" placeholder="00.000.000/0000-00" (input)="aplicarMascara('cnpj', $event)">
+              <mat-hint>Para Prefeitura, ONG ou outra instituição. Pode haver vários responsáveis com o mesmo CNPJ</mat-hint>
+              @if (form.controls.cnpj.invalid) { <mat-error>{{ erro('cnpj') }}</mat-error> }
+            </mat-form-field>
+
+            @if (empresa(); as e) {
+              <div class="cnpj-info" aria-live="polite">
+                @if (e === 'consultando') {
+                  <mat-spinner diameter="18" /><span>Consultando CNPJ…</span>
+                } @else {
+                  @switch (e.tipo) {
+                    @case ('ok') {
+                      <div class="empresa">
+                        <b>{{ e.empresa.razaoSocial }}</b>
+                        @if (e.empresa.nomeFantasia) { <span>{{ e.empresa.nomeFantasia }}</span> }
+                        @if (e.empresa.municipio) { <span>{{ e.empresa.municipio }}/{{ e.empresa.uf }}</span> }
+                        <app-status-badge [texto]="e.empresa.situacao || 'Situação não informada'" [tom]="tomSituacao(e.empresa.situacao)" />
+                        <div class="empresa-rodape">
+                          <small>Dados da Receita Federal, só para conferência (não são salvos).</small>
+                          <button mat-stroked-button type="button" (click)="abrirDetalhes(e.empresa)"><mat-icon>business</mat-icon>Detalhes da empresa</button>
+                        </div>
+                      </div>
+                    }
+                    @case ('nao-encontrado') { <span class="aviso-cnpj"><mat-icon>search_off</mat-icon>CNPJ válido, mas não encontrado na Receita Federal. Confira os números.</span> }
+                    @default { <span class="aviso-cnpj neutro"><mat-icon>cloud_off</mat-icon>Não foi possível consultar a empresa agora. O CNPJ foi conferido apenas pelos dígitos.</span> }
+                  }
+                }
+              </div>
+            }
+          </div>
         </mat-card-content>
       </mat-card>
 
