@@ -5,7 +5,8 @@ import { environment } from '../../environments/environment';
 import { Perfil } from './models/inicio.models';
 
 export interface Usuario { id: number; nome: string; email: string; perfil: Perfil; }
-export interface Clinica { id: string; nome: string; endereco: string; }
+/** Clínica do usuário; `perfil` é o perfil dele nessa clínica (RF-40: perfil por clínica). */
+export interface Clinica { id: string; nome: string; endereco: string; perfil?: Perfil; }
 export interface LoginResposta { token: string; usuario: Usuario; clinicas: Clinica[]; }
 export interface ConfigPublica {
   produto: { nome: string; titulo: string; descricao: string; destaques: { icone: string; texto: string }[]; rodape: string };
@@ -29,6 +30,8 @@ export class AuthService {
   readonly clinicas = computed(() => this.sessao()?.clinicas ?? []);
   readonly clinica = computed(() => this.clinicas().find(c => c.id === this.sessao()?.clinicaId) ?? null);
   readonly logado = computed(() => this.sessao() !== null);
+  /** Perfil ativo: o do usuário na clínica escolhida (cai para o perfil da sessão se a clínica não informar). */
+  readonly perfil = computed<Perfil | null>(() => this.clinica()?.perfil ?? this.usuario()?.perfil ?? null);
 
   configPublica(): Observable<ConfigPublica> {
     return this.http.get<ConfigPublica>(`${environment.apiUrl}/auth/config`);

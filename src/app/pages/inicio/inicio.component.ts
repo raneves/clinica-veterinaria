@@ -42,7 +42,7 @@ export class InicioComponent {
   private readonly auth = inject(AuthService);
 
   readonly modoDemo = environment.modoDemo;
-  readonly perfil = signal<Perfil>(this.auth.usuario()?.perfil ?? 'recepcao');
+  readonly perfil = signal<Perfil>(this.auth.perfil() ?? 'recepcao');
   readonly hoje = new Date();
   readonly periodo = this.hoje.getHours() < 12 ? 'Bom dia' : this.hoje.getHours() < 18 ? 'Boa tarde' : 'Boa noite';
 

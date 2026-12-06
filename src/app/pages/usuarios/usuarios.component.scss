@@ -1,0 +1,4 @@
+:host { display: block; }
+.filtros { display: flex; flex-wrap: wrap; gap: 12px; }
+.filtro { flex: 0 0 190px; }
+td app-status-badge { margin-right: 6px; }

@@ -24,6 +24,10 @@ export const routes: Routes = [
 
       { path: 'responsavel-tecnico', title: 'Responsável técnico', canActivate: [perfilGuard('rt', 'admin', 'coord')], loadComponent: () => import('./pages/responsavel-tecnico/responsavel-tecnico.component').then(m => m.ResponsavelTecnicoComponent) },
 
+      { path: 'usuarios', title: 'Usuários', canActivate: [perfilGuard('admin')], loadComponent: () => import('./pages/usuarios/usuarios.component').then(m => m.UsuariosComponent) },
+      { path: 'usuarios/novo', title: 'Novo usuário', canActivate: [perfilGuard('admin')], loadComponent: () => import('./pages/usuarios/usuario-form.component').then(m => m.UsuarioFormComponent) },
+      { path: 'usuarios/:id/editar', title: 'Editar usuário', canActivate: [perfilGuard('admin')], loadComponent: () => import('./pages/usuarios/usuario-form.component').then(m => m.UsuarioFormComponent) },
+
       { path: 'ficha-animal', pathMatch: 'full', title: 'Ficha do animal', data: { modo: 'ficha' }, loadComponent: () => import('./pages/pacientes/pacientes.component').then(m => m.PacientesComponent) },
       { path: 'ficha-animal/:id', title: 'Ficha do animal', loadComponent: () => import('./pages/ficha-animal/ficha-animal.component').then(m => m.FichaAnimalComponent) },
     ],

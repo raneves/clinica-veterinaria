@@ -5,6 +5,6 @@ import { Perfil } from './models/inicio.models';
 
 /** Libera a rota só para os perfis informados; os demais voltam ao início. */
 export const perfilGuard = (...permitidos: Perfil[]): CanActivateFn => () => {
-  const perfil = inject(AuthService).usuario()?.perfil;
+  const perfil = inject(AuthService).perfil();
   return perfil && permitidos.includes(perfil) ? true : inject(Router).createUrlTree(['/inicio']);
 };

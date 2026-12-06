@@ -30,10 +30,11 @@ export class App {
     { rotulo: 'Responsáveis', icone: 'groups', rota: '/responsaveis' },
     { rotulo: 'Ficha do animal', icone: 'assignment', rota: '/ficha-animal' },
     { rotulo: 'Responsável técnico', icone: 'workspace_premium', rota: '/responsavel-tecnico', perfis: ['rt', 'admin', 'coord'] },
+    { rotulo: 'Usuários', icone: 'manage_accounts', rota: '/usuarios', perfis: ['admin'] },
   ];
 
   protected readonly itensMenu = computed(() => {
-    const perfil = this.auth.usuario()?.perfil;
+    const perfil = this.auth.perfil();
     return this.menu.filter(i => !i.perfis || (perfil && i.perfis.includes(perfil)));
   });
 

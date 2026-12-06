@@ -1,2012 +1,2067 @@
 {
-  "animais": [
+ "animais": [
+  {
+   "id": 1,
+   "nome": "Thor",
+   "prontuario": "LDA-P-000318",
+   "cadastro": "2025-09-12",
+   "especie": "Cão",
+   "raca": "SRD",
+   "sexo": "M",
+   "nascimento": "2021-03-01",
+   "nascimentoEstimado": true,
+   "pelagem": "Caramelo",
+   "consentimento": {
+    "tcle": true,
+    "pesquisa": true,
+    "ensino": true
+   },
+   "proximoRetorno": "2027-06-22",
+   "responsavelId": 1,
+   "especieId": 1,
+   "especieDescricao": "",
+   "racaId": 1,
+   "castrado": true
+  },
+  {
+   "id": 2,
+   "nome": "Mel",
+   "prontuario": "LDA-P-000319",
+   "cadastro": "2026-03-03",
+   "especie": "Gato",
+   "raca": "SRD",
+   "sexo": "F",
+   "nascimento": "2023-06-01",
+   "nascimentoEstimado": true,
+   "pelagem": "Tricolor",
+   "consentimento": {
+    "tcle": true,
+    "pesquisa": true,
+    "ensino": false
+   },
+   "proximoRetorno": null,
+   "responsavelId": 1,
+   "especieId": 2,
+   "especieDescricao": "",
+   "racaId": 10,
+   "castrado": false
+  },
+  {
+   "id": 3,
+   "nome": "Thor",
+   "prontuario": "LDA-P-000320",
+   "cadastro": "2027-02-02",
+   "especie": "Cão",
+   "raca": "SRD",
+   "sexo": "M",
+   "nascimento": "2022-01-01",
+   "nascimentoEstimado": true,
+   "pelagem": "Caramelo",
+   "consentimento": {
+    "tcle": true,
+    "pesquisa": true,
+    "ensino": true
+   },
+   "proximoRetorno": null,
+   "responsavelId": 2,
+   "especieId": 1,
+   "especieDescricao": "",
+   "racaId": 1,
+   "castrado": false
+  },
+  {
+   "id": 4,
+   "nome": "Pandora",
+   "prontuario": "LDA-P-000321",
+   "cadastro": "2026-08-10",
+   "especie": "Gato",
+   "raca": "Persa",
+   "sexo": "F",
+   "nascimento": "2019-04-01",
+   "nascimentoEstimado": false,
+   "pelagem": "Cinza",
+   "consentimento": {
+    "tcle": true,
+    "pesquisa": true,
+    "ensino": true
+   },
+   "proximoRetorno": null,
+   "responsavelId": 3,
+   "especieId": 2,
+   "especieDescricao": "",
+   "racaId": 12,
+   "castrado": false
+  },
+  {
+   "id": 5,
+   "nome": "Floquinho",
+   "prontuario": "LDA-P-000322",
+   "cadastro": "2027-04-10",
+   "especie": "Não convencional",
+   "raca": "",
+   "sexo": "M",
+   "nascimento": "2025-02-01",
+   "nascimentoEstimado": true,
+   "pelagem": "Branco",
+   "consentimento": {
+    "tcle": true,
+    "pesquisa": true,
+    "ensino": true
+   },
+   "proximoRetorno": null,
+   "responsavelId": 3,
+   "especieId": 5,
+   "especieDescricao": "Coelho",
+   "racaId": null,
+   "castrado": false
+  },
+  {
+   "id": 6,
+   "nome": "Rex",
+   "prontuario": "LDA-P-000323",
+   "cadastro": "2026-05-02",
+   "especie": "Cão",
+   "raca": "Labrador",
+   "sexo": "M",
+   "nascimento": "2017-05-01",
+   "nascimentoEstimado": false,
+   "pelagem": "Chocolate",
+   "consentimento": {
+    "tcle": true,
+    "pesquisa": true,
+    "ensino": true
+   },
+   "proximoRetorno": null,
+   "responsavelId": 4,
+   "especieId": 1,
+   "especieDescricao": "",
+   "racaId": 2,
+   "castrado": false
+  },
+  {
+   "id": 7,
+   "nome": "Bidu",
+   "prontuario": "LDA-P-000324",
+   "cadastro": "2027-06-15",
+   "especie": "Cão",
+   "raca": "Beagle",
+   "sexo": "M",
+   "nascimento": "2023-03-01",
+   "nascimentoEstimado": false,
+   "pelagem": "Tricolor",
+   "consentimento": {
+    "tcle": true,
+    "pesquisa": true,
+    "ensino": true
+   },
+   "proximoRetorno": null,
+   "responsavelId": 5,
+   "especieId": 1,
+   "especieDescricao": "",
+   "racaId": 4,
+   "castrado": false
+  },
+  {
+   "id": 8,
+   "nome": "Nina",
+   "prontuario": "LDA-P-000325",
+   "cadastro": "2027-06-15",
+   "especie": "Gato",
+   "raca": "Siamês",
+   "sexo": "F",
+   "nascimento": "2020-09-01",
+   "nascimentoEstimado": false,
+   "pelagem": "Creme",
+   "consentimento": {
+    "tcle": true,
+    "pesquisa": true,
+    "ensino": true
+   },
+   "proximoRetorno": null,
+   "responsavelId": 6,
+   "especieId": 2,
+   "especieDescricao": "",
+   "racaId": 11,
+   "castrado": true
+  },
+  {
+   "id": 9,
+   "nome": "Marie",
+   "prontuario": "LDA-P-000326",
+   "cadastro": "2027-03-20",
+   "especie": "Gato",
+   "raca": "SRD",
+   "sexo": "F",
+   "nascimento": "2026-01-01",
+   "nascimentoEstimado": true,
+   "pelagem": "Preto",
+   "consentimento": {
+    "tcle": true,
+    "pesquisa": true,
+    "ensino": true
+   },
+   "proximoRetorno": null,
+   "responsavelId": 6,
+   "especieId": 2,
+   "especieDescricao": "",
+   "racaId": 10,
+   "castrado": false
+  },
+  {
+   "id": 10,
+   "nome": "Zeus",
+   "prontuario": "LDA-P-000327",
+   "cadastro": "2026-09-12",
+   "especie": "Cão",
+   "raca": "Pastor-alemão",
+   "sexo": "M",
+   "nascimento": "2018-07-01",
+   "nascimentoEstimado": false,
+   "pelagem": "Preto e fogo",
+   "consentimento": {
+    "tcle": true,
+    "pesquisa": true,
+    "ensino": true
+   },
+   "proximoRetorno": "2027-06-15",
+   "responsavelId": 7,
+   "especieId": 1,
+   "especieDescricao": "",
+   "racaId": 5,
+   "castrado": false
+  },
+  {
+   "id": 11,
+   "nome": "Pipoca",
+   "prontuario": "LDA-P-000328",
+   "cadastro": "2027-06-15",
+   "especie": "Não convencional",
+   "raca": "",
+   "sexo": "F",
+   "nascimento": "2025-08-01",
+   "nascimentoEstimado": true,
+   "pelagem": "Branco e marrom",
+   "consentimento": {
+    "tcle": true,
+    "pesquisa": true,
+    "ensino": true
+   },
+   "proximoRetorno": null,
+   "responsavelId": 8,
+   "especieId": 5,
+   "especieDescricao": "Coelho",
+   "racaId": null,
+   "castrado": false
+  },
+  {
+   "id": 12,
+   "nome": "Luna",
+   "prontuario": "LDA-P-000329",
+   "cadastro": "2027-05-20",
+   "especie": "Gato",
+   "raca": "SRD",
+   "sexo": "F",
+   "nascimento": "2022-10-01",
+   "nascimentoEstimado": true,
+   "pelagem": "Cinza",
+   "consentimento": {
+    "tcle": true,
+    "pesquisa": true,
+    "ensino": true
+   },
+   "proximoRetorno": "2027-06-09",
+   "responsavelId": 9,
+   "especieId": 2,
+   "especieDescricao": "",
+   "racaId": 10,
+   "castrado": true
+  },
+  {
+   "id": 13,
+   "nome": "Fred",
+   "prontuario": "LDA-P-000330",
+   "cadastro": "2027-06-01",
+   "especie": "Cão",
+   "raca": "SRD",
+   "sexo": "M",
+   "nascimento": "2021-11-01",
+   "nascimentoEstimado": true,
+   "pelagem": "Preto",
+   "consentimento": {
+    "tcle": true,
+    "pesquisa": true,
+    "ensino": true
+   },
+   "proximoRetorno": "2027-06-13",
+   "responsavelId": 10,
+   "especieId": 1,
+   "especieDescricao": "",
+   "racaId": 1,
+   "castrado": true
+  },
+  {
+   "prontuario": "LDA-P-000331",
+   "cadastro": "2027-05-10",
+   "responsavelId": 11,
+   "nome": "Amora1",
+   "especieId": 2,
+   "especieDescricao": "",
+   "racaId": 10,
+   "sexo": "F",
+   "castrado": false,
+   "nascimento": "2024-04-01",
+   "nascimentoEstimado": true,
+   "pelagem": "Rajado",
+   "consentimento": {
+    "tcle": true,
+    "pesquisa": true,
+    "ensino": true
+   },
+   "proximoRetorno": "2027-06-15",
+   "id": 14,
+   "especie": "Gato",
+   "raca": "SRD"
+  },
+  {
+   "id": 15,
+   "nome": "Kiara",
+   "prontuario": "LDA-P-000332",
+   "cadastro": "2027-06-15",
+   "especie": "Cão",
+   "raca": "Poodle",
+   "sexo": "F",
+   "nascimento": "2020-12-01",
+   "nascimentoEstimado": false,
+   "pelagem": "Branco",
+   "consentimento": {
+    "tcle": true,
+    "pesquisa": true,
+    "ensino": true
+   },
+   "proximoRetorno": null,
+   "responsavelId": 12,
+   "especieId": 1,
+   "especieDescricao": "",
+   "racaId": 3,
+   "castrado": false
+  },
+  {
+   "id": 16,
+   "nome": "Tom",
+   "prontuario": "LDA-P-000333",
+   "cadastro": "2027-06-14",
+   "especie": "Gato",
+   "raca": "SRD",
+   "sexo": "M",
+   "nascimento": "2021-06-01",
+   "nascimentoEstimado": true,
+   "pelagem": "Cinza",
+   "consentimento": {
+    "tcle": true,
+    "pesquisa": true,
+    "ensino": true
+   },
+   "proximoRetorno": null,
+   "responsavelId": 13,
+   "especieId": 2,
+   "especieDescricao": "",
+   "racaId": 10,
+   "castrado": true
+  }
+ ],
+ "atendimentos": [
+  {
+   "id": 1,
+   "animalId": 1,
+   "data": "2027-06-15",
+   "numero": "LDA-2027-000123",
+   "tipo": "Primeira consulta",
+   "diagnostico": "Gastroenterite aguda (suspeita)",
+   "aluno": "Ana Lima",
+   "professor": "Prof. Carlos Mendes",
+   "status": "Em andamento",
+   "pesoKg": 18.4,
+   "escoreCorporal": 5,
+   "sinaisVitais": {
+    "fc": 158,
+    "fr": 28,
+    "temp": 39.6,
+    "tpc": 2
+   }
+  },
+  {
+   "id": 2,
+   "animalId": 1,
+   "data": "2027-02-02",
+   "numero": "LDA-2027-000031",
+   "tipo": "Primeira consulta",
+   "diagnostico": "Check-up e vacinação",
+   "aluno": "Bruno Costa",
+   "professor": "Profa. Júlia Torres",
+   "status": "Validado",
+   "pesoKg": 19,
+   "escoreCorporal": 6,
+   "sinaisVitais": {
+    "fc": 100,
+    "fr": 22,
+    "temp": 38.6,
+    "tpc": 1
+   }
+  },
+  {
+   "id": 3,
+   "animalId": 1,
+   "data": "2026-03-03",
+   "numero": "LDA-2026-000098",
+   "tipo": "Primeira consulta",
+   "diagnostico": "Otite externa bilateral",
+   "aluno": "Pedro Alves",
+   "professor": "Prof. Carlos Mendes",
+   "status": "Validado",
+   "pesoKg": 18.1,
+   "escoreCorporal": 5
+  },
+  {
+   "id": 4,
+   "animalId": 1,
+   "data": "2025-09-26",
+   "numero": "LDA-2025-000455",
+   "tipo": "Retorno",
+   "diagnostico": "Dermatite alérgica · melhorou",
+   "aluno": "Pedro Alves",
+   "professor": "Prof. Carlos Mendes",
+   "status": "Validado",
+   "pesoKg": 17.5,
+   "escoreCorporal": 5
+  },
+  {
+   "id": 5,
+   "animalId": 1,
+   "data": "2025-09-12",
+   "numero": "LDA-2025-000412",
+   "tipo": "Primeira consulta",
+   "diagnostico": "Dermatite alérgica",
+   "aluno": "Pedro Alves",
+   "professor": "Prof. Carlos Mendes",
+   "status": "Validado",
+   "pesoKg": 17.2,
+   "escoreCorporal": 5
+  },
+  {
+   "id": 6,
+   "animalId": 7,
+   "data": "2027-06-15",
+   "numero": "LDA-2027-000121",
+   "tipo": "Primeira consulta",
+   "diagnostico": "Otite e prescrição controlada",
+   "aluno": "Ana Lima",
+   "professor": "Prof. Carlos Mendes",
+   "status": "Em revisão",
+   "pesoKg": 11.2,
+   "escoreCorporal": 5
+  },
+  {
+   "id": 7,
+   "animalId": 8,
+   "data": "2027-06-15",
+   "numero": "LDA-2027-000122",
+   "tipo": "Primeira consulta",
+   "diagnostico": "Doença do trato urinário inferior (suspeita)",
+   "aluno": "Bruno Costa",
+   "professor": "Prof. Carlos Mendes",
+   "status": "Devolvido",
+   "pesoKg": 4.1,
+   "escoreCorporal": 5
+  },
+  {
+   "id": 8,
+   "animalId": 2,
+   "data": "2027-06-15",
+   "numero": "LDA-2027-000120",
+   "tipo": "Retorno",
+   "diagnostico": "Gastroenterite · melhorou",
+   "aluno": "Pedro Alves",
+   "professor": "Prof. Carlos Mendes",
+   "status": "Validado",
+   "pesoKg": 3.6,
+   "escoreCorporal": 5,
+   "sinaisVitais": {
+    "fc": 180,
+    "fr": 28,
+    "temp": 38.5,
+    "tpc": 2
+   }
+  },
+  {
+   "id": 9,
+   "animalId": 11,
+   "data": "2027-06-15",
+   "numero": "LDA-2027-000124",
+   "tipo": "Retorno",
+   "diagnostico": "Estase gastrintestinal · acompanhamento",
+   "aluno": "Pedro Alves",
+   "professor": "Profa. Júlia Torres",
+   "status": "Em andamento",
+   "pesoKg": 1.8,
+   "escoreCorporal": 5
+  },
+  {
+   "id": 10,
+   "animalId": 15,
+   "data": "2027-06-15",
+   "numero": "LDA-2027-000119",
+   "tipo": "Primeira consulta",
+   "diagnostico": "Dermatite atópica",
+   "aluno": "Bruno Costa",
+   "professor": "Profa. Júlia Torres",
+   "status": "Em revisão",
+   "pesoKg": 7.4,
+   "escoreCorporal": 6
+  },
+  {
+   "id": 11,
+   "animalId": 16,
+   "data": "2027-06-14",
+   "numero": "LDA-2027-000115",
+   "tipo": "Retorno",
+   "diagnostico": "Cistite · adesão ao tratamento",
+   "aluno": "Pedro Alves",
+   "professor": "Prof. Carlos Mendes",
+   "status": "Em revisão",
+   "pesoKg": 5.2,
+   "escoreCorporal": 5
+  },
+  {
+   "id": 12,
+   "animalId": 3,
+   "data": "2027-02-02",
+   "numero": "LDA-2027-000030",
+   "tipo": "Primeira consulta",
+   "diagnostico": "Check-up",
+   "aluno": "Bruno Costa",
+   "professor": "Profa. Júlia Torres",
+   "status": "Validado",
+   "pesoKg": 15.8,
+   "escoreCorporal": 5
+  },
+  {
+   "id": 13,
+   "animalId": 4,
+   "data": "2027-05-28",
+   "numero": "LDA-2027-000098",
+   "tipo": "Retorno",
+   "diagnostico": "Doença periodontal",
+   "aluno": "Ana Lima",
+   "professor": "Prof. Carlos Mendes",
+   "status": "Validado",
+   "pesoKg": 4.3,
+   "escoreCorporal": 5
+  },
+  {
+   "id": 14,
+   "animalId": 5,
+   "data": "2027-04-10",
+   "numero": "LDA-2027-000077",
+   "tipo": "Primeira consulta",
+   "diagnostico": "Maloclusão dentária",
+   "aluno": "Pedro Alves",
+   "professor": "Profa. Júlia Torres",
+   "status": "Validado",
+   "pesoKg": 2.1,
+   "escoreCorporal": 5
+  },
+  {
+   "id": 15,
+   "animalId": 6,
+   "data": "2027-01-11",
+   "numero": "LDA-2027-000010",
+   "tipo": "Primeira consulta",
+   "diagnostico": "Displasia coxofemoral",
+   "aluno": "Bruno Costa",
+   "professor": "Prof. Carlos Mendes",
+   "status": "Validado",
+   "pesoKg": 34,
+   "escoreCorporal": 7
+  },
+  {
+   "id": 16,
+   "animalId": 9,
+   "data": "2027-03-20",
+   "numero": "LDA-2027-000055",
+   "tipo": "Primeira consulta",
+   "diagnostico": "Vacinação",
+   "aluno": "Ana Lima",
+   "professor": "Profa. Júlia Torres",
+   "status": "Validado",
+   "pesoKg": 2.9,
+   "escoreCorporal": 5
+  },
+  {
+   "id": 17,
+   "animalId": 10,
+   "data": "2027-06-01",
+   "numero": "LDA-2027-000104",
+   "tipo": "Primeira consulta",
+   "diagnostico": "Insuficiência cardíaca (suspeita)",
+   "aluno": "Ana Lima",
+   "professor": "Prof. Carlos Mendes",
+   "status": "Validado",
+   "pesoKg": 38.5,
+   "escoreCorporal": 5
+  },
+  {
+   "id": 18,
+   "animalId": 12,
+   "data": "2027-05-20",
+   "numero": "LDA-2027-000096",
+   "tipo": "Primeira consulta",
+   "diagnostico": "Gengivoestomatite",
+   "aluno": "Pedro Alves",
+   "professor": "Profa. Júlia Torres",
+   "status": "Validado",
+   "pesoKg": 4,
+   "escoreCorporal": 5
+  },
+  {
+   "id": 19,
+   "animalId": 13,
+   "data": "2027-06-01",
+   "numero": "LDA-2027-000105",
+   "tipo": "Primeira consulta",
+   "diagnostico": "Pododermatite",
+   "aluno": "Bruno Costa",
+   "professor": "Prof. Carlos Mendes",
+   "status": "Validado",
+   "pesoKg": 22.3,
+   "escoreCorporal": 5
+  },
+  {
+   "id": 20,
+   "animalId": 14,
+   "data": "2027-05-10",
+   "numero": "LDA-2027-000090",
+   "tipo": "Primeira consulta",
+   "diagnostico": "Check-up e vermifugação",
+   "aluno": "Ana Lima",
+   "professor": "Profa. Júlia Torres",
+   "status": "Validado",
+   "pesoKg": 3.2,
+   "escoreCorporal": 5
+  }
+ ],
+ "prescricoes": [
+  {
+   "id": 1,
+   "animalId": 1,
+   "data": "2027-06-15",
+   "medicamento": "Omeprazol 20 mg",
+   "principioAtivo": "Omeprazol",
+   "dose": "1 mg/kg",
+   "via": "VO",
+   "frequencia": "SID",
+   "duracao": "7 dias",
+   "receita": "Simples",
+   "desfecho": "Rascunho"
+  },
+  {
+   "id": 2,
+   "animalId": 1,
+   "data": "2026-03-03",
+   "medicamento": "Otológico combinado",
+   "principioAtivo": "Gentamicina + betametasona + clotrimazol",
+   "dose": "5 gotas",
+   "via": "Otológica",
+   "frequencia": "BID",
+   "duracao": "10 dias",
+   "receita": "Simples",
+   "desfecho": "Curado"
+  },
+  {
+   "id": 3,
+   "animalId": 1,
+   "data": "2026-03-03",
+   "medicamento": "Tramadol 50 mg",
+   "principioAtivo": "Tramadol",
+   "dose": "2 mg/kg",
+   "via": "VO",
+   "frequencia": "BID",
+   "duracao": "3 dias",
+   "receita": "Controle especial",
+   "desfecho": "Curado"
+  },
+  {
+   "id": 4,
+   "animalId": 1,
+   "data": "2025-09-12",
+   "medicamento": "Prednisolona 5 mg",
+   "principioAtivo": "Prednisolona",
+   "dose": "1 mg/kg",
+   "via": "VO",
+   "frequencia": "SID",
+   "duracao": "7 dias",
+   "receita": "Simples",
+   "desfecho": "Melhorou"
+  },
+  {
+   "id": 5,
+   "animalId": 1,
+   "data": "2025-09-12",
+   "medicamento": "Shampoo clorexidina 2%",
+   "principioAtivo": "Clorexidina",
+   "dose": "Banho",
+   "via": "Tópica",
+   "frequencia": "2x/semana",
+   "duracao": "4 semanas",
+   "receita": "Simples",
+   "desfecho": "Melhorou"
+  }
+ ],
+ "exames": [
+  {
+   "id": 1,
+   "animalId": 1,
+   "data": "2027-06-15",
+   "nome": "Ultrassom abdominal",
+   "info": "Solicitado · aguardando laudo",
+   "icone": "hourglass_top",
+   "pendente": true
+  },
+  {
+   "id": 2,
+   "animalId": 1,
+   "data": "2027-02-02",
+   "nome": "Hemograma e bioquímico",
+   "info": "PDF · 2 páginas · sem alterações",
+   "icone": "picture_as_pdf",
+   "pendente": false
+  },
+  {
+   "id": 3,
+   "animalId": 1,
+   "data": "2026-03-03",
+   "nome": "Citologia otológica",
+   "info": "PDF · Malassezia sp. em grande quantidade",
+   "icone": "picture_as_pdf",
+   "pendente": false
+  },
+  {
+   "id": 4,
+   "animalId": 1,
+   "data": "2025-09-12",
+   "nome": "Citologia de pele",
+   "info": "3 imagens · inflamação neutrofílica",
+   "icone": "image",
+   "pendente": false
+  }
+ ],
+ "vacinas": [
+  {
+   "id": 1,
+   "animalId": 1,
+   "nome": "Polivalente V10",
+   "data": "2027-02-02",
+   "lote": "Lote 2207-B",
+   "registroEm": "2027-02-02",
+   "registroOrigem": "atendimento"
+  },
+  {
+   "id": 2,
+   "animalId": 1,
+   "nome": "Polivalente V10",
+   "data": "2026-03-12",
+   "lote": "Informado pelo responsável",
+   "registroEm": "2027-06-15",
+   "registroOrigem": "anamnese"
+  },
+  {
+   "id": 3,
+   "animalId": 1,
+   "nome": "Antirrábica",
+   "data": "2026-03-12",
+   "lote": "Não informado",
+   "registroEm": "2027-06-15",
+   "registroOrigem": "anamnese"
+  }
+ ],
+ "agendaHoje": [
+  {
+   "id": 1,
+   "hora": "08:10",
+   "animalId": 2,
+   "tipo": "Retorno",
+   "situacao": "val",
+   "aluno": "Pedro Alves"
+  },
+  {
+   "id": 2,
+   "hora": "08:40",
+   "animalId": 7,
+   "tipo": "Primeira consulta",
+   "situacao": "rev",
+   "aluno": "Ana Lima"
+  },
+  {
+   "id": 3,
+   "hora": "09:15",
+   "animalId": 1,
+   "tipo": "Primeira consulta",
+   "situacao": "rasc",
+   "aluno": "Ana Lima"
+  },
+  {
+   "id": 4,
+   "hora": "09:50",
+   "animalId": 8,
+   "tipo": "Primeira consulta",
+   "situacao": "dev",
+   "aluno": "Bruno Costa"
+  },
+  {
+   "id": 5,
+   "hora": "10:30",
+   "animalId": 11,
+   "tipo": "Retorno",
+   "situacao": "rasc",
+   "aluno": "Pedro Alves"
+  },
+  {
+   "id": 6,
+   "hora": "11:00",
+   "animalId": 10,
+   "tipo": "Retorno",
+   "situacao": "esp",
+   "aluno": "—"
+  }
+ ],
+ "retornos": [
+  {
+   "id": 1,
+   "animalId": 12,
+   "atrasoDias": 6,
+   "horario": null
+  },
+  {
+   "id": 2,
+   "animalId": 13,
+   "atrasoDias": 2,
+   "horario": null
+  },
+  {
+   "id": 3,
+   "animalId": 10,
+   "atrasoDias": 0,
+   "horario": "11:00"
+  },
+  {
+   "id": 4,
+   "animalId": 14,
+   "atrasoDias": 0,
+   "horario": "15:30"
+  }
+ ],
+ "filaRevisao": [
+  {
+   "id": 1,
+   "animalId": 7,
+   "aluno": "Ana Lima",
+   "enviadoHaMin": 25,
+   "oQueRevisar": "Prescrição com receita controlada"
+  },
+  {
+   "id": 2,
+   "animalId": 15,
+   "aluno": "Bruno Costa",
+   "enviadoHaMin": 100,
+   "oQueRevisar": "Atendimento completo"
+  },
+  {
+   "id": 3,
+   "animalId": 16,
+   "aluno": "Pedro Alves",
+   "enviadoHaMin": 1580,
+   "oQueRevisar": "Retorno: adesão e desfecho"
+  }
+ ],
+ "meusAtendimentos": [
+  {
+   "id": 1,
+   "animalId": 1,
+   "numero": "LDA-2027-000123",
+   "detalhe": "Primeira consulta · parou em Anamnese · salvo às 09:32",
+   "situacao": "rasc",
+   "acao": "Continuar",
+   "icone": "edit_note"
+  },
+  {
+   "id": 2,
+   "animalId": 8,
+   "numero": "LDA-2027-000122",
+   "detalhe": "Devolvido por Prof. Carlos · 2 comentários em Raciocínio clínico",
+   "situacao": "dev",
+   "acao": "Ver comentários",
+   "icone": "undo"
+  },
+  {
+   "id": 3,
+   "animalId": 7,
+   "numero": "LDA-2027-000121",
+   "detalhe": "Enviado há 25 min · aguardando Prof. Carlos",
+   "situacao": "rev",
+   "icone": "hourglass_top"
+  }
+ ],
+ "perfis": [
+  {
+   "id": "recepcao",
+   "nome": "Ana",
+   "papel": "Recepção"
+  },
+  {
+   "id": "aluno",
+   "nome": "Ana",
+   "papel": "Aluna, 7º semestre"
+  },
+  {
+   "id": "professor",
+   "nome": "Prof. Jose Victor",
+   "papel": "Professor responsável"
+  },
+  {
+   "id": "coord",
+   "nome": "Profa. Lais",
+   "papel": "Coordenação do curso"
+  },
+  {
+   "id": "pesquisador",
+   "nome": "Dra. Paula",
+   "papel": "Pesquisadora"
+  },
+  {
+   "id": "rt",
+   "nome": "Dr. Roberto",
+   "papel": "Responsável técnico"
+  },
+  {
+   "id": "admin",
+   "nome": "Prof. Hélio",
+   "papel": "Administrador"
+  }
+ ],
+ "indicadores": [
+  {
+   "id": 1,
+   "perfil": "recepcao",
+   "ordem": 0,
+   "valor": "6",
+   "rotulo": "atendimentos hoje",
+   "icone": "today",
+   "alerta": false
+  },
+  {
+   "id": 2,
+   "perfil": "recepcao",
+   "ordem": 1,
+   "valor": "3",
+   "rotulo": "em andamento agora",
+   "icone": "pending_actions",
+   "alerta": false
+  },
+  {
+   "id": 3,
+   "perfil": "recepcao",
+   "ordem": 2,
+   "valor": "2",
+   "rotulo": "retornos para hoje",
+   "icone": "event",
+   "alerta": false
+  },
+  {
+   "id": 4,
+   "perfil": "recepcao",
+   "ordem": 3,
+   "valor": "2",
+   "rotulo": "retornos atrasados",
+   "icone": "event_busy",
+   "alerta": true
+  },
+  {
+   "id": 5,
+   "perfil": "aluno",
+   "ordem": 0,
+   "valor": "1",
+   "rotulo": "em andamento",
+   "icone": "edit_note",
+   "alerta": false
+  },
+  {
+   "id": 6,
+   "perfil": "aluno",
+   "ordem": 1,
+   "valor": "1",
+   "rotulo": "devolvido pelo professor",
+   "icone": "undo",
+   "alerta": true
+  },
+  {
+   "id": 7,
+   "perfil": "aluno",
+   "ordem": 2,
+   "valor": "1",
+   "rotulo": "aguardando revisão",
+   "icone": "hourglass_top",
+   "alerta": false
+  },
+  {
+   "id": 8,
+   "perfil": "aluno",
+   "ordem": 3,
+   "valor": "23",
+   "rotulo": "atendimentos no semestre",
+   "icone": "school",
+   "alerta": false
+  },
+  {
+   "id": 9,
+   "perfil": "professor",
+   "ordem": 0,
+   "valor": "3",
+   "rotulo": "aguardando sua revisão",
+   "icone": "rate_review",
+   "alerta": true
+  },
+  {
+   "id": 10,
+   "perfil": "professor",
+   "ordem": 1,
+   "valor": "1",
+   "rotulo": "receita controlada para assinar",
+   "icone": "draw",
+   "alerta": false
+  },
+  {
+   "id": 11,
+   "perfil": "professor",
+   "ordem": 2,
+   "valor": "4",
+   "rotulo": "validados hoje",
+   "icone": "task_alt",
+   "alerta": false
+  },
+  {
+   "id": 12,
+   "perfil": "professor",
+   "ordem": 3,
+   "valor": "5",
+   "rotulo": "alunos atendendo agora",
+   "icone": "groups",
+   "alerta": false
+  },
+  {
+   "id": 13,
+   "perfil": "coord",
+   "ordem": 0,
+   "valor": "148",
+   "rotulo": "atendimentos no mês",
+   "icone": "bar_chart",
+   "alerta": false
+  },
+  {
+   "id": 14,
+   "perfil": "coord",
+   "ordem": 1,
+   "valor": "64%",
+   "rotulo": "taxa de retorno",
+   "icone": "replay",
+   "alerta": false
+  },
+  {
+   "id": 15,
+   "perfil": "coord",
+   "ordem": 2,
+   "valor": "81%",
+   "rotulo": "adesão total ao tratamento",
+   "icone": "thumb_up",
+   "alerta": false
+  },
+  {
+   "id": 16,
+   "perfil": "coord",
+   "ordem": 3,
+   "valor": "12",
+   "rotulo": "revisões paradas há mais de 1 dia",
+   "icone": "warning",
+   "alerta": true
+  },
+  {
+   "id": 17,
+   "perfil": "pesquisador",
+   "ordem": 0,
+   "valor": "64%",
+   "rotulo": "taxa de retorno no período",
+   "icone": "replay",
+   "alerta": false
+  },
+  {
+   "id": 18,
+   "perfil": "pesquisador",
+   "ordem": 1,
+   "valor": "81%",
+   "rotulo": "adesão total ao tratamento",
+   "icone": "thumb_up",
+   "alerta": false
+  },
+  {
+   "id": 19,
+   "perfil": "pesquisador",
+   "ordem": 2,
+   "valor": "9",
+   "rotulo": "pacientes com autorização de pesquisa",
+   "icone": "verified",
+   "alerta": false
+  },
+  {
+   "id": 20,
+   "perfil": "pesquisador",
+   "ordem": 3,
+   "valor": "0",
+   "rotulo": "dados pessoais nesta tela",
+   "icone": "lock",
+   "alerta": false
+  },
+  {
+   "id": 21,
+   "perfil": "rt",
+   "ordem": 0,
+   "valor": "1",
+   "rotulo": "RT vigente na clínica",
+   "icone": "badge",
+   "alerta": false
+  },
+  {
+   "id": 22,
+   "perfil": "rt",
+   "ordem": 1,
+   "valor": "2",
+   "rotulo": "ARTs a vencer em 60 dias",
+   "icone": "event_busy",
+   "alerta": false
+  },
+  {
+   "id": 23,
+   "perfil": "rt",
+   "ordem": 2,
+   "valor": "5",
+   "rotulo": "médicos-veterinários com CRMV ativo",
+   "icone": "workspace_premium",
+   "alerta": false
+  },
+  {
+   "id": 24,
+   "perfil": "rt",
+   "ordem": 3,
+   "valor": "0",
+   "rotulo": "pendências de documentação",
+   "icone": "task_alt",
+   "alerta": false
+  },
+  {
+   "id": 25,
+   "perfil": "admin",
+   "ordem": 0,
+   "valor": "7",
+   "rotulo": "usuários ativos",
+   "icone": "group",
+   "alerta": false
+  },
+  {
+   "id": 26,
+   "perfil": "admin",
+   "ordem": 1,
+   "valor": "7",
+   "rotulo": "perfis de acesso",
+   "icone": "admin_panel_settings",
+   "alerta": false
+  },
+  {
+   "id": 27,
+   "perfil": "admin",
+   "ordem": 2,
+   "valor": "5",
+   "rotulo": "espécies cadastradas",
+   "icone": "pets",
+   "alerta": false
+  },
+  {
+   "id": 28,
+   "perfil": "admin",
+   "ordem": 3,
+   "valor": "3",
+   "rotulo": "clínicas",
+   "icone": "location_on",
+   "alerta": false
+  }
+ ],
+ "portfolio": [
+  {
+   "id": 1,
+   "rotulo": "Cães",
+   "valor": 14
+  },
+  {
+   "id": 2,
+   "rotulo": "Gatos",
+   "valor": 7
+  },
+  {
+   "id": 3,
+   "rotulo": "Outros",
+   "valor": 2
+  }
+ ],
+ "especiesMes": [
+  {
+   "id": 1,
+   "rotulo": "Cães",
+   "valor": 92
+  },
+  {
+   "id": 2,
+   "rotulo": "Gatos",
+   "valor": 47
+  },
+  {
+   "id": 3,
+   "rotulo": "Aves",
+   "valor": 5
+  },
+  {
+   "id": 4,
+   "rotulo": "Outros",
+   "valor": 4
+  }
+ ],
+ "revisoesProfessor": [
+  {
+   "id": 1,
+   "professor": "Prof. Hélio",
+   "pendentes": 3,
+   "validadosMes": 52,
+   "tempoMedio": "3 h 10 min"
+  },
+  {
+   "id": 2,
+   "professor": "Profa. Júlia Torres",
+   "pendentes": 7,
+   "validadosMes": 41,
+   "tempoMedio": "1 dia 4 h"
+  },
+  {
+   "id": 3,
+   "professor": "Prof. Renato Assis",
+   "pendentes": 2,
+   "validadosMes": 38,
+   "tempoMedio": "5 h 30 min"
+  }
+ ],
+ "config": {
+  "produto": {
+   "nome": "Prontuário Vet",
+   "titulo": "Prontuário eletrônico da Clínica-Escola Veterinária",
+   "descricao": "Registro de atendimentos, prescrições e retornos, com revisão do professor e histórico completo de cada animal.",
+   "destaques": [
     {
-      "id": 1,
-      "nome": "Thor",
-      "prontuario": "LDA-P-000318",
-      "cadastro": "2025-09-12",
-      "especie": "Cão",
-      "raca": "SRD",
-      "sexo": "M",
-      "nascimento": "2021-03-01",
-      "nascimentoEstimado": true,
-      "pelagem": "Caramelo",
-      "consentimento": {
-        "tcle": true,
-        "pesquisa": true,
-        "ensino": true
-      },
-      "proximoRetorno": "2027-06-22",
-      "responsavelId": 1,
-      "especieId": 1,
-      "especieDescricao": "",
-      "racaId": 1,
-      "castrado": true
+     "icone": "pets",
+     "texto": "Histórico do animal em um só lugar"
     },
     {
-      "id": 2,
-      "nome": "Mel",
-      "prontuario": "LDA-P-000319",
-      "cadastro": "2026-03-03",
-      "especie": "Gato",
-      "raca": "SRD",
-      "sexo": "F",
-      "nascimento": "2023-06-01",
-      "nascimentoEstimado": true,
-      "pelagem": "Tricolor",
-      "consentimento": {
-        "tcle": true,
-        "pesquisa": true,
-        "ensino": false
-      },
-      "proximoRetorno": null,
-      "responsavelId": 1,
-      "especieId": 2,
-      "especieDescricao": "",
-      "racaId": 10,
-      "castrado": false
+     "icone": "rate_review",
+     "texto": "Revisão e validação pelo professor"
     },
     {
-      "id": 3,
-      "nome": "Thor",
-      "prontuario": "LDA-P-000320",
-      "cadastro": "2027-02-02",
-      "especie": "Cão",
-      "raca": "SRD",
-      "sexo": "M",
-      "nascimento": "2022-01-01",
-      "nascimentoEstimado": true,
-      "pelagem": "Caramelo",
-      "consentimento": {
-        "tcle": true,
-        "pesquisa": true,
-        "ensino": true
-      },
-      "proximoRetorno": null,
-      "responsavelId": 2,
-      "especieId": 1,
-      "especieDescricao": "",
-      "racaId": 1,
-      "castrado": false
-    },
-    {
-      "id": 4,
-      "nome": "Pandora",
-      "prontuario": "LDA-P-000321",
-      "cadastro": "2026-08-10",
-      "especie": "Gato",
-      "raca": "Persa",
-      "sexo": "F",
-      "nascimento": "2019-04-01",
-      "nascimentoEstimado": false,
-      "pelagem": "Cinza",
-      "consentimento": {
-        "tcle": true,
-        "pesquisa": true,
-        "ensino": true
-      },
-      "proximoRetorno": null,
-      "responsavelId": 3,
-      "especieId": 2,
-      "especieDescricao": "",
-      "racaId": 12,
-      "castrado": false
-    },
-    {
-      "id": 5,
-      "nome": "Floquinho",
-      "prontuario": "LDA-P-000322",
-      "cadastro": "2027-04-10",
-      "especie": "Não convencional",
-      "raca": "",
-      "sexo": "M",
-      "nascimento": "2025-02-01",
-      "nascimentoEstimado": true,
-      "pelagem": "Branco",
-      "consentimento": {
-        "tcle": true,
-        "pesquisa": true,
-        "ensino": true
-      },
-      "proximoRetorno": null,
-      "responsavelId": 3,
-      "especieId": 5,
-      "especieDescricao": "Coelho",
-      "racaId": null,
-      "castrado": false
-    },
-    {
-      "id": 6,
-      "nome": "Rex",
-      "prontuario": "LDA-P-000323",
-      "cadastro": "2026-05-02",
-      "especie": "Cão",
-      "raca": "Labrador",
-      "sexo": "M",
-      "nascimento": "2017-05-01",
-      "nascimentoEstimado": false,
-      "pelagem": "Chocolate",
-      "consentimento": {
-        "tcle": true,
-        "pesquisa": true,
-        "ensino": true
-      },
-      "proximoRetorno": null,
-      "responsavelId": 4,
-      "especieId": 1,
-      "especieDescricao": "",
-      "racaId": 2,
-      "castrado": false
-    },
-    {
-      "id": 7,
-      "nome": "Bidu",
-      "prontuario": "LDA-P-000324",
-      "cadastro": "2027-06-15",
-      "especie": "Cão",
-      "raca": "Beagle",
-      "sexo": "M",
-      "nascimento": "2023-03-01",
-      "nascimentoEstimado": false,
-      "pelagem": "Tricolor",
-      "consentimento": {
-        "tcle": true,
-        "pesquisa": true,
-        "ensino": true
-      },
-      "proximoRetorno": null,
-      "responsavelId": 5,
-      "especieId": 1,
-      "especieDescricao": "",
-      "racaId": 4,
-      "castrado": false
-    },
-    {
-      "id": 8,
-      "nome": "Nina",
-      "prontuario": "LDA-P-000325",
-      "cadastro": "2027-06-15",
-      "especie": "Gato",
-      "raca": "Siamês",
-      "sexo": "F",
-      "nascimento": "2020-09-01",
-      "nascimentoEstimado": false,
-      "pelagem": "Creme",
-      "consentimento": {
-        "tcle": true,
-        "pesquisa": true,
-        "ensino": true
-      },
-      "proximoRetorno": null,
-      "responsavelId": 6,
-      "especieId": 2,
-      "especieDescricao": "",
-      "racaId": 11,
-      "castrado": true
-    },
-    {
-      "id": 9,
-      "nome": "Marie",
-      "prontuario": "LDA-P-000326",
-      "cadastro": "2027-03-20",
-      "especie": "Gato",
-      "raca": "SRD",
-      "sexo": "F",
-      "nascimento": "2026-01-01",
-      "nascimentoEstimado": true,
-      "pelagem": "Preto",
-      "consentimento": {
-        "tcle": true,
-        "pesquisa": true,
-        "ensino": true
-      },
-      "proximoRetorno": null,
-      "responsavelId": 6,
-      "especieId": 2,
-      "especieDescricao": "",
-      "racaId": 10,
-      "castrado": false
-    },
-    {
-      "id": 10,
-      "nome": "Zeus",
-      "prontuario": "LDA-P-000327",
-      "cadastro": "2026-09-12",
-      "especie": "Cão",
-      "raca": "Pastor-alemão",
-      "sexo": "M",
-      "nascimento": "2018-07-01",
-      "nascimentoEstimado": false,
-      "pelagem": "Preto e fogo",
-      "consentimento": {
-        "tcle": true,
-        "pesquisa": true,
-        "ensino": true
-      },
-      "proximoRetorno": "2027-06-15",
-      "responsavelId": 7,
-      "especieId": 1,
-      "especieDescricao": "",
-      "racaId": 5,
-      "castrado": false
-    },
-    {
-      "id": 11,
-      "nome": "Pipoca",
-      "prontuario": "LDA-P-000328",
-      "cadastro": "2027-06-15",
-      "especie": "Não convencional",
-      "raca": "",
-      "sexo": "F",
-      "nascimento": "2025-08-01",
-      "nascimentoEstimado": true,
-      "pelagem": "Branco e marrom",
-      "consentimento": {
-        "tcle": true,
-        "pesquisa": true,
-        "ensino": true
-      },
-      "proximoRetorno": null,
-      "responsavelId": 8,
-      "especieId": 5,
-      "especieDescricao": "Coelho",
-      "racaId": null,
-      "castrado": false
-    },
-    {
-      "id": 12,
-      "nome": "Luna",
-      "prontuario": "LDA-P-000329",
-      "cadastro": "2027-05-20",
-      "especie": "Gato",
-      "raca": "SRD",
-      "sexo": "F",
-      "nascimento": "2022-10-01",
-      "nascimentoEstimado": true,
-      "pelagem": "Cinza",
-      "consentimento": {
-        "tcle": true,
-        "pesquisa": true,
-        "ensino": true
-      },
-      "proximoRetorno": "2027-06-09",
-      "responsavelId": 9,
-      "especieId": 2,
-      "especieDescricao": "",
-      "racaId": 10,
-      "castrado": true
-    },
-    {
-      "id": 13,
-      "nome": "Fred",
-      "prontuario": "LDA-P-000330",
-      "cadastro": "2027-06-01",
-      "especie": "Cão",
-      "raca": "SRD",
-      "sexo": "M",
-      "nascimento": "2021-11-01",
-      "nascimentoEstimado": true,
-      "pelagem": "Preto",
-      "consentimento": {
-        "tcle": true,
-        "pesquisa": true,
-        "ensino": true
-      },
-      "proximoRetorno": "2027-06-13",
-      "responsavelId": 10,
-      "especieId": 1,
-      "especieDescricao": "",
-      "racaId": 1,
-      "castrado": true
-    },
-    {
-      "prontuario": "LDA-P-000331",
-      "cadastro": "2027-05-10",
-      "responsavelId": 11,
-      "nome": "Amora1",
-      "especieId": 2,
-      "especieDescricao": "",
-      "racaId": 10,
-      "sexo": "F",
-      "castrado": false,
-      "nascimento": "2024-04-01",
-      "nascimentoEstimado": true,
-      "pelagem": "Rajado",
-      "consentimento": {
-        "tcle": true,
-        "pesquisa": true,
-        "ensino": true
-      },
-      "proximoRetorno": "2027-06-15",
-      "id": 14,
-      "especie": "Gato",
-      "raca": "SRD"
-    },
-    {
-      "id": 15,
-      "nome": "Kiara",
-      "prontuario": "LDA-P-000332",
-      "cadastro": "2027-06-15",
-      "especie": "Cão",
-      "raca": "Poodle",
-      "sexo": "F",
-      "nascimento": "2020-12-01",
-      "nascimentoEstimado": false,
-      "pelagem": "Branco",
-      "consentimento": {
-        "tcle": true,
-        "pesquisa": true,
-        "ensino": true
-      },
-      "proximoRetorno": null,
-      "responsavelId": 12,
-      "especieId": 1,
-      "especieDescricao": "",
-      "racaId": 3,
-      "castrado": false
-    },
-    {
-      "id": 16,
-      "nome": "Tom",
-      "prontuario": "LDA-P-000333",
-      "cadastro": "2027-06-14",
-      "especie": "Gato",
-      "raca": "SRD",
-      "sexo": "M",
-      "nascimento": "2021-06-01",
-      "nascimentoEstimado": true,
-      "pelagem": "Cinza",
-      "consentimento": {
-        "tcle": true,
-        "pesquisa": true,
-        "ensino": true
-      },
-      "proximoRetorno": null,
-      "responsavelId": 13,
-      "especieId": 2,
-      "especieDescricao": "",
-      "racaId": 10,
-      "castrado": true
+     "icone": "lock",
+     "texto": "Dados protegidos conforme a LGPD"
     }
+   ],
+   "rodape": "Piloto 2027 · versão 1.0"
+  },
+  "seguranca": {
+   "sessaoMinutos": 30,
+   "maxTentativas": 5,
+   "bloqueioMinutos": 15,
+   "senhaMinima": 6,
+   "recuperacaoMinutos": 30
+  },
+  "sso": {
+   "habilitado": true,
+   "url": ""
+  },
+  "ambiente": "desenvolvimento"
+ },
+ "clinicas": [
+  {
+   "id": "lda",
+   "nome": "Clínica-Escola Londrina",
+   "endereco": "Rua Capri, 130 · Londrina/PR"
+  },
+  {
+   "id": "cbe",
+   "nome": "Clínica-Escola Cambé",
+   "endereco": "Unidade parceira · Cambé/PR"
+  },
+  {
+   "id": "apg",
+   "nome": "Clínica-Escola Arapongas",
+   "endereco": "Unidade parceira · Arapongas/PR"
+  }
+ ],
+ "responsaveis": [
+  {
+   "id": 1,
+   "nome": "Maria Aparecida Souza",
+   "telefone": "43998124410",
+   "telefone2": "",
+   "cpf": "12345678909",
+   "cep": "86010000",
+   "logradouro": "Rua das Palmeiras",
+   "numero": "215",
+   "complemento": "",
+   "bairro": "Centro",
+   "municipio": "Londrina",
+   "uf": "PR",
+   "origem": "Indicação",
+   "origemOutro": "",
+   "cnpj": "",
+   "dataNascimento": "1978-03-14",
+   "ativo": true
+  },
+  {
+   "id": 2,
+   "nome": "Maria Aparecida de Souza",
+   "telefone": "43998124410",
+   "telefone2": "",
+   "cpf": "23456789173",
+   "cep": "86010000",
+   "logradouro": "Rua das Palmeiras",
+   "numero": "215",
+   "complemento": "",
+   "bairro": "Centro",
+   "municipio": "Londrina",
+   "uf": "PR",
+   "origem": "Já foi atendido",
+   "origemOutro": "",
+   "cnpj": "",
+   "dataNascimento": "1991-07-02",
+   "ativo": true
+  },
+  {
+   "id": 3,
+   "nome": "Mariana Toledo",
+   "telefone": "43984551290",
+   "telefone2": "",
+   "cpf": "34567891228",
+   "cep": "86181000",
+   "logradouro": "Av. Brasil",
+   "numero": "1020",
+   "complemento": "",
+   "bairro": "Centro",
+   "municipio": "Cambé",
+   "uf": "PR",
+   "origem": "Redes sociais",
+   "origemOutro": "",
+   "cnpj": "",
+   "dataNascimento": "1985-11-23",
+   "ativo": true
+  },
+  {
+   "id": 4,
+   "nome": "José Maria Pereira",
+   "telefone": "4333248810",
+   "telefone2": "",
+   "cpf": "45678912364",
+   "cep": "86020040",
+   "logradouro": "Rua Sergipe",
+   "numero": "88",
+   "complemento": "",
+   "bairro": "Vila Nova",
+   "municipio": "Londrina",
+   "uf": "PR",
+   "origem": "Site",
+   "origemOutro": "",
+   "cnpj": "",
+   "dataNascimento": "1969-05-09",
+   "ativo": true
+  },
+  {
+   "id": 5,
+   "nome": "João R. Lima",
+   "telefone": "43997330081",
+   "telefone2": "",
+   "cpf": "56789123482",
+   "cep": "86200000",
+   "logradouro": "Rua XV de Novembro",
+   "numero": "301",
+   "complemento": "",
+   "bairro": "Centro",
+   "municipio": "Ibiporã",
+   "uf": "PR",
+   "origem": "Indicação",
+   "origemOutro": "",
+   "cnpj": "",
+   "dataNascimento": "1994-01-30",
+   "ativo": true
+  },
+  {
+   "id": 6,
+   "nome": "Carla Nogueira",
+   "telefone": "43991402277",
+   "telefone2": "",
+   "cpf": "67891234582",
+   "cep": "86050100",
+   "logradouro": "Rua Pará",
+   "numero": "455",
+   "complemento": "",
+   "bairro": "Jardim Higienópolis",
+   "municipio": "Londrina",
+   "uf": "PR",
+   "origem": "Redes sociais",
+   "origemOutro": "",
+   "cnpj": "",
+   "dataNascimento": "1982-09-17",
+   "ativo": true
+  },
+  {
+   "id": 7,
+   "nome": "Fernanda Dias",
+   "telefone": "43996547781",
+   "telefone2": "",
+   "cpf": "78912345664",
+   "cep": "86015010",
+   "logradouro": "Rua Maranhão",
+   "numero": "72",
+   "complemento": "",
+   "bairro": "Centro",
+   "municipio": "Londrina",
+   "uf": "PR",
+   "origem": "Encaminhamento veterinário",
+   "origemOutro": "",
+   "cnpj": "",
+   "dataNascimento": "1976-12-05",
+   "ativo": true
+  },
+  {
+   "id": 8,
+   "nome": "Lucas Prado",
+   "telefone": "43992228100",
+   "telefone2": "",
+   "cpf": "89123456728",
+   "cep": "86038000",
+   "logradouro": "Rua Alagoas",
+   "numero": "19",
+   "complemento": "",
+   "bairro": "Aeroporto",
+   "municipio": "Londrina",
+   "uf": "PR",
+   "origem": "Site",
+   "origemOutro": "",
+   "cnpj": "",
+   "dataNascimento": "1998-04-21",
+   "ativo": true
+  },
+  {
+   "id": 9,
+   "nome": "Paulo Henrique",
+   "telefone": "43991203344",
+   "telefone2": "",
+   "cpf": "91234567873",
+   "cep": "86010190",
+   "logradouro": "Rua Goiás",
+   "numero": "640",
+   "complemento": "",
+   "bairro": "Centro",
+   "municipio": "Londrina",
+   "uf": "PR",
+   "origem": "Indicação",
+   "origemOutro": "",
+   "cnpj": "",
+   "dataNascimento": "1988-08-08",
+   "ativo": true
+  },
+  {
+   "id": 10,
+   "nome": "Sônia Ramos",
+   "telefone": "43988771020",
+   "telefone2": "",
+   "cpf": "13579246828",
+   "cep": "86181010",
+   "logradouro": "Rua das Flores",
+   "numero": "12",
+   "complemento": "",
+   "bairro": "Jardim Ipê",
+   "municipio": "Cambé",
+   "uf": "PR",
+   "origem": "Já foi atendido",
+   "origemOutro": "",
+   "cnpj": "",
+   "dataNascimento": "1972-02-26",
+   "ativo": true
+  },
+  {
+   "id": 11,
+   "nome": "Rita Campos",
+   "telefone": "43993015566",
+   "telefone2": "",
+   "cpf": "24681357928",
+   "cep": "86070400",
+   "logradouro": "Rua Piauí",
+   "numero": "900",
+   "complemento": "",
+   "bairro": "Bela Suíça",
+   "municipio": "Londrina",
+   "uf": "PR",
+   "origem": "Redes sociais",
+   "origemOutro": "",
+   "cnpj": "",
+   "dataNascimento": "1995-10-12",
+   "ativo": true
+  },
+  {
+   "id": 12,
+   "nome": "Renata Gomes",
+   "telefone": "43994556012",
+   "telefone2": "",
+   "cpf": "35792468109",
+   "cep": "86047300",
+   "logradouro": "Rua Bahia",
+   "numero": "33",
+   "complemento": "",
+   "bairro": "Jardim Shangri-lá",
+   "municipio": "Londrina",
+   "uf": "PR",
+   "origem": "Site",
+   "origemOutro": "",
+   "cnpj": "",
+   "dataNascimento": "1980-06-19",
+   "ativo": true
+  },
+  {
+   "id": 13,
+   "nome": "Eduardo Ferraz",
+   "telefone": "43988017742",
+   "telefone2": "",
+   "cpf": "46813579282",
+   "cep": "86200010",
+   "logradouro": "Rua Rio Branco",
+   "numero": "150",
+   "complemento": "",
+   "bairro": "Centro",
+   "municipio": "Ibiporã",
+   "uf": "PR",
+   "origem": "Indicação",
+   "origemOutro": "",
+   "cnpj": "",
+   "dataNascimento": "1990-01-01",
+   "ativo": true
+  },
+  {
+   "nome": "Romulo",
+   "telefone": "4399676954",
+   "telefone2": "",
+   "cpf": "57924681337",
+   "cep": "86041346",
+   "logradouro": "Rua Madre Henriqueta Dominici",
+   "numero": "750",
+   "complemento": "AP 302 BL 20",
+   "bairro": "Lagoa Dourada",
+   "municipio": "Londrina",
+   "uf": "PR",
+   "origem": "Indicação",
+   "origemOutro": "",
+   "id": 14,
+   "cnpj": "",
+   "dataNascimento": "1983-03-03",
+   "ativo": true
+  },
+  {
+   "nome": "Romulo Almeida Neves",
+   "telefone": "43996769575",
+   "telefone2": "",
+   "cpf": "02339249902",
+   "cnpj": "",
+   "dataNascimento": "1979-09-28",
+   "cep": "86041346",
+   "logradouro": "Rua Madre Henriqueta Dominici",
+   "numero": "750",
+   "complemento": "AP 302 BL 20",
+   "bairro": "Lagoa Dourada",
+   "municipio": "Londrina",
+   "uf": "PR",
+   "origem": "Outro",
+   "origemOutro": "faculdade",
+   "ativo": true,
+   "id": 15
+  }
+ ],
+ "dominios": {
+  "ufs": [
+   "AC",
+   "AL",
+   "AP",
+   "AM",
+   "BA",
+   "CE",
+   "DF",
+   "ES",
+   "GO",
+   "MA",
+   "MT",
+   "MS",
+   "MG",
+   "PA",
+   "PB",
+   "PR",
+   "PE",
+   "PI",
+   "RJ",
+   "RN",
+   "RS",
+   "RO",
+   "RR",
+   "SC",
+   "SP",
+   "SE",
+   "TO"
   ],
-  "atendimentos": [
-    {
-      "id": 1,
-      "animalId": 1,
-      "data": "2027-06-15",
-      "numero": "LDA-2027-000123",
-      "tipo": "Primeira consulta",
-      "diagnostico": "Gastroenterite aguda (suspeita)",
-      "aluno": "Ana Lima",
-      "professor": "Prof. Carlos Mendes",
-      "status": "Em andamento",
-      "pesoKg": 18.4,
-      "escoreCorporal": 5,
-      "sinaisVitais": {
-        "fc": 158,
-        "fr": 28,
-        "temp": 39.6,
-        "tpc": 2
-      }
-    },
-    {
-      "id": 2,
-      "animalId": 1,
-      "data": "2027-02-02",
-      "numero": "LDA-2027-000031",
-      "tipo": "Primeira consulta",
-      "diagnostico": "Check-up e vacinação",
-      "aluno": "Bruno Costa",
-      "professor": "Profa. Júlia Torres",
-      "status": "Validado",
-      "pesoKg": 19,
-      "escoreCorporal": 6,
-      "sinaisVitais": {
-        "fc": 100,
-        "fr": 22,
-        "temp": 38.6,
-        "tpc": 1
-      }
-    },
-    {
-      "id": 3,
-      "animalId": 1,
-      "data": "2026-03-03",
-      "numero": "LDA-2026-000098",
-      "tipo": "Primeira consulta",
-      "diagnostico": "Otite externa bilateral",
-      "aluno": "Pedro Alves",
-      "professor": "Prof. Carlos Mendes",
-      "status": "Validado",
-      "pesoKg": 18.1,
-      "escoreCorporal": 5
-    },
-    {
-      "id": 4,
-      "animalId": 1,
-      "data": "2025-09-26",
-      "numero": "LDA-2025-000455",
-      "tipo": "Retorno",
-      "diagnostico": "Dermatite alérgica · melhorou",
-      "aluno": "Pedro Alves",
-      "professor": "Prof. Carlos Mendes",
-      "status": "Validado",
-      "pesoKg": 17.5,
-      "escoreCorporal": 5
-    },
-    {
-      "id": 5,
-      "animalId": 1,
-      "data": "2025-09-12",
-      "numero": "LDA-2025-000412",
-      "tipo": "Primeira consulta",
-      "diagnostico": "Dermatite alérgica",
-      "aluno": "Pedro Alves",
-      "professor": "Prof. Carlos Mendes",
-      "status": "Validado",
-      "pesoKg": 17.2,
-      "escoreCorporal": 5
-    },
-    {
-      "id": 6,
-      "animalId": 7,
-      "data": "2027-06-15",
-      "numero": "LDA-2027-000121",
-      "tipo": "Primeira consulta",
-      "diagnostico": "Otite e prescrição controlada",
-      "aluno": "Ana Lima",
-      "professor": "Prof. Carlos Mendes",
-      "status": "Em revisão",
-      "pesoKg": 11.2,
-      "escoreCorporal": 5
-    },
-    {
-      "id": 7,
-      "animalId": 8,
-      "data": "2027-06-15",
-      "numero": "LDA-2027-000122",
-      "tipo": "Primeira consulta",
-      "diagnostico": "Doença do trato urinário inferior (suspeita)",
-      "aluno": "Bruno Costa",
-      "professor": "Prof. Carlos Mendes",
-      "status": "Devolvido",
-      "pesoKg": 4.1,
-      "escoreCorporal": 5
-    },
-    {
-      "id": 8,
-      "animalId": 2,
-      "data": "2027-06-15",
-      "numero": "LDA-2027-000120",
-      "tipo": "Retorno",
-      "diagnostico": "Gastroenterite · melhorou",
-      "aluno": "Pedro Alves",
-      "professor": "Prof. Carlos Mendes",
-      "status": "Validado",
-      "pesoKg": 3.6,
-      "escoreCorporal": 5,
-      "sinaisVitais": {
-        "fc": 180,
-        "fr": 28,
-        "temp": 38.5,
-        "tpc": 2
-      }
-    },
-    {
-      "id": 9,
-      "animalId": 11,
-      "data": "2027-06-15",
-      "numero": "LDA-2027-000124",
-      "tipo": "Retorno",
-      "diagnostico": "Estase gastrintestinal · acompanhamento",
-      "aluno": "Pedro Alves",
-      "professor": "Profa. Júlia Torres",
-      "status": "Em andamento",
-      "pesoKg": 1.8,
-      "escoreCorporal": 5
-    },
-    {
-      "id": 10,
-      "animalId": 15,
-      "data": "2027-06-15",
-      "numero": "LDA-2027-000119",
-      "tipo": "Primeira consulta",
-      "diagnostico": "Dermatite atópica",
-      "aluno": "Bruno Costa",
-      "professor": "Profa. Júlia Torres",
-      "status": "Em revisão",
-      "pesoKg": 7.4,
-      "escoreCorporal": 6
-    },
-    {
-      "id": 11,
-      "animalId": 16,
-      "data": "2027-06-14",
-      "numero": "LDA-2027-000115",
-      "tipo": "Retorno",
-      "diagnostico": "Cistite · adesão ao tratamento",
-      "aluno": "Pedro Alves",
-      "professor": "Prof. Carlos Mendes",
-      "status": "Em revisão",
-      "pesoKg": 5.2,
-      "escoreCorporal": 5
-    },
-    {
-      "id": 12,
-      "animalId": 3,
-      "data": "2027-02-02",
-      "numero": "LDA-2027-000030",
-      "tipo": "Primeira consulta",
-      "diagnostico": "Check-up",
-      "aluno": "Bruno Costa",
-      "professor": "Profa. Júlia Torres",
-      "status": "Validado",
-      "pesoKg": 15.8,
-      "escoreCorporal": 5
-    },
-    {
-      "id": 13,
-      "animalId": 4,
-      "data": "2027-05-28",
-      "numero": "LDA-2027-000098",
-      "tipo": "Retorno",
-      "diagnostico": "Doença periodontal",
-      "aluno": "Ana Lima",
-      "professor": "Prof. Carlos Mendes",
-      "status": "Validado",
-      "pesoKg": 4.3,
-      "escoreCorporal": 5
-    },
-    {
-      "id": 14,
-      "animalId": 5,
-      "data": "2027-04-10",
-      "numero": "LDA-2027-000077",
-      "tipo": "Primeira consulta",
-      "diagnostico": "Maloclusão dentária",
-      "aluno": "Pedro Alves",
-      "professor": "Profa. Júlia Torres",
-      "status": "Validado",
-      "pesoKg": 2.1,
-      "escoreCorporal": 5
-    },
-    {
-      "id": 15,
-      "animalId": 6,
-      "data": "2027-01-11",
-      "numero": "LDA-2027-000010",
-      "tipo": "Primeira consulta",
-      "diagnostico": "Displasia coxofemoral",
-      "aluno": "Bruno Costa",
-      "professor": "Prof. Carlos Mendes",
-      "status": "Validado",
-      "pesoKg": 34,
-      "escoreCorporal": 7
-    },
-    {
-      "id": 16,
-      "animalId": 9,
-      "data": "2027-03-20",
-      "numero": "LDA-2027-000055",
-      "tipo": "Primeira consulta",
-      "diagnostico": "Vacinação",
-      "aluno": "Ana Lima",
-      "professor": "Profa. Júlia Torres",
-      "status": "Validado",
-      "pesoKg": 2.9,
-      "escoreCorporal": 5
-    },
-    {
-      "id": 17,
-      "animalId": 10,
-      "data": "2027-06-01",
-      "numero": "LDA-2027-000104",
-      "tipo": "Primeira consulta",
-      "diagnostico": "Insuficiência cardíaca (suspeita)",
-      "aluno": "Ana Lima",
-      "professor": "Prof. Carlos Mendes",
-      "status": "Validado",
-      "pesoKg": 38.5,
-      "escoreCorporal": 5
-    },
-    {
-      "id": 18,
-      "animalId": 12,
-      "data": "2027-05-20",
-      "numero": "LDA-2027-000096",
-      "tipo": "Primeira consulta",
-      "diagnostico": "Gengivoestomatite",
-      "aluno": "Pedro Alves",
-      "professor": "Profa. Júlia Torres",
-      "status": "Validado",
-      "pesoKg": 4,
-      "escoreCorporal": 5
-    },
-    {
-      "id": 19,
-      "animalId": 13,
-      "data": "2027-06-01",
-      "numero": "LDA-2027-000105",
-      "tipo": "Primeira consulta",
-      "diagnostico": "Pododermatite",
-      "aluno": "Bruno Costa",
-      "professor": "Prof. Carlos Mendes",
-      "status": "Validado",
-      "pesoKg": 22.3,
-      "escoreCorporal": 5
-    },
-    {
-      "id": 20,
-      "animalId": 14,
-      "data": "2027-05-10",
-      "numero": "LDA-2027-000090",
-      "tipo": "Primeira consulta",
-      "diagnostico": "Check-up e vermifugação",
-      "aluno": "Ana Lima",
-      "professor": "Profa. Júlia Torres",
-      "status": "Validado",
-      "pesoKg": 3.2,
-      "escoreCorporal": 5
-    }
+  "origens": [
+   "Indicação",
+   "Redes sociais",
+   "Site",
+   "Já foi atendido",
+   "Encaminhamento veterinário",
+   "Outro"
   ],
-  "prescricoes": [
-    {
-      "id": 1,
-      "animalId": 1,
-      "data": "2027-06-15",
-      "medicamento": "Omeprazol 20 mg",
-      "principioAtivo": "Omeprazol",
-      "dose": "1 mg/kg",
-      "via": "VO",
-      "frequencia": "SID",
-      "duracao": "7 dias",
-      "receita": "Simples",
-      "desfecho": "Rascunho"
-    },
-    {
-      "id": 2,
-      "animalId": 1,
-      "data": "2026-03-03",
-      "medicamento": "Otológico combinado",
-      "principioAtivo": "Gentamicina + betametasona + clotrimazol",
-      "dose": "5 gotas",
-      "via": "Otológica",
-      "frequencia": "BID",
-      "duracao": "10 dias",
-      "receita": "Simples",
-      "desfecho": "Curado"
-    },
-    {
-      "id": 3,
-      "animalId": 1,
-      "data": "2026-03-03",
-      "medicamento": "Tramadol 50 mg",
-      "principioAtivo": "Tramadol",
-      "dose": "2 mg/kg",
-      "via": "VO",
-      "frequencia": "BID",
-      "duracao": "3 dias",
-      "receita": "Controle especial",
-      "desfecho": "Curado"
-    },
-    {
-      "id": 4,
-      "animalId": 1,
-      "data": "2025-09-12",
-      "medicamento": "Prednisolona 5 mg",
-      "principioAtivo": "Prednisolona",
-      "dose": "1 mg/kg",
-      "via": "VO",
-      "frequencia": "SID",
-      "duracao": "7 dias",
-      "receita": "Simples",
-      "desfecho": "Melhorou"
-    },
-    {
-      "id": 5,
-      "animalId": 1,
-      "data": "2025-09-12",
-      "medicamento": "Shampoo clorexidina 2%",
-      "principioAtivo": "Clorexidina",
-      "dose": "Banho",
-      "via": "Tópica",
-      "frequencia": "2x/semana",
-      "duracao": "4 semanas",
-      "receita": "Simples",
-      "desfecho": "Melhorou"
-    }
+  "sexos": [
+   {
+    "valor": "M",
+    "rotulo": "Macho"
+   },
+   {
+    "valor": "F",
+    "rotulo": "Fêmea"
+   }
   ],
-  "exames": [
-    {
-      "id": 1,
-      "animalId": 1,
-      "data": "2027-06-15",
-      "nome": "Ultrassom abdominal",
-      "info": "Solicitado · aguardando laudo",
-      "icone": "hourglass_top",
-      "pendente": true
-    },
-    {
-      "id": 2,
-      "animalId": 1,
-      "data": "2027-02-02",
-      "nome": "Hemograma e bioquímico",
-      "info": "PDF · 2 páginas · sem alterações",
-      "icone": "picture_as_pdf",
-      "pendente": false
-    },
-    {
-      "id": 3,
-      "animalId": 1,
-      "data": "2026-03-03",
-      "nome": "Citologia otológica",
-      "info": "PDF · Malassezia sp. em grande quantidade",
-      "icone": "picture_as_pdf",
-      "pendente": false
-    },
-    {
-      "id": 4,
-      "animalId": 1,
-      "data": "2025-09-12",
-      "nome": "Citologia de pele",
-      "info": "3 imagens · inflamação neutrofílica",
-      "icone": "image",
-      "pendente": false
-    }
+  "tiposAtendimento": [
+   "Primeira consulta",
+   "Retorno"
   ],
-  "vacinas": [
-    {
-      "id": 1,
-      "animalId": 1,
-      "nome": "Polivalente V10",
-      "data": "2027-02-02",
-      "lote": "Lote 2207-B",
-      "registroEm": "2027-02-02",
-      "registroOrigem": "atendimento"
-    },
-    {
-      "id": 2,
-      "animalId": 1,
-      "nome": "Polivalente V10",
-      "data": "2026-03-12",
-      "lote": "Informado pelo responsável",
-      "registroEm": "2027-06-15",
-      "registroOrigem": "anamnese"
-    },
-    {
-      "id": 3,
-      "animalId": 1,
-      "nome": "Antirrábica",
-      "data": "2026-03-12",
-      "lote": "Não informado",
-      "registroEm": "2027-06-15",
-      "registroOrigem": "anamnese"
-    }
+  "statusAtendimento": [
+   "Em andamento",
+   "Em revisão",
+   "Devolvido",
+   "Validado"
   ],
-  "agendaHoje": [
-    {
-      "id": 1,
-      "hora": "08:10",
-      "animalId": 2,
-      "tipo": "Retorno",
-      "situacao": "val",
-      "aluno": "Pedro Alves"
-    },
-    {
-      "id": 2,
-      "hora": "08:40",
-      "animalId": 7,
-      "tipo": "Primeira consulta",
-      "situacao": "rev",
-      "aluno": "Ana Lima"
-    },
-    {
-      "id": 3,
-      "hora": "09:15",
-      "animalId": 1,
-      "tipo": "Primeira consulta",
-      "situacao": "rasc",
-      "aluno": "Ana Lima"
-    },
-    {
-      "id": 4,
-      "hora": "09:50",
-      "animalId": 8,
-      "tipo": "Primeira consulta",
-      "situacao": "dev",
-      "aluno": "Bruno Costa"
-    },
-    {
-      "id": 5,
-      "hora": "10:30",
-      "animalId": 11,
-      "tipo": "Retorno",
-      "situacao": "rasc",
-      "aluno": "Pedro Alves"
-    },
-    {
-      "id": 6,
-      "hora": "11:00",
-      "animalId": 10,
-      "tipo": "Retorno",
-      "situacao": "esp",
-      "aluno": "—"
-    }
+  "receitas": [
+   "Simples",
+   "Controle especial"
   ],
-  "retornos": [
-    {
-      "id": 1,
-      "animalId": 12,
-      "atrasoDias": 6,
-      "horario": null
-    },
-    {
-      "id": 2,
-      "animalId": 13,
-      "atrasoDias": 2,
-      "horario": null
-    },
-    {
-      "id": 3,
-      "animalId": 10,
-      "atrasoDias": 0,
-      "horario": "11:00"
-    },
-    {
-      "id": 4,
-      "animalId": 14,
-      "atrasoDias": 0,
-      "horario": "15:30"
-    }
+  "desfechos": [
+   "Rascunho",
+   "Em tratamento",
+   "Melhorou",
+   "Curado",
+   "Sem resposta"
   ],
-  "filaRevisao": [
-    {
-      "id": 1,
-      "animalId": 7,
-      "aluno": "Ana Lima",
-      "enviadoHaMin": 25,
-      "oQueRevisar": "Prescrição com receita controlada"
-    },
-    {
-      "id": 2,
-      "animalId": 15,
-      "aluno": "Bruno Costa",
-      "enviadoHaMin": 100,
-      "oQueRevisar": "Atendimento completo"
-    },
-    {
-      "id": 3,
-      "animalId": 16,
-      "aluno": "Pedro Alves",
-      "enviadoHaMin": 1580,
-      "oQueRevisar": "Retorno: adesão e desfecho"
-    }
+  "vias": [
+   "VO",
+   "Tópica",
+   "Otológica",
+   "Oftálmica",
+   "IM",
+   "IV",
+   "SC"
   ],
-  "meusAtendimentos": [
-    {
-      "id": 1,
-      "animalId": 1,
-      "numero": "LDA-2027-000123",
-      "detalhe": "Primeira consulta · parou em Anamnese · salvo às 09:32",
-      "situacao": "rasc",
-      "acao": "Continuar",
-      "icone": "edit_note"
-    },
-    {
-      "id": 2,
-      "animalId": 8,
-      "numero": "LDA-2027-000122",
-      "detalhe": "Devolvido por Prof. Carlos · 2 comentários em Raciocínio clínico",
-      "situacao": "dev",
-      "acao": "Ver comentários",
-      "icone": "undo"
-    },
-    {
-      "id": 3,
-      "animalId": 7,
-      "numero": "LDA-2027-000121",
-      "detalhe": "Enviado há 25 min · aguardando Prof. Carlos",
-      "situacao": "rev",
-      "icone": "hourglass_top"
-    }
+  "origensVacina": [
+   "atendimento",
+   "anamnese"
+  ],
+  "formatosExame": [
+   {
+    "valor": "picture_as_pdf",
+    "rotulo": "Laudo em PDF"
+   },
+   {
+    "valor": "image",
+    "rotulo": "Imagens"
+   },
+   {
+    "valor": "hourglass_top",
+    "rotulo": "Aguardando laudo"
+   },
+   {
+    "valor": "science",
+    "rotulo": "Outro"
+   }
   ],
   "perfis": [
-    {
-      "id": "recepcao",
-      "nome": "Ana",
-      "papel": "Recepção"
-    },
-    {
-      "id": "aluno",
-      "nome": "Ana",
-      "papel": "Aluna, 7º semestre"
-    },
-    {
-      "id": "professor",
-      "nome": "Prof. Jose Victor",
-      "papel": "Professor responsável"
-    },
-    {
-      "id": "coord",
-      "nome": "Profa. Lais",
-      "papel": "Coordenação do curso"
-    },
-    {
-      "id": "pesquisador",
-      "nome": "Dra. Paula",
-      "papel": "Pesquisadora"
-    },
-    {
-      "id": "rt",
-      "nome": "Dr. Roberto",
-      "papel": "Responsável técnico"
-    },
-    {
-      "id": "admin",
-      "nome": "Prof. Hélio",
-      "papel": "Administrador"
-    }
+   {
+    "valor": "recepcao",
+    "rotulo": "Recepção"
+   },
+   {
+    "valor": "aluno",
+    "rotulo": "Aluno"
+   },
+   {
+    "valor": "professor",
+    "rotulo": "Professor"
+   },
+   {
+    "valor": "coord",
+    "rotulo": "Coordenação"
+   },
+   {
+    "valor": "pesquisador",
+    "rotulo": "Pesquisador"
+   },
+   {
+    "valor": "rt",
+    "rotulo": "Responsável técnico"
+   },
+   {
+    "valor": "admin",
+    "rotulo": "Administrador"
+   }
   ],
-  "indicadores": [
-    {
-      "id": 1,
-      "perfil": "recepcao",
-      "ordem": 0,
-      "valor": "6",
-      "rotulo": "atendimentos hoje",
-      "icone": "today",
-      "alerta": false
-    },
-    {
-      "id": 2,
-      "perfil": "recepcao",
-      "ordem": 1,
-      "valor": "3",
-      "rotulo": "em andamento agora",
-      "icone": "pending_actions",
-      "alerta": false
-    },
-    {
-      "id": 3,
-      "perfil": "recepcao",
-      "ordem": 2,
-      "valor": "2",
-      "rotulo": "retornos para hoje",
-      "icone": "event",
-      "alerta": false
-    },
-    {
-      "id": 4,
-      "perfil": "recepcao",
-      "ordem": 3,
-      "valor": "2",
-      "rotulo": "retornos atrasados",
-      "icone": "event_busy",
-      "alerta": true
-    },
-    {
-      "id": 5,
-      "perfil": "aluno",
-      "ordem": 0,
-      "valor": "1",
-      "rotulo": "em andamento",
-      "icone": "edit_note",
-      "alerta": false
-    },
-    {
-      "id": 6,
-      "perfil": "aluno",
-      "ordem": 1,
-      "valor": "1",
-      "rotulo": "devolvido pelo professor",
-      "icone": "undo",
-      "alerta": true
-    },
-    {
-      "id": 7,
-      "perfil": "aluno",
-      "ordem": 2,
-      "valor": "1",
-      "rotulo": "aguardando revisão",
-      "icone": "hourglass_top",
-      "alerta": false
-    },
-    {
-      "id": 8,
-      "perfil": "aluno",
-      "ordem": 3,
-      "valor": "23",
-      "rotulo": "atendimentos no semestre",
-      "icone": "school",
-      "alerta": false
-    },
-    {
-      "id": 9,
-      "perfil": "professor",
-      "ordem": 0,
-      "valor": "3",
-      "rotulo": "aguardando sua revisão",
-      "icone": "rate_review",
-      "alerta": true
-    },
-    {
-      "id": 10,
-      "perfil": "professor",
-      "ordem": 1,
-      "valor": "1",
-      "rotulo": "receita controlada para assinar",
-      "icone": "draw",
-      "alerta": false
-    },
-    {
-      "id": 11,
-      "perfil": "professor",
-      "ordem": 2,
-      "valor": "4",
-      "rotulo": "validados hoje",
-      "icone": "task_alt",
-      "alerta": false
-    },
-    {
-      "id": 12,
-      "perfil": "professor",
-      "ordem": 3,
-      "valor": "5",
-      "rotulo": "alunos atendendo agora",
-      "icone": "groups",
-      "alerta": false
-    },
-    {
-      "id": 13,
-      "perfil": "coord",
-      "ordem": 0,
-      "valor": "148",
-      "rotulo": "atendimentos no mês",
-      "icone": "bar_chart",
-      "alerta": false
-    },
-    {
-      "id": 14,
-      "perfil": "coord",
-      "ordem": 1,
-      "valor": "64%",
-      "rotulo": "taxa de retorno",
-      "icone": "replay",
-      "alerta": false
-    },
-    {
-      "id": 15,
-      "perfil": "coord",
-      "ordem": 2,
-      "valor": "81%",
-      "rotulo": "adesão total ao tratamento",
-      "icone": "thumb_up",
-      "alerta": false
-    },
-    {
-      "id": 16,
-      "perfil": "coord",
-      "ordem": 3,
-      "valor": "12",
-      "rotulo": "revisões paradas há mais de 1 dia",
-      "icone": "warning",
-      "alerta": true
-    },
-    {
-      "id": 17,
-      "perfil": "pesquisador",
-      "ordem": 0,
-      "valor": "64%",
-      "rotulo": "taxa de retorno no período",
-      "icone": "replay",
-      "alerta": false
-    },
-    {
-      "id": 18,
-      "perfil": "pesquisador",
-      "ordem": 1,
-      "valor": "81%",
-      "rotulo": "adesão total ao tratamento",
-      "icone": "thumb_up",
-      "alerta": false
-    },
-    {
-      "id": 19,
-      "perfil": "pesquisador",
-      "ordem": 2,
-      "valor": "9",
-      "rotulo": "pacientes com autorização de pesquisa",
-      "icone": "verified",
-      "alerta": false
-    },
-    {
-      "id": 20,
-      "perfil": "pesquisador",
-      "ordem": 3,
-      "valor": "0",
-      "rotulo": "dados pessoais nesta tela",
-      "icone": "lock",
-      "alerta": false
-    },
-    {
-      "id": 21,
-      "perfil": "rt",
-      "ordem": 0,
-      "valor": "1",
-      "rotulo": "RT vigente na clínica",
-      "icone": "badge",
-      "alerta": false
-    },
-    {
-      "id": 22,
-      "perfil": "rt",
-      "ordem": 1,
-      "valor": "2",
-      "rotulo": "ARTs a vencer em 60 dias",
-      "icone": "event_busy",
-      "alerta": false
-    },
-    {
-      "id": 23,
-      "perfil": "rt",
-      "ordem": 2,
-      "valor": "5",
-      "rotulo": "médicos-veterinários com CRMV ativo",
-      "icone": "workspace_premium",
-      "alerta": false
-    },
-    {
-      "id": 24,
-      "perfil": "rt",
-      "ordem": 3,
-      "valor": "0",
-      "rotulo": "pendências de documentação",
-      "icone": "task_alt",
-      "alerta": false
-    },
-    {
-      "id": 25,
-      "perfil": "admin",
-      "ordem": 0,
-      "valor": "7",
-      "rotulo": "usuários ativos",
-      "icone": "group",
-      "alerta": false
-    },
-    {
-      "id": 26,
-      "perfil": "admin",
-      "ordem": 1,
-      "valor": "7",
-      "rotulo": "perfis de acesso",
-      "icone": "admin_panel_settings",
-      "alerta": false
-    },
-    {
-      "id": 27,
-      "perfil": "admin",
-      "ordem": 2,
-      "valor": "5",
-      "rotulo": "espécies cadastradas",
-      "icone": "pets",
-      "alerta": false
-    },
-    {
-      "id": 28,
-      "perfil": "admin",
-      "ordem": 3,
-      "valor": "3",
-      "rotulo": "clínicas",
-      "icone": "location_on",
-      "alerta": false
-    }
-  ],
-  "portfolio": [
-    {
-      "id": 1,
-      "rotulo": "Cães",
-      "valor": 14
-    },
-    {
-      "id": 2,
-      "rotulo": "Gatos",
-      "valor": 7
-    },
-    {
-      "id": 3,
-      "rotulo": "Outros",
-      "valor": 2
-    }
-  ],
-  "especiesMes": [
-    {
-      "id": 1,
-      "rotulo": "Cães",
-      "valor": 92
-    },
-    {
-      "id": 2,
-      "rotulo": "Gatos",
-      "valor": 47
-    },
-    {
-      "id": 3,
-      "rotulo": "Aves",
-      "valor": 5
-    },
-    {
-      "id": 4,
-      "rotulo": "Outros",
-      "valor": 4
-    }
-  ],
-  "revisoesProfessor": [
-    {
-      "id": 1,
-      "professor": "Prof. Hélio",
-      "pendentes": 3,
-      "validadosMes": 52,
-      "tempoMedio": "3 h 10 min"
-    },
-    {
-      "id": 2,
-      "professor": "Profa. Júlia Torres",
-      "pendentes": 7,
-      "validadosMes": 41,
-      "tempoMedio": "1 dia 4 h"
-    },
-    {
-      "id": 3,
-      "professor": "Prof. Renato Assis",
-      "pendentes": 2,
-      "validadosMes": 38,
-      "tempoMedio": "5 h 30 min"
-    }
-  ],
-  "config": {
-    "produto": {
-      "nome": "Prontuário Vet",
-      "titulo": "Prontuário eletrônico da Clínica-Escola Veterinária",
-      "descricao": "Registro de atendimentos, prescrições e retornos, com revisão do professor e histórico completo de cada animal.",
-      "destaques": [
-        {
-          "icone": "pets",
-          "texto": "Histórico do animal em um só lugar"
-        },
-        {
-          "icone": "rate_review",
-          "texto": "Revisão e validação pelo professor"
-        },
-        {
-          "icone": "lock",
-          "texto": "Dados protegidos conforme a LGPD"
-        }
-      ],
-      "rodape": "Piloto 2027 · versão 1.0"
-    },
-    "seguranca": {
-      "sessaoMinutos": 30,
-      "maxTentativas": 5,
-      "bloqueioMinutos": 15,
-      "senhaMinima": 6,
-      "recuperacaoMinutos": 30
-    },
-    "sso": {
-      "habilitado": true,
-      "url": ""
-    },
-    "ambiente": "desenvolvimento"
-  },
-  "clinicas": [
-    {
-      "id": "lda",
-      "nome": "Clínica-Escola Londrina",
-      "endereco": "Rua Capri, 130 · Londrina/PR"
-    },
-    {
-      "id": "cbe",
-      "nome": "Clínica-Escola Cambé",
-      "endereco": "Unidade parceira · Cambé/PR"
-    },
-    {
-      "id": "apg",
-      "nome": "Clínica-Escola Arapongas",
-      "endereco": "Unidade parceira · Arapongas/PR"
-    }
-  ],
-  "responsaveis": [
-    {
-      "id": 1,
-      "nome": "Maria Aparecida Souza",
-      "telefone": "43998124410",
-      "telefone2": "",
-      "cpf": "12345678909",
-      "cep": "86010000",
-      "logradouro": "Rua das Palmeiras",
-      "numero": "215",
-      "complemento": "",
-      "bairro": "Centro",
-      "municipio": "Londrina",
-      "uf": "PR",
-      "origem": "Indicação",
-      "origemOutro": "",
-      "cnpj": "",
-      "dataNascimento": "1978-03-14",
-      "ativo": true
-    },
-    {
-      "id": 2,
-      "nome": "Maria Aparecida de Souza",
-      "telefone": "43998124410",
-      "telefone2": "",
-      "cpf": "23456789173",
-      "cep": "86010000",
-      "logradouro": "Rua das Palmeiras",
-      "numero": "215",
-      "complemento": "",
-      "bairro": "Centro",
-      "municipio": "Londrina",
-      "uf": "PR",
-      "origem": "Já foi atendido",
-      "origemOutro": "",
-      "cnpj": "",
-      "dataNascimento": "1991-07-02",
-      "ativo": true
-    },
-    {
-      "id": 3,
-      "nome": "Mariana Toledo",
-      "telefone": "43984551290",
-      "telefone2": "",
-      "cpf": "34567891228",
-      "cep": "86181000",
-      "logradouro": "Av. Brasil",
-      "numero": "1020",
-      "complemento": "",
-      "bairro": "Centro",
-      "municipio": "Cambé",
-      "uf": "PR",
-      "origem": "Redes sociais",
-      "origemOutro": "",
-      "cnpj": "",
-      "dataNascimento": "1985-11-23",
-      "ativo": true
-    },
-    {
-      "id": 4,
-      "nome": "José Maria Pereira",
-      "telefone": "4333248810",
-      "telefone2": "",
-      "cpf": "45678912364",
-      "cep": "86020040",
-      "logradouro": "Rua Sergipe",
-      "numero": "88",
-      "complemento": "",
-      "bairro": "Vila Nova",
-      "municipio": "Londrina",
-      "uf": "PR",
-      "origem": "Site",
-      "origemOutro": "",
-      "cnpj": "",
-      "dataNascimento": "1969-05-09",
-      "ativo": true
-    },
-    {
-      "id": 5,
-      "nome": "João R. Lima",
-      "telefone": "43997330081",
-      "telefone2": "",
-      "cpf": "56789123482",
-      "cep": "86200000",
-      "logradouro": "Rua XV de Novembro",
-      "numero": "301",
-      "complemento": "",
-      "bairro": "Centro",
-      "municipio": "Ibiporã",
-      "uf": "PR",
-      "origem": "Indicação",
-      "origemOutro": "",
-      "cnpj": "",
-      "dataNascimento": "1994-01-30",
-      "ativo": true
-    },
-    {
-      "id": 6,
-      "nome": "Carla Nogueira",
-      "telefone": "43991402277",
-      "telefone2": "",
-      "cpf": "67891234582",
-      "cep": "86050100",
-      "logradouro": "Rua Pará",
-      "numero": "455",
-      "complemento": "",
-      "bairro": "Jardim Higienópolis",
-      "municipio": "Londrina",
-      "uf": "PR",
-      "origem": "Redes sociais",
-      "origemOutro": "",
-      "cnpj": "",
-      "dataNascimento": "1982-09-17",
-      "ativo": true
-    },
-    {
-      "id": 7,
-      "nome": "Fernanda Dias",
-      "telefone": "43996547781",
-      "telefone2": "",
-      "cpf": "78912345664",
-      "cep": "86015010",
-      "logradouro": "Rua Maranhão",
-      "numero": "72",
-      "complemento": "",
-      "bairro": "Centro",
-      "municipio": "Londrina",
-      "uf": "PR",
-      "origem": "Encaminhamento veterinário",
-      "origemOutro": "",
-      "cnpj": "",
-      "dataNascimento": "1976-12-05",
-      "ativo": true
-    },
-    {
-      "id": 8,
-      "nome": "Lucas Prado",
-      "telefone": "43992228100",
-      "telefone2": "",
-      "cpf": "89123456728",
-      "cep": "86038000",
-      "logradouro": "Rua Alagoas",
-      "numero": "19",
-      "complemento": "",
-      "bairro": "Aeroporto",
-      "municipio": "Londrina",
-      "uf": "PR",
-      "origem": "Site",
-      "origemOutro": "",
-      "cnpj": "",
-      "dataNascimento": "1998-04-21",
-      "ativo": true
-    },
-    {
-      "id": 9,
-      "nome": "Paulo Henrique",
-      "telefone": "43991203344",
-      "telefone2": "",
-      "cpf": "91234567873",
-      "cep": "86010190",
-      "logradouro": "Rua Goiás",
-      "numero": "640",
-      "complemento": "",
-      "bairro": "Centro",
-      "municipio": "Londrina",
-      "uf": "PR",
-      "origem": "Indicação",
-      "origemOutro": "",
-      "cnpj": "",
-      "dataNascimento": "1988-08-08",
-      "ativo": true
-    },
-    {
-      "id": 10,
-      "nome": "Sônia Ramos",
-      "telefone": "43988771020",
-      "telefone2": "",
-      "cpf": "13579246828",
-      "cep": "86181010",
-      "logradouro": "Rua das Flores",
-      "numero": "12",
-      "complemento": "",
-      "bairro": "Jardim Ipê",
-      "municipio": "Cambé",
-      "uf": "PR",
-      "origem": "Já foi atendido",
-      "origemOutro": "",
-      "cnpj": "",
-      "dataNascimento": "1972-02-26",
-      "ativo": true
-    },
-    {
-      "id": 11,
-      "nome": "Rita Campos",
-      "telefone": "43993015566",
-      "telefone2": "",
-      "cpf": "24681357928",
-      "cep": "86070400",
-      "logradouro": "Rua Piauí",
-      "numero": "900",
-      "complemento": "",
-      "bairro": "Bela Suíça",
-      "municipio": "Londrina",
-      "uf": "PR",
-      "origem": "Redes sociais",
-      "origemOutro": "",
-      "cnpj": "",
-      "dataNascimento": "1995-10-12",
-      "ativo": true
-    },
-    {
-      "id": 12,
-      "nome": "Renata Gomes",
-      "telefone": "43994556012",
-      "telefone2": "",
-      "cpf": "35792468109",
-      "cep": "86047300",
-      "logradouro": "Rua Bahia",
-      "numero": "33",
-      "complemento": "",
-      "bairro": "Jardim Shangri-lá",
-      "municipio": "Londrina",
-      "uf": "PR",
-      "origem": "Site",
-      "origemOutro": "",
-      "cnpj": "",
-      "dataNascimento": "1980-06-19",
-      "ativo": true
-    },
-    {
-      "id": 13,
-      "nome": "Eduardo Ferraz",
-      "telefone": "43988017742",
-      "telefone2": "",
-      "cpf": "46813579282",
-      "cep": "86200010",
-      "logradouro": "Rua Rio Branco",
-      "numero": "150",
-      "complemento": "",
-      "bairro": "Centro",
-      "municipio": "Ibiporã",
-      "uf": "PR",
-      "origem": "Indicação",
-      "origemOutro": "",
-      "cnpj": "",
-      "dataNascimento": "1990-01-01",
-      "ativo": true
-    },
-    {
-      "nome": "Romulo",
-      "telefone": "4399676954",
-      "telefone2": "",
-      "cpf": "57924681337",
-      "cep": "86041346",
-      "logradouro": "Rua Madre Henriqueta Dominici",
-      "numero": "750",
-      "complemento": "AP 302 BL 20",
-      "bairro": "Lagoa Dourada",
-      "municipio": "Londrina",
-      "uf": "PR",
-      "origem": "Indicação",
-      "origemOutro": "",
-      "id": 14,
-      "cnpj": "",
-      "dataNascimento": "1983-03-03",
-      "ativo": true
-    },
-    {
-      "nome": "Romulo Almeida Neves",
-      "telefone": "43996769575",
-      "telefone2": "",
-      "cpf": "02339249902",
-      "cnpj": "",
-      "dataNascimento": "1979-09-28",
-      "cep": "86041346",
-      "logradouro": "Rua Madre Henriqueta Dominici",
-      "numero": "750",
-      "complemento": "AP 302 BL 20",
-      "bairro": "Lagoa Dourada",
-      "municipio": "Londrina",
-      "uf": "PR",
-      "origem": "Outro",
-      "origemOutro": "faculdade",
-      "ativo": true,
-      "id": 15
-    }
-  ],
-  "dominios": {
-    "ufs": [
-      "AC",
-      "AL",
-      "AP",
-      "AM",
-      "BA",
-      "CE",
-      "DF",
-      "ES",
-      "GO",
-      "MA",
-      "MT",
-      "MS",
-      "MG",
-      "PA",
-      "PB",
-      "PR",
-      "PE",
-      "PI",
-      "RJ",
-      "RN",
-      "RS",
-      "RO",
-      "RR",
-      "SC",
-      "SP",
-      "SE",
-      "TO"
-    ],
-    "origens": [
-      "Indicação",
-      "Redes sociais",
-      "Site",
-      "Já foi atendido",
-      "Encaminhamento veterinário",
-      "Outro"
-    ],
-    "sexos": [
-      {
-        "valor": "M",
-        "rotulo": "Macho"
-      },
-      {
-        "valor": "F",
-        "rotulo": "Fêmea"
-      }
-    ],
-    "tiposAtendimento": [
-      "Primeira consulta",
-      "Retorno"
-    ],
-    "statusAtendimento": [
-      "Em andamento",
-      "Em revisão",
-      "Devolvido",
-      "Validado"
-    ],
-    "receitas": [
-      "Simples",
-      "Controle especial"
-    ],
-    "desfechos": [
-      "Rascunho",
-      "Em tratamento",
-      "Melhorou",
-      "Curado",
-      "Sem resposta"
-    ],
-    "vias": [
-      "VO",
-      "Tópica",
-      "Otológica",
-      "Oftálmica",
-      "IM",
-      "IV",
-      "SC"
-    ],
-    "origensVacina": [
-      "atendimento",
-      "anamnese"
-    ],
-    "formatosExame": [
-      {
-        "valor": "picture_as_pdf",
-        "rotulo": "Laudo em PDF"
-      },
-      {
-        "valor": "image",
-        "rotulo": "Imagens"
-      },
-      {
-        "valor": "hourglass_top",
-        "rotulo": "Aguardando laudo"
-      },
-      {
-        "valor": "science",
-        "rotulo": "Outro"
-      }
-    ]
-  },
-  "especies": [
-    {
-      "id": 1,
-      "codigo": "CAO",
-      "nome": "Cão",
-      "exigeDescricao": false,
-      "ordem": 1,
-      "ativo": true
-    },
-    {
-      "id": 2,
-      "codigo": "GATO",
-      "nome": "Gato",
-      "exigeDescricao": false,
-      "ordem": 2,
-      "ativo": true
-    },
-    {
-      "id": 3,
-      "codigo": "CAVALO",
-      "nome": "Cavalo",
-      "exigeDescricao": false,
-      "ordem": 3,
-      "ativo": true
-    },
-    {
-      "id": 4,
-      "codigo": "RUMINANTE",
-      "nome": "Ruminante",
-      "exigeDescricao": false,
-      "ordem": 4,
-      "ativo": true
-    },
-    {
-      "id": 5,
-      "codigo": "NAO_CONVENCIONAL",
-      "nome": "Não convencional",
-      "exigeDescricao": true,
-      "ordem": 5,
-      "ativo": true
-    }
-  ],
-  "racas": [
-    {
-      "id": 1,
-      "especieId": 1,
-      "nome": "SRD",
-      "ativo": true
-    },
-    {
-      "id": 2,
-      "especieId": 1,
-      "nome": "Labrador",
-      "ativo": true
-    },
-    {
-      "id": 3,
-      "especieId": 1,
-      "nome": "Poodle",
-      "ativo": true
-    },
-    {
-      "id": 4,
-      "especieId": 1,
-      "nome": "Beagle",
-      "ativo": true
-    },
-    {
-      "id": 5,
-      "especieId": 1,
-      "nome": "Pastor-alemão",
-      "ativo": true
-    },
-    {
-      "id": 6,
-      "especieId": 1,
-      "nome": "Golden Retriever",
-      "ativo": true
-    },
-    {
-      "id": 7,
-      "especieId": 1,
-      "nome": "Shih Tzu",
-      "ativo": true
-    },
-    {
-      "id": 8,
-      "especieId": 1,
-      "nome": "Bulldog",
-      "ativo": true
-    },
-    {
-      "id": 9,
-      "especieId": 1,
-      "nome": "Yorkshire",
-      "ativo": true
-    },
-    {
-      "id": 10,
-      "especieId": 2,
-      "nome": "SRD",
-      "ativo": true
-    },
-    {
-      "id": 11,
-      "especieId": 2,
-      "nome": "Siamês",
-      "ativo": true
-    },
-    {
-      "id": 12,
-      "especieId": 2,
-      "nome": "Persa",
-      "ativo": true
-    },
-    {
-      "id": 13,
-      "especieId": 2,
-      "nome": "Maine Coon",
-      "ativo": true
-    },
-    {
-      "id": 14,
-      "especieId": 2,
-      "nome": "Angorá",
-      "ativo": true
-    },
-    {
-      "id": 15,
-      "especieId": 3,
-      "nome": "SRD",
-      "ativo": true
-    },
-    {
-      "id": 16,
-      "especieId": 3,
-      "nome": "Quarto de Milha",
-      "ativo": true
-    },
-    {
-      "id": 17,
-      "especieId": 3,
-      "nome": "Crioulo",
-      "ativo": true
-    },
-    {
-      "id": 18,
-      "especieId": 3,
-      "nome": "Mangalarga Marchador",
-      "ativo": true
-    },
-    {
-      "id": 19,
-      "especieId": 4,
-      "nome": "Bovino · Nelore",
-      "ativo": true
-    },
-    {
-      "id": 20,
-      "especieId": 4,
-      "nome": "Bovino · Holandês",
-      "ativo": true
-    },
-    {
-      "id": 21,
-      "especieId": 4,
-      "nome": "Bovino · SRD",
-      "ativo": true
-    },
-    {
-      "id": 22,
-      "especieId": 4,
-      "nome": "Ovino · Santa Inês",
-      "ativo": true
-    },
-    {
-      "id": 23,
-      "especieId": 4,
-      "nome": "Caprino · Saanen",
-      "ativo": true
-    }
-  ],
-  "parametrosVitais": [
-    {
-      "id": 1,
-      "codigo": "FC",
-      "nome": "Frequência cardíaca",
-      "unidade": "bpm",
-      "casasDecimais": 0
-    },
-    {
-      "id": 2,
-      "codigo": "FR",
-      "nome": "Frequência respiratória",
-      "unidade": "mpm",
-      "casasDecimais": 0
-    },
-    {
-      "id": 3,
-      "codigo": "TEMP",
-      "nome": "Temperatura",
-      "unidade": "°C",
-      "casasDecimais": 1
-    },
-    {
-      "id": 4,
-      "codigo": "TPC",
-      "nome": "Tempo de preenchimento capilar",
-      "unidade": "s",
-      "casasDecimais": 0
-    }
-  ],
-  "faixasReferencia": [
-    {
-      "id": 1,
-      "especieId": 1,
-      "parametroId": 1,
-      "minimo": 60,
-      "maximo": 140,
-      "vigenteDesde": "2026-11-26",
-      "vigenteAte": null,
-      "fonte": "Valor provisório de literatura. Validar com o corpo docente."
-    },
-    {
-      "id": 2,
-      "especieId": 1,
-      "parametroId": 2,
-      "minimo": 10,
-      "maximo": 30,
-      "vigenteDesde": "2026-11-26",
-      "vigenteAte": null,
-      "fonte": "Valor provisório de literatura. Validar com o corpo docente."
-    },
-    {
-      "id": 3,
-      "especieId": 1,
-      "parametroId": 3,
-      "minimo": 37.5,
-      "maximo": 39.2,
-      "vigenteDesde": "2026-11-26",
-      "vigenteAte": null,
-      "fonte": "Valor provisório de literatura. Validar com o corpo docente."
-    },
-    {
-      "id": 4,
-      "especieId": 1,
-      "parametroId": 4,
-      "minimo": 1,
-      "maximo": 2,
-      "vigenteDesde": "2026-11-26",
-      "vigenteAte": null,
-      "fonte": "Valor provisório de literatura. Validar com o corpo docente."
-    },
-    {
-      "id": 5,
-      "especieId": 2,
-      "parametroId": 1,
-      "minimo": 140,
-      "maximo": 220,
-      "vigenteDesde": "2026-11-26",
-      "vigenteAte": null,
-      "fonte": "Valor provisório de literatura. Validar com o corpo docente."
-    },
-    {
-      "id": 6,
-      "especieId": 2,
-      "parametroId": 2,
-      "minimo": 20,
-      "maximo": 40,
-      "vigenteDesde": "2026-11-26",
-      "vigenteAte": null,
-      "fonte": "Valor provisório de literatura. Validar com o corpo docente."
-    },
-    {
-      "id": 7,
-      "especieId": 2,
-      "parametroId": 3,
-      "minimo": 38,
-      "maximo": 39.2,
-      "vigenteDesde": "2026-11-26",
-      "vigenteAte": null,
-      "fonte": "Valor provisório de literatura. Validar com o corpo docente."
-    },
-    {
-      "id": 8,
-      "especieId": 2,
-      "parametroId": 4,
-      "minimo": 1,
-      "maximo": 2,
-      "vigenteDesde": "2026-11-26",
-      "vigenteAte": null,
-      "fonte": "Valor provisório de literatura. Validar com o corpo docente."
-    }
-  ],
-  "responsaveisTecnicos": [
-    {
-      "id": 1,
-      "clinicaId": "lda",
-      "usuarioId": 5,
-      "artNumero": "PR-2026-0012345",
-      "artEmissao": "2026-01-15",
-      "artValidade": "2027-01-14",
-      "artArquivo": "art-2026-0012345.pdf",
-      "vigenciaInicio": "2026-01-15",
-      "vigenciaFim": null
-    }
+  "situacoesCrmv": [
+   "ATIVO",
+   "SUSPENSO",
+   "CANCELADO"
   ]
+ },
+ "especies": [
+  {
+   "id": 1,
+   "codigo": "CAO",
+   "nome": "Cão",
+   "exigeDescricao": false,
+   "ordem": 1,
+   "ativo": true
+  },
+  {
+   "id": 2,
+   "codigo": "GATO",
+   "nome": "Gato",
+   "exigeDescricao": false,
+   "ordem": 2,
+   "ativo": true
+  },
+  {
+   "id": 3,
+   "codigo": "CAVALO",
+   "nome": "Cavalo",
+   "exigeDescricao": false,
+   "ordem": 3,
+   "ativo": true
+  },
+  {
+   "id": 4,
+   "codigo": "RUMINANTE",
+   "nome": "Ruminante",
+   "exigeDescricao": false,
+   "ordem": 4,
+   "ativo": true
+  },
+  {
+   "id": 5,
+   "codigo": "NAO_CONVENCIONAL",
+   "nome": "Não convencional",
+   "exigeDescricao": true,
+   "ordem": 5,
+   "ativo": true
+  }
+ ],
+ "racas": [
+  {
+   "id": 1,
+   "especieId": 1,
+   "nome": "SRD",
+   "ativo": true
+  },
+  {
+   "id": 2,
+   "especieId": 1,
+   "nome": "Labrador",
+   "ativo": true
+  },
+  {
+   "id": 3,
+   "especieId": 1,
+   "nome": "Poodle",
+   "ativo": true
+  },
+  {
+   "id": 4,
+   "especieId": 1,
+   "nome": "Beagle",
+   "ativo": true
+  },
+  {
+   "id": 5,
+   "especieId": 1,
+   "nome": "Pastor-alemão",
+   "ativo": true
+  },
+  {
+   "id": 6,
+   "especieId": 1,
+   "nome": "Golden Retriever",
+   "ativo": true
+  },
+  {
+   "id": 7,
+   "especieId": 1,
+   "nome": "Shih Tzu",
+   "ativo": true
+  },
+  {
+   "id": 8,
+   "especieId": 1,
+   "nome": "Bulldog",
+   "ativo": true
+  },
+  {
+   "id": 9,
+   "especieId": 1,
+   "nome": "Yorkshire",
+   "ativo": true
+  },
+  {
+   "id": 10,
+   "especieId": 2,
+   "nome": "SRD",
+   "ativo": true
+  },
+  {
+   "id": 11,
+   "especieId": 2,
+   "nome": "Siamês",
+   "ativo": true
+  },
+  {
+   "id": 12,
+   "especieId": 2,
+   "nome": "Persa",
+   "ativo": true
+  },
+  {
+   "id": 13,
+   "especieId": 2,
+   "nome": "Maine Coon",
+   "ativo": true
+  },
+  {
+   "id": 14,
+   "especieId": 2,
+   "nome": "Angorá",
+   "ativo": true
+  },
+  {
+   "id": 15,
+   "especieId": 3,
+   "nome": "SRD",
+   "ativo": true
+  },
+  {
+   "id": 16,
+   "especieId": 3,
+   "nome": "Quarto de Milha",
+   "ativo": true
+  },
+  {
+   "id": 17,
+   "especieId": 3,
+   "nome": "Crioulo",
+   "ativo": true
+  },
+  {
+   "id": 18,
+   "especieId": 3,
+   "nome": "Mangalarga Marchador",
+   "ativo": true
+  },
+  {
+   "id": 19,
+   "especieId": 4,
+   "nome": "Bovino · Nelore",
+   "ativo": true
+  },
+  {
+   "id": 20,
+   "especieId": 4,
+   "nome": "Bovino · Holandês",
+   "ativo": true
+  },
+  {
+   "id": 21,
+   "especieId": 4,
+   "nome": "Bovino · SRD",
+   "ativo": true
+  },
+  {
+   "id": 22,
+   "especieId": 4,
+   "nome": "Ovino · Santa Inês",
+   "ativo": true
+  },
+  {
+   "id": 23,
+   "especieId": 4,
+   "nome": "Caprino · Saanen",
+   "ativo": true
+  }
+ ],
+ "parametrosVitais": [
+  {
+   "id": 1,
+   "codigo": "FC",
+   "nome": "Frequência cardíaca",
+   "unidade": "bpm",
+   "casasDecimais": 0
+  },
+  {
+   "id": 2,
+   "codigo": "FR",
+   "nome": "Frequência respiratória",
+   "unidade": "mpm",
+   "casasDecimais": 0
+  },
+  {
+   "id": 3,
+   "codigo": "TEMP",
+   "nome": "Temperatura",
+   "unidade": "°C",
+   "casasDecimais": 1
+  },
+  {
+   "id": 4,
+   "codigo": "TPC",
+   "nome": "Tempo de preenchimento capilar",
+   "unidade": "s",
+   "casasDecimais": 0
+  }
+ ],
+ "faixasReferencia": [
+  {
+   "id": 1,
+   "especieId": 1,
+   "parametroId": 1,
+   "minimo": 60,
+   "maximo": 140,
+   "vigenteDesde": "2026-11-26",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 2,
+   "especieId": 1,
+   "parametroId": 2,
+   "minimo": 10,
+   "maximo": 30,
+   "vigenteDesde": "2026-11-26",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 3,
+   "especieId": 1,
+   "parametroId": 3,
+   "minimo": 37.5,
+   "maximo": 39.2,
+   "vigenteDesde": "2026-11-26",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 4,
+   "especieId": 1,
+   "parametroId": 4,
+   "minimo": 1,
+   "maximo": 2,
+   "vigenteDesde": "2026-11-26",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 5,
+   "especieId": 2,
+   "parametroId": 1,
+   "minimo": 140,
+   "maximo": 220,
+   "vigenteDesde": "2026-11-26",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 6,
+   "especieId": 2,
+   "parametroId": 2,
+   "minimo": 20,
+   "maximo": 40,
+   "vigenteDesde": "2026-11-26",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 7,
+   "especieId": 2,
+   "parametroId": 3,
+   "minimo": 38,
+   "maximo": 39.2,
+   "vigenteDesde": "2026-11-26",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 8,
+   "especieId": 2,
+   "parametroId": 4,
+   "minimo": 1,
+   "maximo": 2,
+   "vigenteDesde": "2026-11-26",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  }
+ ],
+ "responsaveisTecnicos": [
+  {
+   "id": 1,
+   "clinicaId": "lda",
+   "usuarioId": 5,
+   "artNumero": "PR-2026-0012345",
+   "artEmissao": "2026-01-15",
+   "artValidade": "2027-01-14",
+   "artArquivo": "art-2026-0012345.pdf",
+   "vigenciaInicio": "2026-01-15",
+   "vigenciaFim": null
+  }
+ ],
+ "turmas": [
+  {
+   "id": 1,
+   "clinicaId": "lda",
+   "codigo": "VET-7A",
+   "periodoLetivo": "2027.1"
+  },
+  {
+   "id": 2,
+   "clinicaId": "lda",
+   "codigo": "VET-9A",
+   "periodoLetivo": "2027.1"
+  },
+  {
+   "id": 3,
+   "clinicaId": "cbe",
+   "codigo": "VET-5B",
+   "periodoLetivo": "2027.1"
+  }
+ ]
 }

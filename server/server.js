@@ -1,7 +1,7 @@
 // API mock: json-server 0.17 + autenticação (token assinado com HMAC, sessão deslizante, bloqueio por tentativas,
-// recuperação de senha) + regras de negócio (server/regras.js) + buscas (server/pacientes.js).
-// Usuários e senhas: server/users.json. Textos e limites de segurança: db.json > config.
-// (Mock de desenvolvimento: NÃO é segurança de produção.)
+// recuperação de senha) + gestão de usuários (server/usuarios.js) + regras de negócio (server/regras.js) + buscas.
+// Usuários e senhas: server/users.json (migrado automaticamente para o modelo v1.1: perfil por clínica, CRMV, desativação).
+// Textos e limites de segurança: db.json > config. (Mock de desenvolvimento: NÃO é segurança de produção.)
 const jsonServer = require('json-server');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
@@ -9,16 +9,65 @@ const path = require('node:path');
 const pacientes = require('./pacientes');
 const regras = require('./regras');
 const sinais = require('./sinais');
+const gestaoUsuarios = require('./usuarios');
 
 const ARQUIVO_USUARIOS = path.join(__dirname, 'users.json');
 const usuarios = JSON.parse(fs.readFileSync(ARQUIVO_USUARIOS, 'utf8'));
 const salvarUsuarios = () => fs.writeFileSync(ARQUIVO_USUARIOS, JSON.stringify(usuarios, null, 2) + '\n');
 
+/** Converte o formato antigo (perfil + lista de clínicas) para o do modelo v1.1 (perfil por clínica, desativação). */
+function migrarUsuarios() {
+  let mudou = false;
+  for (const u of usuarios) {
+    if (!u.perfis) {
+      u.perfis = (u.clinicas ?? []).map((clinicaId) => ({ clinicaId, perfil: u.perfil }));
+      delete u.clinicas; delete u.perfil; mudou = true;
+    }
+    if (u.login === undefined) { u.login = u.usuario; delete u.usuario; mudou = true; }
+    if (u.ativo === undefined) { Object.assign(u, { ativo: true, desativadoEm: null, motivoDesativacao: null }); mudou = true; }
+    if (u.cpf === undefined) { u.cpf = ''; mudou = true; }
+    if (u.vinculoAluno === undefined) { u.vinculoAluno = u.perfis.some((p) => p.perfil === 'aluno') ? { turmaId: 1, semestreCurso: 7 } : null; mudou = true; }
+  }
+  if (mudou) salvarUsuarios();
+}
+migrarUsuarios();
+
 const PORTA = Number(process.env.PORT ?? 3000);
 const SEGREDO = process.env.TOKEN_SECRET ?? 'segredo-somente-para-desenvolvimento';
 
+const ARQUIVO_DB = path.join(__dirname, 'db.json');
+
+/**
+ * Dados de apoio da gestão de usuários (turmas, perfis, situações do CRMV), criados na primeira execução.
+ * Não sobrescreve o que já existe. Roda ANTES de criar o router, porque o json-server só cria rotas das coleções existentes.
+ */
+function semearApoio() {
+  const db = JSON.parse(fs.readFileSync(ARQUIVO_DB, 'utf8'));
+  let mudou = false;
+  if (!db.turmas) {
+    db.turmas = [
+      { id: 1, clinicaId: 'lda', codigo: 'VET-7A', periodoLetivo: '2027.1' },
+      { id: 2, clinicaId: 'lda', codigo: 'VET-9A', periodoLetivo: '2027.1' },
+      { id: 3, clinicaId: 'cbe', codigo: 'VET-5B', periodoLetivo: '2027.1' },
+    ];
+    mudou = true;
+  }
+  db.dominios ??= {};
+  if (!db.dominios.perfis) {
+    db.dominios.perfis = [
+      { valor: 'recepcao', rotulo: 'Recepção' }, { valor: 'aluno', rotulo: 'Aluno' }, { valor: 'professor', rotulo: 'Professor' },
+      { valor: 'coord', rotulo: 'Coordenação' }, { valor: 'pesquisador', rotulo: 'Pesquisador' },
+      { valor: 'rt', rotulo: 'Responsável técnico' }, { valor: 'admin', rotulo: 'Administrador' },
+    ];
+    mudou = true;
+  }
+  if (!db.dominios.situacoesCrmv) { db.dominios.situacoesCrmv = ['ATIVO', 'SUSPENSO', 'CANCELADO']; mudou = true; }
+  if (mudou) fs.writeFileSync(ARQUIVO_DB, JSON.stringify(db, null, 1) + '\n');
+}
+semearApoio();
+
 const server = jsonServer.create();
-const router = jsonServer.router(path.join(__dirname, 'db.json'));
+const router = jsonServer.router(ARQUIVO_DB);
 
 const config = () => router.db.getState().config ?? {};
 const seguranca = () => ({ sessaoMinutos: 30, maxTentativas: 5, bloqueioMinutos: 15, senhaMinima: 6, recuperacaoMinutos: 30, ...config().seguranca });
@@ -47,7 +96,7 @@ function lerToken(token, tipo) {
 
 const achar = (texto) => {
   const chave = String(texto ?? '').trim().toLowerCase();
-  return usuarios.find((x) => [x.usuario, x.email].some((v) => v.toLowerCase() === chave));
+  return usuarios.find((x) => [x.login, x.email].some((v) => v.toLowerCase() === chave));
 };
 
 // ---- bloqueio por tentativas ----
@@ -84,8 +133,9 @@ server.post('/auth/login', (req, res) => {
     return res.status(423).json({ message: 'Acesso bloqueado temporariamente.', bloqueadoAteMin: Math.ceil((f.ate - Date.now()) / 60_000) });
   }
 
+  // usuário inativo recebe a mesma resposta de credencial inválida (não revela se o usuário existe)
   const u = achar(usuario);
-  if (!u || u.senha !== senha) {
+  if (!u || u.ativo === false || u.senha !== senha) {
     const n = (f?.n ?? 0) + 1;
     if (n >= maxTentativas) {
       falhas.set(chave, { n: 0, ate: Date.now() + bloqueioMinutos * 60_000 });
@@ -97,10 +147,15 @@ server.post('/auth/login', (req, res) => {
 
   falhas.delete(chave);
   const todas = router.db.getState().clinicas ?? [];
+  // perfil por clínica: cada clínica vem com o perfil do usuário nela
+  const clinicas = todas
+    .map((c) => ({ c, p: u.perfis.find((x) => x.clinicaId === c.id) }))
+    .filter(({ p }) => p)
+    .map(({ c, p }) => ({ ...c, perfil: p.perfil }));
   res.json({
     token: gerarToken('sessao', u.id, sessaoMinutos),
-    usuario: { id: u.id, nome: u.nome, email: u.email, perfil: u.perfil },
-    clinicas: todas.filter((c) => u.clinicas.includes(c.id)),
+    usuario: { id: u.id, nome: u.nome, email: u.email, perfil: clinicas[0]?.perfil ?? u.perfis[0]?.perfil },
+    clinicas,
   });
 });
 
@@ -109,10 +164,10 @@ server.post('/auth/login', (req, res) => {
 server.post('/auth/recuperar-senha', (req, res) => {
   const u = achar(req.body?.usuario);
   const resposta = { message: 'Se o usuário existir, enviamos as instruções para o e-mail cadastrado.' };
-  if (u) {
+  if (u && u.ativo !== false) {
     const token = gerarToken('reset', u.id, seguranca().recuperacaoMinutos, { v: impressaoDaSenha(u) });
     const link = `/redefinir-senha?token=${token}`;
-    console.log(`[recuperar-senha] ${u.usuario}: ${link}`);
+    console.log(`[recuperar-senha] ${u.login}: ${link}`);
     if (emDesenvolvimento()) resposta.linkDev = link;
   }
   res.status(202).json(resposta);
@@ -122,7 +177,7 @@ server.post('/auth/redefinir-senha', (req, res) => {
   const { token, novaSenha } = req.body ?? {};
   const p = lerToken(token, 'reset');
   const u = p && usuarios.find((x) => x.id === p.sub);
-  if (!u || p.v !== impressaoDaSenha(u)) return res.status(400).json({ message: 'Link inválido, expirado ou já utilizado. Peça um novo.' });
+  if (!u || u.ativo === false || p.v !== impressaoDaSenha(u)) return res.status(400).json({ message: 'Link inválido, expirado ou já utilizado. Peça um novo.' });
 
   const { senhaMinima } = seguranca();
   if (typeof novaSenha !== 'string' || novaSenha.length < senhaMinima) {
@@ -132,29 +187,25 @@ server.post('/auth/redefinir-senha', (req, res) => {
 
   u.senha = novaSenha;
   salvarUsuarios();
-  falhas.delete(u.usuario.toLowerCase());
+  falhas.delete(u.login.toLowerCase());
   falhas.delete(u.email.toLowerCase());
   res.json({ message: 'Senha redefinida. Entre com a nova senha.' });
 });
 
-// ---------- protegido: sessão válida; cada uso renova o prazo (expira após N min sem uso) ----------
+// ---------- protegido: sessão válida e usuário ativo; cada uso renova o prazo (expira após N min sem uso) ----------
 server.use((req, res, next) => {
   const token = (req.headers.authorization ?? '').replace(/^Bearer\s+/i, '');
   const p = lerToken(token, 'sessao');
-  if (!p) return res.status(401).json({ message: 'Sessão expirada ou inválida.' });
+  const u = p && usuarios.find((x) => x.id === p.sub);
+  if (!u || u.ativo === false) return res.status(401).json({ message: 'Sessão expirada ou inválida.' });
+  req.usuario = u;
   res.setHeader('X-Token-Renovado', gerarToken('sessao', p.sub, seguranca().sessaoMinutos));
   next();
 });
 
 pacientes.registrar(server, router);
 sinais.registrar(server, router);
-server.get('/usuarios', (req, res) => {
-  // lista sem senha; `?comCrmv=true` devolve só médicos-veterinários com CRMV ativo (candidatos a RT)
-  const lista = usuarios
-    .filter((u) => req.query.comCrmv !== 'true' || u.crmv?.situacao === 'ATIVO')
-    .map(({ id, nome, usuario, email, perfil, crmv }) => ({ id, nome, login: usuario, email, perfil, ativo: true, crmv: crmv ?? null }));
-  res.json(lista);
-});
+gestaoUsuarios.registrar(server, router, { usuarios, salvar: salvarUsuarios, senhaMinima: () => seguranca().senhaMinima });
 regras.registrar(server, router, { usuarios });
 server.use(router);
 server.listen(PORTA, () => console.log(`API em http://localhost:${PORTA}  (login: POST /auth/login)`));

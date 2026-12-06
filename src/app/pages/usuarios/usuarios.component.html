@@ -1,0 +1,72 @@
+<div class="pv-page">
+  <app-page-header titulo="Usuários" subtitulo="Quem acessa o sistema, com o perfil em cada clínica. Usuários são inativados, nunca apagados."
+                   [trilha]="[{ rotulo: 'Início', rota: '/inicio' }, { rotulo: 'Usuários' }]">
+    <a mat-flat-button routerLink="/usuarios/novo"><mat-icon>person_add</mat-icon>Novo usuário</a>
+  </app-page-header>
+
+  <mat-card>
+    @let s = lista.estado();
+    <div class="pv-toolbar-busca">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput type="search" placeholder="Buscar por nome, login ou e-mail" aria-label="Buscar usuário"
+               [value]="lista.termo()" (input)="lista.buscar($any($event.target).value)">
+      </mat-form-field>
+      <div class="filtros">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filtro">
+          <mat-label>Situação</mat-label>
+          <mat-select [value]="situacao()" (selectionChange)="situacao.set($event.value); mudarFiltro()">
+            <mat-option value="ativos">Ativos</mat-option>
+            <mat-option value="inativos">Inativos</mat-option>
+            <mat-option value="todos">Todos</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filtro">
+          <mat-label>Perfil</mat-label>
+          <mat-select [value]="perfil()" (selectionChange)="perfil.set($event.value); mudarFiltro()">
+            <mat-option value="">Todos</mat-option>
+            @for (p of opcoes()?.perfis ?? []; track p.valor) { <mat-option [value]="p.valor">{{ p.rotulo }}</mat-option> }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <span class="muted num">{{ s.total }} {{ s.total === 1 ? 'usuário' : 'usuários' }}</span>
+    </div>
+    @if (s.carregando) { <mat-progress-bar mode="indeterminate" /> }
+
+    @if (s.erro) {
+      <div class="pv-state erro" role="alert"><mat-icon>error</mat-icon><p>Não foi possível carregar os usuários. Verifique se a API está rodando e se o seu perfil é Administrador.</p>
+        <button mat-flat-button (click)="lista.recarregar()">Tentar novamente</button></div>
+    } @else if (!s.itens.length && !s.carregando) {
+      <div class="pv-state"><mat-icon>group_off</mat-icon><p>Nenhum usuário encontrado para os filtros escolhidos.</p></div>
+    } @else if (s.itens.length) {
+      <div class="pv-table-wrap">
+        <table mat-table [dataSource]="s.itens">
+          <ng-container matColumnDef="nome"><th mat-header-cell *matHeaderCellDef>Usuário</th>
+            <td mat-cell *matCellDef="let u"><b>{{ u.nome }}</b><span class="cell-sub">{{ u.login }} · {{ u.email }}</span></td></ng-container>
+          <ng-container matColumnDef="perfis"><th mat-header-cell *matHeaderCellDef>Perfil</th>
+            <td mat-cell *matCellDef="let u">
+              <span class="pv-tags">@for (p of perfisDe(u); track p) { <span class="pv-tag">{{ rotuloPerfil(p) }}</span> }</span>
+              <span class="cell-sub">{{ clinicasDe(u) }} {{ clinicasDe(u) === 1 ? 'clínica' : 'clínicas' }}</span></td></ng-container>
+          <ng-container matColumnDef="crmv"><th mat-header-cell *matHeaderCellDef>CRMV</th>
+            <td mat-cell *matCellDef="let u">
+              @if (u.crmv) { <span class="num">CRMV-{{ u.crmv.uf }} {{ u.crmv.numero }}</span>@if (u.crmv.situacao !== 'ATIVO') { <span class="cell-sub">{{ u.crmv.situacao }}</span> } } @else { — }</td></ng-container>
+          <ng-container matColumnDef="situacao"><th mat-header-cell *matHeaderCellDef>Situação</th>
+            <td mat-cell *matCellDef="let u">
+              @if (u.ativo) { <app-status-badge texto="Ativo" tom="success" /> }
+              @else { <app-status-badge texto="Inativo" tom="neutral" [matTooltip]="u.motivoDesativacao ?? ''" />
+                <span class="cell-sub">desde {{ u.desativadoEm | date: 'dd/MM/yyyy' }}</span> }</td></ng-container>
+          <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
+            <td mat-cell *matCellDef="let u">
+              <a mat-icon-button [routerLink]="['/usuarios', u.id, 'editar']" matTooltip="Editar" [attr.aria-label]="'Editar ' + u.nome"><mat-icon>edit</mat-icon></a>
+              @if (u.ativo) { <button mat-icon-button (click)="inativar(u)" matTooltip="Inativar" [attr.aria-label]="'Inativar ' + u.nome"><mat-icon>person_off</mat-icon></button> }
+              @else { <button mat-icon-button (click)="reativar(u)" matTooltip="Reativar" [attr.aria-label]="'Reativar ' + u.nome"><mat-icon>person_add_alt</mat-icon></button> }
+            </td></ng-container>
+          <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+          <tr mat-row *matRowDef="let row; columns: colunas"></tr>
+        </table>
+      </div>
+    }
+    <mat-paginator [length]="s.total" [pageSize]="lista.tamanho()" [pageIndex]="lista.pagina() - 1"
+                   [pageSizeOptions]="[10, 25, 50]" (page)="lista.irPara($event)" showFirstLastButtons aria-label="Paginação" />
+  </mat-card>
+</div>

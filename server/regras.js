@@ -74,7 +74,7 @@ function registrar(server, router, { usuarios }) {
     // RF-40 v1.1: RT é médico-veterinário (CRMV ativo) com ART; um RT vigente por clínica
     if (colecao === 'responsaveisTecnicos') {
       const u = usuarios.find((x) => x.id === Number(corpo.usuarioId));
-      if (!u?.crmv || u.crmv.situacao !== 'ATIVO') return recusar(res, 422, 'O responsável técnico precisa ser médico-veterinário com CRMV ativo.', ['usuarioId']);
+      if (!u || u.ativo === false || !u.crmv || u.crmv.situacao !== 'ATIVO') return recusar(res, 422, 'O responsável técnico precisa ser médico-veterinário com CRMV ativo.', ['usuarioId']);
       if (!db.clinicas.some((c) => c.id === corpo.clinicaId)) return recusar(res, 422, 'Clínica não encontrada.', ['clinicaId']);
       if (corpo.artEmissao && corpo.artValidade && corpo.artValidade < corpo.artEmissao) return recusar(res, 422, 'A validade da ART não pode ser anterior à emissão.', ['artValidade']);
       if (corpo.vigenciaFim && corpo.vigenciaFim < corpo.vigenciaInicio) return recusar(res, 422, 'O fim da vigência não pode ser anterior ao início.', ['vigenciaFim']);
