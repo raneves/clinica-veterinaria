@@ -1,6 +1,6 @@
 // Gestão de usuários (RF-40, modelo v1.1): cadastro, alteração, desativação e reativação. Só o perfil ADMINISTRADOR gerencia.
 // Perfil por clínica, CRMV obrigatório para professor e RT, aluno vinculado a turma e semestre, desativação sem apagar histórico.
-const { digitos, cpfValido } = require('./validadores');
+const { digitos, cpfValido, telefoneValido } = require('./validadores');
 
 const PERFIS = ['recepcao', 'aluno', 'professor', 'coord', 'pesquisador', 'rt', 'admin'];
 const PERFIS_COM_CRMV = ['professor', 'rt'];
@@ -154,6 +154,52 @@ function registrar(server, router, { usuarios, salvar, senhaMinima }) {
     u.ativo = true; u.desativadoEm = null; u.motivoDesativacao = null;
     salvar();
     res.json(completo(u));
+  });
+
+  // ---- minha conta: cada usuário altera os próprios dados de contato e a própria senha ----
+  const CAMPOS_CONTATO = ['cep', 'logradouro', 'numero', 'complemento', 'bairro', 'municipio', 'uf'];
+  const minhaConta = (u) => {
+    const { senha, ativo, desativadoEm, motivoDesativacao, ...resto } = u;
+    const base = { telefone: '', ...Object.fromEntries(CAMPOS_CONTATO.map((c) => [c, ''])) };
+    return { ...base, ...resto };
+  };
+
+  server.get('/minha-conta', (req, res) => res.json(minhaConta(req.usuario)));
+
+  server.put('/minha-conta', (req, res) => {
+    const u = req.usuario;
+    const c = req.body ?? {};
+    const nome = String(c.nome ?? '').trim();
+    const email = String(c.email ?? '').trim().toLowerCase();
+    const telefone = digitos(c.telefone);
+    const cep = digitos(c.cep);
+    const uf = String(c.uf ?? '').trim().toUpperCase();
+    if (nome.length < 3) return res.status(422).json({ message: 'Informe o nome completo.', campos: ['nome'] });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(422).json({ message: 'E-mail inválido.', campos: ['email'] });
+    if (usuarios.some((x) => x.id !== u.id && x.email.toLowerCase() === email)) return res.status(409).json({ message: 'Já existe um usuário com este e-mail.', campos: ['email'] });
+    if (telefone && !telefoneValido(telefone)) return res.status(422).json({ message: 'Telefone inválido. Informe DDD e número.', campos: ['telefone'] });
+    if (cep && cep.length !== 8) return res.status(422).json({ message: 'CEP inválido.', campos: ['cep'] });
+    if (uf && !/^[A-Z]{2}$/.test(uf)) return res.status(422).json({ message: 'UF inválida.', campos: ['uf'] });
+    const texto = (v) => String(v ?? '').trim();
+    Object.assign(u, {
+      nome, email, telefone, cep, uf,
+      logradouro: texto(c.logradouro), numero: texto(c.numero), complemento: texto(c.complemento),
+      bairro: texto(c.bairro), municipio: texto(c.municipio),
+    });
+    salvar();
+    res.json(minhaConta(u));
+  });
+
+  server.post('/minha-conta/senha', (req, res) => {
+    const u = req.usuario;
+    const { senhaAtual, novaSenha } = req.body ?? {};
+    // 422 (e não 401): senha atual errada não deve ser confundida com sessão expirada
+    if (senhaAtual !== u.senha) return res.status(422).json({ message: 'A senha atual está incorreta.', campos: ['senhaAtual'] });
+    if (typeof novaSenha !== 'string' || novaSenha.length < senhaMinima()) return res.status(422).json({ message: `A nova senha deve ter ao menos ${senhaMinima()} caracteres.`, campos: ['novaSenha'] });
+    if (novaSenha === u.senha) return res.status(422).json({ message: 'A nova senha deve ser diferente da atual.', campos: ['novaSenha'] });
+    u.senha = novaSenha;
+    salvar();
+    res.json({ message: 'Senha alterada.' });
   });
 
   // desativa-se, não se apaga (preserva o histórico)

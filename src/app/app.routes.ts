@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/auth.guard';
 import { perfilGuard } from './core/perfil.guard';
+import { abrirAtendimentoGuard, revisarProximoGuard } from './core/atendimento.guards';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -28,10 +29,25 @@ export const routes: Routes = [
       { path: 'usuarios/novo', title: 'Novo usuário', canActivate: [perfilGuard('admin')], loadComponent: () => import('./pages/usuarios/usuario-form.component').then(m => m.UsuarioFormComponent) },
       { path: 'usuarios/:id/editar', title: 'Editar usuário', canActivate: [perfilGuard('admin')], loadComponent: () => import('./pages/usuarios/usuario-form.component').then(m => m.UsuarioFormComponent) },
 
+      { path: 'minha-conta', title: 'Minha conta', loadComponent: () => import('./pages/minha-conta/minha-conta.component').then(m => m.MinhaContaComponent) },
+
+      // Atendimentos. `novo` vem antes de `:numero` para não ser lido como número de atendimento.
+      { path: 'atendimentos', pathMatch: 'full', title: 'Atendimentos', data: { modo: 'todos' }, loadComponent: () => import('./pages/atendimentos/atendimentos.component').then(m => m.AtendimentosComponent) },
+      { path: 'atendimentos/novo', title: 'Abrir atendimento', data: { modo: 'atendimento' }, loadComponent: () => import('./pages/pacientes/pacientes.component').then(m => m.PacientesComponent) },
+      { path: 'atendimentos/:numero', title: 'Atendimento', canActivate: [abrirAtendimentoGuard], children: [] },
+      { path: 'meus-atendimentos', title: 'Meus atendimentos', data: { modo: 'meus' }, loadComponent: () => import('./pages/atendimentos/atendimentos.component').then(m => m.AtendimentosComponent) },
+      { path: 'revisao', pathMatch: 'full', title: 'Fila de revisão', data: { modo: 'revisao' }, loadComponent: () => import('./pages/atendimentos/atendimentos.component').then(m => m.AtendimentosComponent) },
+      { path: 'revisao/proximo', title: 'Revisar próximo', canActivate: [revisarProximoGuard], children: [] },
+      { path: 'retornos', title: 'Retornos', loadComponent: () => import('./pages/retornos/retornos.component').then(m => m.RetornosComponent) },
+      { path: 'portfolio', title: 'Meu portfólio', loadComponent: () => import('./pages/portfolio/portfolio.component').then(m => m.PortfolioComponent) },
+      { path: 'indicadores', title: 'Indicadores', loadComponent: () => import('./pages/indicadores/indicadores.component').then(m => m.IndicadoresComponent) },
+      { path: 'gestao-docente', title: 'Gestão docente', loadComponent: () => import('./pages/gestao-docente/gestao-docente.component').then(m => m.GestaoDocenteComponent) },
+      { path: 'administracao/unificar', title: 'Pedir unificação', loadComponent: () => import('./pages/unificar-cadastro/unificar-cadastro.component').then(m => m.UnificarCadastroComponent) },
+
       { path: 'ficha-animal', pathMatch: 'full', title: 'Ficha do animal', data: { modo: 'ficha' }, loadComponent: () => import('./pages/pacientes/pacientes.component').then(m => m.PacientesComponent) },
       { path: 'ficha-animal/:id', title: 'Ficha do animal', loadComponent: () => import('./pages/ficha-animal/ficha-animal.component').then(m => m.FichaAnimalComponent) },
     ],
   },
-  // Rotas ainda não implementadas (atendimentos, revisão...) caem na página inicial.
+  // Endereço desconhecido volta para a página inicial.
   { path: '**', redirectTo: 'inicio' },
 ];

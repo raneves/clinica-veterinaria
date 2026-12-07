@@ -68,6 +68,12 @@ export class AuthService {
     if (s && s.token !== token) this.salvar({ ...s, token });
   }
 
+  /** Depois de "Minha conta": atualiza nome e e-mail na sessão (a barra superior passa a mostrar o novo nome). */
+  atualizarUsuario(parcial: Partial<Pick<Usuario, 'nome' | 'email'>>): void {
+    const s = this.sessao();
+    if (s) this.salvar({ ...s, usuario: { ...s.usuario, ...parcial } });
+  }
+
   logout(): void {
     this.sessao.set(null);
     localStorage.removeItem(CHAVE);

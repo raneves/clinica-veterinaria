@@ -42,16 +42,12 @@ export class InicioService {
         hora: a.hora, animal: c.animal(a.animalId).nome, especie: c.especie(c.animal(a.animalId)),
         responsavel: c.responsavel(c.animal(a.animalId).responsavelId).nome, tipo: a.tipo, situacao: a.situacao, aluno: a.aluno,
       })) : [];
-      const retornos: Retorno[] = c ? r.retornos.map(x => {
-        const an = c.animal(x.animalId), t = c.responsavel(an.responsavelId);
-        return { animal: an.nome, responsavel: t.nome, telefone: t.telefone, atrasado: x.atrasoDias > 0,
-          quando: x.atrasoDias > 0 ? `atrasado ${x.atrasoDias} ${x.atrasoDias === 1 ? 'dia' : 'dias'}` : `hoje, ${x.horario}` };
-      }) : [];
+      const retornos: Retorno[] = c ? r.retornos.map(x => mapearRetorno(x, c)) : [];
       const meusAtendimentos: MeuAtendimento[] = c ? r.meus.map(m => ({
-        animal: c.animal(m.animalId).nome, numero: m.numero, detalhe: m.detalhe, situacao: m.situacao, acao: m.acao, icone: m.icone,
+        animalId: m.animalId, animal: c.animal(m.animalId).nome, numero: m.numero, detalhe: m.detalhe, situacao: m.situacao, acao: m.acao, icone: m.icone,
       })) : [];
       const filaRevisao: ItemRevisao[] = c ? r.fila.map(f => ({
-        animal: c.animal(f.animalId).nome, especie: c.especie(c.animal(f.animalId)), aluno: f.aluno,
+        animalId: f.animalId, animal: c.animal(f.animalId).nome, especie: c.especie(c.animal(f.animalId)), aluno: f.aluno,
         enviado: haTempo(f.enviadoHaMin), oQueRevisar: f.oQueRevisar,
       })) : [];
       return {
@@ -63,6 +59,20 @@ export class InicioService {
       } satisfies InicioDados;
     }));
   }
+
+  /** Todos os retornos (tela "Retornos"): os atrasados primeiro, do mais antigo para o mais recente. */
+  retornos(): Observable<Retorno[]> {
+    return forkJoin({ rows: this.http.get<RetornoRow[]>(`${this.api}/retornos`), c: this.catalogo() }).pipe(
+      map(({ rows, c }) => rows.map(x => mapearRetorno(x, c)).sort((a, b) => Number(b.atrasado) - Number(a.atrasado))),
+    );
+  }
+
+  indicadores(perfil: Perfil): Observable<Indicador[]> {
+    return this.http.get<Indicador[]>(`${this.api}/indicadores`, { params: { perfil, _sort: 'ordem' } });
+  }
+  especiesDoMes(): Observable<Barra[]> { return this.http.get<Barra[]>(`${this.api}/especiesMes`); }
+  revisoesProfessor(): Observable<RevisaoProfessor[]> { return this.http.get<RevisaoProfessor[]>(`${this.api}/revisoesProfessor`); }
+  portfolio(): Observable<Barra[]> { return this.http.get<Barra[]>(`${this.api}/portfolio`); }
 
   /** RT vigente da clínica ativa, com nome e CRMV (RF-40 v1.1). */
   private rtVigente(): Observable<RtResumo | null> {
@@ -90,6 +100,14 @@ export class InicioService {
       };
     }));
   }
+}
+
+function mapearRetorno(x: RetornoRow, c: Catalogo): Retorno {
+  const an = c.animal(x.animalId), t = c.responsavel(an.responsavelId);
+  return {
+    animalId: an.id, animal: an.nome, responsavel: t.nome, telefone: t.telefone, atrasado: x.atrasoDias > 0,
+    quando: x.atrasoDias > 0 ? `atrasado ${x.atrasoDias} ${x.atrasoDias === 1 ? 'dia' : 'dias'}` : `hoje, ${x.horario}`,
+  };
 }
 
 function haTempo(min: number): string {

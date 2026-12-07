@@ -63,7 +63,7 @@
           <b>Possível cadastro duplicado</b>
           <span>{{ g.nomes }} têm o mesmo telefone {{ g.telefone | telefone }}. Confira antes de abrir o atendimento.</span>
         </div>
-        <a mat-stroked-button routerLink="/administracao/unificar"><mat-icon>merge</mat-icon>Pedir unificação ao administrador</a>
+        <a mat-stroked-button routerLink="/administracao/unificar" [queryParams]="{ q: g.telefone }"><mat-icon>merge</mat-icon>Pedir unificação ao administrador</a>
       </mat-card>
     }
 
@@ -92,7 +92,7 @@
               <div matListItemMeta class="acts">
                 @if (statusAberto(a); as st) { <app-status-badge [texto]="st" /> }
                 <a mat-stroked-button [routerLink]="['/ficha-animal', a.id]"><mat-icon>folder_shared</mat-icon>Ficha</a>
-                @if (!statusAberto(a)) { <a mat-flat-button routerLink="/atendimentos/novo"><mat-icon>add</mat-icon>Abrir atendimento</a> }
+                @if (!statusAberto(a)) { <a mat-flat-button [routerLink]="['/ficha-animal', a.id]"><mat-icon>add</mat-icon>Abrir atendimento</a> }
               </div>
             </mat-list-item>
             @if (!last) { <mat-divider /> }

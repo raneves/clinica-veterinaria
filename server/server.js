@@ -61,6 +61,7 @@ function semearApoio() {
     ];
     mudou = true;
   }
+  if (!db.solicitacoesUnificacao) { db.solicitacoesUnificacao = []; mudou = true; }
   if (!db.dominios.situacoesCrmv) { db.dominios.situacoesCrmv = ['ATIVO', 'SUSPENSO', 'CANCELADO']; mudou = true; }
   if (mudou) fs.writeFileSync(ARQUIVO_DB, JSON.stringify(db, null, 1) + '\n');
 }

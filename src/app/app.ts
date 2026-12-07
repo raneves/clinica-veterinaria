@@ -11,6 +11,10 @@ import { AuthService, ConfigPublica } from './core/auth.service';
 import { Perfil } from './core/models/inicio.models';
 
 interface ItemMenu { rotulo: string; icone: string; rota: string; /** Se informado, só esses perfis veem o item. */ perfis?: Perfil[]; }
+/** Grupo com submenu. Se sobrar só um item visível para o perfil, ele aparece como link simples. */
+interface GrupoMenu { rotulo: string; icone: string; itens: ItemMenu[]; }
+type EntradaMenu = ItemMenu | GrupoMenu;
+const ehGrupo = (e: EntradaMenu): e is GrupoMenu => 'itens' in e;
 
 @Component({
   selector: 'app-root',
@@ -23,20 +27,62 @@ export class App {
   private readonly router = inject(Router);
   protected readonly nomeSistema = environment.appName;
 
-  protected readonly menu: ItemMenu[] = [
+  protected readonly menu: EntradaMenu[] = [
     { rotulo: 'Início', icone: 'home', rota: '/inicio' },
-    { rotulo: 'Buscar paciente', icone: 'search', rota: '/pacientes' },
-    { rotulo: 'Pacientes', icone: 'pets', rota: '/animais' },
-    { rotulo: 'Responsáveis', icone: 'groups', rota: '/responsaveis' },
-    { rotulo: 'Ficha do animal', icone: 'assignment', rota: '/ficha-animal' },
-    { rotulo: 'Responsável técnico', icone: 'workspace_premium', rota: '/responsavel-tecnico', perfis: ['rt', 'admin', 'coord'] },
-    { rotulo: 'Usuários', icone: 'manage_accounts', rota: '/usuarios', perfis: ['admin'] },
+    {
+      rotulo: 'Atendimento', icone: 'medical_services', itens: [
+        { rotulo: 'Buscar paciente', icone: 'search', rota: '/pacientes' },
+        { rotulo: 'Abrir atendimento', icone: 'add_circle', rota: '/atendimentos/novo', perfis: ['recepcao', 'aluno', 'professor', 'admin'] },
+        { rotulo: 'Atendimentos', icone: 'list_alt', rota: '/atendimentos', perfis: ['recepcao', 'professor', 'admin'] },
+        { rotulo: 'Meus atendimentos', icone: 'assignment_ind', rota: '/meus-atendimentos', perfis: ['aluno'] },
+        { rotulo: 'Fila de revisão', icone: 'rate_review', rota: '/revisao', perfis: ['professor', 'admin'] },
+        { rotulo: 'Retornos', icone: 'event_repeat', rota: '/retornos', perfis: ['recepcao', 'professor', 'admin'] },
+        { rotulo: 'Ficha do animal', icone: 'assignment', rota: '/ficha-animal' },
+      ],
+    },
+    {
+      rotulo: 'Cadastros', icone: 'folder_shared', itens: [
+        { rotulo: 'Responsáveis', icone: 'groups', rota: '/responsaveis' },
+        { rotulo: 'Pacientes', icone: 'pets', rota: '/animais' },
+        { rotulo: 'Responsável técnico', icone: 'workspace_premium', rota: '/responsavel-tecnico', perfis: ['rt', 'admin', 'coord'] },
+      ],
+    },
+    {
+      rotulo: 'Acompanhamento', icone: 'insights', itens: [
+        { rotulo: 'Meu portfólio', icone: 'school', rota: '/portfolio', perfis: ['aluno'] },
+        { rotulo: 'Indicadores', icone: 'insights', rota: '/indicadores', perfis: ['coord', 'pesquisador', 'admin'] },
+        { rotulo: 'Gestão docente', icone: 'supervisor_account', rota: '/gestao-docente', perfis: ['coord', 'admin'] },
+      ],
+    },
+    {
+      rotulo: 'Administração', icone: 'admin_panel_settings', itens: [
+        { rotulo: 'Usuários', icone: 'manage_accounts', rota: '/usuarios', perfis: ['admin'] },
+      ],
+    },
   ];
 
-  protected readonly itensMenu = computed(() => {
+  /** Menu do perfil atual: itens e grupos sem nada visível somem; grupo com um só item vira link. */
+  protected readonly itensMenu = computed<EntradaMenu[]>(() => {
     const perfil = this.auth.perfil();
-    return this.menu.filter(i => !i.perfis || (perfil && i.perfis.includes(perfil)));
+    const visivel = (i: ItemMenu) => !i.perfis || (!!perfil && i.perfis.includes(perfil));
+    const saida: EntradaMenu[] = [];
+    for (const e of this.menu) {
+      if (!ehGrupo(e)) { if (visivel(e)) saida.push(e); continue; }
+      const itens = e.itens.filter(visivel);
+      if (itens.length === 1) saida.push(itens[0]);
+      else if (itens.length > 1) saida.push({ ...e, itens });
+    }
+    return saida;
   });
+
+  protected readonly grupo = (e: EntradaMenu): GrupoMenu | null => (ehGrupo(e) ? e : null);
+  protected readonly item = (e: EntradaMenu): ItemMenu | null => (ehGrupo(e) ? null : e);
+
+  /** O grupo fica destacado quando a tela aberta é de um dos seus itens. */
+  protected grupoAtivo(g: GrupoMenu): boolean {
+    const url = this.url().split('?')[0];
+    return g.itens.some(i => url === i.rota || url.startsWith(i.rota + '/'));
+  }
 
   /** Telas públicas (login e recuperação de senha) não mostram barra nem rodapé. */
   private readonly url = toSignal(this.router.events.pipe(filter(e => e instanceof NavigationEnd), map(() => this.router.url)), { initialValue: this.router.url });

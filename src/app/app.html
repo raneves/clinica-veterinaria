@@ -6,8 +6,19 @@
     </a>
 
     <nav class="menu-largo" aria-label="Principal">
-      @for (i of itensMenu(); track i.rota) {
-        <a class="nav-link" [routerLink]="i.rota" routerLinkActive="ativo"><mat-icon>{{ i.icone }}</mat-icon>{{ i.rotulo }}</a>
+      @for (e of itensMenu(); track e.rotulo) {
+        @if (grupo(e); as g) {
+          <button type="button" class="nav-link" [class.ativo]="grupoAtivo(g)" [matMenuTriggerFor]="sub" [attr.aria-label]="g.rotulo + ', submenu'">
+            <mat-icon>{{ g.icone }}</mat-icon>{{ g.rotulo }}<mat-icon class="seta">arrow_drop_down</mat-icon>
+          </button>
+          <mat-menu #sub="matMenu" class="submenu">
+            @for (i of g.itens; track i.rota) {
+              <a mat-menu-item [routerLink]="i.rota"><mat-icon>{{ i.icone }}</mat-icon>{{ i.rotulo }}</a>
+            }
+          </mat-menu>
+        } @else if (item(e); as i) {
+          <a class="nav-link" [routerLink]="i.rota" routerLinkActive="ativo"><mat-icon>{{ i.icone }}</mat-icon>{{ i.rotulo }}</a>
+        }
       }
     </nav>
 
@@ -31,13 +42,21 @@
     </button>
     <mat-menu #mu="matMenu" xPosition="before">
       <div class="menu-usuario"><b>{{ u.nome }}</b><span>{{ u.email }}</span></div>
+      <a mat-menu-item routerLink="/minha-conta"><mat-icon>account_circle</mat-icon>Minha conta</a>
       <button mat-menu-item (click)="sair()"><mat-icon>logout</mat-icon>Sair</button>
     </mat-menu>
 
     <button class="menu-curto" [matMenuTriggerFor]="mn" aria-label="Abrir menu"><mat-icon>menu</mat-icon></button>
     <mat-menu #mn="matMenu">
-      @for (i of itensMenu(); track i.rota) {
-        <a mat-menu-item [routerLink]="i.rota"><mat-icon>{{ i.icone }}</mat-icon>{{ i.rotulo }}</a>
+      @for (e of itensMenu(); track e.rotulo) {
+        @if (grupo(e); as g) {
+          <div class="grupo-rotulo">{{ g.rotulo }}</div>
+          @for (i of g.itens; track i.rota) {
+            <a mat-menu-item [routerLink]="i.rota"><mat-icon>{{ i.icone }}</mat-icon>{{ i.rotulo }}</a>
+          }
+        } @else if (item(e); as i) {
+          <a mat-menu-item [routerLink]="i.rota"><mat-icon>{{ i.icone }}</mat-icon>{{ i.rotulo }}</a>
+        }
       }
     </mat-menu>
   </header>

@@ -15,9 +15,9 @@ export interface MeuAtendimentoRow { id: number; animalId: number; numero: strin
 
 /** Visões prontas para o template. */
 export interface AtendimentoDia { hora: string; animal: string; especie: string; responsavel: string; tipo: string; situacao: Situacao; aluno: string; }
-export interface Retorno { animal: string; responsavel: string; telefone: string; quando: string; atrasado: boolean; }
-export interface ItemRevisao { animal: string; especie: string; aluno: string; enviado: string; oQueRevisar: string; }
-export interface MeuAtendimento { animal: string; numero: string; detalhe: string; situacao: Situacao; acao?: string; icone: string; }
+export interface Retorno { animalId: number; animal: string; responsavel: string; telefone: string; quando: string; atrasado: boolean; }
+export interface ItemRevisao { animalId: number; animal: string; especie: string; aluno: string; enviado: string; oQueRevisar: string; }
+export interface MeuAtendimento { animalId: number; animal: string; numero: string; detalhe: string; situacao: Situacao; acao?: string; icone: string; }
 
 export interface RtResumo { nome: string; crmv: string; artNumero: string; artValidade?: string; vigenciaInicio: string; }
 

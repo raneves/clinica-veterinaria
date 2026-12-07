@@ -1,0 +1,129 @@
+<div class="pv-page">
+  <app-page-header titulo="Minha conta" subtitulo="Atualize seus dados de contato e sua senha. Perfil e permissões são definidos pelo administrador."
+                   [trilha]="[{ rotulo: 'Início', rota: '/inicio' }, { rotulo: 'Minha conta' }]" />
+
+  @if (carregando()) { <mat-progress-bar mode="indeterminate" aria-label="Carregando" /> }
+  @if (erroCarga()) {
+    <mat-card><div class="pv-state erro" role="alert"><mat-icon>error</mat-icon><p>Não foi possível carregar a sua conta. Verifique se a API está rodando.</p></div></mat-card>
+  }
+
+  @if (conta(); as c) {
+    <div class="colunas">
+
+      <form [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+        <mat-card>
+          <mat-card-header><mat-card-title>Dados pessoais</mat-card-title></mat-card-header>
+          <mat-card-content class="grid">
+            <mat-form-field appearance="outline" class="span-all">
+              <mat-label>Nome completo</mat-label>
+              <input matInput formControlName="nome" autocomplete="name" required>
+              @if (form.controls.nome.invalid) { <mat-error>{{ erro(form.controls.nome, 'o nome') }}</mat-error> }
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>E-mail</mat-label>
+              <input matInput type="email" formControlName="email" autocomplete="email" required>
+              <mat-hint>Usado na recuperação de senha</mat-hint>
+              @if (form.controls.email.invalid) { <mat-error>{{ erro(form.controls.email, 'o e-mail') }}</mat-error> }
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Telefone</mat-label>
+              <input matInput inputmode="tel" formControlName="telefone" placeholder="(00) 00000-0000" autocomplete="tel" (input)="aplicarMascara('telefone', $event)">
+              @if (form.controls.telefone.invalid) { <mat-error>Use o formato (00) 00000-0000</mat-error> }
+            </mat-form-field>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card>
+          <mat-card-header><mat-card-title>Endereço</mat-card-title></mat-card-header>
+          <mat-card-content class="grid">
+            <mat-form-field appearance="outline">
+              <mat-label>CEP</mat-label>
+              <input matInput inputmode="numeric" formControlName="cep" placeholder="00000-000" autocomplete="postal-code" (input)="aplicarMascara('cep', $event)">
+              @if (cepStatus() === 'ok') { <mat-hint>Endereço preenchido pelo CEP</mat-hint> }
+              @else if (cepStatus() === 'nao-encontrado') { <mat-hint>CEP não encontrado. Preencha o endereço manualmente.</mat-hint> }
+              @else { <mat-hint>Ao completar o CEP, o endereço é preenchido</mat-hint> }
+              @if (form.controls.cep.invalid) { <mat-error>Use o formato 00000-000</mat-error> }
+            </mat-form-field>
+            <span class="vazio-grid"></span>
+            <mat-form-field appearance="outline" class="span-all">
+              <mat-label>Logradouro</mat-label>
+              <input matInput formControlName="logradouro" autocomplete="address-line1">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Número</mat-label>
+              <input matInput formControlName="numero">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Complemento</mat-label>
+              <input matInput formControlName="complemento">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Bairro</mat-label>
+              <input matInput formControlName="bairro">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Município</mat-label>
+              <input matInput formControlName="municipio">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>UF</mat-label>
+              <input matInput formControlName="uf" maxlength="2" class="caixa-alta">
+              @if (form.controls.uf.invalid) { <mat-error>Duas letras</mat-error> }
+            </mat-form-field>
+          </mat-card-content>
+          <div class="pv-form-actions">
+            <span class="muted">As alterações valem a partir de agora.</span>
+            <span class="fim"><button mat-flat-button type="submit" [disabled]="salvando() || form.pristine"><mat-icon>save</mat-icon>Salvar alterações</button></span>
+          </div>
+        </mat-card>
+      </form>
+
+      <form [formGroup]="formSenha" (ngSubmit)="alterarSenha()" novalidate>
+        <mat-card>
+          <mat-card-header><mat-card-title>Alterar senha</mat-card-title><mat-card-subtitle>Use ao menos {{ senhaMinima() }} caracteres. Não reaproveite a senha de outros sistemas.</mat-card-subtitle></mat-card-header>
+          <mat-card-content class="grid">
+            <mat-form-field appearance="outline" class="span-all">
+              <mat-label>Senha atual</mat-label>
+              <input matInput [type]="verSenha() ? 'text' : 'password'" formControlName="senhaAtual" autocomplete="current-password" required>
+              <button mat-icon-button matSuffix type="button" (click)="verSenha.set(!verSenha())" [attr.aria-label]="verSenha() ? 'Ocultar senhas' : 'Mostrar senhas'"><mat-icon>{{ verSenha() ? 'visibility_off' : 'visibility' }}</mat-icon></button>
+              @if (formSenha.controls.senhaAtual.invalid) { <mat-error>Informe a senha atual</mat-error> }
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Nova senha</mat-label>
+              <input matInput [type]="verSenha() ? 'text' : 'password'" formControlName="novaSenha" autocomplete="new-password" required>
+              @if (formSenha.controls.novaSenha.invalid) { <mat-error>{{ erro(formSenha.controls.novaSenha, 'a nova senha') }}</mat-error> }
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Confirmar nova senha</mat-label>
+              <input matInput [type]="verSenha() ? 'text' : 'password'" formControlName="confirmar" autocomplete="new-password" required>
+              @if (formSenha.hasError('naoConfere') && formSenha.controls.confirmar.touched) { <mat-error>As senhas não conferem</mat-error> }
+              @else if (formSenha.controls.confirmar.invalid) { <mat-error>Repita a nova senha</mat-error> }
+            </mat-form-field>
+          </mat-card-content>
+          <div class="pv-form-actions">
+            <span></span>
+            <span class="fim"><button mat-flat-button type="submit" [disabled]="salvandoSenha()"><mat-icon>lock_reset</mat-icon>Alterar senha</button></span>
+          </div>
+        </mat-card>
+      </form>
+
+      <mat-card class="acesso">
+        <mat-card-header><mat-card-title>Meu acesso</mat-card-title><mat-card-subtitle>Somente consulta. Para mudar, peça ao administrador.</mat-card-subtitle></mat-card-header>
+        <mat-card-content>
+          <dl class="dados">
+            <div><dt>Login</dt><dd class="num">{{ c.login }}</dd></div>
+            @if (c.cpf) { <div><dt>CPF</dt><dd class="num">{{ c.cpf | cpf }}</dd></div> }
+            @if (c.crmv) { <div><dt>CRMV</dt><dd class="num">CRMV-{{ c.crmv.uf }} {{ c.crmv.numero }} · {{ c.crmv.situacao }}</dd></div> }
+            @if (c.vinculoAluno) { <div><dt>Turma</dt><dd>{{ turmaDe(c) }}</dd></div> }
+            <div class="largo"><dt>Perfil por clínica</dt>
+              <dd>
+                @for (p of c.perfis; track p.clinicaId + p.perfil) {
+                  <span class="linha-perfil"><span>{{ clinicasNomes.get(p.clinicaId) ?? p.clinicaId }}</span><app-status-badge [texto]="rotuloPerfil(p.perfil)" tom="info" /></span>
+                }
+              </dd></div>
+          </dl>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  }
+</div>

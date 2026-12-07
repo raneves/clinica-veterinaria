@@ -24,3 +24,11 @@ export interface OpcoesUsuario { perfis: { valor: Perfil; rotulo: string }[]; si
 
 /** Perfis que exigem registro no CRMV. */
 export const PERFIS_COM_CRMV: Perfil[] = ['professor', 'rt'];
+
+/** Dados da própria conta (GET /minha-conta). O usuário só altera contato, endereço e senha; login, CPF e perfis são do administrador. */
+export interface MinhaConta {
+  id: number; nome: string; login: string; email: string; cpf: string;
+  telefone: string; cep: string; logradouro: string; numero: string; complemento: string; bairro: string; municipio: string; uf: string;
+  perfis: PerfilNaClinica[]; crmv: CrmvUsuario | null; vinculoAluno: VinculoAluno | null;
+}
+export type DadosMinhaConta = Pick<MinhaConta, 'nome' | 'email' | 'telefone' | 'cep' | 'logradouro' | 'numero' | 'complemento' | 'bairro' | 'municipio' | 'uf'>;

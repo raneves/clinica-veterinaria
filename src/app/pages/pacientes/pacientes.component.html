@@ -1,9 +1,9 @@
 <div class="pv-page">
   <app-page-header
-    [titulo]="gestao() ? 'Pacientes' : 'Ficha do animal'"
-    [subtitulo]="gestao() ? 'Cadastro dos animais atendidos pela clínica.' : 'Escolha o paciente para abrir o prontuário.'"
-    [trilha]="[{ rotulo: 'Início', rota: '/inicio' }, { rotulo: gestao() ? 'Pacientes' : 'Ficha do animal' }]">
+    [titulo]="titulo()" [subtitulo]="subtitulo()"
+    [trilha]="[{ rotulo: 'Início', rota: '/inicio' }, { rotulo: titulo() }]">
     @if (gestao()) { <a mat-flat-button routerLink="/animais/novo"><mat-icon>add</mat-icon>Novo paciente</a> }
+    @else if (modo() === 'atendimento') { <a mat-stroked-button routerLink="/responsaveis/novo"><mat-icon>person_add</mat-icon>Novo responsável</a> }
     @else { <a mat-stroked-button routerLink="/pacientes"><mat-icon>search</mat-icon>Busca avançada</a> }
   </app-page-header>
 
@@ -41,7 +41,8 @@
             <td mat-cell *matCellDef="let a">{{ idade(a) }}</td></ng-container>
           <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
             <td mat-cell *matCellDef="let a">
-              <a mat-stroked-button [routerLink]="['/ficha-animal', a.id]"><mat-icon>assignment</mat-icon>Ficha</a>
+              @if (modo() === 'atendimento') { <a mat-flat-button [routerLink]="['/ficha-animal', a.id]"><mat-icon>add</mat-icon>Abrir atendimento</a> }
+              @else { <a mat-stroked-button [routerLink]="['/ficha-animal', a.id]"><mat-icon>assignment</mat-icon>Ficha</a> }
               @if (gestao()) {
                 <a mat-icon-button [routerLink]="['/animais', a.id, 'editar']" matTooltip="Editar" [attr.aria-label]="'Editar ' + a.nome"><mat-icon>edit</mat-icon></a>
                 <button mat-icon-button (click)="excluir(a)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + a.nome"><mat-icon>delete_outline</mat-icon></button>

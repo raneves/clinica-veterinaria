@@ -1,4 +1,5 @@
 // Lista de pacientes (animais). Modo `gestao`: CRUD completo. Modo `ficha`: só escolher o paciente e abrir o prontuário.
+// Modo `atendimento`: escolher o paciente para abrir um atendimento (a ficha tem o botão "Novo atendimento").
 // O modo vem dos dados da rota (`data: { modo }`).
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -37,7 +38,9 @@ export class PacientesComponent {
   private readonly dialogos = inject(DialogosService);
   private readonly snack = inject(MatSnackBar);
 
-  readonly modo = input<'gestao' | 'ficha'>('gestao');
+  readonly modo = input<'gestao' | 'ficha' | 'atendimento'>('gestao');
+  readonly titulo = computed(() => ({ gestao: 'Pacientes', ficha: 'Ficha do animal', atendimento: 'Abrir atendimento' })[this.modo()]);
+  readonly subtitulo = computed(() => ({ gestao: 'Cadastro dos animais atendidos pela clínica.', ficha: 'Escolha o paciente para abrir o prontuário.', atendimento: 'Escolha o paciente que será atendido. Se ele ainda não tem cadastro, cadastre o responsável e o paciente primeiro.' })[this.modo()]);
   readonly gestao = computed(() => this.modo() === 'gestao');
   readonly colunas = computed(() => (this.gestao() ? ['nome', 'especie', 'responsavel', 'idade', 'acoes'] : ['nome', 'especie', 'responsavel', 'acoes']));
 
