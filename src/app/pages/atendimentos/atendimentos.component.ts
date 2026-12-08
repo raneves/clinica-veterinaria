@@ -79,7 +79,7 @@ const ALUNO_DEMO = 'Ana Lima';
               <ng-container matColumnDef="numero"><th mat-header-cell *matHeaderCellDef>Número</th>
                 <td mat-cell *matCellDef="let a"><span class="num">{{ a.numero }}</span><span class="cell-sub">{{ a.data | date: 'dd/MM/yyyy' }}</span></td></ng-container>
               <ng-container matColumnDef="paciente"><th mat-header-cell *matHeaderCellDef>Paciente</th>
-                <td mat-cell *matCellDef="let a"><b>{{ a.animal?.nome ?? '—' }}</b><span class="cell-sub">{{ a.animal?.especie }}@if (a.animal?.raca) { · {{ a.animal.raca }} }</span></td></ng-container>
+                <td mat-cell *matCellDef="let a"><a class="paciente" [routerLink]="['/ficha-animal', a.animalId]"><b>{{ a.animal?.nome ?? '—' }}</b></a><span class="cell-sub">{{ a.animal?.especie }}@if (a.animal?.raca) { · {{ a.animal.raca }} }</span></td></ng-container>
               <ng-container matColumnDef="tipo"><th mat-header-cell *matHeaderCellDef>Tipo e diagnóstico</th>
                 <td mat-cell *matCellDef="let a">{{ a.tipo }}<span class="cell-sub">{{ a.diagnostico }}</span></td></ng-container>
               <ng-container matColumnDef="equipe"><th mat-header-cell *matHeaderCellDef>Aluno e professor</th>
@@ -88,8 +88,8 @@ const ALUNO_DEMO = 'Ana Lima';
                 <td mat-cell *matCellDef="let a"><app-status-badge [texto]="a.status" /></td></ng-container>
               <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
                 <td mat-cell *matCellDef="let a">
-                  @if (modo() === 'revisao') { <a mat-flat-button [routerLink]="['/ficha-animal', a.animalId]">Revisar</a> }
-                  @else { <a mat-stroked-button [routerLink]="['/ficha-animal', a.animalId]"><mat-icon>assignment</mat-icon>Abrir ficha</a> }
+                  @if (modo() === 'revisao') { <a mat-flat-button [routerLink]="['/atendimentos', a.numero]">Revisar</a> }
+                  @else { <a mat-stroked-button [routerLink]="['/atendimentos', a.numero]"><mat-icon>open_in_new</mat-icon>Abrir</a> }
                 </td></ng-container>
               <tr mat-header-row *matHeaderRowDef="colunas"></tr>
               <tr mat-row *matRowDef="let row; columns: colunas"></tr>
@@ -104,6 +104,7 @@ const ALUNO_DEMO = 'Ana Lima';
   styles: [`
     :host { display: block; }
     .filtro { flex: 0 1 220px; }
+    .paciente { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } }
     .muted { color: var(--pv-text-muted); font-size: 13.5px; }
     .demo-aviso { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 20px; font-size: 13px; color: var(--pv-text-muted);
       mat-icon { font-size: 18px; width: 18px; height: 18px; } }

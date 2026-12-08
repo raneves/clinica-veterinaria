@@ -17,6 +17,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { AnimalService } from '../../core/api/animal.service';
 import { DominioService } from '../../core/api/dominio.service';
 import { EspecieService } from '../../core/api/especie.service';
+import { CatalogoService } from '../../core/api/catalogo.service';
 import { ResponsavelService } from '../../core/api/responsavel.service';
 import { Animal, Especie, NovoAnimal, Raca, Responsavel, SexoAnimal } from '../../core/models/clinica.models';
 import { mensagemDeErro } from '../../core/util/http-error';
@@ -51,6 +52,14 @@ export class PacienteFormComponent {
 
   readonly dominios = toSignal(inject(DominioService).dominios$.pipe(catchError(() => of(null))));
   readonly hoje = new Date().toISOString().slice(0, 10);
+
+  /** RF-02: pelagem em lista (RF-42). Um valor antigo fora da lista continua aparecendo para não se perder. */
+  private readonly pelagensAtivas = toSignal(inject(CatalogoService).listar('pelagens', true).pipe(map(l => l.map(p => p.nome)), catchError(() => of([] as string[]))), { initialValue: [] as string[] });
+  private readonly pelagemAtual = signal('');
+  readonly pelagens = computed(() => {
+    const lista = this.pelagensAtivas(), atual = this.pelagemAtual();
+    return atual && !lista.includes(atual) ? [atual, ...lista] : lista;
+  });
 
   readonly form = this.fb.group({
     responsavel: this.fb.control<Responsavel | string | null>(null, [Validators.required, responsavelEscolhido]),
@@ -108,6 +117,7 @@ export class PacienteFormComponent {
     ).subscribe({
       next: ({ a, r }) => {
         this.original = a;
+        this.pelagemAtual.set(a.pelagem ?? '');
         this.form.patchValue({
           responsavel: r, nome: a.nome, especieId: a.especieId, especieDescricao: a.especieDescricao, racaId: a.racaId, sexo: a.sexo,
           castrado: a.castrado, nascimento: a.nascimento,

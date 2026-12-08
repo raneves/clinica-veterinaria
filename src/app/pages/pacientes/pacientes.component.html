@@ -41,7 +41,7 @@
             <td mat-cell *matCellDef="let a">{{ idade(a) }}</td></ng-container>
           <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
             <td mat-cell *matCellDef="let a">
-              @if (modo() === 'atendimento') { <a mat-flat-button [routerLink]="['/ficha-animal', a.id]"><mat-icon>add</mat-icon>Abrir atendimento</a> }
+              @if (modo() === 'atendimento') { <button mat-flat-button (click)="abrirAtendimento(a)"><mat-icon>add</mat-icon>Abrir atendimento</button> }
               @else { <a mat-stroked-button [routerLink]="['/ficha-animal', a.id]"><mat-icon>assignment</mat-icon>Ficha</a> }
               @if (gestao()) {
                 <a mat-icon-button [routerLink]="['/animais', a.id, 'editar']" matTooltip="Editar" [attr.aria-label]="'Editar ' + a.nome"><mat-icon>edit</mat-icon></a>

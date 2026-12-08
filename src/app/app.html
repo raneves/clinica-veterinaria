@@ -1,26 +1,10 @@
 @if (auth.usuario(); as u) {
   @if (!paginaPublica()) {
   <header class="barra">
+    <button class="botao-menu" (click)="alternarMenu()" [attr.aria-label]="recolhido() ? 'Expandir menu' : 'Recolher menu'" [attr.aria-expanded]="!recolhido() || gavetaAberta()"><mat-icon>menu</mat-icon></button>
     <a routerLink="/inicio" class="marca" aria-label="Ir para o início">
       <span class="mark"><mat-icon>pets</mat-icon></span><span class="titulo">{{ nomeSistema }}</span>
     </a>
-
-    <nav class="menu-largo" aria-label="Principal">
-      @for (e of itensMenu(); track e.rotulo) {
-        @if (grupo(e); as g) {
-          <button type="button" class="nav-link" [class.ativo]="grupoAtivo(g)" [matMenuTriggerFor]="sub" [attr.aria-label]="g.rotulo + ', submenu'">
-            <mat-icon>{{ g.icone }}</mat-icon>{{ g.rotulo }}<mat-icon class="seta">arrow_drop_down</mat-icon>
-          </button>
-          <mat-menu #sub="matMenu" class="submenu">
-            @for (i of g.itens; track i.rota) {
-              <a mat-menu-item [routerLink]="i.rota"><mat-icon>{{ i.icone }}</mat-icon>{{ i.rotulo }}</a>
-            }
-          </mat-menu>
-        } @else if (item(e); as i) {
-          <a class="nav-link" [routerLink]="i.rota" routerLinkActive="ativo"><mat-icon>{{ i.icone }}</mat-icon>{{ i.rotulo }}</a>
-        }
-      }
-    </nav>
 
     <span class="espaco"></span>
 
@@ -37,6 +21,17 @@
       }
     }
 
+    <button class="chip-barra avisos" [matMenuTriggerFor]="mav" [attr.aria-label]="'Avisos: ' + naoLidas() + ' não lidos'">
+      <mat-icon>{{ naoLidas() ? 'notifications_active' : 'notifications' }}</mat-icon>
+      @if (naoLidas()) { <span class="bolha">{{ naoLidas() }}</span> }
+    </button>
+    <mat-menu #mav="matMenu" xPosition="before" class="menu-avisos">
+      <div class="menu-usuario"><b>Avisos</b>@if (naoLidas()) { <button mat-button (click)="marcarTodas(); $event.stopPropagation()">Marcar todos como lidos</button> }</div>
+      @for (n of notificacoes(); track n.id) {
+        <button mat-menu-item (click)="abrirAviso(n)" [class.nao-lido]="!ehLida(n)"><mat-icon>{{ ehLida(n) ? 'drafts' : 'mark_email_unread' }}</mat-icon><span class="aviso-txt">{{ n.texto }}</span></button>
+      } @empty { <p class="sem-avisos">Nenhum aviso.</p> }
+    </mat-menu>
+
     <button class="usuario" [matMenuTriggerFor]="mu" aria-label="Menu do usuário">
       <span class="avatar">{{ iniciais() }}</span><span class="rot">{{ u.nome }}</span><mat-icon>arrow_drop_down</mat-icon>
     </button>
@@ -46,23 +41,40 @@
       <button mat-menu-item (click)="sair()"><mat-icon>logout</mat-icon>Sair</button>
     </mat-menu>
 
-    <button class="menu-curto" [matMenuTriggerFor]="mn" aria-label="Abrir menu"><mat-icon>menu</mat-icon></button>
-    <mat-menu #mn="matMenu">
-      @for (e of itensMenu(); track e.rotulo) {
-        @if (grupo(e); as g) {
-          <div class="grupo-rotulo">{{ g.rotulo }}</div>
-          @for (i of g.itens; track i.rota) {
-            <a mat-menu-item [routerLink]="i.rota"><mat-icon>{{ i.icone }}</mat-icon>{{ i.rotulo }}</a>
-          }
-        } @else if (item(e); as i) {
-          <a mat-menu-item [routerLink]="i.rota"><mat-icon>{{ i.icone }}</mat-icon>{{ i.rotulo }}</a>
-        }
-      }
-    </mat-menu>
   </header>
   }
 }
-<div class="conteudo"><router-outlet /></div>
+<div class="corpo">
+  @if (auth.usuario() && !paginaPublica()) {
+    <!-- Menu principal à esquerda. Recolhido mostra só os ícones; no celular abre por cima do conteúdo. -->
+    <aside class="lateral" [class.recolhido]="recolhido()" [class.aberta]="gavetaAberta()">
+      <nav aria-label="Principal">
+        @for (e of itensMenu(); track e.rotulo) {
+          @if (grupo(e); as g) {
+            <button type="button" class="nav-item grupo" [class.ativo]="grupoAtivo(g)" (click)="alternarGrupo(g)"
+                    [attr.aria-expanded]="grupoAberto(g) && !recolhido()" [matTooltip]="recolhido() ? g.rotulo : ''" matTooltipPosition="right">
+              <mat-icon>{{ g.icone }}</mat-icon><span class="rot">{{ g.rotulo }}</span>
+              <mat-icon class="seta">{{ grupoAberto(g) ? 'expand_less' : 'expand_more' }}</mat-icon>
+            </button>
+            @if (grupoAberto(g) && !recolhido()) {
+              <div class="subitens">
+                @for (i of g.itens; track i.rota) {
+                  <a class="nav-item sub" [routerLink]="i.rota" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: i.rota === '/atendimentos' }">
+                    <mat-icon>{{ i.icone }}</mat-icon><span class="rot">{{ i.rotulo }}</span></a>
+                }
+              </div>
+            }
+          } @else if (item(e); as i) {
+            <a class="nav-item" [routerLink]="i.rota" routerLinkActive="ativo" [matTooltip]="recolhido() ? i.rotulo : ''" matTooltipPosition="right">
+              <mat-icon>{{ i.icone }}</mat-icon><span class="rot">{{ i.rotulo }}</span></a>
+          }
+        }
+      </nav>
+    </aside>
+    @if (gavetaAberta()) { <div class="veu" (click)="gavetaAberta.set(false)" aria-hidden="true"></div> }
+  }
+  <div class="conteudo"><router-outlet /></div>
+</div>
 @if (auth.usuario() && !paginaPublica()) {
   <footer class="rodape">
     <span class="marca-rodape"><b>{{ nomeSistema }}</b>@if (config()?.produto?.rodape; as r) { · {{ r }} }</span>

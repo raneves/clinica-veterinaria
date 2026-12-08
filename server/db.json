@@ -387,7 +387,29 @@
     "fr": 28,
     "temp": 39.6,
     "tpc": 2
-   }
+   },
+   "retornoPrevisto": "2027-06-22",
+   "clinicaId": "lda",
+   "dataHora": "2027-06-15T08:00:00.000Z",
+   "queixaPrincipal": "Gastroenterite aguda (suspeita)",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Ana Lima"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Prof. Carlos Mendes",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 2,
@@ -406,7 +428,28 @@
     "fr": 22,
     "temp": 38.6,
     "tpc": 1
-   }
+   },
+   "clinicaId": "lda",
+   "dataHora": "2027-02-02T08:00:00.000Z",
+   "queixaPrincipal": "Check-up e vacinação",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Bruno Costa"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Profa. Júlia Torres",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 3,
@@ -419,7 +462,28 @@
    "professor": "Prof. Carlos Mendes",
    "status": "Validado",
    "pesoKg": 18.1,
-   "escoreCorporal": 5
+   "escoreCorporal": 5,
+   "clinicaId": "lda",
+   "dataHora": "2026-03-03T08:00:00.000Z",
+   "queixaPrincipal": "Otite externa bilateral",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Pedro Alves"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Prof. Carlos Mendes",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 4,
@@ -432,7 +496,28 @@
    "professor": "Prof. Carlos Mendes",
    "status": "Validado",
    "pesoKg": 17.5,
-   "escoreCorporal": 5
+   "escoreCorporal": 5,
+   "clinicaId": "lda",
+   "dataHora": "2025-09-26T08:00:00.000Z",
+   "queixaPrincipal": "Dermatite alérgica · melhorou",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Pedro Alves"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Prof. Carlos Mendes",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 5,
@@ -445,7 +530,28 @@
    "professor": "Prof. Carlos Mendes",
    "status": "Validado",
    "pesoKg": 17.2,
-   "escoreCorporal": 5
+   "escoreCorporal": 5,
+   "clinicaId": "lda",
+   "dataHora": "2025-09-12T08:00:00.000Z",
+   "queixaPrincipal": "Dermatite alérgica",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Pedro Alves"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Prof. Carlos Mendes",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 6,
@@ -458,7 +564,28 @@
    "professor": "Prof. Carlos Mendes",
    "status": "Em revisão",
    "pesoKg": 11.2,
-   "escoreCorporal": 5
+   "escoreCorporal": 5,
+   "clinicaId": "lda",
+   "dataHora": "2027-06-15T08:00:00.000Z",
+   "queixaPrincipal": "Otite e prescrição controlada",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Ana Lima"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Prof. Carlos Mendes",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 7,
@@ -471,7 +598,28 @@
    "professor": "Prof. Carlos Mendes",
    "status": "Devolvido",
    "pesoKg": 4.1,
-   "escoreCorporal": 5
+   "escoreCorporal": 5,
+   "clinicaId": "lda",
+   "dataHora": "2027-06-15T08:00:00.000Z",
+   "queixaPrincipal": "Doença do trato urinário inferior (suspeita)",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Bruno Costa"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Prof. Carlos Mendes",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 8,
@@ -490,7 +638,28 @@
     "fr": 28,
     "temp": 38.5,
     "tpc": 2
-   }
+   },
+   "clinicaId": "lda",
+   "dataHora": "2027-06-15T08:00:00.000Z",
+   "queixaPrincipal": "Gastroenterite · melhorou",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Pedro Alves"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Prof. Carlos Mendes",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 9,
@@ -503,7 +672,28 @@
    "professor": "Profa. Júlia Torres",
    "status": "Em andamento",
    "pesoKg": 1.8,
-   "escoreCorporal": 5
+   "escoreCorporal": 5,
+   "clinicaId": "lda",
+   "dataHora": "2027-06-15T08:00:00.000Z",
+   "queixaPrincipal": "Estase gastrintestinal · acompanhamento",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Pedro Alves"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Profa. Júlia Torres",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 10,
@@ -516,7 +706,28 @@
    "professor": "Profa. Júlia Torres",
    "status": "Em revisão",
    "pesoKg": 7.4,
-   "escoreCorporal": 6
+   "escoreCorporal": 6,
+   "clinicaId": "lda",
+   "dataHora": "2027-06-15T08:00:00.000Z",
+   "queixaPrincipal": "Dermatite atópica",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Bruno Costa"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Profa. Júlia Torres",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 11,
@@ -529,7 +740,28 @@
    "professor": "Prof. Carlos Mendes",
    "status": "Em revisão",
    "pesoKg": 5.2,
-   "escoreCorporal": 5
+   "escoreCorporal": 5,
+   "clinicaId": "lda",
+   "dataHora": "2027-06-14T08:00:00.000Z",
+   "queixaPrincipal": "Cistite · adesão ao tratamento",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Pedro Alves"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Prof. Carlos Mendes",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 12,
@@ -542,7 +774,28 @@
    "professor": "Profa. Júlia Torres",
    "status": "Validado",
    "pesoKg": 15.8,
-   "escoreCorporal": 5
+   "escoreCorporal": 5,
+   "clinicaId": "lda",
+   "dataHora": "2027-02-02T08:00:00.000Z",
+   "queixaPrincipal": "Check-up",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Bruno Costa"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Profa. Júlia Torres",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 13,
@@ -555,7 +808,28 @@
    "professor": "Prof. Carlos Mendes",
    "status": "Validado",
    "pesoKg": 4.3,
-   "escoreCorporal": 5
+   "escoreCorporal": 5,
+   "clinicaId": "lda",
+   "dataHora": "2027-05-28T08:00:00.000Z",
+   "queixaPrincipal": "Doença periodontal",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Ana Lima"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Prof. Carlos Mendes",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 14,
@@ -568,7 +842,28 @@
    "professor": "Profa. Júlia Torres",
    "status": "Validado",
    "pesoKg": 2.1,
-   "escoreCorporal": 5
+   "escoreCorporal": 5,
+   "clinicaId": "lda",
+   "dataHora": "2027-04-10T08:00:00.000Z",
+   "queixaPrincipal": "Maloclusão dentária",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Pedro Alves"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Profa. Júlia Torres",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 15,
@@ -581,7 +876,28 @@
    "professor": "Prof. Carlos Mendes",
    "status": "Validado",
    "pesoKg": 34,
-   "escoreCorporal": 7
+   "escoreCorporal": 7,
+   "clinicaId": "lda",
+   "dataHora": "2027-01-11T08:00:00.000Z",
+   "queixaPrincipal": "Displasia coxofemoral",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Bruno Costa"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Prof. Carlos Mendes",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 16,
@@ -594,7 +910,28 @@
    "professor": "Profa. Júlia Torres",
    "status": "Validado",
    "pesoKg": 2.9,
-   "escoreCorporal": 5
+   "escoreCorporal": 5,
+   "clinicaId": "lda",
+   "dataHora": "2027-03-20T08:00:00.000Z",
+   "queixaPrincipal": "Vacinação",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Ana Lima"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Profa. Júlia Torres",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 17,
@@ -607,7 +944,29 @@
    "professor": "Prof. Carlos Mendes",
    "status": "Validado",
    "pesoKg": 38.5,
-   "escoreCorporal": 5
+   "escoreCorporal": 5,
+   "retornoPrevisto": "2027-06-15",
+   "clinicaId": "lda",
+   "dataHora": "2027-06-01T08:00:00.000Z",
+   "queixaPrincipal": "Insuficiência cardíaca (suspeita)",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Ana Lima"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Prof. Carlos Mendes",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 18,
@@ -620,7 +979,29 @@
    "professor": "Profa. Júlia Torres",
    "status": "Validado",
    "pesoKg": 4,
-   "escoreCorporal": 5
+   "escoreCorporal": 5,
+   "retornoPrevisto": "2027-06-09",
+   "clinicaId": "lda",
+   "dataHora": "2027-05-20T08:00:00.000Z",
+   "queixaPrincipal": "Gengivoestomatite",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Pedro Alves"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Profa. Júlia Torres",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 19,
@@ -633,7 +1014,29 @@
    "professor": "Prof. Carlos Mendes",
    "status": "Validado",
    "pesoKg": 22.3,
-   "escoreCorporal": 5
+   "escoreCorporal": 5,
+   "retornoPrevisto": "2027-06-13",
+   "clinicaId": "lda",
+   "dataHora": "2027-06-01T08:00:00.000Z",
+   "queixaPrincipal": "Pododermatite",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Bruno Costa"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Prof. Carlos Mendes",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   },
   {
    "id": 20,
@@ -646,7 +1049,29 @@
    "professor": "Profa. Júlia Torres",
    "status": "Validado",
    "pesoKg": 3.2,
-   "escoreCorporal": 5
+   "escoreCorporal": 5,
+   "retornoPrevisto": "2027-06-15",
+   "clinicaId": "lda",
+   "dataHora": "2027-05-10T08:00:00.000Z",
+   "queixaPrincipal": "Check-up e vermifugação",
+   "equipe": {
+    "alunos": [
+     {
+      "id": null,
+      "nome": "Ana Lima"
+     }
+    ],
+    "professores": [
+     {
+      "id": null,
+      "nome": "Profa. Júlia Torres",
+      "crmv": null
+     }
+    ]
+   },
+   "comentarios": [],
+   "adendos": [],
+   "historico": []
   }
  ],
  "prescricoes": [
@@ -1295,23 +1720,77 @@
    "habilitado": true,
    "url": ""
   },
-  "ambiente": "desenvolvimento"
+  "ambiente": "desenvolvimento",
+  "atendimento": {
+   "retornoDiasMaximo": 30
+  },
+  "ajustesPlanilha": "2026-12-07"
  },
  "clinicas": [
   {
    "id": "lda",
    "nome": "Clínica-Escola Londrina",
-   "endereco": "Rua Capri, 130 · Londrina/PR"
+   "endereco": "Rua Capri, 130 · Londrina/PR",
+   "sigla": "LDA",
+   "ies": "Unopar",
+   "cidade": "Londrina",
+   "uf": "PR",
+   "logradouro": "Rua Capri, 130",
+   "telefone": "",
+   "cnpj": "",
+   "ativo": true
   },
   {
    "id": "cbe",
    "nome": "Clínica-Escola Cambé",
-   "endereco": "Unidade parceira · Cambé/PR"
+   "endereco": "Unidade parceira · Cambé/PR",
+   "sigla": "CBE",
+   "ies": "Unopar",
+   "cidade": "Cambé",
+   "uf": "PR",
+   "logradouro": "Unidade parceira",
+   "telefone": "",
+   "cnpj": "",
+   "ativo": true
   },
   {
    "id": "apg",
    "nome": "Clínica-Escola Arapongas",
-   "endereco": "Unidade parceira · Arapongas/PR"
+   "endereco": "Unidade parceira · Arapongas/PR",
+   "sigla": "APG",
+   "ies": "Unopar",
+   "cidade": "Arapongas",
+   "uf": "PR",
+   "logradouro": "Unidade parceira",
+   "telefone": "",
+   "cnpj": "",
+   "ativo": true
+  },
+  {
+   "id": "cgr",
+   "sigla": "CGR",
+   "nome": "Clínica-Escola Campo Grande",
+   "ies": "UNIDERP",
+   "logradouro": "",
+   "cidade": "Campo Grande",
+   "uf": "MS",
+   "telefone": "",
+   "cnpj": "",
+   "ativo": true,
+   "endereco": "Campo Grande/MS"
+  },
+  {
+   "id": "cba",
+   "sigla": "CBA",
+   "nome": "Clínica-Escola Cuiabá",
+   "ies": "UNIC",
+   "logradouro": "",
+   "cidade": "Cuiabá",
+   "uf": "MT",
+   "telefone": "",
+   "cnpj": "",
+   "ativo": true,
+   "endereco": "Cuiabá/MT"
   }
  ],
  "responsaveis": [
@@ -1347,7 +1826,7 @@
    "bairro": "Centro",
    "municipio": "Londrina",
    "uf": "PR",
-   "origem": "Já foi atendido",
+   "origem": "Retorno",
    "origemOutro": "",
    "cnpj": "",
    "dataNascimento": "1991-07-02",
@@ -1442,7 +1921,7 @@
    "bairro": "Centro",
    "municipio": "Londrina",
    "uf": "PR",
-   "origem": "Encaminhamento veterinário",
+   "origem": "Encaminhamento",
    "origemOutro": "",
    "cnpj": "",
    "dataNascimento": "1976-12-05",
@@ -1499,7 +1978,7 @@
    "bairro": "Jardim Ipê",
    "municipio": "Cambé",
    "uf": "PR",
-   "origem": "Já foi atendido",
+   "origem": "Retorno",
    "origemOutro": "",
    "cnpj": "",
    "dataNascimento": "1972-02-26",
@@ -1635,8 +2114,8 @@
    "Indicação",
    "Redes sociais",
    "Site",
-   "Já foi atendido",
-   "Encaminhamento veterinário",
+   "Retorno",
+   "Encaminhamento",
    "Outro"
   ],
   "sexos": [
@@ -1651,7 +2130,8 @@
   ],
   "tiposAtendimento": [
    "Primeira consulta",
-   "Retorno"
+   "Retorno",
+   "Nova consulta"
   ],
   "statusAtendimento": [
    "Em andamento",
@@ -1677,7 +2157,9 @@
    "Oftálmica",
    "IM",
    "IV",
-   "SC"
+   "SC",
+   "Retal",
+   "Inalatória"
   ],
   "origensVacina": [
    "atendimento",
@@ -1735,6 +2217,260 @@
    "ATIVO",
    "SUSPENSO",
    "CANCELADO"
+  ],
+  "tiposEvolucao": [
+   "Aguda",
+   "Crônica",
+   "Progressiva",
+   "Intermitente",
+   "Recidivante"
+  ],
+  "respostasTratamento": [
+   "Sem tratamento prévio",
+   "Melhorou",
+   "Sem alteração",
+   "Piorou"
+  ],
+  "ambientes": [
+   "Casa",
+   "Apartamento",
+   "Casa com quintal",
+   "Sítio ou chácara",
+   "Canil ou gatil",
+   "Outro"
+  ],
+  "acessosRua": [
+   "Não",
+   "Sim, supervisionado",
+   "Sim, livre"
+  ],
+  "alimentacoes": [
+   "Ração seca",
+   "Ração úmida",
+   "Alimentação natural",
+   "Comida caseira",
+   "Mista",
+   "Pastagem / volumoso"
+  ],
+  "sistemasAnamnese": [
+   "Digestório",
+   "Respiratório",
+   "Cardiovascular",
+   "Urinário",
+   "Reprodutor",
+   "Pele e anexos",
+   "Musculoesquelético",
+   "Neurológico",
+   "Oftálmico",
+   "Otológico",
+   "Endócrino",
+   "Linfático e hematopoiético",
+   "Cavidade oral e dentes",
+   "Apetite",
+   "Ingestão de água",
+   "Fezes",
+   "Urina",
+   "Vômito ou regurgitação",
+   "Tosse ou espirro",
+   "Prurido",
+   "Comportamento",
+   "Ectoparasitas"
+  ],
+  "sistemasExame": [
+   "Estado geral",
+   "Pele e anexos",
+   "Linfonodos",
+   "Olhos",
+   "Ouvidos",
+   "Cavidade oral",
+   "Sistema respiratório",
+   "Sistema cardiovascular",
+   "Sistema digestório e abdome",
+   "Sistema urinário",
+   "Sistema reprodutor e glândulas mamárias",
+   "Sistema musculoesquelético",
+   "Sistema nervoso",
+   "Sistema endócrino",
+   "Região perineal e anal"
+  ],
+  "parametrosClinicos": [
+   {
+    "campo": "pulso",
+    "rotulo": "Pulso arterial",
+    "opcoes": [
+     "Normal",
+     "Regular",
+     "Irregular",
+     "Filiforme",
+     "Fraco"
+    ]
+   },
+   {
+    "campo": "hidratacao",
+    "rotulo": "Hidratação",
+    "opcoes": [
+     "Hidratado",
+     "Desidratado"
+    ]
+   },
+   {
+    "campo": "mucosas",
+    "rotulo": "Mucosas",
+    "opcoes": [
+     "Rósea",
+     "Pálida",
+     "Congesta",
+     "Ictérica",
+     "Cianótica",
+     "Hiperêmica"
+    ]
+   },
+   {
+    "campo": "consciencia",
+    "rotulo": "Nível de consciência",
+    "opcoes": [
+     "Alerta",
+     "Deprimido",
+     "Estupor",
+     "Coma"
+    ]
+   },
+   {
+    "campo": "comportamento",
+    "rotulo": "Comportamento",
+    "opcoes": [
+     "Dócil",
+     "Inquieto",
+     "Medroso",
+     "Agressivo",
+     "Incontrolável"
+    ]
+   },
+   {
+    "campo": "ectoparasitas",
+    "rotulo": "Ectoparasitas",
+    "opcoes": [
+     "Não",
+     "Sim"
+    ]
+   },
+   {
+    "campo": "estadoNutricional",
+    "rotulo": "Estado nutricional",
+    "opcoes": [
+     "Caquético",
+     "Magro",
+     "Normal",
+     "Sobrepeso",
+     "Obeso",
+     "Obeso mórbido"
+    ]
+   }
+  ],
+  "prognosticos": [
+   "Favorável",
+   "Reservado",
+   "Desfavorável",
+   "Grave"
+  ],
+  "tiposProcedimento": [
+   {
+    "valor": "medicamento",
+    "rotulo": "Medicamento aplicado"
+   },
+   {
+    "valor": "coleta",
+    "rotulo": "Coleta de material biológico"
+   },
+   {
+    "valor": "ferida",
+    "rotulo": "Manejo de ferida"
+   }
+  ],
+  "materiaisColeta": [
+   "Sangue venoso",
+   "Sangue arterial",
+   "Fezes",
+   "Urina",
+   "Raspado cutâneo",
+   "Aspirado celular",
+   "Secreção otológica",
+   "Secreção oftálmica",
+   "Secreção vaginal",
+   "Secreção prepucial",
+   "Secreção de ferida"
+  ],
+  "formasColeta": [
+   "Venopunção",
+   "Punção arterial",
+   "Cistocentese",
+   "Sondagem uretral",
+   "Micção espontânea",
+   "Coleta espontânea",
+   "Swab",
+   "Raspado",
+   "Punção aspirativa por agulha fina (PAAF)",
+   "Outra"
+  ],
+  "apresentacoes": [
+   "Comprimido",
+   "Cápsula",
+   "Suspensão oral",
+   "Solução oral",
+   "Solução injetável",
+   "Pomada",
+   "Creme",
+   "Colírio",
+   "Solução otológica",
+   "Spray",
+   "Xampu"
+  ],
+  "unidadesConcentracao": [
+   "mg/mL",
+   "mg/comprimido",
+   "mg/cápsula",
+   "mg/g",
+   "UI/mL",
+   "%"
+  ],
+  "unidadesDose": [
+   "mg/kg",
+   "mL/kg",
+   "UI/kg",
+   "mcg/kg",
+   "mg/animal",
+   "comprimido/animal",
+   "gota/olho",
+   "aplicação"
+  ],
+  "frequencias": [
+   "SID (1x ao dia)",
+   "BID (12/12 h)",
+   "TID (8/8 h)",
+   "QID (6/6 h)",
+   "A cada 48 h",
+   "Semanal",
+   "Dose única"
+  ],
+  "adesoes": [
+   "Total",
+   "Parcial",
+   "Não aderiu"
+  ],
+  "gravidades": [
+   "Leve",
+   "Moderada",
+   "Grave"
+  ],
+  "desfechosCaso": [
+   "Curado",
+   "Melhorou",
+   "Estável",
+   "Piorou",
+   "Óbito",
+   "Eutanásia",
+   "Encaminhado",
+   "Perda de seguimento"
   ]
  },
  "especies": [
@@ -1768,14 +2504,38 @@
    "nome": "Ruminante",
    "exigeDescricao": false,
    "ordem": 4,
-   "ativo": true
+   "ativo": false
   },
   {
    "id": 5,
    "codigo": "NAO_CONVENCIONAL",
    "nome": "Não convencional",
    "exigeDescricao": true,
-   "ordem": 5,
+   "ordem": 9,
+   "ativo": true
+  },
+  {
+   "id": 6,
+   "codigo": "OVINO",
+   "nome": "Ovino",
+   "exigeDescricao": false,
+   "ordem": 6,
+   "ativo": true
+  },
+  {
+   "id": 7,
+   "codigo": "CAPRINO",
+   "nome": "Caprino",
+   "exigeDescricao": false,
+   "ordem": 7,
+   "ativo": true
+  },
+  {
+   "id": 8,
+   "codigo": "BOVINO",
+   "nome": "Bovino",
+   "exigeDescricao": false,
+   "ordem": 8,
    "ativo": true
   }
  ],
@@ -1917,6 +2677,108 @@
    "especieId": 4,
    "nome": "Caprino · Saanen",
    "ativo": true
+  },
+  {
+   "id": 24,
+   "especieId": 6,
+   "nome": "SRD",
+   "ativo": true
+  },
+  {
+   "id": 25,
+   "especieId": 6,
+   "nome": "Santa Inês",
+   "ativo": true
+  },
+  {
+   "id": 26,
+   "especieId": 6,
+   "nome": "Dorper",
+   "ativo": true
+  },
+  {
+   "id": 27,
+   "especieId": 6,
+   "nome": "Texel",
+   "ativo": true
+  },
+  {
+   "id": 28,
+   "especieId": 6,
+   "nome": "Morada Nova",
+   "ativo": true
+  },
+  {
+   "id": 29,
+   "especieId": 7,
+   "nome": "SRD",
+   "ativo": true
+  },
+  {
+   "id": 30,
+   "especieId": 7,
+   "nome": "Boer",
+   "ativo": true
+  },
+  {
+   "id": 31,
+   "especieId": 7,
+   "nome": "Saanen",
+   "ativo": true
+  },
+  {
+   "id": 32,
+   "especieId": 7,
+   "nome": "Anglo-Nubiano",
+   "ativo": true
+  },
+  {
+   "id": 33,
+   "especieId": 7,
+   "nome": "Parda Alpina",
+   "ativo": true
+  },
+  {
+   "id": 34,
+   "especieId": 8,
+   "nome": "SRD",
+   "ativo": true
+  },
+  {
+   "id": 35,
+   "especieId": 8,
+   "nome": "Nelore",
+   "ativo": true
+  },
+  {
+   "id": 36,
+   "especieId": 8,
+   "nome": "Holandês",
+   "ativo": true
+  },
+  {
+   "id": 37,
+   "especieId": 8,
+   "nome": "Gir",
+   "ativo": true
+  },
+  {
+   "id": 38,
+   "especieId": 8,
+   "nome": "Girolando",
+   "ativo": true
+  },
+  {
+   "id": 39,
+   "especieId": 8,
+   "nome": "Angus",
+   "ativo": true
+  },
+  {
+   "id": 40,
+   "especieId": 8,
+   "nome": "Jersey",
+   "ativo": true
   }
  ],
  "parametrosVitais": [
@@ -2029,6 +2891,166 @@
    "vigenteDesde": "2026-11-26",
    "vigenteAte": null,
    "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 9,
+   "especieId": 3,
+   "parametroId": 1,
+   "minimo": 28,
+   "maximo": 40,
+   "vigenteDesde": "2026-12-07",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 10,
+   "especieId": 3,
+   "parametroId": 2,
+   "minimo": 8,
+   "maximo": 16,
+   "vigenteDesde": "2026-12-07",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 11,
+   "especieId": 3,
+   "parametroId": 3,
+   "minimo": 37.5,
+   "maximo": 38.5,
+   "vigenteDesde": "2026-12-07",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 12,
+   "especieId": 3,
+   "parametroId": 4,
+   "minimo": 1,
+   "maximo": 2,
+   "vigenteDesde": "2026-12-07",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 13,
+   "especieId": 6,
+   "parametroId": 1,
+   "minimo": 70,
+   "maximo": 90,
+   "vigenteDesde": "2026-12-07",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 14,
+   "especieId": 6,
+   "parametroId": 2,
+   "minimo": 16,
+   "maximo": 34,
+   "vigenteDesde": "2026-12-07",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 15,
+   "especieId": 6,
+   "parametroId": 3,
+   "minimo": 38.5,
+   "maximo": 40,
+   "vigenteDesde": "2026-12-07",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 16,
+   "especieId": 6,
+   "parametroId": 4,
+   "minimo": 1,
+   "maximo": 2,
+   "vigenteDesde": "2026-12-07",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 17,
+   "especieId": 7,
+   "parametroId": 1,
+   "minimo": 70,
+   "maximo": 95,
+   "vigenteDesde": "2026-12-07",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 18,
+   "especieId": 7,
+   "parametroId": 2,
+   "minimo": 15,
+   "maximo": 30,
+   "vigenteDesde": "2026-12-07",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 19,
+   "especieId": 7,
+   "parametroId": 3,
+   "minimo": 38.5,
+   "maximo": 40,
+   "vigenteDesde": "2026-12-07",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 20,
+   "especieId": 7,
+   "parametroId": 4,
+   "minimo": 1,
+   "maximo": 2,
+   "vigenteDesde": "2026-12-07",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 21,
+   "especieId": 8,
+   "parametroId": 1,
+   "minimo": 60,
+   "maximo": 80,
+   "vigenteDesde": "2026-12-07",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 22,
+   "especieId": 8,
+   "parametroId": 2,
+   "minimo": 24,
+   "maximo": 36,
+   "vigenteDesde": "2026-12-07",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 23,
+   "especieId": 8,
+   "parametroId": 3,
+   "minimo": 37.5,
+   "maximo": 39.5,
+   "vigenteDesde": "2026-12-07",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
+  },
+  {
+   "id": 24,
+   "especieId": 8,
+   "parametroId": 4,
+   "minimo": 1,
+   "maximo": 2,
+   "vigenteDesde": "2026-12-07",
+   "vigenteAte": null,
+   "fonte": "Valor provisório de literatura. Validar com o corpo docente."
   }
  ],
  "responsaveisTecnicos": [
@@ -2064,5 +3086,729 @@
    "periodoLetivo": "2027.1"
   }
  ],
- "solicitacoesUnificacao": []
+ "solicitacoesUnificacao": [],
+ "pelagens": [
+  {
+   "id": 1,
+   "nome": "Preta",
+   "ativo": true
+  },
+  {
+   "id": 2,
+   "nome": "Branca",
+   "ativo": true
+  },
+  {
+   "id": 3,
+   "nome": "Caramelo",
+   "ativo": true
+  },
+  {
+   "id": 4,
+   "nome": "Marrom",
+   "ativo": true
+  },
+  {
+   "id": 5,
+   "nome": "Cinza",
+   "ativo": true
+  },
+  {
+   "id": 6,
+   "nome": "Creme",
+   "ativo": true
+  },
+  {
+   "id": 7,
+   "nome": "Dourada",
+   "ativo": true
+  },
+  {
+   "id": 8,
+   "nome": "Tigrada",
+   "ativo": true
+  },
+  {
+   "id": 9,
+   "nome": "Bicolor",
+   "ativo": true
+  },
+  {
+   "id": 10,
+   "nome": "Tricolor",
+   "ativo": true
+  },
+  {
+   "id": 11,
+   "nome": "Malhada",
+   "ativo": true
+  },
+  {
+   "id": 12,
+   "nome": "Rajada",
+   "ativo": true
+  },
+  {
+   "id": 13,
+   "nome": "Outra",
+   "ativo": true
+  }
+ ],
+ "diagnosticos": [
+  {
+   "id": 1,
+   "nome": "Gastroenterite aguda",
+   "ativo": true
+  },
+  {
+   "id": 2,
+   "nome": "Otite externa",
+   "ativo": true
+  },
+  {
+   "id": 3,
+   "nome": "Dermatite alérgica",
+   "ativo": true
+  },
+  {
+   "id": 4,
+   "nome": "Dermatite atópica",
+   "ativo": true
+  },
+  {
+   "id": 5,
+   "nome": "Piodermite",
+   "ativo": true
+  },
+  {
+   "id": 6,
+   "nome": "Doença periodontal",
+   "ativo": true
+  },
+  {
+   "id": 7,
+   "nome": "Cistite",
+   "ativo": true
+  },
+  {
+   "id": 8,
+   "nome": "Doença renal crônica",
+   "ativo": true
+  },
+  {
+   "id": 9,
+   "nome": "Insuficiência cardíaca congestiva",
+   "ativo": true
+  },
+  {
+   "id": 10,
+   "nome": "Doença do trato urinário inferior felino",
+   "ativo": true
+  },
+  {
+   "id": 11,
+   "nome": "Erliquiose",
+   "ativo": true
+  },
+  {
+   "id": 12,
+   "nome": "Babesiose",
+   "ativo": true
+  },
+  {
+   "id": 13,
+   "nome": "Parvovirose",
+   "ativo": true
+  },
+  {
+   "id": 14,
+   "nome": "Cinomose",
+   "ativo": true
+  },
+  {
+   "id": 15,
+   "nome": "Traqueobronquite infecciosa",
+   "ativo": true
+  },
+  {
+   "id": 16,
+   "nome": "Fratura",
+   "ativo": true
+  },
+  {
+   "id": 17,
+   "nome": "Ferida traumática",
+   "ativo": true
+  },
+  {
+   "id": 18,
+   "nome": "Obesidade",
+   "ativo": true
+  },
+  {
+   "id": 19,
+   "nome": "Diabetes mellitus",
+   "ativo": true
+  },
+  {
+   "id": 20,
+   "nome": "Hipotireoidismo",
+   "ativo": true
+  },
+  {
+   "id": 21,
+   "nome": "Neoplasia (a esclarecer)",
+   "ativo": true
+  },
+  {
+   "id": 22,
+   "nome": "Check-up / animal hígido",
+   "ativo": true
+  }
+ ],
+ "examesCatalogo": [
+  {
+   "id": 1,
+   "nome": "Hemograma",
+   "categoria": "Laboratorial",
+   "ativo": true
+  },
+  {
+   "id": 2,
+   "nome": "Bioquímica sérica",
+   "categoria": "Laboratorial",
+   "ativo": true
+  },
+  {
+   "id": 3,
+   "nome": "Urinálise",
+   "categoria": "Laboratorial",
+   "ativo": true
+  },
+  {
+   "id": 4,
+   "nome": "Exame de fezes (coproparasitológico)",
+   "categoria": "Laboratorial",
+   "ativo": true
+  },
+  {
+   "id": 5,
+   "nome": "Urocultura",
+   "categoria": "Laboratorial",
+   "ativo": true
+  },
+  {
+   "id": 6,
+   "nome": "Sorologia",
+   "categoria": "Laboratorial",
+   "ativo": true
+  },
+  {
+   "id": 7,
+   "nome": "Teste molecular (PCR)",
+   "categoria": "Laboratorial",
+   "ativo": true
+  },
+  {
+   "id": 8,
+   "nome": "Análise de líquidos cavitários",
+   "categoria": "Laboratorial",
+   "ativo": true
+  },
+  {
+   "id": 9,
+   "nome": "Citologia",
+   "categoria": "Laboratorial",
+   "ativo": true
+  },
+  {
+   "id": 10,
+   "nome": "Biópsia / histopatológico",
+   "categoria": "Laboratorial",
+   "ativo": true
+  },
+  {
+   "id": 11,
+   "nome": "Cultura fúngica",
+   "categoria": "Laboratorial",
+   "ativo": true
+  },
+  {
+   "id": 12,
+   "nome": "Tricograma",
+   "categoria": "Dermatológico",
+   "ativo": true
+  },
+  {
+   "id": 13,
+   "nome": "Raspado cutâneo",
+   "categoria": "Dermatológico",
+   "ativo": true
+  },
+  {
+   "id": 14,
+   "nome": "Ultrassonografia",
+   "categoria": "Imagem",
+   "ativo": true
+  },
+  {
+   "id": 15,
+   "nome": "Radiografia",
+   "categoria": "Imagem",
+   "ativo": true
+  },
+  {
+   "id": 16,
+   "nome": "Tomografia",
+   "categoria": "Imagem",
+   "ativo": true
+  },
+  {
+   "id": 17,
+   "nome": "Ressonância magnética",
+   "categoria": "Imagem",
+   "ativo": true
+  },
+  {
+   "id": 18,
+   "nome": "Endoscopia",
+   "categoria": "Imagem",
+   "ativo": true
+  },
+  {
+   "id": 19,
+   "nome": "Eletrocardiograma",
+   "categoria": "Cardiológico",
+   "ativo": true
+  },
+  {
+   "id": 20,
+   "nome": "Ecocardiograma",
+   "categoria": "Cardiológico",
+   "ativo": true
+  },
+  {
+   "id": 21,
+   "nome": "Pressão arterial",
+   "categoria": "Cardiológico",
+   "ativo": true
+  },
+  {
+   "id": 22,
+   "nome": "Exame oftalmológico",
+   "categoria": "Oftalmológico",
+   "ativo": true
+  },
+  {
+   "id": 23,
+   "nome": "Raspado de pele",
+   "categoria": "Dermatológico",
+   "ativo": true
+  },
+  {
+   "id": 24,
+   "nome": "Exame oftalmológico (teste de Schirmer, fluoresceína, tonometria)",
+   "categoria": "Oftalmológico",
+   "ativo": true
+  }
+ ],
+ "medicamentos": [
+  {
+   "id": 1,
+   "nomeComercial": "Omeprazol 20 mg",
+   "principioAtivo": "Omeprazol",
+   "classeTerapeutica": "Protetor gástrico",
+   "apresentacao": "Cápsula",
+   "concentracao": 20,
+   "unidadeConcentracao": "mg/cápsula",
+   "controleEspecial": false,
+   "ativo": true
+  },
+  {
+   "id": 2,
+   "nomeComercial": "Dipirona sódica 500 mg/mL",
+   "principioAtivo": "Dipirona",
+   "classeTerapeutica": "Analgésico e antitérmico",
+   "apresentacao": "Solução injetável",
+   "concentracao": 500,
+   "unidadeConcentracao": "mg/mL",
+   "controleEspecial": false,
+   "ativo": true
+  },
+  {
+   "id": 3,
+   "nomeComercial": "Meloxicam 2 mg/mL",
+   "principioAtivo": "Meloxicam",
+   "classeTerapeutica": "Anti-inflamatório não esteroidal",
+   "apresentacao": "Solução injetável",
+   "concentracao": 2,
+   "unidadeConcentracao": "mg/mL",
+   "controleEspecial": false,
+   "ativo": true
+  },
+  {
+   "id": 4,
+   "nomeComercial": "Amoxicilina + clavulanato 250 mg",
+   "principioAtivo": "Amoxicilina + ácido clavulânico",
+   "classeTerapeutica": "Antibiótico",
+   "apresentacao": "Comprimido",
+   "concentracao": 250,
+   "unidadeConcentracao": "mg/comprimido",
+   "controleEspecial": false,
+   "ativo": true
+  },
+  {
+   "id": 5,
+   "nomeComercial": "Metronidazol 250 mg",
+   "principioAtivo": "Metronidazol",
+   "classeTerapeutica": "Antibiótico e antiprotozoário",
+   "apresentacao": "Comprimido",
+   "concentracao": 250,
+   "unidadeConcentracao": "mg/comprimido",
+   "controleEspecial": false,
+   "ativo": true
+  },
+  {
+   "id": 6,
+   "nomeComercial": "Citrato de maropitant 10 mg/mL",
+   "principioAtivo": "Maropitant",
+   "classeTerapeutica": "Antiemético",
+   "apresentacao": "Solução injetável",
+   "concentracao": 10,
+   "unidadeConcentracao": "mg/mL",
+   "controleEspecial": false,
+   "ativo": true
+  },
+  {
+   "id": 7,
+   "nomeComercial": "Ondansetrona 2 mg/mL",
+   "principioAtivo": "Ondansetrona",
+   "classeTerapeutica": "Antiemético",
+   "apresentacao": "Solução injetável",
+   "concentracao": 2,
+   "unidadeConcentracao": "mg/mL",
+   "controleEspecial": false,
+   "ativo": true
+  },
+  {
+   "id": 8,
+   "nomeComercial": "Prednisolona 20 mg",
+   "principioAtivo": "Prednisolona",
+   "classeTerapeutica": "Corticosteroide",
+   "apresentacao": "Comprimido",
+   "concentracao": 20,
+   "unidadeConcentracao": "mg/comprimido",
+   "controleEspecial": false,
+   "ativo": true
+  },
+  {
+   "id": 9,
+   "nomeComercial": "Cloridrato de tramadol 50 mg/mL",
+   "principioAtivo": "Tramadol",
+   "classeTerapeutica": "Analgésico opioide",
+   "apresentacao": "Solução injetável",
+   "concentracao": 50,
+   "unidadeConcentracao": "mg/mL",
+   "controleEspecial": true,
+   "ativo": true
+  },
+  {
+   "id": 10,
+   "nomeComercial": "Fenobarbital 100 mg",
+   "principioAtivo": "Fenobarbital",
+   "classeTerapeutica": "Anticonvulsivante",
+   "apresentacao": "Comprimido",
+   "concentracao": 100,
+   "unidadeConcentracao": "mg/comprimido",
+   "controleEspecial": true,
+   "ativo": true
+  },
+  {
+   "id": 11,
+   "nomeComercial": "Gabapentina 100 mg",
+   "principioAtivo": "Gabapentina",
+   "classeTerapeutica": "Analgésico e anticonvulsivante",
+   "apresentacao": "Cápsula",
+   "concentracao": 100,
+   "unidadeConcentracao": "mg/cápsula",
+   "controleEspecial": true,
+   "ativo": true
+  },
+  {
+   "id": 12,
+   "nomeComercial": "Cetamina 100 mg/mL",
+   "principioAtivo": "Cetamina",
+   "classeTerapeutica": "Anestésico dissociativo",
+   "apresentacao": "Solução injetável",
+   "concentracao": 100,
+   "unidadeConcentracao": "mg/mL",
+   "controleEspecial": true,
+   "ativo": true
+  }
+ ],
+ "historicoListas": [],
+ "pesagens": [
+  {
+   "id": 1,
+   "animalId": 1,
+   "atendimentoId": 1,
+   "data": "2027-06-15",
+   "dataHora": "2027-06-15T08:00:00.000Z",
+   "pesoKg": 18.4,
+   "escoreCorporal": 5,
+   "registradoPor": {
+    "id": null,
+    "nome": "Ana Lima"
+   }
+  },
+  {
+   "id": 2,
+   "animalId": 1,
+   "atendimentoId": 2,
+   "data": "2027-02-02",
+   "dataHora": "2027-02-02T08:00:00.000Z",
+   "pesoKg": 19,
+   "escoreCorporal": 6,
+   "registradoPor": {
+    "id": null,
+    "nome": "Bruno Costa"
+   }
+  },
+  {
+   "id": 3,
+   "animalId": 1,
+   "atendimentoId": 3,
+   "data": "2026-03-03",
+   "dataHora": "2026-03-03T08:00:00.000Z",
+   "pesoKg": 18.1,
+   "escoreCorporal": 5,
+   "registradoPor": {
+    "id": null,
+    "nome": "Pedro Alves"
+   }
+  },
+  {
+   "id": 4,
+   "animalId": 1,
+   "atendimentoId": 4,
+   "data": "2025-09-26",
+   "dataHora": "2025-09-26T08:00:00.000Z",
+   "pesoKg": 17.5,
+   "escoreCorporal": 5,
+   "registradoPor": {
+    "id": null,
+    "nome": "Pedro Alves"
+   }
+  },
+  {
+   "id": 5,
+   "animalId": 1,
+   "atendimentoId": 5,
+   "data": "2025-09-12",
+   "dataHora": "2025-09-12T08:00:00.000Z",
+   "pesoKg": 17.2,
+   "escoreCorporal": 5,
+   "registradoPor": {
+    "id": null,
+    "nome": "Pedro Alves"
+   }
+  },
+  {
+   "id": 6,
+   "animalId": 7,
+   "atendimentoId": 6,
+   "data": "2027-06-15",
+   "dataHora": "2027-06-15T08:00:00.000Z",
+   "pesoKg": 11.2,
+   "escoreCorporal": 5,
+   "registradoPor": {
+    "id": null,
+    "nome": "Ana Lima"
+   }
+  },
+  {
+   "id": 7,
+   "animalId": 8,
+   "atendimentoId": 7,
+   "data": "2027-06-15",
+   "dataHora": "2027-06-15T08:00:00.000Z",
+   "pesoKg": 4.1,
+   "escoreCorporal": 5,
+   "registradoPor": {
+    "id": null,
+    "nome": "Bruno Costa"
+   }
+  },
+  {
+   "id": 8,
+   "animalId": 2,
+   "atendimentoId": 8,
+   "data": "2027-06-15",
+   "dataHora": "2027-06-15T08:00:00.000Z",
+   "pesoKg": 3.6,
+   "escoreCorporal": 5,
+   "registradoPor": {
+    "id": null,
+    "nome": "Pedro Alves"
+   }
+  },
+  {
+   "id": 9,
+   "animalId": 11,
+   "atendimentoId": 9,
+   "data": "2027-06-15",
+   "dataHora": "2027-06-15T08:00:00.000Z",
+   "pesoKg": 1.8,
+   "escoreCorporal": 5,
+   "registradoPor": {
+    "id": null,
+    "nome": "Pedro Alves"
+   }
+  },
+  {
+   "id": 10,
+   "animalId": 15,
+   "atendimentoId": 10,
+   "data": "2027-06-15",
+   "dataHora": "2027-06-15T08:00:00.000Z",
+   "pesoKg": 7.4,
+   "escoreCorporal": 6,
+   "registradoPor": {
+    "id": null,
+    "nome": "Bruno Costa"
+   }
+  },
+  {
+   "id": 11,
+   "animalId": 16,
+   "atendimentoId": 11,
+   "data": "2027-06-14",
+   "dataHora": "2027-06-14T08:00:00.000Z",
+   "pesoKg": 5.2,
+   "escoreCorporal": 5,
+   "registradoPor": {
+    "id": null,
+    "nome": "Pedro Alves"
+   }
+  },
+  {
+   "id": 12,
+   "animalId": 3,
+   "atendimentoId": 12,
+   "data": "2027-02-02",
+   "dataHora": "2027-02-02T08:00:00.000Z",
+   "pesoKg": 15.8,
+   "escoreCorporal": 5,
+   "registradoPor": {
+    "id": null,
+    "nome": "Bruno Costa"
+   }
+  },
+  {
+   "id": 13,
+   "animalId": 4,
+   "atendimentoId": 13,
+   "data": "2027-05-28",
+   "dataHora": "2027-05-28T08:00:00.000Z",
+   "pesoKg": 4.3,
+   "escoreCorporal": 5,
+   "registradoPor": {
+    "id": null,
+    "nome": "Ana Lima"
+   }
+  },
+  {
+   "id": 14,
+   "animalId": 5,
+   "atendimentoId": 14,
+   "data": "2027-04-10",
+   "dataHora": "2027-04-10T08:00:00.000Z",
+   "pesoKg": 2.1,
+   "escoreCorporal": 5,
+   "registradoPor": {
+    "id": null,
+    "nome": "Pedro Alves"
+   }
+  },
+  {
+   "id": 15,
+   "animalId": 6,
+   "atendimentoId": 15,
+   "data": "2027-01-11",
+   "dataHora": "2027-01-11T08:00:00.000Z",
+   "pesoKg": 34,
+   "escoreCorporal": 7,
+   "registradoPor": {
+    "id": null,
+    "nome": "Bruno Costa"
+   }
+  },
+  {
+   "id": 16,
+   "animalId": 9,
+   "atendimentoId": 16,
+   "data": "2027-03-20",
+   "dataHora": "2027-03-20T08:00:00.000Z",
+   "pesoKg": 2.9,
+   "escoreCorporal": 5,
+   "registradoPor": {
+    "id": null,
+    "nome": "Ana Lima"
+   }
+  },
+  {
+   "id": 17,
+   "animalId": 10,
+   "atendimentoId": 17,
+   "data": "2027-06-01",
+   "dataHora": "2027-06-01T08:00:00.000Z",
+   "pesoKg": 38.5,
+   "escoreCorporal": 5,
+   "registradoPor": {
+    "id": null,
+    "nome": "Ana Lima"
+   }
+  },
+  {
+   "id": 18,
+   "animalId": 12,
+   "atendimentoId": 18,
+   "data": "2027-05-20",
+   "dataHora": "2027-05-20T08:00:00.000Z",
+   "pesoKg": 4,
+   "escoreCorporal": 5,
+   "registradoPor": {
+    "id": null,
+    "nome": "Pedro Alves"
+   }
+  },
+  {
+   "id": 19,
+   "animalId": 13,
+   "atendimentoId": 19,
+   "data": "2027-06-01",
+   "dataHora": "2027-06-01T08:00:00.000Z",
+   "pesoKg": 22.3,
+   "escoreCorporal": 5,
+   "registradoPor": {
+    "id": null,
+    "nome": "Bruno Costa"
+   }
+  },
+  {
+   "id": 20,
+   "animalId": 14,
+   "atendimentoId": 20,
+   "data": "2027-05-10",
+   "dataHora": "2027-05-10T08:00:00.000Z",
+   "pesoKg": 3.2,
+   "escoreCorporal": 5,
+   "registradoPor": {
+    "id": null,
+    "nome": "Ana Lima"
+   }
+  }
+ ],
+ "receituarios": [],
+ "notificacoes": []
 }

@@ -1,0 +1,45 @@
+:host { display: block; }
+.cab { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 24px; padding: 20px 24px;
+  @media (max-width: 900px) { grid-template-columns: 1fr; } }
+.cab-main { display: flex; flex-direction: column; gap: 8px; }
+.linha-1 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; h1 { margin: 0; font-size: 24px; letter-spacing: -.01em; } }
+.pv-tag.link { text-decoration: none; color: var(--pv-info-fg); }
+.sub { margin: 0; color: var(--pv-text-muted); font-size: 13.5px; }
+.paciente { display: flex; align-items: center; gap: 10px; margin-top: 4px;
+  .av { width: 40px; height: 40px; border-radius: 12px; background: var(--pv-primary-50); color: var(--pv-primary-700); display: inline-flex; align-items: center; justify-content: center; }
+  .nome { font-weight: 600; font-size: 16px; color: var(--pv-text); } }
+.queixa { margin: 4px 0 0; font-size: 14px; }
+.cab-lado { margin: 0; display: flex; flex-direction: column; gap: 10px; padding-left: 20px; border-left: 1px solid var(--pv-border);
+  dt { font-size: 12px; color: var(--pv-text-muted); text-transform: uppercase; letter-spacing: .04em; } dd { margin: 2px 0 0; font-size: 14px; }
+  .pessoa { display: block; small { color: var(--pv-text-muted); margin-left: 6px; } }
+  @media (max-width: 900px) { padding-left: 0; border-left: 0; border-top: 1px solid var(--pv-border); padding-top: 12px; } }
+.cab-acoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 12px; border-top: 1px solid var(--pv-border); }
+.travado { display: inline-flex; align-items: center; gap: 6px; color: var(--pv-text-muted); font-size: 13.5px; mat-icon { font-size: 18px; width: 18px; height: 18px; } }
+
+.abas { overflow: hidden; }
+.tab-body { padding: 20px 24px 24px; }
+.rot-aba { display: inline-flex; align-items: center; gap: 6px; mat-icon { font-size: 18px; width: 18px; height: 18px; } }
+.pv-count { margin-left: 4px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; }
+.pv-count.alerta { background: var(--pv-warning-bg); color: var(--pv-warning-fg); }
+
+section { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.bloco-titulo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.muted { color: var(--pv-text-muted); font-size: 13.5px; margin: 0; }
+.aviso-dev { display: flex; gap: 8px; align-items: center; margin: 0 0 16px; padding: 10px 12px; border-radius: var(--pv-radius-sm); background: var(--pv-danger-bg); color: var(--pv-danger-fg); border: 1px solid var(--pv-danger-bd); }
+.pendencias { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px;
+  li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: var(--pv-radius-sm); background: var(--pv-warning-bg); font-size: 13.5px; span { flex: 1; } mat-icon { color: var(--pv-warning); font-size: 18px; width: 18px; height: 18px; } } }
+.ok { display: flex; gap: 6px; align-items: center; color: var(--pv-success-fg); margin: 0; }
+.linha-form { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-start; .secao { width: 220px; } .texto { flex: 1 1 320px; } button { margin-top: 6px; } }
+.item-lista { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--pv-border); border-radius: var(--pv-radius-sm); font-size: 13.5px;
+  mat-icon { color: var(--pv-warning); font-size: 20px; width: 20px; height: 20px; }
+  &.resolvido { color: var(--pv-text-muted); mat-icon { color: var(--pv-success); } }
+  &.adendo { background: var(--pv-info-bg); border-color: var(--pv-info-bd); mat-icon { color: var(--pv-info); } } }
+.historico { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px;
+  li { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13.5px; padding: 4px 0; border-bottom: 1px dashed var(--pv-border); .num { color: var(--pv-text-muted); } } }
+
+// Fluxo de situação do atendimento (rascunho → em revisão → validado).
+.pv-fluxo { list-style: none; display: flex; flex-wrap: wrap; padding: 0; margin: 0 0 16px;
+  li { padding: 8px 18px 8px 26px; background: var(--pv-neutral-bg); color: var(--pv-text-muted); font-size: 13.5px; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%);
+    &:first-child { padding-left: 16px; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); }
+    &.atual { background: var(--pv-primary-600); color: #fff; font-weight: 600; } } }

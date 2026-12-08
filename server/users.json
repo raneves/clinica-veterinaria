@@ -143,7 +143,7 @@
   },
   {
     "id": 7,
-    "nome": "Marcos Oliveira",
+    "nome": "Prof. Hélio",
     "email": "administrador@clinica.com",
     "senha": "123456",
     "perfis": [
@@ -165,6 +165,14 @@
     "desativadoEm": null,
     "motivoDesativacao": null,
     "cpf": "",
-    "vinculoAluno": null
+    "vinculoAluno": null,
+    "telefone": "",
+    "cep": "",
+    "uf": "",
+    "logradouro": "",
+    "numero": "",
+    "complemento": "",
+    "bairro": "",
+    "municipio": ""
   }
 ]

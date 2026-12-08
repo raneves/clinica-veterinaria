@@ -1,5 +1,6 @@
 // API mock: json-server 0.17 + autenticação (token assinado com HMAC, sessão deslizante, bloqueio por tentativas,
 // recuperação de senha) + gestão de usuários (server/usuarios.js) + regras de negócio (server/regras.js) + buscas.
+// Atendimento clínico: server/atendimentos.js · catálogos, listas e clínicas: server/catalogos.js.
 // Usuários e senhas: server/users.json (migrado automaticamente para o modelo v1.1: perfil por clínica, CRMV, desativação).
 // Textos e limites de segurança: db.json > config. (Mock de desenvolvimento: NÃO é segurança de produção.)
 const jsonServer = require('json-server');
@@ -10,6 +11,8 @@ const pacientes = require('./pacientes');
 const regras = require('./regras');
 const sinais = require('./sinais');
 const gestaoUsuarios = require('./usuarios');
+const catalogos = require('./catalogos');
+const atendimentos = require('./atendimentos');
 
 const ARQUIVO_USUARIOS = path.join(__dirname, 'users.json');
 const usuarios = JSON.parse(fs.readFileSync(ARQUIVO_USUARIOS, 'utf8'));
@@ -63,6 +66,9 @@ function semearApoio() {
   }
   if (!db.solicitacoesUnificacao) { db.solicitacoesUnificacao = []; mudou = true; }
   if (!db.dominios.situacoesCrmv) { db.dominios.situacoesCrmv = ['ATIVO', 'SUSPENSO', 'CANCELADO']; mudou = true; }
+  // RF-04 a RF-28 (atendimento clínico), RF-17 (medicamentos), RF-41 (clínicas) e RF-42 (listas e faixas)
+  if (catalogos.semear(db)) mudou = true;
+  if (atendimentos.semear(db)) mudou = true;
   if (mudou) fs.writeFileSync(ARQUIVO_DB, JSON.stringify(db, null, 1) + '\n');
 }
 semearApoio();
@@ -207,6 +213,8 @@ server.use((req, res, next) => {
 pacientes.registrar(server, router);
 sinais.registrar(server, router);
 gestaoUsuarios.registrar(server, router, { usuarios, salvar: salvarUsuarios, senhaMinima: () => seguranca().senhaMinima });
+catalogos.registrar(server, router);
+atendimentos.registrar(server, router, { usuarios }); // antes de `regras`: completa o corpo (número, data) que ela valida
 regras.registrar(server, router, { usuarios });
 server.use(router);
 server.listen(PORTA, () => console.log(`API em http://localhost:${PORTA}  (login: POST /auth/login)`));

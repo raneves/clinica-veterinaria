@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, forkJoin, map, switchMap } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { Animal, AnimalResumo, Atendimento, Exame, Ficha, Prescricao, Responsavel, SinaisVitaisDoAnimal, Vacina } from '../models/clinica.models';
+import { Animal, AnimalResumo, Atendimento, Exame, Ficha, PesagemResumo, Prescricao, Responsavel, SinaisVitaisDoAnimal, Vacina } from '../models/clinica.models';
 
 @Injectable({ providedIn: 'root' })
 export class FichaService {
@@ -22,6 +22,7 @@ export class FichaService {
           exames: this.doAnimal<Exame>('exames', animal.id),
           vacinas: this.doAnimal<Vacina>('vacinas', animal.id),
           sinaisVitais: this.http.get<SinaisVitaisDoAnimal>(`${this.api}/animais/${animal.id}/sinais-vitais`),
+          pesagens: this.http.get<PesagemResumo[]>(`${this.api}/pesagens`, { params: { animalId: animal.id, _sort: 'dataHora', _order: 'asc' } }),
         }).pipe(map(r => ({ animal, ...r }))),
       ),
     );

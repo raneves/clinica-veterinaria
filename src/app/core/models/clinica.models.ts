@@ -33,7 +33,7 @@ export type AnimalResumo = Pick<Animal, 'id' | 'nome' | 'especie' | 'especieDesc
 export interface Atendimento {
   id: number; animalId: number; data: DataIso; numero: string; tipo: string;
   diagnostico: string; aluno: string; professor: string; status: StatusAtendimento;
-  pesoKg: number; escoreCorporal: number; sinaisVitais?: SinaisVitaisRegistro;
+  pesoKg: number | null; escoreCorporal: number | null; sinaisVitais?: SinaisVitaisRegistro;
 }
 /** Sinais vitais medidos no atendimento (RF-10). */
 export interface SinaisVitaisRegistro { fc?: number | null; fr?: number | null; temp?: number | null; tpc?: number | null; }
@@ -50,11 +50,14 @@ export interface Vacina {
 }
 export type NovaVacina = Omit<Vacina, 'id'>;
 
+/** Pesagem do histórico do animal (RF-09: nunca é apagada). */
+export interface PesagemResumo { id: number; atendimentoId: number; data: DataIso; dataHora: string; pesoKg: number; escoreCorporal: number | null; }
+
 /** Dados brutos da ficha, como carregados da API. */
 export interface Ficha {
   animal: Animal; responsavel: Responsavel; outrosAnimais: AnimalResumo[];
   atendimentos: Atendimento[]; prescricoes: Prescricao[]; exames: Exame[]; vacinas: Vacina[];
-  sinaisVitais: SinaisVitaisDoAnimal;
+  sinaisVitais: SinaisVitaisDoAnimal; pesagens: PesagemResumo[];
 }
 
 /** Listas de apoio dos formulários (GET /dominios). */

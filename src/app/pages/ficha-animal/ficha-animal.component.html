@@ -45,8 +45,8 @@
           }
         </div>
         <div class="hero-actions">
-          <button mat-flat-button (click)="novo('atendimento')"><mat-icon>add</mat-icon>Novo atendimento</button>
-          <button mat-stroked-button (click)="novo('atendimento', { tipo: 'Retorno' })"><mat-icon>replay</mat-icon>Registrar retorno</button>
+          <button mat-flat-button (click)="abrirAtendimento()"><mat-icon>add</mat-icon>Novo atendimento</button>
+          <button mat-stroked-button (click)="abrirAtendimento('Retorno')"><mat-icon>replay</mat-icon>Registrar retorno</button>
           <a mat-button [routerLink]="['/animais', animal.id, 'editar']"><mat-icon>edit</mat-icon>Editar cadastro</a>
         </div>
       </div>
@@ -62,15 +62,15 @@
     <div class="stats">
       <mat-card class="stat">
         <span class="lbl"><mat-icon>monitor_weight</mat-icon>Último peso</span>
-        @if (f.ultimo; as ultimo) {
-          <span class="val num">{{ ultimo.pesoKg | number: '1.1-1' : 'pt-BR' }} kg</span>
+        @if (f.ultimoPeso; as ultimo) {
+          <span class="val num">{{ ultimo.pesoKg | number: '1.2-2' : 'pt-BR' }} kg</span>
           <span class="sub">
-            @if (f.variacaoPeso !== null && f.penultimo) {
-              <span [class.down]="f.variacaoPeso < 0">{{ f.variacaoPeso > 0 ? '+' : (f.variacaoPeso < 0 ? '−' : '') }}{{ f.variacaoPesoAbs | number: '1.1-1' : 'pt-BR' }} kg</span> desde {{ f.penultimo.data | date: 'dd/MM/yyyy' }}
+            @if (f.variacaoPeso !== null && f.penultimoPeso) {
+              <span [class.down]="f.variacaoPeso < 0">{{ f.variacaoPeso > 0 ? '+' : (f.variacaoPeso < 0 ? '−' : '') }}{{ f.variacaoPesoAbs | number: '1.2-2' : 'pt-BR' }} kg</span> desde {{ f.penultimoPeso.data | date: 'dd/MM/yyyy' }}
             } @else { primeiro registro }
           </span>
         } @else {
-          <span class="val">—</span><span class="sub">sem atendimentos</span>
+          <span class="val">—</span><span class="sub">sem pesagens</span>
         }
       </mat-card>
       <mat-card class="stat">
@@ -150,12 +150,12 @@
                 <li class="tl-item">
                   <span [class]="'tl-dot d-' + e.tipo"><mat-icon>{{ e.icone }}</mat-icon></span>
                   <div class="tl-body">
-                    <div class="tl-top"><span class="tl-title">{{ e.titulo }}</span><span class="tl-date num">{{ e.data | date: 'dd/MM/yyyy' }}</span></div>
+                    <div class="tl-top">@if (e.tipo === 'atend') { <a class="tl-title" [routerLink]="['/atendimentos', asAtendimento(e).numero]">{{ e.titulo }}</a> } @else { <span class="tl-title">{{ e.titulo }}</span> }<span class="tl-date num">{{ e.data | date: 'dd/MM/yyyy' }}</span></div>
                     @switch (e.tipo) {
                       @case ('atend') {
                         <div class="tl-row">
                           <app-status-badge [texto]="asAtendimento(e).status" />
-                          <span class="pv-tag">{{ asAtendimento(e).pesoKg | number: '1.1-1' : 'pt-BR' }} kg</span>
+                          @if (asAtendimento(e).pesoKg !== null) { <span class="pv-tag">{{ asAtendimento(e).pesoKg | number: '1.2-2' : 'pt-BR' }} kg</span> }
                           <span class="tl-sub">{{ e.detalhe }}</span>
                         </div>
                       }
@@ -179,7 +179,7 @@
           <ng-template mat-tab-label>Atendimentos <span class="pv-count">{{ atendimentos.length }}</span></ng-template>
           <div class="tab-body">
             <div class="tab-head"><span class="muted">Consultas e retornos registrados.</span>
-              <button mat-flat-button (click)="novo('atendimento')"><mat-icon>add</mat-icon>Novo atendimento</button></div>
+              <button mat-flat-button (click)="abrirAtendimento()"><mat-icon>add</mat-icon>Novo atendimento</button></div>
             @if (atendimentos.length) {
               <div class="pv-table-wrap">
                 <table mat-table [dataSource]="atendimentos">
@@ -189,11 +189,13 @@
                   <ng-container matColumnDef="equipe"><th mat-header-cell *matHeaderCellDef>Equipe</th>
                     <td mat-cell *matCellDef="let a">{{ a.aluno || '—' }}<span class="cell-sub">{{ a.professor }}</span></td></ng-container>
                   <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>Situação</th><td mat-cell *matCellDef="let a"><app-status-badge [texto]="a.status" /></td></ng-container>
-                  <ng-container matColumnDef="peso"><th mat-header-cell *matHeaderCellDef class="right">Peso</th><td mat-cell *matCellDef="let a" class="num right">{{ a.pesoKg | number: '1.1-1' : 'pt-BR' }} kg</td></ng-container>
+                  <ng-container matColumnDef="peso"><th mat-header-cell *matHeaderCellDef class="right">Peso</th><td mat-cell *matCellDef="let a" class="num right">@if (a.pesoKg !== null) { {{ a.pesoKg | number: '1.2-2' : 'pt-BR' }} kg } @else { — }</td></ng-container>
                   <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
                     <td mat-cell *matCellDef="let a">
-                      <button mat-icon-button (click)="editar('atendimento', a)" matTooltip="Editar" [attr.aria-label]="'Editar atendimento ' + a.numero"><mat-icon>edit</mat-icon></button>
-                      <button mat-icon-button (click)="excluir('atendimento', a, 'o atendimento ' + a.numero)" matTooltip="Excluir" [attr.aria-label]="'Excluir atendimento ' + a.numero"><mat-icon>delete_outline</mat-icon></button>
+                      <a mat-icon-button [routerLink]="['/atendimentos', a.numero]" matTooltip="Abrir atendimento" [attr.aria-label]="'Abrir atendimento ' + a.numero"><mat-icon>open_in_new</mat-icon></a>
+                      @if (a.status === 'Em andamento' && a.pesoKg === null) {
+                        <button mat-icon-button (click)="excluir('atendimento', a, 'o atendimento ' + a.numero)" matTooltip="Excluir (sem registros)" [attr.aria-label]="'Excluir atendimento ' + a.numero"><mat-icon>delete_outline</mat-icon></button>
+                      }
                     </td></ng-container>
                   <tr mat-header-row *matHeaderRowDef="colunasAtendimento"></tr>
                   <tr mat-row *matRowDef="let row; columns: colunasAtendimento"></tr>
@@ -220,15 +222,15 @@
                 }
               </svg>
             } @else {
-              <p class="vazio">O gráfico aparece a partir de 2 atendimentos.</p>
+              <p class="vazio">O gráfico aparece a partir de 2 pesagens.</p>
             }
-            @if (atendimentos.length) {
+            @if (f.pesos.length) {
               <div class="pv-table-wrap">
-                <table mat-table [dataSource]="atendimentos">
-                  <ng-container matColumnDef="data"><th mat-header-cell *matHeaderCellDef>Data</th><td mat-cell *matCellDef="let a" class="num">{{ a.data | date: 'dd/MM/yyyy' }}</td></ng-container>
-                  <ng-container matColumnDef="atendimento"><th mat-header-cell *matHeaderCellDef>Atendimento</th><td mat-cell *matCellDef="let a">{{ a.numero }} · {{ a.tipo }}</td></ng-container>
-                  <ng-container matColumnDef="peso"><th mat-header-cell *matHeaderCellDef class="right">Peso (kg)</th><td mat-cell *matCellDef="let a" class="num right">{{ a.pesoKg | number: '1.1-1' : 'pt-BR' }}</td></ng-container>
-                  <ng-container matColumnDef="ecc"><th mat-header-cell *matHeaderCellDef class="right">Escore corporal (1–9)</th><td mat-cell *matCellDef="let a" class="num right">{{ a.escoreCorporal }}</td></ng-container>
+                <table mat-table [dataSource]="f.pesos">
+                  <ng-container matColumnDef="data"><th mat-header-cell *matHeaderCellDef>Data</th><td mat-cell *matCellDef="let a" class="num">{{ a.dataHora | date: 'dd/MM/yyyy HH:mm' }}</td></ng-container>
+                  <ng-container matColumnDef="atendimento"><th mat-header-cell *matHeaderCellDef>Atendimento</th><td mat-cell *matCellDef="let a"><a [routerLink]="['/atendimentos', a.numero]">{{ a.numero }}</a> · {{ a.tipo }}</td></ng-container>
+                  <ng-container matColumnDef="peso"><th mat-header-cell *matHeaderCellDef class="right">Peso (kg)</th><td mat-cell *matCellDef="let a" class="num right">{{ a.pesoKg | number: '1.2-2' : 'pt-BR' }}</td></ng-container>
+                  <ng-container matColumnDef="ecc"><th mat-header-cell *matHeaderCellDef class="right">Escore corporal (1–9)</th><td mat-cell *matCellDef="let a" class="num right">{{ a.escoreCorporal ?? '—' }}</td></ng-container>
                   <tr mat-header-row *matHeaderRowDef="colunasPeso"></tr>
                   <tr mat-row *matRowDef="let row; columns: colunasPeso"></tr>
                 </table>

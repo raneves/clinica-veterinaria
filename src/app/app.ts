@@ -1,13 +1,16 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { catchError, filter, map, of } from 'rxjs';
+import { catchError, filter, map, of, startWith, switchMap } from 'rxjs';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { environment } from '../environments/environment';
 import { AuthService, ConfigPublica } from './core/auth.service';
+import { AtendimentoClinicoService } from './core/api/atendimento-clinico.service';
+import { Notificacao } from './core/models/atendimento.models';
 import { Perfil } from './core/models/inicio.models';
 
 interface ItemMenu { rotulo: string; icone: string; rota: string; /** Se informado, só esses perfis veem o item. */ perfis?: Perfil[]; }
@@ -18,7 +21,7 @@ const ehGrupo = (e: EntradaMenu): e is GrupoMenu => 'itens' in e;
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatButtonModule, MatIconModule, MatMenuModule],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatButtonModule, MatIconModule, MatMenuModule, MatTooltipModule],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -57,6 +60,9 @@ export class App {
     {
       rotulo: 'Administração', icone: 'admin_panel_settings', itens: [
         { rotulo: 'Usuários', icone: 'manage_accounts', rota: '/usuarios', perfis: ['admin'] },
+        { rotulo: 'Clínicas', icone: 'domain', rota: '/clinicas', perfis: ['admin'] },
+        { rotulo: 'Catálogo de medicamentos', icone: 'medication', rota: '/medicamentos', perfis: ['admin'] },
+        { rotulo: 'Listas e faixas', icone: 'tune', rota: '/listas', perfis: ['admin', 'professor', 'rt'] },
       ],
     },
   ];
@@ -78,6 +84,27 @@ export class App {
   protected readonly grupo = (e: EntradaMenu): GrupoMenu | null => (ehGrupo(e) ? e : null);
   protected readonly item = (e: EntradaMenu): ItemMenu | null => (ehGrupo(e) ? null : e);
 
+  // ---- Menu lateral: recolhível (só ícones) no computador e gaveta sobreposta no celular ----
+  private static readonly CHAVE_RECOLHIDO = 'pv_menu_recolhido';
+  protected readonly recolhido = signal(App.lerPreferencia());
+  protected readonly gavetaAberta = signal(false);
+  /** Grupos abertos; o grupo da tela atual abre sozinho. */
+  protected readonly abertos = signal<Set<string>>(new Set());
+
+  private static lerPreferencia(): boolean {
+    try { return localStorage.getItem(App.CHAVE_RECOLHIDO) === '1'; } catch { return false; }
+  }
+  protected alternarMenu(): void {
+    if (window.matchMedia('(max-width: 1020px)').matches) { this.gavetaAberta.update(v => !v); return; }
+    this.recolhido.update(v => !v);
+    try { localStorage.setItem(App.CHAVE_RECOLHIDO, this.recolhido() ? '1' : '0'); } catch { /* navegador sem armazenamento */ }
+  }
+  protected alternarGrupo(g: GrupoMenu): void {
+    if (this.recolhido()) { this.recolhido.set(false); this.abertos.set(new Set([g.rotulo])); return; }
+    this.abertos.update(s => { const n = new Set(s); if (n.has(g.rotulo)) n.delete(g.rotulo); else n.add(g.rotulo); return n; });
+  }
+  protected grupoAberto(g: GrupoMenu): boolean { return this.abertos().has(g.rotulo); }
+
   /** O grupo fica destacado quando a tela aberta é de um dos seus itens. */
   protected grupoAtivo(g: GrupoMenu): boolean {
     const url = this.url().split('?')[0];
@@ -97,11 +124,40 @@ export class App {
   });
 
   private readonly doc = inject(DOCUMENT);
+  private readonly atendimentos = inject(AtendimentoClinicoService);
+
+  /** Avisos ao usuário (ex.: atendimento devolvido pelo professor, RF-21). Atualiza a cada troca de tela. */
+  protected readonly notificacoes = toSignal(
+    this.router.events.pipe(
+      filter(e => e instanceof NavigationEnd), startWith(null),
+      switchMap(() => (this.auth.logado() && !this.paginaPublica() ? this.atendimentos.notificacoes().pipe(catchError(() => of([] as Notificacao[]))) : of([] as Notificacao[]))),
+    ),
+    { initialValue: [] as Notificacao[] },
+  );
+  private readonly lidas = signal<Set<number>>(new Set());
+  protected readonly naoLidas = computed(() => this.notificacoes().filter(n => !n.lida && !this.lidas().has(n.id)).length);
+  protected ehLida(n: Notificacao): boolean { return n.lida || this.lidas().has(n.id); }
+  protected abrirAviso(n: Notificacao): void {
+    if (!this.ehLida(n)) this.atendimentos.marcarLida(n.id).subscribe({ error: () => undefined });
+    this.lidas.update(s => new Set(s).add(n.id));
+    this.router.navigateByUrl(n.link);
+  }
+  protected marcarTodas(): void {
+    this.atendimentos.marcarTodasLidas().subscribe({ error: () => undefined });
+    this.lidas.set(new Set(this.notificacoes().map(n => n.id)));
+  }
 
   constructor() {
     // o conteúdo rola dentro da área central; a cada troca de tela, volta ao topo
     this.router.events.pipe(filter(e => e instanceof NavigationEnd), takeUntilDestroyed())
       .subscribe(() => this.doc.querySelector('.conteudo')?.scrollTo({ top: 0 }));
+    // abre o grupo da tela atual e fecha a gaveta do celular a cada navegação
+    effect(() => {
+      this.url();
+      this.gavetaAberta.set(false);
+      const ativo = this.itensMenu().find(e => ehGrupo(e) && this.grupoAtivo(e));
+      if (ativo) this.abertos.update(s => (s.has(ativo.rotulo) ? s : new Set(s).add(ativo.rotulo)));
+    });
   }
 
   sair(): void {

@@ -109,3 +109,12 @@ body .mat-mdc-cell .mat-mdc-icon-button { --mat-icon-button-icon-color: var(--pv
 body .mat-mdc-cell .mat-mdc-icon-button:hover { --mat-icon-button-icon-color: var(--pv-primary-700); }
 body .mat-mdc-card-subtitle { color: var(--pv-text-muted); font-weight: 400; }
 body .mdc-list-item__primary-text, body .mat-mdc-list-item-title { white-space: normal; overflow: visible; text-overflow: clip; }
+
+// Menu de avisos da barra superior (RF-21: aluno avisado da devolução). Fica fora do componente porque o menu abre em overlay.
+.menu-avisos { max-width: 380px !important;
+  .menu-usuario { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px 8px; border-bottom: 1px solid var(--pv-border); }
+  .nao-lido { font-weight: 600; }
+  .aviso-txt { white-space: normal; line-height: 1.35; font-size: 13.5px; }
+  .mat-mdc-menu-item { height: auto; min-height: 48px; padding-top: 6px; padding-bottom: 6px; }
+  .sem-avisos { margin: 0; padding: 12px 16px; color: var(--pv-text-muted); font-size: 13.5px; } }
+

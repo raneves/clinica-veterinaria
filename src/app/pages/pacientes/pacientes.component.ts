@@ -22,6 +22,7 @@ import { mensagemDeErro } from '../../core/util/http-error';
 import { DialogosService } from '../../shared/dialogs/dialogos.service';
 import { listaPaginada } from '../../shared/lista-paginada';
 import { PageHeaderComponent } from '../../shared/page-header.component';
+import { AberturaAtendimentoService } from '../atendimento/abertura-atendimento.service';
 
 @Component({
   selector: 'app-pacientes',
@@ -37,6 +38,7 @@ export class PacientesComponent {
   private readonly service = inject(AnimalService);
   private readonly dialogos = inject(DialogosService);
   private readonly snack = inject(MatSnackBar);
+  private readonly abertura = inject(AberturaAtendimentoService);
 
   readonly modo = input<'gestao' | 'ficha' | 'atendimento'>('gestao');
   readonly titulo = computed(() => ({ gestao: 'Pacientes', ficha: 'Ficha do animal', atendimento: 'Abrir atendimento' })[this.modo()]);
@@ -50,6 +52,9 @@ export class PacientesComponent {
   icone = iconeAnimal;
   especie = nomeEspecie;
   sexo = sexoRotulo;
+
+  /** RF-04: abre o atendimento direto da lista (diálogo de abertura) e vai para a tela dele. */
+  abrirAtendimento(a: AnimalComResponsavel): void { this.abertura.abrir(a, a.responsavel); }
 
   excluir(a: AnimalComResponsavel): void {
     this.dialogos.confirmar({

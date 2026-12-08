@@ -1,0 +1,153 @@
+<!-- Atendimento (RF-04 a RF-26). A barra superior fica no layout principal (app.html). -->
+<div class="container">
+  @if (carregando()) {
+    <div class="pv-state" role="status"><mat-spinner diameter="40" /><span>Carregando atendimento…</span></div>
+  } @else if (erro()) {
+    <mat-card class="pv-state erro" role="alert">
+      <mat-icon>error</mat-icon><p>{{ erro() }}</p>
+      <a mat-flat-button routerLink="/atendimentos">Voltar para os atendimentos</a>
+    </mat-card>
+  } @else if (store.dados(); as d) {
+    @let a = d.atendimento;
+    <nav class="pv-breadcrumb" aria-label="Caminho">
+      <a routerLink="/inicio">Início</a> › <a routerLink="/atendimentos">Atendimentos</a> › {{ a.numero }}
+    </nav>
+
+    <!-- Cabeçalho: número único, data e hora automáticas (RF-04), tipo (RF-05), equipe (RF-06) -->
+    <mat-card class="cab">
+      <div class="cab-main">
+        <div class="linha-1">
+          <h1 class="num">{{ a.numero }}</h1>
+          <app-status-badge [texto]="a.status" />
+          <span class="pv-tag">{{ a.tipo }}</span>
+          @if (a.atendimentoOrigemId && d.origem) { <a class="pv-tag link" [routerLink]="['/atendimentos', d.origem.atendimento.numero]">origem {{ d.origem.atendimento.numero }}</a> }
+        </div>
+        <p class="sub">Aberto em {{ a.dataHora | date: 'dd/MM/yyyy \'às\' HH:mm' }}@if (d.clinica) { · {{ d.clinica.nome }} ({{ d.clinica.ies }}) }</p>
+        <div class="paciente">
+          <span class="av"><mat-icon>pets</mat-icon></span>
+          <div>
+            <a [routerLink]="['/ficha-animal', d.animal.id]" class="nome">{{ d.animal.nome }}</a>
+            <span class="cell-sub">{{ especie(d.animal) }}@if (d.animal.raca) { · {{ d.animal.raca }} } · {{ sexo(d.animal) }} · {{ idade(d.animal) }} · prontuário {{ d.animal.prontuario }}</span>
+          </div>
+        </div>
+        <p class="queixa"><b>Queixa principal:</b> {{ a.queixaPrincipal || '—' }}</p>
+      </div>
+      <dl class="cab-lado">
+        <div><dt>Responsável</dt><dd>{{ d.responsavel.nome }}<span class="cell-sub num">{{ d.responsavel.telefone | telefone }}</span></dd></div>
+        <div><dt>Professor(es)</dt><dd>@for (p of a.equipe.professores; track p.nome) { <span class="pessoa">{{ p.nome }}@if (p.crmv) { <small>{{ p.crmv }}</small> }</span> }</dd></div>
+        <div><dt>Aluno(s)</dt><dd>@for (p of a.equipe.alunos; track p.nome) { <span class="pessoa">{{ p.nome }}</span> } @empty { — (atendido pelo professor) }</dd></div>
+        @if (a.validadoPor) { <div><dt>Validado por</dt><dd>{{ a.validadoPor.nome }}<span class="cell-sub">{{ a.validadoEm | date: 'dd/MM/yyyy HH:mm' }}</span></dd></div> }
+      </dl>
+      <div class="cab-acoes">
+        @if (podeEnviar()) { <button mat-flat-button (click)="enviar()" [disabled]="ocupado()"><mat-icon>send</mat-icon>Enviar à revisão</button> }
+        @if (podeValidar()) { <button mat-flat-button (click)="validar()" [disabled]="ocupado()"><mat-icon>verified</mat-icon>Validar</button> }
+        @if (podeDevolver()) { <button mat-stroked-button (click)="devolver()" [disabled]="ocupado()"><mat-icon>undo</mat-icon>Devolver ao aluno</button> }
+        @if (store.validado()) { <span class="travado"><mat-icon>lock</mat-icon>Validado: não editável. Use adendo.</span> }
+        @else if (store.emRevisao() && !store.ehVeterinario()) { <span class="travado"><mat-icon>hourglass_top</mat-icon>Aguardando revisão do professor.</span> }
+      </div>
+    </mat-card>
+
+    <mat-card class="abas">
+      <mat-tab-group mat-stretch-tabs="false" animationDuration="0ms" [selectedIndex]="aba()" (selectedIndexChange)="trocarAba($event)" aria-label="Seções do atendimento">
+        @for (t of abas(); track t.id) {
+          <mat-tab [disabled]="!!t.desabilitada">
+            <ng-template mat-tab-label>
+              <span class="rot-aba" [matTooltip]="t.desabilitada ? (t.dica ?? '') : ''"><mat-icon>{{ t.icone }}</mat-icon>{{ t.rotulo }}
+                @if (abertosPorSecao()[t.id]) { <span class="pv-count alerta">{{ abertosPorSecao()[t.id] }}</span> }</span>
+            </ng-template>
+            <div class="tab-body">
+              @switch (t.id) {
+                @case ('peso') { <app-secao-peso /> }
+                @case ('anamnese') { <app-secao-anamnese /> }
+                @case ('exame') { <app-secao-exame /> }
+                @case ('raciocinio') { <app-secao-raciocinio /> }
+                @case ('procedimentos') { <app-secao-procedimentos /> }
+                @case ('prescricao') { <app-secao-prescricao /> }
+                @case ('retorno') { <app-secao-retorno (irParaPrescricao)="irPara('prescricao')" /> }
+                @case ('revisao') {
+                  <!-- RF-21 e RF-22 -->
+                  <ol class="pv-fluxo" aria-label="Situação do atendimento">
+                    @for (e of ['Em andamento', 'Em revisão', 'Validado']; track e; let i = $index) {
+                      <li [class.atual]="a.status === e || (e === 'Em andamento' && a.status === 'Devolvido')">{{ e === 'Em andamento' ? 'Rascunho' : e }}</li>
+                    }
+                  </ol>
+                  @if (a.status === 'Devolvido') { <p class="aviso-dev"><mat-icon>undo</mat-icon>Devolvido pelo professor. Corrija os pontos comentados e envie de novo.</p> }
+
+                  @if (!store.validado()) {
+                    <section>
+                      <div class="bloco-titulo"><h3>Pendências</h3><button mat-button (click)="verificarPendencias()"><mat-icon>refresh</mat-icon>Verificar</button></div>
+                      @if (pendencias(); as ps) {
+                        @if (ps.length) {
+                          <ul class="pendencias">
+                            @for (p of ps; track $index) {
+                              <li><mat-icon>error_outline</mat-icon><span><b>{{ rotuloSecao(p.secao) }}:</b> {{ p.texto }}</span>
+                                @if (p.secao !== 'geral') { <button mat-button (click)="irPara(p.secao)">Ir</button> }</li>
+                            }
+                          </ul>
+                        } @else { <p class="ok"><mat-icon>check_circle</mat-icon>Nada pendente.</p> }
+                      }
+                    </section>
+                  }
+
+                  @if (store.ehVeterinario() && !store.validado()) {
+                    <section>
+                      <h3>Comentar uma seção</h3>
+                      <form class="linha-form" [formGroup]="formComentario" (ngSubmit)="comentar()" novalidate>
+                        <mat-form-field class="secao"><mat-label>Seção</mat-label>
+                          <mat-select formControlName="secao">@for (s of secoesComentario(); track s.valor) { <mat-option [value]="s.valor">{{ s.rotulo }}</mat-option> }</mat-select></mat-form-field>
+                        <mat-form-field class="texto"><mat-label>Comentário para o aluno</mat-label><input matInput formControlName="texto" required></mat-form-field>
+                        <button mat-stroked-button type="submit"><mat-icon>add_comment</mat-icon>Comentar</button>
+                      </form>
+                    </section>
+                  }
+
+                  @if (store.validado() && store.ehVeterinario()) {
+                    <section>
+                      <h3>Registrar adendo</h3>
+                      <p class="muted">O registro original continua visível. O adendo fica com seu nome, data e hora.</p>
+                      <form class="linha-form" [formGroup]="formAdendo" (ngSubmit)="registrarAdendo()" novalidate>
+                        <mat-form-field class="secao"><mat-label>Seção</mat-label>
+                          <mat-select formControlName="secao">@for (s of secoesComentario(); track s.valor) { <mat-option [value]="s.valor">{{ s.rotulo }}</mat-option> }</mat-select></mat-form-field>
+                        <mat-form-field class="texto"><mat-label>Texto do adendo</mat-label><textarea matInput rows="2" formControlName="texto" required></textarea></mat-form-field>
+                        <button mat-flat-button type="submit"><mat-icon>post_add</mat-icon>Registrar adendo</button>
+                      </form>
+                    </section>
+                  }
+
+                  <section>
+                    <h3>Comentários da revisão</h3>
+                    @for (c of a.comentarios; track c.id) {
+                      <div class="item-lista" [class.resolvido]="c.resolvido">
+                        <mat-icon>{{ c.resolvido ? 'task_alt' : 'rate_review' }}</mat-icon>
+                        <span><b>{{ rotuloSecao(c.secao) }}</b> · {{ c.texto }}<span class="cell-sub">{{ c.autor.nome }} · {{ c.dataHora | date: 'dd/MM/yyyy HH:mm' }}@if (c.resolvido) { · resolvido }</span></span>
+                      </div>
+                    } @empty { <p class="muted">Nenhum comentário.</p> }
+                  </section>
+
+                  @if (a.adendos.length) {
+                    <section>
+                      <h3>Adendos</h3>
+                      @for (x of a.adendos; track x.id) {
+                        <div class="item-lista adendo"><mat-icon>post_add</mat-icon>
+                          <span><b>{{ rotuloSecao(x.secao) }}</b> · {{ x.texto }}<span class="cell-sub">{{ x.autor.nome }}@if (x.autor.crmv) { ({{ x.autor.crmv }}) } · {{ x.dataHora | date: 'dd/MM/yyyy HH:mm' }}</span></span></div>
+                      }
+                    </section>
+                  }
+
+                  <section>
+                    <h3>Histórico</h3>
+                    <ol class="historico">
+                      @for (h of a.historico; track $index) {
+                        <li><span class="num">{{ h.dataHora | date: 'dd/MM/yyyy HH:mm' }}</span><b>{{ h.acao }}</b><span>{{ h.usuario.nome }}</span>@if (h.detalhe) { <span class="muted">“{{ h.detalhe }}”</span> }</li>
+                      }
+                    </ol>
+                  </section>
+                }
+              }
+            </div>
+          </mat-tab>
+        }
+      </mat-tab-group>
+    </mat-card>
+  }
+</div>

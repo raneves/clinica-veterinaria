@@ -25,6 +25,8 @@ import { DialogosService } from '../../shared/dialogs/dialogos.service';
 import { StatusBadgeComponent } from '../../shared/status-badge.component';
 import { ROTULO_REGISTRO, TipoRegistro, montarFormulario } from './ficha-formularios';
 import { EventoLinhaDoTempo, FichaVM, montarFichaVM } from './ficha-animal.view-model';
+import { AberturaAtendimentoService } from '../atendimento/abertura-atendimento.service';
+import { TipoAtendimento } from '../../core/models/atendimento.models';
 
 interface Estado { carregando: boolean; erro: string | null; dados: FichaVM | null; }
 const CARREGANDO: Estado = { carregando: true, erro: null, dados: null };
@@ -52,6 +54,7 @@ export class FichaAnimalComponent {
   private readonly dominio = inject(DominioService);
   private readonly dialogos = inject(DialogosService);
   private readonly snack = inject(MatSnackBar);
+  private readonly abertura = inject(AberturaAtendimentoService);
   private readonly servicos = {
     atendimento: inject(AtendimentoService), prescricao: inject(PrescricaoService),
     exame: inject(ExameService), vacina: inject(VacinaService),
@@ -95,6 +98,12 @@ export class FichaAnimalComponent {
   asAtendimento(e: EventoLinhaDoTempo): Atendimento { return e.ref as Atendimento; }
   asPrescricao(e: EventoLinhaDoTempo): Prescricao { return e.ref as Prescricao; }
   posologia(p: Prescricao): string { return [p.dose, p.via, p.frequencia, p.duracao].filter(Boolean).join(' · ') || '—'; }
+
+  /** RF-04 e RF-23: abre o atendimento (ou o retorno) pelo diálogo de abertura e vai para a tela dele. */
+  abrirAtendimento(tipo?: TipoAtendimento): void {
+    const d = this.estado().dados;
+    if (d) this.abertura.abrir(d.animal, d.responsavel, tipo);
+  }
 
   // ---- CRUD dos registros do prontuário ----
   novo(tipo: TipoRegistro, padrao?: Record<string, unknown>): void { this.abrir(tipo, undefined, padrao); }
