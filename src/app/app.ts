@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { catchError, filter, map, of, startWith, switchMap } from 'rxjs';
@@ -147,7 +147,27 @@ export class App {
     this.lidas.set(new Set(this.notificacoes().map(n => n.id)));
   }
 
+  /** Clínica em uso na última verificação; serve para detectar a troca pelo seletor do cabeçalho. */
+  private clinicaAnterior = this.auth.clinica()?.id;
+
+  /**
+   * Trocou de clínica: a mesma tela é aberta de novo, sem o usuário perceber (sem logout, sem login, sem mudar o endereço).
+   * Os dados vêm da API já com a nova clínica, e o menu e o perfil se ajustam. Se a tela atual exige um perfil que ele
+   * não tem na clínica nova, o guarda da rota o leva ao início.
+   */
+  private recarregarTela(): void {
+    const url = this.router.url;
+    this.router.navigateByUrl('/trocando', { skipLocationChange: true }).then(() => this.router.navigateByUrl(url));
+  }
+
   constructor() {
+    effect(() => {
+      const id = this.auth.clinica()?.id;
+      untracked(() => {
+        if (this.clinicaAnterior && id && id !== this.clinicaAnterior && !this.paginaPublica()) this.recarregarTela();
+        this.clinicaAnterior = id;
+      });
+    });
     // o conteúdo rola dentro da área central; a cada troca de tela, volta ao topo
     this.router.events.pipe(filter(e => e instanceof NavigationEnd), takeUntilDestroyed())
       .subscribe(() => this.doc.querySelector('.conteudo')?.scrollTo({ top: 0 }));

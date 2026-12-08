@@ -34,6 +34,8 @@ export const routes: Routes = [
       { path: 'clinicas', title: 'Clínicas', canActivate: [perfilGuard('admin')], loadComponent: () => import('./pages/clinicas/clinicas.component').then(m => m.ClinicasComponent) },
       { path: 'listas', title: 'Listas e faixas', canActivate: [perfilGuard('admin', 'professor', 'rt')], loadComponent: () => import('./pages/listas/listas.component').then(m => m.ListasComponent) },
 
+      // Rota vazia usada na troca de clínica para recarregar a tela atual (ver App.recarregarTela).
+      { path: 'trocando', children: [] },
       { path: 'minha-conta', title: 'Minha conta', loadComponent: () => import('./pages/minha-conta/minha-conta.component').then(m => m.MinhaContaComponent) },
 
       // Atendimentos. `novo` vem antes de `:numero` para não ser lido como número de atendimento.

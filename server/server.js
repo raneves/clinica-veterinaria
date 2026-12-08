@@ -8,6 +8,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const pacientes = require('./pacientes');
+const clinicaAtiva = require('./clinica-ativa');
 const regras = require('./regras');
 const sinais = require('./sinais');
 const gestaoUsuarios = require('./usuarios');
@@ -210,6 +211,7 @@ server.use((req, res, next) => {
   next();
 });
 
+clinicaAtiva.registrar(server, router); // logo após a sessão: define a clínica ativa e o perfil nela
 pacientes.registrar(server, router);
 sinais.registrar(server, router);
 gestaoUsuarios.registrar(server, router, { usuarios, salvar: salvarUsuarios, senhaMinima: () => seguranca().senhaMinima });

@@ -22,20 +22,22 @@
 .avisos { position: relative; }
 .bolha { position: absolute; top: 3px; right: 2px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #ffb4a9; color: var(--pv-primary-900); font-size: 11px; font-weight: 700; line-height: 17px; text-align: center; }
 
-// Menu lateral (esquerda).
-.lateral { flex: none; width: 256px; overflow-y: auto; overflow-x: hidden; background: #fff; border-right: 1px solid var(--pv-border); padding: 12px 10px; transition: width .18s ease;
+// Menu lateral (esquerda): mesma cor da barra superior e do rodapé; o texto é claro.
+.lateral { flex: none; width: 256px; overflow-y: auto; overflow-x: hidden; background: var(--pv-primary-800); color: #fff; border-right: 1px solid rgba(255, 255, 255, .08); padding: 12px 10px; transition: width .18s ease;
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .28) transparent;
   nav { display: flex; flex-direction: column; gap: 2px; } }
 .nav-item { width: 100%; border: 0; background: transparent; font: inherit; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 10px;
-  color: var(--pv-text); text-decoration: none; font-size: 14px; font-weight: 500; text-align: left; transition: background .12s, color .12s;
-  mat-icon { flex: none; font-size: 21px; width: 21px; height: 21px; color: var(--pv-text-muted); }
+  color: rgba(255, 255, 255, .86); text-decoration: none; font-size: 14px; font-weight: 500; text-align: left; transition: background .12s, color .12s;
+  mat-icon { flex: none; font-size: 21px; width: 21px; height: 21px; color: rgba(255, 255, 255, .7); }
   .rot { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .seta { margin-left: auto; font-size: 20px; width: 20px; height: 20px; }
-  &:hover { background: var(--pv-primary-50); }
-  &.ativo { background: var(--pv-primary-50); color: var(--pv-primary-800); mat-icon { color: var(--pv-primary-700); } }
-  &.grupo.ativo { background: transparent; color: var(--pv-primary-800); font-weight: 600; } }
-.subitens { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 6px 22px; padding-left: 8px; border-left: 2px solid var(--pv-border); }
+  &:hover { background: rgba(255, 255, 255, .1); color: #fff; mat-icon { color: #fff; } }
+  &:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  &.ativo { background: rgba(255, 255, 255, .16); color: #fff; mat-icon { color: #fff; } }
+  &.grupo.ativo { background: transparent; color: #fff; font-weight: 600; mat-icon { color: #fff; } } }
+.subitens { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 6px 22px; padding-left: 8px; border-left: 2px solid rgba(255, 255, 255, .16); }
 .nav-item.sub { min-height: 38px; font-size: 13.5px; font-weight: 400; gap: 10px; mat-icon { font-size: 19px; width: 19px; height: 19px; }
-  &.ativo { font-weight: 600; box-shadow: inset 3px 0 0 var(--pv-primary-600); } }
+  &.ativo { font-weight: 600; box-shadow: inset 3px 0 0 #ffb4a9; } }
 
 // Recolhido: só ícones (computador).
 .lateral.recolhido { width: 68px; padding: 12px 8px;
@@ -45,7 +47,7 @@
 // Celular e tablet: o menu abre por cima do conteúdo.
 .veu { display: none; }
 @media (max-width: 1020px) {
-  .lateral, .lateral.recolhido { position: absolute; z-index: 90; top: 0; bottom: 0; left: 0; width: 280px; padding: 12px 10px; transform: translateX(-100%); transition: transform .2s ease; box-shadow: var(--pv-shadow-2);
+  .lateral, .lateral.recolhido { position: absolute; z-index: 90; top: 0; bottom: 0; left: 0; width: 280px; padding: 12px 10px; transform: translateX(-100%); transition: transform .2s ease; box-shadow: 4px 0 16px rgba(20, 10, 15, .35);
     .rot, .seta { display: inline; } .seta { display: inline-block; } .nav-item { justify-content: flex-start; padding: 0 12px; } }
   .lateral.aberta { transform: none; }
   .veu { display: block; position: absolute; inset: 0; z-index: 80; background: rgba(20, 10, 15, .35); }

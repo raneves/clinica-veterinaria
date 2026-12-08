@@ -6,7 +6,7 @@ import { environment } from '../../../environments/environment';
 import { AuthService } from '../auth.service';
 
 /**
- * - anexa o token nas chamadas à API;
+ * - anexa o token e a clínica ativa nas chamadas à API;
  * - renova o token a cada resposta (sessão expira após N minutos sem uso);
  * - se a API responder 401 com sessão aberta, encerra e volta ao login com o aviso de sessão expirada.
  */
@@ -16,7 +16,9 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(AuthService);
   const router = inject(Router);
   const token = auth.token();
-  const autenticada = token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req;
+  const clinicaId = auth.clinica()?.id;
+  // X-Clinica: clínica ativa da sessão. A API confere o vínculo do usuário e filtra as filas de trabalho por ela.
+  const autenticada = token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}`, ...(clinicaId ? { 'X-Clinica': clinicaId } : {}) } }) : req;
 
   return next(autenticada).pipe(
     tap((evt: HttpEvent<unknown>) => {

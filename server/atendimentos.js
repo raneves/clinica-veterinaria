@@ -193,8 +193,8 @@ function registrar(server, router, { usuarios }) {
   server.get('/retornos-previstos', (req, res) => {
     const db = estado();
     const hoje = hojeIso();
-    const de = texto(req.query.de), ate = texto(req.query.ate), situacao = texto(req.query.situacao);
-    const lista = db.atendimentos.filter((a) => a.retornoPrevisto && (!de || a.retornoPrevisto >= de) && (!ate || a.retornoPrevisto <= ate)).map((a) => {
+    const de = texto(req.query.de), ate = texto(req.query.ate), situacao = texto(req.query.situacao), clinica = texto(req.query.clinicaId);
+    const lista = db.atendimentos.filter((a) => a.retornoPrevisto && (!clinica || a.clinicaId === clinica) && (!de || a.retornoPrevisto >= de) && (!ate || a.retornoPrevisto <= ate)).map((a) => {
       const animal = db.animais.find((x) => x.id === a.animalId);
       const resp = animal && db.responsaveis.find((r) => r.id === animal.responsavelId);
       const realizado = db.atendimentos.find((x) => x.atendimentoOrigemId === a.id);
