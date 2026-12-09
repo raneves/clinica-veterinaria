@@ -10,6 +10,14 @@
   @if (conta(); as c) {
     <div class="colunas">
 
+      <mat-card>
+        <mat-card-header><mat-card-title>Foto</mat-card-title><mat-card-subtitle>Aparece na barra superior. A troca vale na hora.</mat-card-subtitle></mat-card-header>
+        <mat-card-content class="foto">
+          <app-foto-campo [formControl]="foto" tipo="pessoa" rotulo="Sua foto" [nome]="c.nome"
+                          dica="Opcional. Sem foto, a barra superior mostra a imagem padrão." />
+        </mat-card-content>
+      </mat-card>
+
       <form [formGroup]="form" (ngSubmit)="salvar()" novalidate>
         <mat-card>
           <mat-card-header><mat-card-title>Dados pessoais</mat-card-title></mat-card-header>

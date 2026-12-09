@@ -2,7 +2,7 @@
 // Login, CPF, perfis, clínicas, CRMV e turma só o administrador altera (tela Usuários) e aparecem aqui somente para consulta.
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormControl, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { catchError, debounceTime, distinctUntilChanged, filter, map, of, switchMap } from 'rxjs';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -22,13 +22,14 @@ import { mensagemDeErro } from '../../core/util/http-error';
 import { soDigitos } from '../../core/util/validadores';
 import { PageHeaderComponent } from '../../shared/page-header.component';
 import { StatusBadgeComponent } from '../../shared/status-badge.component';
+import { FotoCampoComponent } from '../../shared/foto-campo.component';
 
 const iguais = (a: string, b: string) => (g: AbstractControl): ValidationErrors | null =>
   g.get(a)?.value && g.get(a)?.value !== g.get(b)?.value ? { naoConfere: true } : null;
 
 @Component({
   selector: 'app-minha-conta',
-  imports: [ReactiveFormsModule, MatButtonModule, MatCardModule, MatFormFieldModule, MatIconModule, MatInputModule, MatProgressBarModule, MatSnackBarModule, PageHeaderComponent, StatusBadgeComponent, CpfPipe],
+  imports: [ReactiveFormsModule, MatButtonModule, MatCardModule, MatFormFieldModule, MatIconModule, MatInputModule, MatProgressBarModule, MatSnackBarModule, PageHeaderComponent, StatusBadgeComponent, CpfPipe, FotoCampoComponent],
   templateUrl: './minha-conta.component.html',
   styleUrl: './minha-conta.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -62,6 +63,9 @@ export class MinhaContaComponent {
     uf: ['', [Validators.pattern(/^[A-Za-z]{2}$/)]],
   });
 
+  /** Foto do usuário: salva assim que muda (independe do botão de salvar os dados). */
+  protected readonly foto = new FormControl<string | null>(null);
+
   protected readonly formSenha = this.fb.group({
     senhaAtual: ['', Validators.required],
     novaSenha: ['', [Validators.required, Validators.minLength(6)]],
@@ -70,6 +74,18 @@ export class MinhaContaComponent {
 
   constructor() {
     this.carregar();
+    this.foto.valueChanges.pipe(
+      distinctUntilChanged(),
+      switchMap(fotoId => this.service.alterarFoto(fotoId).pipe(
+        catchError(e => { this.snack.open(mensagemDeErro(e), 'Fechar', { duration: 7000 }); this.foto.setValue(this.conta()?.fotoId ?? null, { emitEvent: false }); return of(null); }),
+      )),
+      takeUntilDestroyed(this.destroyRef),
+    ).subscribe(c => {
+      if (!c) return;
+      this.conta.update(atual => (atual ? { ...atual, fotoId: c.fotoId } : c));
+      this.auth.atualizarUsuario({ fotoId: c.fotoId });
+      this.snack.open(c.fotoId ? 'Foto atualizada.' : 'Foto removida. A barra superior volta a mostrar a imagem padrão.', 'Fechar', { duration: 3500 });
+    });
     // CEP completo preenche logradouro, bairro, município e UF (mesmo comportamento do cadastro de responsável)
     this.form.controls.cep.valueChanges.pipe(
       map(v => soDigitos(v)), distinctUntilChanged(), debounceTime(300), filter(d => d.length === 8),
@@ -86,6 +102,8 @@ export class MinhaContaComponent {
       next: c => {
         this.conta.set(c);
         this.form.reset({ ...c, telefone: mascara.telefone(c.telefone), cep: mascara.cep(c.cep) }, { emitEvent: false });
+        this.foto.setValue(c.fotoId ?? null, { emitEvent: false });
+        this.auth.atualizarUsuario({ fotoId: c.fotoId ?? null });
         this.carregando.set(false);
       },
       error: () => { this.erroCarga.set(true); this.carregando.set(false); },

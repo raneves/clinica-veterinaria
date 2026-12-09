@@ -1,6 +1,7 @@
 // Catálogos editáveis pelo sistema: listas e faixas de referência (RF-42), catálogo de medicamentos (RF-17) e clínicas (RF-41).
 // Regras: edição por tela, histórico de alterações, nada é apagado (item desativado continua nos registros antigos).
 const { DOMINIOS, PELAGENS, DIAGNOSTICOS, EXAMES, MEDICAMENTOS, CLINICAS, PLANILHA } = require('./dados-clinicos');
+const { normalizarReferencia } = require('./arquivos');
 
 const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
 const agora = () => new Date().toISOString();
@@ -37,7 +38,9 @@ function semear(db) {
     }
   }
 
-  lista('pelagens', PELAGENS.map((nome, i) => ({ id: i + 1, nome, ativo: true })));
+  lista('pelagens', PELAGENS.map((nome, i) => ({ id: i + 1, nome, racaIds: [], ativo: true })));
+  // RF-49: pelagem ligada às raças (lista vazia = serve para todas as raças)
+  for (const p of db.pelagens) if (!Array.isArray(p.racaIds)) { p.racaIds = []; mudou = true; }
   lista('diagnosticos', DIAGNOSTICOS.map((nome, i) => ({ id: i + 1, nome, ativo: true })));
   lista('examesCatalogo', EXAMES.map(([nome, categoria], i) => ({ id: i + 1, nome, categoria, ativo: true })));
   lista('medicamentos', MEDICAMENTOS.map(([nomeComercial, principioAtivo, classeTerapeutica, apresentacao, concentracao, unidadeConcentracao, controleEspecial], i) => ({
@@ -49,11 +52,12 @@ function semear(db) {
   db.clinicas ??= [];
   for (const c of CLINICAS) {
     const atual = db.clinicas.find((x) => x.id === c.id);
-    if (!atual) { db.clinicas.push({ ...c, telefone: '', cnpj: '', ativo: true, endereco: `${c.cidade}/${c.uf}` }); mudou = true; continue; }
+    if (!atual) { db.clinicas.push({ ...c, telefone: '', cnpj: '', ativo: true, logoId: null, endereco: `${c.cidade}/${c.uf}` }); mudou = true; continue; }
     for (const campo of ['sigla', 'ies', 'cidade', 'uf']) if (atual[campo] === undefined) { atual[campo] = c[campo]; mudou = true; }
     if (atual.logradouro === undefined) { atual.logradouro = String(atual.endereco ?? '').split('·')[0].trim() || c.logradouro; mudou = true; }
     for (const campo of ['telefone', 'cnpj']) if (atual[campo] === undefined) { atual[campo] = ''; mudou = true; }
     if (atual.ativo === undefined) { atual.ativo = true; mudou = true; }
+    if (atual.logoId === undefined) { atual.logoId = null; mudou = true; } // RF-41: logomarca
   }
   if (aplicarPlanilha(db)) mudou = true;
   return mudou;
@@ -231,6 +235,10 @@ function registrar(server, router) {
         return recusar(res, 409, 'A sigla não pode mudar depois que a clínica tem atendimentos (ela faz parte do número).', ['sigla']);
       }
       if (outros.some((c) => c.sigla === corpo.sigla)) return recusar(res, 409, 'Já existe clínica com esta sigla.', ['sigla']);
+      // RF-41: logomarca (opcional), usada no cabeçalho das receitas e do prontuário
+      const logo = normalizarReferencia(db, corpo.logoId, 'logo');
+      if (logo.erro) return recusar(res, 422, logo.erro, ['logoId']);
+      corpo.logoId = logo.valor;
       corpo.endereco = [corpo.logradouro, `${corpo.cidade}/${corpo.uf}`].filter(Boolean).join(' · ');
       if (req.method === 'POST') corpo.id = corpo.sigla.toLowerCase();
       if (req.method === 'POST' && lista.some((c) => c.id === corpo.id)) return recusar(res, 409, 'Já existe clínica com esta sigla.', ['sigla']);
@@ -250,6 +258,11 @@ function registrar(server, router) {
         corpo.exigeDescricao = !!corpo.exigeDescricao;
       }
       if (colecao === 'examesCatalogo') corpo.categoria = String(corpo.categoria ?? '').trim() || 'Outros';
+      if (colecao === 'pelagens') {
+        const ids = Array.isArray(corpo.racaIds) ? corpo.racaIds.map(Number) : [];
+        if (ids.some((id) => !db.racas.some((r) => r.id === id))) return recusar(res, 422, 'Raça inválida na pelagem.', ['racaIds']);
+        corpo.racaIds = [...new Set(ids)];
+      }
     }
 
     corpo.ativo = corpo.ativo !== false;

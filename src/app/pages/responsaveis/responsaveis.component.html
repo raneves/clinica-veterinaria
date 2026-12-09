@@ -27,7 +27,8 @@
       <div class="pv-table-wrap">
         <table mat-table [dataSource]="s.itens">
           <ng-container matColumnDef="nome"><th mat-header-cell *matHeaderCellDef>Nome</th>
-            <td mat-cell *matCellDef="let r"><b>{{ r.nome }}</b>@if (r.cpf) { <span class="cell-sub num">CPF {{ r.cpf | cpf }}</span> }</td></ng-container>
+            <td mat-cell *matCellDef="let r"><span class="com-foto"><app-avatar [fotoId]="r.fotoId" tipo="pessoa" [tamanho]="36" [nome]="r.nome" />
+              <span><b>{{ r.nome }}</b>@if (r.cpf) { <span class="cell-sub num">CPF {{ r.cpf | cpf }}</span> }</span></span></td></ng-container>
           <ng-container matColumnDef="telefone"><th mat-header-cell *matHeaderCellDef>Telefone</th>
             <td mat-cell *matCellDef="let r" class="num">{{ r.telefone | telefone }}@if (r.telefone2) { <span class="cell-sub num">{{ r.telefone2 | telefone }}</span> }</td></ng-container>
           <ng-container matColumnDef="local"><th mat-header-cell *matHeaderCellDef>Município</th>

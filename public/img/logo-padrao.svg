@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Sem logomarca">
+  <rect width="128" height="128" rx="14" fill="#faf9fb"/>
+  <g fill="none" stroke="#a84469" stroke-width="6" stroke-linejoin="round">
+    <path d="M26 104V52l38-24 38 24v52z"/>
+    <path d="M54 104V78h20v26"/>
+  </g>
+  <path d="M60 50h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#a84469"/>
+</svg>

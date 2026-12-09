@@ -47,9 +47,10 @@ export const routes: Routes = [
       { path: 'revisao', pathMatch: 'full', title: 'Fila de revisão', data: { modo: 'revisao' }, loadComponent: () => import('./pages/atendimentos/atendimentos.component').then(m => m.AtendimentosComponent) },
       { path: 'revisao/proximo', title: 'Revisar próximo', canActivate: [revisarProximoGuard], children: [] },
       { path: 'retornos', title: 'Retornos', loadComponent: () => import('./pages/retornos/retornos.component').then(m => m.RetornosComponent) },
-      { path: 'portfolio', title: 'Meu portfólio', loadComponent: () => import('./pages/portfolio/portfolio.component').then(m => m.PortfolioComponent) },
-      { path: 'indicadores', title: 'Indicadores', loadComponent: () => import('./pages/indicadores/indicadores.component').then(m => m.IndicadoresComponent) },
-      { path: 'gestao-docente', title: 'Gestão docente', loadComponent: () => import('./pages/gestao-docente/gestao-docente.component').then(m => m.GestaoDocenteComponent) },
+      // Relatórios (RF-32 a RF-38): a API confere de novo o perfil e as clínicas do usuário
+      { path: 'portfolio', title: 'Portfólio', canActivate: [perfilGuard('aluno', 'coord', 'professor', 'rt', 'admin')], loadComponent: () => import('./pages/portfolio/portfolio.component').then(m => m.PortfolioComponent) },
+      { path: 'indicadores', title: 'Indicadores', canActivate: [perfilGuard('coord', 'pesquisador', 'rt', 'admin')], loadComponent: () => import('./pages/indicadores/indicadores.component').then(m => m.IndicadoresComponent) },
+      { path: 'gestao-docente', title: 'Gestão docente', canActivate: [perfilGuard('coord', 'rt', 'admin')], loadComponent: () => import('./pages/gestao-docente/gestao-docente.component').then(m => m.GestaoDocenteComponent) },
       { path: 'administracao/unificar', title: 'Pedir unificação', loadComponent: () => import('./pages/unificar-cadastro/unificar-cadastro.component').then(m => m.UnificarCadastroComponent) },
 
       { path: 'ficha-animal', pathMatch: 'full', title: 'Ficha do animal', data: { modo: 'ficha' }, loadComponent: () => import('./pages/pacientes/pacientes.component').then(m => m.PacientesComponent) },

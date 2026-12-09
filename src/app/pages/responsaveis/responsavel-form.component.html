@@ -35,6 +35,8 @@
       <mat-card>
         <mat-card-header><mat-card-title>Identificação</mat-card-title></mat-card-header>
         <mat-card-content class="grid">
+          <app-foto-campo class="span-all" formControlName="fotoId" tipo="pessoa" rotulo="Foto do responsável" [nome]="form.controls.nome.value" />
+
           <mat-form-field appearance="outline" class="span-all">
             <mat-label>Nome completo</mat-label>
             <input matInput formControlName="nome" autocomplete="name" required>

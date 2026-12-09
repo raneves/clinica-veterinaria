@@ -11,13 +11,15 @@ export interface UsuarioSistema {
   id: number; nome: string; login: string; email: string; cpf: string;
   ativo: boolean; desativadoEm: string | null; motivoDesativacao: string | null;
   perfis: PerfilNaClinica[]; crmv: CrmvUsuario | null; vinculoAluno: VinculoAluno | null;
+  /** Foto (opcional): id do arquivo na API; aparece na barra superior. */
+  fotoId: string | null;
   /** Primeiro perfil (para exibição rápida). */
   perfil: Perfil | null;
 }
 /** Dados enviados ao criar ou alterar. `senha` é obrigatória na criação; na alteração, só se for trocar. */
 export interface NovoUsuario {
   nome: string; login: string; email: string; cpf: string; senha?: string;
-  perfis: PerfilNaClinica[]; crmv: CrmvUsuario | null; vinculoAluno: VinculoAluno | null;
+  perfis: PerfilNaClinica[]; crmv: CrmvUsuario | null; vinculoAluno: VinculoAluno | null; fotoId: string | null;
 }
 export interface Turma { id: number; clinicaId: string; codigo: string; periodoLetivo: string; }
 export interface OpcoesUsuario { perfis: { valor: Perfil; rotulo: string }[]; situacoesCrmv: string[]; ufs: string[]; }
@@ -29,6 +31,6 @@ export const PERFIS_COM_CRMV: Perfil[] = ['professor', 'rt'];
 export interface MinhaConta {
   id: number; nome: string; login: string; email: string; cpf: string;
   telefone: string; cep: string; logradouro: string; numero: string; complemento: string; bairro: string; municipio: string; uf: string;
-  perfis: PerfilNaClinica[]; crmv: CrmvUsuario | null; vinculoAluno: VinculoAluno | null;
+  perfis: PerfilNaClinica[]; crmv: CrmvUsuario | null; vinculoAluno: VinculoAluno | null; fotoId: string | null;
 }
 export type DadosMinhaConta = Pick<MinhaConta, 'nome' | 'email' | 'telefone' | 'cep' | 'logradouro' | 'numero' | 'complemento' | 'bairro' | 'municipio' | 'uf'>;

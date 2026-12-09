@@ -20,6 +20,8 @@ import { EspecieService } from '../../core/api/especie.service';
 import { CatalogoService } from '../../core/api/catalogo.service';
 import { ResponsavelService } from '../../core/api/responsavel.service';
 import { Animal, Especie, NovoAnimal, Raca, Responsavel, SexoAnimal } from '../../core/models/clinica.models';
+import { ItemLista } from '../../core/models/atendimento.models';
+import { FotoCampoComponent } from '../../shared/foto-campo.component';
 import { mensagemDeErro } from '../../core/util/http-error';
 import { PageHeaderComponent } from '../../shared/page-header.component';
 
@@ -31,7 +33,7 @@ const responsavelEscolhido = (c: AbstractControl): ValidationErrors | null =>
   selector: 'app-paciente-form',
   imports: [
     ReactiveFormsModule, RouterLink, MatAutocompleteModule, MatButtonModule, MatCardModule, MatCheckboxModule, MatFormFieldModule,
-    MatIconModule, MatInputModule, MatProgressBarModule, MatSelectModule, MatSnackBarModule, PageHeaderComponent,
+    MatIconModule, MatInputModule, MatProgressBarModule, MatSelectModule, MatSnackBarModule, PageHeaderComponent, FotoCampoComponent,
   ],
   templateUrl: './paciente-form.component.html',
   styleUrl: './paciente-form.component.scss',
@@ -53,11 +55,18 @@ export class PacienteFormComponent {
   readonly dominios = toSignal(inject(DominioService).dominios$.pipe(catchError(() => of(null))));
   readonly hoje = new Date().toISOString().slice(0, 10);
 
-  /** RF-02: pelagem em lista (RF-42). Um valor antigo fora da lista continua aparecendo para não se perder. */
-  private readonly pelagensAtivas = toSignal(inject(CatalogoService).listar('pelagens', true).pipe(map(l => l.map(p => p.nome)), catchError(() => of([] as string[]))), { initialValue: [] as string[] });
+  /**
+   * RF-02 e RF-49: pelagem em lista (RF-42), conforme a raça escolhida (uma raça tem várias pelagens; pelagem sem raça
+   * definida serve para todas). Um valor antigo fora da lista continua aparecendo para não se perder.
+   */
+  private readonly pelagensAtivas = toSignal(inject(CatalogoService).listar('pelagens', true).pipe(catchError(() => of([] as ItemLista[]))), { initialValue: [] as ItemLista[] });
   private readonly pelagemAtual = signal('');
+  private readonly racaEscolhida = signal<number | null>(null);
+  private readonly servePara = (p: ItemLista, racaId: number | null) => !racaId || !p.racaIds?.length || p.racaIds.includes(racaId);
   readonly pelagens = computed(() => {
-    const lista = this.pelagensAtivas(), atual = this.pelagemAtual();
+    const racaId = this.racaEscolhida();
+    const lista = this.pelagensAtivas().filter(p => this.servePara(p, racaId)).map(p => p.nome);
+    const atual = this.pelagemAtual();
     return atual && !lista.includes(atual) ? [atual, ...lista] : lista;
   });
 
@@ -76,6 +85,8 @@ export class PacienteFormComponent {
     tcle: this.fb.nonNullable.control(false),
     pesquisa: this.fb.nonNullable.control(false),
     ensino: this.fb.nonNullable.control(false),
+    /** Foto do animal (opcional, RF-02): id do arquivo enviado. */
+    fotoId: this.fb.control<string | null>(null),
   });
 
   readonly carregando = signal(false);
@@ -122,7 +133,7 @@ export class PacienteFormComponent {
           responsavel: r, nome: a.nome, especieId: a.especieId, especieDescricao: a.especieDescricao, racaId: a.racaId, sexo: a.sexo,
           castrado: a.castrado, nascimento: a.nascimento,
           nascimentoEstimado: a.nascimentoEstimado, pelagem: a.pelagem, proximoRetorno: a.proximoRetorno ?? '',
-          tcle: a.consentimento.tcle, pesquisa: a.consentimento.pesquisa, ensino: a.consentimento.ensino,
+          tcle: a.consentimento.tcle, pesquisa: a.consentimento.pesquisa, ensino: a.consentimento.ensino, fotoId: a.fotoId ?? null,
         });
         this.carregando.set(false);
         this.atualizarExigencias();
@@ -136,6 +147,15 @@ export class PacienteFormComponent {
       switchMap(id => this.responsaveis.obter(id).pipe(catchError(() => of(null)))),
       takeUntilDestroyed(),
     ).subscribe(r => { if (r) this.form.controls.responsavel.setValue(r); });
+
+    // RF-49: ao trocar a raça, a pelagem que não existe na raça nova é limpa
+    this.form.controls.racaId.valueChanges.pipe(takeUntilDestroyed()).subscribe(racaId => {
+      this.racaEscolhida.set(racaId);
+      const atual = this.form.controls.pelagem.value;
+      const item = this.pelagensAtivas().find(p => p.nome === atual);
+      if (item && !this.servePara(item, racaId)) this.form.controls.pelagem.setValue('');
+    });
+    this.form.controls.pelagem.valueChanges.pipe(takeUntilDestroyed()).subscribe(p => this.pelagemAtual.set(p));
   }
 
   /** Troca de espécie: limpa a raça (só vale para a espécie anterior) e ajusta a exigência da descrição. */
@@ -166,6 +186,7 @@ export class PacienteFormComponent {
       responsavelId: responsavel.id, nome: v.nome.trim(), especieId: v.especieId!, especieDescricao: v.especieDescricao.trim(),
       racaId: v.racaId, sexo: v.sexo as SexoAnimal, castrado: v.castrado, nascimento: v.nascimento, nascimentoEstimado: v.nascimentoEstimado, pelagem: v.pelagem.trim(),
       consentimento: { tcle: v.tcle, pesquisa: v.pesquisa, ensino: v.ensino }, proximoRetorno: v.proximoRetorno || null,
+      fotoId: v.fotoId,
     };
     this.salvando.set(true);
     const requisicao = this.original ? this.animais.atualizar(this.original.id, dados) : this.animais.criar(dados);

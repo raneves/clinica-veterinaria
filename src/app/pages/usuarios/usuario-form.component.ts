@@ -16,7 +16,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { UsuarioService } from '../../core/api/usuario.service';
-import { Clinica } from '../../core/auth.service';
+import { AuthService, Clinica } from '../../core/auth.service';
 import { Perfil } from '../../core/models/inicio.models';
 import { NovoUsuario, OpcoesUsuario, PERFIS_COM_CRMV, Turma, UsuarioSistema } from '../../core/models/usuario.models';
 import { mensagemDeErro } from '../../core/util/http-error';
@@ -25,6 +25,7 @@ import { soDigitos, validarCpf } from '../../core/util/validadores';
 import { DialogosService } from '../../shared/dialogs/dialogos.service';
 import { PageHeaderComponent } from '../../shared/page-header.component';
 import { StatusBadgeComponent } from '../../shared/status-badge.component';
+import { FotoCampoComponent } from '../../shared/foto-campo.component';
 
 type GrupoAcesso = FormGroup<{ clinicaId: FormControl<string>; nome: FormControl<string>; acesso: FormControl<boolean>; perfil: FormControl<string> }>;
 
@@ -32,7 +33,7 @@ type GrupoAcesso = FormGroup<{ clinicaId: FormControl<string>; nome: FormControl
   selector: 'app-usuario-form',
   imports: [
     DatePipe, ReactiveFormsModule, RouterLink, MatButtonModule, MatCardModule, MatCheckboxModule, MatFormFieldModule, MatIconModule,
-    MatInputModule, MatProgressBarModule, MatSelectModule, MatSnackBarModule, PageHeaderComponent, StatusBadgeComponent,
+    MatInputModule, MatProgressBarModule, MatSelectModule, MatSnackBarModule, PageHeaderComponent, StatusBadgeComponent, FotoCampoComponent,
   ],
   templateUrl: './usuario-form.component.html',
   styleUrl: './usuario-form.component.scss',
@@ -44,6 +45,7 @@ export class UsuarioFormComponent {
   private readonly dialogos = inject(DialogosService);
   private readonly snack = inject(MatSnackBar);
   private readonly router = inject(Router);
+  private readonly auth = inject(AuthService);
 
   /** `/usuarios/:id/editar` informa o id; em `/usuarios/novo` fica indefinido. */
   readonly id = input<string>();
@@ -73,6 +75,8 @@ export class UsuarioFormComponent {
     crmvVerificadoEm: [''],
     turmaId: this.fb.control<number | null>(null),
     semestreCurso: this.fb.control<number | null>(null),
+    /** Foto do usuário (opcional): aparece na barra superior. */
+    fotoId: this.fb.control<string | null>(null),
   });
 
   private readonly valores = toSignal(this.form.valueChanges, { initialValue: this.form.getRawValue() });
@@ -121,7 +125,7 @@ export class UsuarioFormComponent {
       this.form.patchValue({
         nome: u.nome, login: u.login, email: u.email, cpf: mascara.cpf(u.cpf),
         crmvNumero: u.crmv?.numero ?? '', crmvUf: u.crmv?.uf ?? '', crmvSituacao: u.crmv?.situacao ?? 'ATIVO', crmvVerificadoEm: u.crmv?.verificadoEm ?? '',
-        turmaId: u.vinculoAluno?.turmaId ?? null, semestreCurso: u.vinculoAluno?.semestreCurso ?? null,
+        turmaId: u.vinculoAluno?.turmaId ?? null, semestreCurso: u.vinculoAluno?.semestreCurso ?? null, fotoId: u.fotoId ?? null,
       }, { emitEvent: false });
     }
     this.atualizarExigencias();
@@ -166,12 +170,15 @@ export class UsuarioFormComponent {
       perfis: this.acessos.controls.filter(g => g.controls.acesso.value).map(g => ({ clinicaId: g.controls.clinicaId.value, perfil: g.controls.perfil.value as Perfil })),
       crmv,
       vinculoAluno: this.temAluno() ? { turmaId: v.turmaId!, semestreCurso: Number(v.semestreCurso) } : null,
+      fotoId: v.fotoId,
     };
     this.salvando.set(true);
     const id = Number(this.id());
     (this.editando() ? this.service.atualizar(id, dados) : this.service.criar(dados)).subscribe({
-      next: () => {
+      next: u => {
         this.salvando.set(false);
+        // o administrador alterou o próprio cadastro: a barra superior já mostra o nome e a foto novos
+        if (u.id === this.auth.usuario()?.id) this.auth.atualizarUsuario({ nome: u.nome, email: u.email, fotoId: u.fotoId ?? null });
         this.snack.open(this.editando() ? 'Usuário atualizado.' : 'Usuário cadastrado.', 'Fechar', { duration: 4000 });
         this.router.navigate(['/usuarios']);
       },

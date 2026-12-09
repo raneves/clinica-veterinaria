@@ -1,6 +1,7 @@
 // Gestão de usuários (RF-40, modelo v1.1): cadastro, alteração, desativação e reativação. Só o perfil ADMINISTRADOR gerencia.
 // Perfil por clínica, CRMV obrigatório para professor e RT, aluno vinculado a turma e semestre, desativação sem apagar histórico.
 const { digitos, cpfValido, telefoneValido } = require('./validadores');
+const { normalizarReferencia } = require('./arquivos');
 
 const PERFIS = ['recepcao', 'aluno', 'professor', 'coord', 'pesquisador', 'rt', 'admin'];
 const PERFIS_COM_CRMV = ['professor', 'rt'];
@@ -11,7 +12,7 @@ const ehAdmin = (u) => !!u && u.ativo !== false && u.perfis.some((p) => p.perfil
 /** Visão completa (sem a senha). */
 const completo = (u) => { const { senha, ...resto } = u; return { ...resto, perfil: u.perfis[0]?.perfil ?? null }; };
 /** Visão mínima para quem não é administrador (ex.: tela do RT precisa do nome e do CRMV). */
-const minimo = (u) => ({ id: u.id, nome: u.nome, ativo: u.ativo !== false, crmv: u.crmv ?? null, perfil: u.perfis[0]?.perfil ?? null });
+const minimo = (u) => ({ id: u.id, nome: u.nome, ativo: u.ativo !== false, crmv: u.crmv ?? null, perfil: u.perfis[0]?.perfil ?? null, fotoId: u.fotoId ?? null });
 
 function registrar(server, router, { usuarios, salvar, senhaMinima }) {
   const erro = (status, message, campos) => ({ erro: { status, message, campos } });
@@ -80,7 +81,11 @@ function registrar(server, router, { usuarios, salvar, senhaMinima }) {
     if (atual && ehAdmin(atual) && !perfis.some((p) => p.perfil === 'admin') && adminsAtivos(atual.id) === 0) {
       return erro(409, 'Deve haver ao menos um administrador ativo no sistema.', ['perfis']);
     }
-    return { dados: { nome, login, email, cpf, perfis, crmv, vinculoAluno, senha } };
+    // foto (opcional): id de um arquivo enviado em POST /arquivos?categoria=foto; aparece na barra superior
+    const foto = normalizarReferencia(db, corpo.fotoId, 'foto');
+    if (foto.erro) return erro(422, foto.erro, ['fotoId']);
+
+    return { dados: { nome, login, email, cpf, perfis, crmv, vinculoAluno, senha, fotoId: foto.valor } };
   }
 
   // ---- consulta ----
@@ -160,7 +165,7 @@ function registrar(server, router, { usuarios, salvar, senhaMinima }) {
   const CAMPOS_CONTATO = ['cep', 'logradouro', 'numero', 'complemento', 'bairro', 'municipio', 'uf'];
   const minhaConta = (u) => {
     const { senha, ativo, desativadoEm, motivoDesativacao, ...resto } = u;
-    const base = { telefone: '', ...Object.fromEntries(CAMPOS_CONTATO.map((c) => [c, ''])) };
+    const base = { telefone: '', fotoId: null, ...Object.fromEntries(CAMPOS_CONTATO.map((c) => [c, ''])) };
     return { ...base, ...resto };
   };
 
@@ -188,6 +193,15 @@ function registrar(server, router, { usuarios, salvar, senhaMinima }) {
     });
     salvar();
     res.json(minhaConta(u));
+  });
+
+  // foto do próprio usuário: troca na hora (a barra superior passa a mostrá-la); null remove e volta à foto padrão
+  server.put('/minha-conta/foto', (req, res) => {
+    const foto = normalizarReferencia(router.db.getState(), req.body?.fotoId, 'foto');
+    if (foto.erro) return res.status(422).json({ message: foto.erro, campos: ['fotoId'] });
+    req.usuario.fotoId = foto.valor;
+    salvar();
+    res.json(minhaConta(req.usuario));
   });
 
   server.post('/minha-conta/senha', (req, res) => {

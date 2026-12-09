@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Perfil } from './models/inicio.models';
 
-export interface Usuario { id: number; nome: string; email: string; perfil: Perfil; }
+export interface Usuario { id: number; nome: string; email: string; perfil: Perfil; /** Foto da barra superior (sem foto: imagem padrão). */ fotoId?: string | null; }
 /** Clínica do usuário; `perfil` é o perfil dele nessa clínica (RF-40: perfil por clínica). */
 export interface Clinica { id: string; nome: string; endereco: string; perfil?: Perfil; }
 export interface LoginResposta { token: string; usuario: Usuario; clinicas: Clinica[]; }
@@ -68,8 +68,8 @@ export class AuthService {
     if (s && s.token !== token) this.salvar({ ...s, token });
   }
 
-  /** Depois de "Minha conta": atualiza nome e e-mail na sessão (a barra superior passa a mostrar o novo nome). */
-  atualizarUsuario(parcial: Partial<Pick<Usuario, 'nome' | 'email'>>): void {
+  /** Depois de "Minha conta": atualiza nome, e-mail e foto na sessão (a barra superior passa a mostrá-los). */
+  atualizarUsuario(parcial: Partial<Pick<Usuario, 'nome' | 'email' | 'fotoId'>>): void {
     const s = this.sessao();
     if (s) this.salvar({ ...s, usuario: { ...s.usuario, ...parcial } });
   }

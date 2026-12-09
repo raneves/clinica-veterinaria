@@ -27,6 +27,8 @@ import { ROTULO_REGISTRO, TipoRegistro, montarFormulario } from './ficha-formula
 import { EventoLinhaDoTempo, FichaVM, montarFichaVM } from './ficha-animal.view-model';
 import { AberturaAtendimentoService } from '../atendimento/abertura-atendimento.service';
 import { TipoAtendimento } from '../../core/models/atendimento.models';
+import { AnexosExameComponent } from '../../shared/anexos-exame.component';
+import { AvatarComponent } from '../../shared/avatar.component';
 
 interface Estado { carregando: boolean; erro: string | null; dados: FichaVM | null; }
 const CARREGANDO: Estado = { carregando: true, erro: null, dados: null };
@@ -41,6 +43,7 @@ function mensagemErroFicha(e: unknown): string {
   imports: [
     DatePipe, DecimalPipe, LowerCasePipe, RouterLink, MatButtonModule, MatCardModule, MatChipsModule, MatIconModule,
     MatProgressSpinnerModule, MatSnackBarModule, MatTableModule, MatTabsModule, MatTooltipModule, StatusBadgeComponent, TelefonePipe,
+    AvatarComponent, AnexosExameComponent,
   ],
   templateUrl: './ficha-animal.component.html',
   styleUrl: './ficha-animal.component.scss',
@@ -130,5 +133,5 @@ export class FichaAnimalComponent {
   }
 
   /** Atualiza os dados sem voltar ao "carregando" (mantém a aba e a rolagem). */
-  private recarregar(): void { this.pedido$.next({ id: this.id(), silencioso: true }); }
+  protected recarregar(): void { this.pedido$.next({ id: this.id(), silencioso: true }); }
 }

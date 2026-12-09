@@ -12,6 +12,8 @@ export class MinhaContaService {
 
   obter(): Observable<MinhaConta> { return this.http.get<MinhaConta>(this.url); }
   atualizar(dados: DadosMinhaConta): Observable<MinhaConta> { return this.http.put<MinhaConta>(this.url, dados); }
+  /** Troca (ou remove, com null) a própria foto. */
+  alterarFoto(fotoId: string | null): Observable<MinhaConta> { return this.http.put<MinhaConta>(`${this.url}/foto`, { fotoId }); }
   alterarSenha(senhaAtual: string, novaSenha: string): Observable<{ message: string }> {
     return this.http.post<{ message: string }>(`${this.url}/senha`, { senhaAtual, novaSenha });
   }

@@ -12,6 +12,7 @@ import { AuthService, ConfigPublica } from './core/auth.service';
 import { AtendimentoClinicoService } from './core/api/atendimento-clinico.service';
 import { Notificacao } from './core/models/atendimento.models';
 import { Perfil } from './core/models/inicio.models';
+import { AvatarComponent } from './shared/avatar.component';
 
 interface ItemMenu { rotulo: string; icone: string; rota: string; /** Se informado, só esses perfis veem o item. */ perfis?: Perfil[]; }
 /** Grupo com submenu. Se sobrar só um item visível para o perfil, ele aparece como link simples. */
@@ -21,7 +22,7 @@ const ehGrupo = (e: EntradaMenu): e is GrupoMenu => 'itens' in e;
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatButtonModule, MatIconModule, MatMenuModule, MatTooltipModule],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatButtonModule, MatIconModule, MatMenuModule, MatTooltipModule, AvatarComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -53,8 +54,9 @@ export class App {
     {
       rotulo: 'Acompanhamento', icone: 'insights', itens: [
         { rotulo: 'Meu portfólio', icone: 'school', rota: '/portfolio', perfis: ['aluno'] },
-        { rotulo: 'Indicadores', icone: 'insights', rota: '/indicadores', perfis: ['coord', 'pesquisador', 'admin'] },
-        { rotulo: 'Gestão docente', icone: 'supervisor_account', rota: '/gestao-docente', perfis: ['coord', 'admin'] },
+        { rotulo: 'Indicadores', icone: 'insights', rota: '/indicadores', perfis: ['coord', 'pesquisador', 'rt', 'admin'] },
+        { rotulo: 'Gestão docente', icone: 'supervisor_account', rota: '/gestao-docente', perfis: ['coord', 'rt', 'admin'] },
+        { rotulo: 'Produção por aluno', icone: 'school', rota: '/portfolio', perfis: ['coord', 'professor', 'rt', 'admin'] },
       ],
     },
     {
@@ -117,11 +119,6 @@ export class App {
 
   protected readonly config = toSignal(this.auth.configPublica().pipe(catchError(() => of<ConfigPublica | null>(null))));
   protected readonly ano = new Date().getFullYear();
-
-  protected readonly iniciais = computed(() => {
-    const partes = (this.auth.usuario()?.nome ?? '').split(' ').filter(p => /^\p{L}/u.test(p) && !p.endsWith('.'));
-    return ((partes[0]?.[0] ?? '') + (partes.length > 1 ? partes.at(-1)![0] : '')).toUpperCase();
-  });
 
   private readonly doc = inject(DOCUMENT);
   private readonly atendimentos = inject(AtendimentoClinicoService);

@@ -29,6 +29,8 @@
       <mat-card>
         <mat-card-header><mat-card-title>Identificação do paciente</mat-card-title></mat-card-header>
         <mat-card-content class="grid">
+          <app-foto-campo class="span-all" formControlName="fotoId" tipo="animal" rotulo="Foto do paciente" [nome]="form.controls.nome.value" />
+
           <mat-form-field appearance="outline">
             <mat-label>Nome</mat-label>
             <input matInput formControlName="nome" required>
@@ -85,7 +87,7 @@
               <mat-option value="">Não informada</mat-option>
               @for (p of pelagens(); track p) { <mat-option [value]="p">{{ p }}</mat-option> }
             </mat-select>
-            <mat-hint>Lista mantida em Administração › Listas e faixas.</mat-hint>
+            <mat-hint>{{ form.controls.racaId.value ? 'Pelagens da raça escolhida.' : 'Escolha a raça para ver só as pelagens dela.' }}</mat-hint>
           </mat-form-field>
           <mat-form-field appearance="outline">
             <mat-label>Próximo retorno (opcional)</mat-label>

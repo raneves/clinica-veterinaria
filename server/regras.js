@@ -1,6 +1,8 @@
 // Regras de negócio do mock (validação, integridade e numeração) conforme o modelo de dados v1.1.
 // Em produção, ficam na API real (banco + gatilhos).
 const { digitos, cpfValido, cnpjValido, maiorDeIdade, telefoneValido } = require('./validadores');
+const { normalizarReferencia } = require('./arquivos');
+const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
 
 const OBRIGATORIOS = {
   responsaveis: ['nome', 'cpf', 'dataNascimento', 'telefone', 'municipio', 'uf'],
@@ -51,6 +53,10 @@ function registrar(server, router, { usuarios }) {
       if (!telefoneValido(corpo.telefone)) return recusar(res, 422, 'Telefone deve ter 10 ou 11 dígitos (com DDD).', ['telefone']);
       if (corpo.telefone2 && !telefoneValido(corpo.telefone2)) return recusar(res, 422, 'Outro telefone deve ter 10 ou 11 dígitos (com DDD).', ['telefone2']);
       if (!maiorDeIdade(corpo.dataNascimento)) return recusar(res, 422, 'O responsável deve ter 18 anos ou mais.', ['dataNascimento']);
+      // foto da pessoa (opcional): id de um arquivo enviado em POST /arquivos?categoria=foto
+      const foto = normalizarReferencia(db, corpo.fotoId, 'foto');
+      if (foto.erro) return recusar(res, 422, foto.erro, ['fotoId']);
+      corpo.fotoId = foto.valor;
       corpo.ativo ??= true;
     }
 
@@ -63,6 +69,16 @@ function registrar(server, router, { usuarios }) {
       if (!['M', 'F'].includes(corpo.sexo)) return recusar(res, 422, 'Sexo deve ser M ou F.', ['sexo']);
       const raca = corpo.racaId ? db.racas.find((r) => r.id === Number(corpo.racaId)) : null;
       if (corpo.racaId && (!raca || raca.especieId !== especie.id)) return recusar(res, 422, 'A raça deve pertencer à espécie escolhida.', ['racaId']);
+      // RF-49: a pelagem da lista precisa servir para a raça (lista sem raças = vale para todas). Valor antigo fora da lista é mantido.
+      corpo.pelagem = String(corpo.pelagem ?? '').trim();
+      const pelagem = corpo.pelagem && (db.pelagens ?? []).find((p) => norm(p.nome) === norm(corpo.pelagem));
+      if (pelagem && pelagem.racaIds?.length && raca && !pelagem.racaIds.includes(raca.id)) {
+        return recusar(res, 422, `A pelagem ${pelagem.nome} não está cadastrada para a raça ${raca.nome}.`, ['pelagem']);
+      }
+      // foto do animal (opcional)
+      const foto = normalizarReferencia(db, corpo.fotoId, 'foto');
+      if (foto.erro) return recusar(res, 422, foto.erro, ['fotoId']);
+      corpo.fotoId = foto.valor;
       corpo.especieId = especie.id; corpo.racaId = raca?.id ?? null; corpo.castrado = !!corpo.castrado;
       corpo.especieDescricao = especie.exigeDescricao ? String(corpo.especieDescricao).trim() : '';
       corpo.especie = especie.nome; corpo.raca = raca?.nome ?? '';

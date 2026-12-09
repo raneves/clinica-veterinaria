@@ -1,5 +1,6 @@
 // Abertura do atendimento (RF-04 a RF-07 e RF-23): tipo, origem do retorno, equipe, queixa principal e,
 // no primeiro atendimento do responsável, como ele conheceu a clínica. Número, data e hora vêm da API.
+// RF-50: já na abertura, a recepção pode anexar resultados de exames trazidos pelo responsável (PDF ou imagem).
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
@@ -12,14 +13,18 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
-import { catchError, forkJoin, of } from 'rxjs';
+import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
+import { ArquivoService, tamanhoLegivel } from '../../core/api/arquivo.service';
+import { ExameService } from '../../core/api/prontuario.services';
 import { AtendimentoClinicoService } from '../../core/api/atendimento-clinico.service';
 import { AuthService } from '../../core/auth.service';
 import { AtendimentoAnterior, AtendimentoClinico, OpcoesEquipe, TipoAtendimento } from '../../core/models/atendimento.models';
 import { Animal, Responsavel } from '../../core/models/clinica.models';
-import { mensagemDeErro } from '../../core/util/http-error';
+import { mensagemDeErro, mensagemDeFalha } from '../../core/util/http-error';
 
 export interface DadosAbrirAtendimento { animal: Animal; responsavel: Responsavel; tipo?: TipoAtendimento; }
+/** Atendimento aberto; `avisoAnexos` explica se os resultados escolhidos na abertura não puderam ser anexados. */
+export type ResultadoAbertura = AtendimentoClinico & { avisoAnexos?: string };
 
 @Component({
   selector: 'app-abrir-atendimento',
@@ -86,6 +91,25 @@ export interface DadosAbrirAtendimento { animal: Animal; responsavel: Responsave
           </mat-form-field>
         </div>
 
+        <div class="anexos">
+          <span class="rotulo">Resultados de exames trazidos pelo responsável (opcional)</span>
+          @if (arquivos().length) {
+            <mat-form-field class="inteira" subscriptSizing="dynamic">
+              <mat-label>Exame</mat-label>
+              <input matInput formControlName="exameNome" placeholder="Ex.: Hemograma, Ultrassom abdominal">
+              <mat-hint>Mais exames e resultados podem ser anexados depois, na aba Exames e resultados.</mat-hint>
+            </mat-form-field>
+          }
+          <div class="lista">
+            @for (f of arquivos(); track $index) {
+              <span class="arq"><mat-icon>{{ f.type === 'application/pdf' ? 'picture_as_pdf' : 'image' }}</mat-icon>{{ f.name }} <small>{{ tamanho(f.size) }}</small>
+                <button type="button" (click)="tirarArquivo($index)" [attr.aria-label]="'Tirar ' + f.name"><mat-icon>close</mat-icon></button></span>
+            }
+            <button mat-stroked-button type="button" (click)="seletor.click()"><mat-icon>attach_file</mat-icon>{{ arquivos().length ? 'Mais arquivos' : 'Anexar resultado' }}</button>
+          </div>
+          <input #seletor type="file" multiple accept="application/pdf,image/*" hidden (change)="escolherArquivos($event)">
+        </div>
+
         @if (perguntarOrigem) {
           <div class="pv-dialog-grid">
             <mat-form-field>
@@ -115,16 +139,28 @@ export interface DadosAbrirAtendimento { animal: Animal; responsavel: Responsave
     .rotulo { font-size: 13px; color: var(--pv-text-muted); }
     .tipos { flex-wrap: wrap; }
     .inteira { width: 100%; margin-bottom: 12px; }
+    .anexos { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 16px; padding: 12px; border: 1px dashed var(--pv-border-strong); border-radius: var(--pv-radius-sm); }
+    .anexos .lista { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .anexos .inteira { margin: 4px 0 0; }
+    .arq { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px 2px 10px; border-radius: 999px; background: var(--pv-surface-alt); border: 1px solid var(--pv-border); font-size: 12.5px;
+      mat-icon { font-size: 16px; width: 16px; height: 16px; color: var(--pv-primary-600); } small { color: var(--pv-text-subtle); }
+      button { display: inline-flex; border: 0; background: none; cursor: pointer; color: var(--pv-text-muted); padding: 2px; } }
     .aviso.info { display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: var(--pv-radius-sm); background: var(--pv-info-bg); color: var(--pv-info-fg); border: 1px solid var(--pv-info-bd); margin: 0 0 14px; font-size: 13.5px; }
   `],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AbrirAtendimentoDialog {
   protected readonly dados = inject<DadosAbrirAtendimento>(MAT_DIALOG_DATA);
-  private readonly ref = inject<MatDialogRef<AbrirAtendimentoDialog, AtendimentoClinico>>(MatDialogRef);
+  private readonly ref = inject<MatDialogRef<AbrirAtendimentoDialog, ResultadoAbertura>>(MatDialogRef);
   private readonly service = inject(AtendimentoClinicoService);
   private readonly auth = inject(AuthService);
   private readonly fb = inject(FormBuilder);
+  private readonly arquivoService = inject(ArquivoService);
+  private readonly exames = inject(ExameService);
+
+  /** RF-50: arquivos escolhidos para anexar ao abrir. */
+  protected readonly arquivos = signal<File[]>([]);
+  protected readonly tamanho = tamanhoLegivel;
 
   protected readonly tipos: TipoAtendimento[] = ['Primeira consulta', 'Retorno', 'Nova consulta'];
   protected readonly perguntarOrigem = !this.dados.responsavel.origem;
@@ -144,6 +180,7 @@ export class AbrirAtendimentoDialog {
     alunos: this.fb.nonNullable.control<number[]>([]),
     origemResponsavel: [''],
     origemOutro: [''],
+    exameNome: [''],
   });
   private readonly origemId = toSignal(this.form.controls.atendimentoOrigemId.valueChanges, { initialValue: null });
   protected readonly origemEscolhida = computed(() => this.anteriores().find(a => a.id === this.origemId()) ?? null);
@@ -180,6 +217,14 @@ export class AbrirAtendimentoDialog {
 
   protected origensLista(): string[] { return this.dominios()?.origens ?? []; }
 
+  protected escolherArquivos(ev: Event): void {
+    const input = ev.target as HTMLInputElement;
+    const novos = Array.from(input.files ?? []);
+    input.value = '';
+    this.arquivos.update(l => [...l, ...novos]);
+  }
+  protected tirarArquivo(i: number): void { this.arquivos.update(l => l.filter((_, j) => j !== i)); }
+
   protected abrir(): void {
     if (this.form.invalid) { this.form.markAllAsTouched(); return; }
     const v = this.form.getRawValue();
@@ -190,8 +235,19 @@ export class AbrirAtendimentoDialog {
       queixaPrincipal: v.queixaPrincipal.trim(), equipe: { alunos: v.alunos, professores: v.professores },
       origemResponsavel: this.perguntarOrigem ? v.origemResponsavel : undefined, origemOutro: v.origemOutro.trim(),
     }).subscribe({
-      next: a => this.ref.close(a),
+      next: a => (this.arquivos().length ? this.anexar(a, v.exameNome.trim()) : this.ref.close(a)),
       error: e => { this.salvando.set(false); this.erro.set(mensagemDeErro(e)); },
     });
+  }
+
+  /** O atendimento já existe: anexa os resultados; se falhar, o atendimento abre assim mesmo e o aviso explica. */
+  private anexar(a: AtendimentoClinico, nome: string): void {
+    this.arquivoService.enviarResultados(this.arquivos()).pipe(
+      switchMap(infos => this.exames.criarComAnexos({ atendimentoId: a.id, nome: nome || 'Exame trazido pelo responsável', info: '' }, infos.map(i => i.id))),
+      map(() => null),
+      catchError(e => of(mensagemDeFalha(e, 'Não foi possível anexar os resultados.'))),
+    ).subscribe(falha => this.ref.close(falha
+      ? { ...a, avisoAnexos: `Atendimento ${a.numero} aberto, mas os resultados não foram anexados: ${falha} Anexe na aba Exames e resultados.` }
+      : a));
   }
 }

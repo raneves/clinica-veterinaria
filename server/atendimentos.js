@@ -1,5 +1,7 @@
 // Atendimento clínico (RF-04 a RF-28): abertura com número único, equipe, peso, revisão e validação, adendos,
-// prescrição com assinatura, receituários, retornos e notificações. Em produção, estas regras ficam na API real.
+// prescrição com assinatura, receituários, retornos, notificações e resultados de exames anexados (RF-50).
+// Em produção, estas regras ficam na API real.
+const { arquivoValido } = require('./arquivos');
 const pad = (n, t) => String(n).padStart(t, '0');
 const agora = () => new Date().toISOString();
 const hojeIso = () => new Date().toISOString().slice(0, 10);
@@ -170,6 +172,7 @@ function registrar(server, router, { usuarios }) {
         prescricoes: db.prescricoes.filter((x) => x.atendimentoId === origem.id || (!x.atendimentoId && x.animalId === origem.animalId && x.data === origem.data)),
       } : null,
       retornos: db.atendimentos.filter((x) => x.atendimentoOrigemId === a.id).map(({ id, numero, data, status }) => ({ id, numero, data, status })),
+      exames: db.exames.filter((x) => x.atendimentoId === a.id).sort((x, y) => y.data.localeCompare(x.data) || y.id - x.id),
       secoes: SECOES,
     });
   });
@@ -488,7 +491,7 @@ function registrar(server, router, { usuarios }) {
     const peso = db.pesagens.filter((x) => x.atendimentoId === a.id).sort((x, y) => y.dataHora.localeCompare(x.dataHora))[0];
     const base = {
       atendimentoId: a.id, numeroAtendimento: a.numero, emitidoEm: agora(), prescritor: pessoa(req.usuario),
-      clinica: { nome: clinica.nome, ies: clinica.ies, endereco: clinica.logradouro, cidade: clinica.cidade, uf: clinica.uf, telefone: clinica.telefone, cnpj: clinica.cnpj, rt: rtUsuario ? pessoa(rtUsuario) : null },
+      clinica: { nome: clinica.nome, ies: clinica.ies, endereco: clinica.logradouro, cidade: clinica.cidade, uf: clinica.uf, telefone: clinica.telefone, cnpj: clinica.cnpj, logoId: clinica.logoId ?? null, rt: rtUsuario ? pessoa(rtUsuario) : null },
       paciente: { nome: animal.nome, prontuario: animal.prontuario, especie: animal.especieDescricao || animal.especie, raca: animal.raca, sexo: animal.sexo, nascimento: animal.nascimento, pesoKg: peso?.pesoKg ?? a.pesoKg ?? null },
       responsavel: { nome: resp?.nome, cpf: resp?.cpf, telefone: resp?.telefone, endereco: [resp?.logradouro, resp?.numero, resp?.complemento, resp?.bairro].filter(Boolean).join(', '), municipio: resp?.municipio, uf: resp?.uf },
     };
@@ -501,6 +504,89 @@ function registrar(server, router, { usuarios }) {
     atendimentoDb(a.id).assign({ historico: registrarHistorico(a, `Receituário emitido (${grupos.map((g) => g[0].toLowerCase()).join(' e ')})`, req) }).write();
     res.status(201).json(criados);
   });
+  // ---------- RF-50: exames do atendimento e resultados anexados (podem chegar depois, mesmo com o atendimento validado) ----------
+  const ICONE_ANEXO = (tipo) => (tipo === 'application/pdf' ? 'picture_as_pdf' : 'image');
+  const descreverAnexos = (anexos) => {
+    const pdf = anexos.filter((x) => x.tipo === 'application/pdf').length, img = anexos.length - pdf;
+    return [pdf && `${pdf} PDF`, img && `${img} ${img === 1 ? 'imagem' : 'imagens'}`].filter(Boolean).join(' · ');
+  };
+  /** Anexos válidos (arquivos da categoria "exame" já enviados), sem repetição. */
+  function montarAnexos(ids, req, existentes = []) {
+    const db = estado();
+    const novos = [];
+    for (const id of ids ?? []) {
+      if (!arquivoValido(db, id, 'exame')) return { erro: 'Arquivo do resultado não encontrado. Envie de novo.' };
+      if (existentes.some((x) => x.arquivoId === id) || novos.some((x) => x.arquivoId === id)) continue;
+      const m = db.arquivos.find((x) => x.id === id);
+      novos.push({ arquivoId: id, nome: m.nome, tipo: m.tipo, tamanho: m.tamanho, enviadoEm: agora(), enviadoPor: pessoa(req.usuario) });
+    }
+    return { anexos: novos };
+  }
+
+  // exame criado a partir do atendimento: herda paciente e data; resultados anexados já na criação
+  server.post('/exames', (req, res, next) => {
+    const c = req.body ?? {};
+    if (c.atendimentoId) {
+      const a = estado().atendimentos.find((x) => x.id === Number(c.atendimentoId));
+      if (!a) return recusar(res, 422, 'Atendimento não encontrado.', { campos: ['atendimentoId'] });
+      Object.assign(c, { atendimentoId: a.id, animalId: a.animalId, data: c.data || hojeIso() });
+    }
+    const r = montarAnexos(c.anexos?.map((x) => x.arquivoId ?? x), req);
+    if (r.erro) return recusar(res, 422, r.erro, { campos: ['anexos'] });
+    c.anexos = r.anexos;
+    c.nome = texto(c.nome);
+    if (c.anexos.length) Object.assign(c, { pendente: false, icone: ICONE_ANEXO(c.anexos[0].tipo), info: texto(c.info) || descreverAnexos(c.anexos) });
+    c.icone ||= c.pendente ? 'hourglass_top' : 'description';
+    c.info = texto(c.info);
+    c.pendente = !!c.pendente;
+    c.registradoPor = pessoa(req.usuario);
+    next();
+  });
+  // alteração pela ficha não mexe nos anexos (têm rota própria)
+  server.put(/^\/exames\/(\d+)$/, (req, res, next) => {
+    const atual = estado().exames.find((x) => x.id === Number(req.params[0]));
+    if (!atual) return recusar(res, 404, 'Exame não encontrado.');
+    req.body = { ...req.body, anexos: atual.anexos ?? [], atendimentoId: atual.atendimentoId ?? null, registradoPor: atual.registradoPor ?? null };
+    next();
+  });
+  server.patch(/^\/exames\/\d+$/, (req, res) => recusar(res, 405, 'Use PUT com o exame completo.'));
+  server.delete(/^\/exames\/(\d+)$/, (req, res, next) => {
+    const atual = estado().exames.find((x) => x.id === Number(req.params[0]));
+    if (atual?.anexos?.length) return recusar(res, 409, 'Este exame tem resultado anexado e fica arquivado no prontuário. Remova os anexos antes, se foram enviados por engano.');
+    next();
+  });
+
+  server.post(/^\/exames\/(\d+)\/anexos$/, (req, res) => {
+    const exame = router.db.get('exames').find({ id: Number(req.params[0]) });
+    const atual = exame.value();
+    if (!atual) return recusar(res, 404, 'Exame não encontrado.');
+    const ids = Array.isArray(req.body?.arquivoIds) ? req.body.arquivoIds : [req.body?.arquivoId];
+    const r = montarAnexos(ids.filter(Boolean), req, atual.anexos ?? []);
+    if (r.erro) return recusar(res, 422, r.erro);
+    if (!r.anexos.length) return recusar(res, 422, 'Envie ao menos um arquivo.');
+    const anexos = [...(atual.anexos ?? []), ...r.anexos];
+    // texto gerado automaticamente acompanha os anexos; texto escrito pelo usuário é mantido
+    const automatico = atual.pendente || !atual.info || atual.info === descreverAnexos(atual.anexos ?? []);
+    const info = automatico ? descreverAnexos(anexos) : atual.info;
+    res.status(201).json(exame.assign({ anexos, pendente: false, icone: ICONE_ANEXO(anexos[0].tipo), info }).write());
+  });
+
+  server.delete(/^\/exames\/(\d+)\/anexos\/([0-9a-f-]{36})$/, (req, res) => {
+    const exame = router.db.get('exames').find({ id: Number(req.params[0]) });
+    const atual = exame.value();
+    if (!atual) return recusar(res, 404, 'Exame não encontrado.');
+    const removido = (atual.anexos ?? []).find((x) => x.arquivoId === req.params[1]);
+    if (!removido) return recusar(res, 404, 'Anexo não encontrado.');
+    const ehAutor = removido.enviadoPor?.id === req.usuario.id;
+    if (!ehAutor && !ehVeterinario(req.usuario) && !temPerfil(req.usuario, ['admin'])) return recusar(res, 403, 'Só quem anexou, o professor ou o administrador remove o anexo.');
+    const anexos = atual.anexos.filter((x) => x !== removido);
+    // o arquivo continua guardado; o histórico registra a remoção
+    const historicoAnexos = [...(atual.historicoAnexos ?? []), { acao: 'Anexo removido', arquivoId: removido.arquivoId, nome: removido.nome, dataHora: agora(), usuario: pessoa(req.usuario) }];
+    const automatico = atual.info === descreverAnexos(atual.anexos);
+    const info = automatico ? (anexos.length ? descreverAnexos(anexos) : 'Sem resultado anexado') : atual.info;
+    res.json(exame.assign({ anexos, historicoAnexos, icone: anexos.length ? ICONE_ANEXO(anexos[0].tipo) : 'description', info }).write());
+  });
+
   server.all(/^\/receituarios\/\d+$/, (req, res, next) => (['PUT', 'PATCH', 'DELETE'].includes(req.method) ? recusar(res, 409, 'Receituário emitido não é alterado nem apagado.') : next()));
   server.post('/receituarios', (req, res) => recusar(res, 405, 'Emita pelo atendimento.'));
 }

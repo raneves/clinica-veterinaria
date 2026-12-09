@@ -24,7 +24,7 @@
         </div>
         <p class="sub">Aberto em {{ a.dataHora | date: 'dd/MM/yyyy \'às\' HH:mm' }}@if (d.clinica) { · {{ d.clinica.nome }} ({{ d.clinica.ies }}) }</p>
         <div class="paciente">
-          <span class="av"><mat-icon>pets</mat-icon></span>
+          <app-avatar class="av" [fotoId]="d.animal.fotoId" tipo="animal" [tamanho]="44" [nome]="d.animal.nome" />
           <div>
             <a [routerLink]="['/ficha-animal', d.animal.id]" class="nome">{{ d.animal.nome }}</a>
             <span class="cell-sub">{{ especie(d.animal) }}@if (d.animal.raca) { · {{ d.animal.raca }} } · {{ sexo(d.animal) }} · {{ idade(d.animal) }} · prontuário {{ d.animal.prontuario }}</span>
@@ -64,6 +64,7 @@
                 @case ('procedimentos') { <app-secao-procedimentos /> }
                 @case ('prescricao') { <app-secao-prescricao /> }
                 @case ('retorno') { <app-secao-retorno (irParaPrescricao)="irPara('prescricao')" /> }
+                @case ('anexos') { <app-secao-exames-anexos /> }
                 @case ('revisao') {
                   <!-- RF-21 e RF-22 -->
                   <ol class="pv-fluxo" aria-label="Situação do atendimento">

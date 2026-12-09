@@ -74,6 +74,24 @@ src/app/core/interceptors  authInterceptor (Bearer + logout em 401)
 src/app/pages              login, recuperar/redefinir-senha, inicio, busca-paciente, responsaveis, pacientes, ficha-animal
 ```
 
+## Fotos, logomarca e resultados de exames (`server/arquivos.js`)
+| Requisito | Onde está |
+|---|---|
+| Foto (opcional) do responsável, do paciente e do usuário; foto do usuário na barra superior (sem foto: imagem padrão) | `shared/foto-campo.component.ts` (campo de formulário), `shared/avatar.component.ts`, `public/img/*.svg`; usuário troca a própria foto em **Minha conta** |
+| RF-41 logomarca da clínica, impressa no receituário | Clínicas › Alterar (campo Logomarca); `receituario.component.ts` |
+| RF-49 pelagem por raça (lista sem raça = vale para todas) | Listas e faixas › Pelagens; `paciente-form` mostra só as pelagens da raça; a API confere |
+| RF-50 resultados de exames (PDF ou imagem) na abertura ou depois, mesmo com o atendimento validado | diálogo Abrir atendimento, aba **Exames e resultados** do atendimento e aba Exames da ficha |
+
+`POST /arquivos?categoria=foto|logo|exame&nome=` recebe o arquivo binário; a API confere o tipo real (JPG, PNG, WebP e, em exame, PDF) e o tamanho
+(foto 3 MB, logomarca 2 MB, exame 10 MB) e grava em `server/uploads/` (fora do Git). `GET /arquivos/:id/conteudo` exige sessão.
+A imagem é reduzida no navegador e regravada, o que também remove os metadados da foto (EXIF/GPS).
+
+## Relatórios e indicadores (RF-32 a RF-38, `server/relatorios.js`)
+Calculados a partir dos atendimentos, com filtros por clínica, período e espécie. **Indicadores** (coordenação, pesquisador, RT, administrador):
+produção clínica, diagnósticos e princípios ativos, taxa de retorno e adesão, casos para pesquisa e ensino (só com TCLE) e origem dos responsáveis,
+com exportação para Excel (CSV). **Gestão docente**: supervisionados, validados, pendentes e tempo médio até validar por professor.
+**Meu portfólio / Produção por aluno**: o aluno vê só os próprios atendimentos; coordenação e professores escolhem o aluno; exporta em PDF (Imprimir).
+
 ## Trocar o json-server pela API real
 Todo acesso HTTP passa por `src/app/core/api/*` e usa `environment.apiUrl`. O contrato esperado é REST:
 `GET /recurso?q=&_page=&_limit=&_sort=&_order=` (lista; total no cabeçalho `X-Total-Count`), `GET/POST/PUT/DELETE /recurso/:id`,

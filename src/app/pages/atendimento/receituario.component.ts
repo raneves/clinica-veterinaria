@@ -11,10 +11,11 @@ import { AtendimentoClinicoService } from '../../core/api/atendimento-clinico.se
 import { Receituario } from '../../core/models/atendimento.models';
 import { CpfPipe, TelefonePipe } from '../../shared/formato.pipes';
 import { unidadeVolume } from './secoes/secao-prescricao.component';
+import { AvatarComponent } from '../../shared/avatar.component';
 
 @Component({
   selector: 'app-receituario',
-  imports: [DatePipe, DecimalPipe, RouterLink, MatButtonModule, MatIconModule, CpfPipe, TelefonePipe],
+  imports: [DatePipe, DecimalPipe, RouterLink, MatButtonModule, MatIconModule, CpfPipe, TelefonePipe, AvatarComponent],
   template: `
     @let r = receita();
     @if (r === undefined) { <p class="msg">Carregando…</p> }
@@ -27,7 +28,9 @@ import { unidadeVolume } from './secoes/secao-prescricao.component';
       @for (via of r.vias; track via; let i = $index) {
         <article class="folha">
           <header>
-            <div>
+            <!-- RF-19, RF-20 e RF-41: logomarca da clínica no cabeçalho -->
+            @if (r.clinica.logoId) { <app-avatar class="logo" [fotoId]="r.clinica.logoId" tipo="logo" [tamanho]="64" [nome]="r.clinica.nome" /> }
+            <div class="clinica">
               <h1>{{ r.clinica.nome }}</h1>
               <p>{{ r.clinica.ies }}@if (r.clinica.cnpj) { · CNPJ {{ r.clinica.cnpj }} }</p>
               <p>{{ r.clinica.endereco }}@if (r.clinica.endereco) { · } {{ r.clinica.cidade }}/{{ r.clinica.uf }}@if (r.clinica.telefone) { · {{ r.clinica.telefone | telefone }} }</p>
@@ -80,6 +83,7 @@ import { unidadeVolume } from './secoes/secao-prescricao.component';
     .folha { max-width: 210mm; min-height: 270mm; margin: 0 auto 16px; padding: 14mm 16mm; background: #fff; box-shadow: var(--pv-shadow-2); color: #111; display: flex; flex-direction: column; gap: 14px; font-size: 13px; }
     header { display: flex; justify-content: space-between; gap: 16px; border-bottom: 2px solid #111; padding-bottom: 10px;
       h1 { margin: 0 0 2px; font-size: 18px; } p { margin: 0; font-size: 12px; }
+      .logo { flex: none; align-self: center; } .clinica { flex: 1; min-width: 0; }
       .tipo { text-align: right; display: flex; flex-direction: column; gap: 2px; b { font-size: 15px; text-transform: uppercase; } } }
     .ident { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; > div { display: flex; flex-direction: column; gap: 2px; } .rot { font-size: 11px; text-transform: uppercase; color: #555; } }
     .itens { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 14px; flex: 1;

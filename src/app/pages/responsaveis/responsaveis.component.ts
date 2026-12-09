@@ -18,6 +18,7 @@ import { mensagemDeErro } from '../../core/util/http-error';
 import { CpfPipe, TelefonePipe } from '../../shared/formato.pipes';
 import { DialogosService } from '../../shared/dialogs/dialogos.service';
 import { listaPaginada } from '../../shared/lista-paginada';
+import { AvatarComponent } from '../../shared/avatar.component';
 import { PageHeaderComponent } from '../../shared/page-header.component';
 
 @Component({
@@ -25,8 +26,10 @@ import { PageHeaderComponent } from '../../shared/page-header.component';
   imports: [
     RouterLink, MatButtonModule, MatCardModule, MatFormFieldModule, MatIconModule, MatInputModule, MatPaginatorModule,
     MatProgressBarModule, MatProgressSpinnerModule, MatSnackBarModule, MatTableModule, MatTooltipModule, PageHeaderComponent, CpfPipe, TelefonePipe,
+    AvatarComponent,
   ],
   templateUrl: './responsaveis.component.html',
+  styles: ['.com-foto { display: flex; align-items: center; gap: 12px; > span { display: flex; flex-direction: column; min-width: 0; } }'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResponsaveisComponent {

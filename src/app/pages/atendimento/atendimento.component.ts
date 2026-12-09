@@ -31,8 +31,10 @@ import { SecaoPrescricaoComponent } from './secoes/secao-prescricao.component';
 import { SecaoProcedimentosComponent } from './secoes/secao-procedimentos.component';
 import { SecaoRaciocinioComponent } from './secoes/secao-raciocinio.component';
 import { SecaoRetornoComponent } from './secoes/secao-retorno.component';
+import { SecaoExamesAnexosComponent } from './secoes/secao-exames-anexos.component';
+import { AvatarComponent } from '../../shared/avatar.component';
 
-interface Aba { id: Secao | 'revisao'; rotulo: string; icone: string; desabilitada?: boolean; dica?: string; }
+interface Aba { id: Secao | 'revisao' | 'anexos'; rotulo: string; icone: string; desabilitada?: boolean; dica?: string; }
 
 @Component({
   selector: 'app-atendimento',
@@ -40,7 +42,7 @@ interface Aba { id: Secao | 'revisao'; rotulo: string; icone: string; desabilita
     DatePipe, ReactiveFormsModule, RouterLink, MatButtonModule, MatCardModule, MatFormFieldModule, MatIconModule, MatInputModule,
     MatProgressSpinnerModule, MatSelectModule, MatSnackBarModule, MatTabsModule, MatTooltipModule, StatusBadgeComponent, TelefonePipe,
     SecaoPesoComponent, SecaoAnamneseComponent, SecaoExameComponent, SecaoRaciocinioComponent, SecaoProcedimentosComponent,
-    SecaoPrescricaoComponent, SecaoRetornoComponent,
+    SecaoPrescricaoComponent, SecaoRetornoComponent, SecaoExamesAnexosComponent, AvatarComponent,
   ],
   providers: [AtendimentoStore],
   templateUrl: './atendimento.component.html',
@@ -76,6 +78,8 @@ export class AtendimentoComponent {
       { id: 'prescricao', rotulo: 'Prescrição', icone: 'medication' },
     ];
     if (this.store.ehRetorno()) lista.push({ id: 'retorno', rotulo: 'Retorno', icone: 'event_repeat' });
+    // RF-50: resultados de exames anexados (na abertura ou depois, mesmo com o atendimento validado)
+    lista.push({ id: 'anexos', rotulo: 'Exames e resultados', icone: 'attach_file' });
     lista.push({ id: 'revisao', rotulo: this.store.validado() ? 'Validação e adendos' : 'Revisão', icone: 'rate_review' });
     return lista;
   });

@@ -17,7 +17,9 @@
   &:hover:not(.estatico) { background: rgba(255, 255, 255, .1); color: #fff; } }
 .chip-barra.estatico { cursor: default; }
 .chip-barra .rot, .usuario .rot { white-space: nowrap; max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
-.usuario .avatar { width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, .2); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; }
+// foto do usuário (sem foto: imagem padrão), com contorno claro sobre a barra escura
+.usuario .avatar { border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, .35); }
+.menu-usuario.com-foto { flex-direction: row; align-items: center; gap: 12px; > div { display: flex; flex-direction: column; min-width: 0; } }
 .menu-usuario { padding: 10px 16px 8px; display: flex; flex-direction: column; border-bottom: 1px solid var(--pv-border); margin-bottom: 4px; span { font-size: 12.5px; color: var(--pv-text-muted); } }
 .avisos { position: relative; }
 .bolha { position: absolute; top: 3px; right: 2px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #ffb4a9; color: var(--pv-primary-900); font-size: 11px; font-weight: 700; line-height: 17px; text-align: center; }

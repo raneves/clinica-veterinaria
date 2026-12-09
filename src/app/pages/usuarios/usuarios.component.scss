@@ -2,3 +2,6 @@
 .filtros { display: flex; flex-wrap: wrap; gap: 12px; }
 .filtro { flex: 0 0 190px; }
 td app-status-badge { margin-right: 6px; }
+
+// foto ao lado do nome (sem foto: imagem padrão)
+.com-foto { display: flex; align-items: center; gap: 12px; > span { display: flex; flex-direction: column; min-width: 0; } }

@@ -2,6 +2,7 @@
 .colunas { display: flex; flex-direction: column; gap: 16px; max-width: 880px; form { display: flex; flex-direction: column; gap: 16px; } }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; padding-top: 12px; align-items: start; }
 .span-all { grid-column: 1 / -1; }
+.foto { padding-top: 12px; }
 .vazio-grid { display: block; }
 mat-card-header { display: flex; flex-direction: column; }
 .muted { color: var(--pv-text-muted); font-size: 13.5px; }

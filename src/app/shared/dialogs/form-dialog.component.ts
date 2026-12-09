@@ -9,12 +9,17 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
 import { Observable } from 'rxjs';
 import { mensagemDeErro } from '../../core/util/http-error';
+import { TipoAvatar } from '../avatar.component';
+import { FotoCampoComponent } from '../foto-campo.component';
 
-export type TipoCampo = 'texto' | 'numero' | 'data' | 'select' | 'area' | 'checkbox';
+/** `multiselect`: lista de valores (ex.: raças de uma pelagem) · `imagem`: envia a imagem e guarda o id (ex.: logomarca). */
+export type TipoCampo = 'texto' | 'numero' | 'data' | 'select' | 'multiselect' | 'area' | 'checkbox' | 'imagem';
 export interface OpcaoCampo { valor: string | number; rotulo: string; }
 export interface CampoForm {
   nome: string; rotulo: string; tipo: TipoCampo; obrigatorio?: boolean;
   opcoes?: (string | OpcaoCampo)[]; min?: number; max?: number; passo?: number; dica?: string; inteira?: boolean;
+  /** Campo `imagem`: tipo de imagem padrão e categoria do arquivo (logo = logomarca; pessoa/animal = foto). */
+  imagem?: TipoAvatar;
 }
 export interface DadosFormulario {
   titulo: string; subtitulo?: string; campos: CampoForm[]; valor?: Record<string, unknown>; confirmar?: string;
@@ -25,7 +30,7 @@ export interface DadosFormulario {
 /** Diálogo de formulário genérico, descrito por uma lista de campos. */
 @Component({
   selector: 'app-form-dialog',
-  imports: [ReactiveFormsModule, MatDialogModule, MatButtonModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule],
+  imports: [ReactiveFormsModule, MatDialogModule, MatButtonModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, FotoCampoComponent],
   template: `
     @if (salvando()) { <mat-progress-bar mode="indeterminate" /> }
     <h2 mat-dialog-title>{{ dados.titulo }}</h2>
@@ -38,6 +43,20 @@ export interface DadosFormulario {
             @switch (c.tipo) {
               @case ('checkbox') {
                 <mat-checkbox [formControlName]="c.nome" class="inteira" color="primary">{{ c.rotulo }}</mat-checkbox>
+              }
+              @case ('imagem') {
+                <app-foto-campo [formControlName]="c.nome" class="inteira campo-imagem" [tipo]="c.imagem ?? 'logo'" [rotulo]="c.rotulo" [tamanho]="72"
+                                [dica]="c.dica ?? 'Opcional. PNG, JPG ou WebP.'" />
+              }
+              @case ('multiselect') {
+                <mat-form-field appearance="outline" [class.inteira]="c.inteira">
+                  <mat-label>{{ c.rotulo }}</mat-label>
+                  <mat-select [formControlName]="c.nome" multiple [required]="!!c.obrigatorio">
+                    @for (o of opcoes(c); track o.valor) { <mat-option [value]="o.valor">{{ o.rotulo }}</mat-option> }
+                  </mat-select>
+                  @if (c.dica) { <mat-hint>{{ c.dica }}</mat-hint> }
+                  @if (form.get(c.nome)?.hasError('required')) { <mat-error>Obrigatório</mat-error> }
+                </mat-form-field>
               }
               @case ('select') {
                 <mat-form-field appearance="outline" [class.inteira]="c.inteira">
@@ -77,7 +96,7 @@ export interface DadosFormulario {
       </mat-dialog-actions>
     </form>
   `,
-  styles: [':host { display: block; min-width: min(560px, 90vw); } .sub { margin: 0 0 12px; color: var(--pv-text-muted); }'],
+  styles: [':host { display: block; min-width: min(560px, 90vw); } .sub { margin: 0 0 12px; color: var(--pv-text-muted); } .campo-imagem { margin-bottom: 8px; }'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FormDialogComponent {
@@ -92,7 +111,8 @@ export class FormDialogComponent {
     if (c.obrigatorio && c.tipo !== 'checkbox') validadores.push(Validators.required);
     if (c.min !== undefined) validadores.push(Validators.min(c.min));
     if (c.max !== undefined) validadores.push(Validators.max(c.max));
-    const inicial = this.dados.valor?.[c.nome] ?? (c.tipo === 'checkbox' ? false : '');
+    const vazio = c.tipo === 'checkbox' ? false : c.tipo === 'multiselect' ? [] : c.tipo === 'imagem' ? null : '';
+    const inicial = this.dados.valor?.[c.nome] ?? vazio;
     return [c.nome, [inicial, validadores]];
   })));
 

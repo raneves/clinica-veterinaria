@@ -1,6 +1,7 @@
 // RF-42: espécies, raças, pelagens, diagnósticos, exames e faixas de sinais vitais por espécie, editáveis por tela,
 // com histórico de alterações. Item desativado não some dos registros antigos. Faixa alterada vira nova versão.
 // Professor, médico-veterinário e RT também incluem exames (observação do RF-04); o restante é do administrador.
+// RF-49: cada pelagem indica as raças em que existe (uma raça tem várias pelagens); sem raça marcada, vale para todas.
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -71,6 +72,7 @@ interface Dados { listas: Record<ColecaoLista, ItemLista[]>; faixas: FaixaRefere
                         <td mat-cell *matCellDef="let i"><b>{{ i.nome }}</b>
                           @if (l.colecao === 'racas') { <span class="cell-sub">{{ nomeEspecie(d, i.especieId) }}</span> }
                           @if (l.colecao === 'examesCatalogo') { <span class="cell-sub">{{ i.categoria }}</span> }
+                          @if (l.colecao === 'pelagens') { <span class="cell-sub">{{ racasDaPelagem(d, i) }}</span> }
                           @if (l.colecao === 'especies' && i.exigeDescricao) { <span class="cell-sub">exige descrição (não convencional)</span> }</td></ng-container>
                       <ng-container matColumnDef="situacao"><th mat-header-cell *matHeaderCellDef>Situação</th>
                         <td mat-cell *matCellDef="let i"><app-status-badge [texto]="i.ativo ? 'Ativo' : 'Desativado'" [tom]="i.ativo ? 'success' : 'neutral'" /></td></ng-container>
@@ -173,6 +175,13 @@ export class ListasComponent {
     return d.faixas.filter(f => this.inativos() || !f.vigenteAte).sort((a, b) => a.especieId - b.especieId || a.parametroId - b.parametroId || b.vigenteDesde.localeCompare(a.vigenteDesde));
   }
   protected nomeEspecie(d: Dados, id?: number): string { return d.listas.especies.find(e => e.id === id)?.nome ?? '—'; }
+  /** RF-49: "Todas as raças" ou os nomes das raças da pelagem. */
+  protected racasDaPelagem(d: Dados, p: ItemLista): string {
+    const ids = p.racaIds ?? [];
+    if (!ids.length) return 'Todas as raças';
+    const nomes = d.listas.racas.filter(r => ids.includes(r.id)).map(r => r.nome);
+    return nomes.length > 4 ? `${nomes.slice(0, 4).join(', ')} e mais ${nomes.length - 4}` : nomes.join(', ');
+  }
   protected parametro(d: Dados, id: number): ParametroVital | undefined { return d.parametros.find(p => p.id === id); }
   protected nomeColecao(c: string): string { return NOMES_COLECAO[c] ?? c; }
   protected resumo(h: RegistroHistoricoLista): string {
@@ -185,10 +194,17 @@ export class ListasComponent {
     const campos: CampoForm[] = [{ nome: 'nome', rotulo: 'Nome', tipo: 'texto', obrigatorio: true, inteira: true }];
     if (l.colecao === 'racas') campos.push({ nome: 'especieId', rotulo: 'Espécie', tipo: 'select', obrigatorio: true, opcoes: d.listas.especies.map(e => ({ valor: e.id, rotulo: e.nome })) });
     if (l.colecao === 'examesCatalogo') campos.push({ nome: 'categoria', rotulo: 'Categoria', tipo: 'select', obrigatorio: true, opcoes: CATEGORIAS_EXAME });
+    if (l.colecao === 'pelagens') {
+      campos.push({
+        nome: 'racaIds', rotulo: 'Raças com esta pelagem', tipo: 'multiselect', inteira: true, dica: 'Deixe vazio para valer em todas as raças.',
+        opcoes: d.listas.racas.filter(r => r.ativo || item?.racaIds?.includes(r.id)).map(r => ({ valor: r.id, rotulo: `${this.nomeEspecie(d, r.especieId)} · ${r.nome}` }))
+          .sort((a, b) => a.rotulo.localeCompare(b.rotulo, 'pt-BR')),
+      });
+    }
     if (l.colecao === 'especies') campos.push({ nome: 'ordem', rotulo: 'Ordem na lista', tipo: 'numero', min: 1, passo: 1 }, { nome: 'exigeDescricao', rotulo: 'Exige descrição (espécie não convencional)', tipo: 'checkbox' });
     this.dialogos.formulario({
       titulo: item ? `Alterar ${l.singular}` : `Incluir ${l.singular}`, campos,
-      valor: item ? { ...item } : { especieId: this.especieFiltro() || d.listas.especies[0]?.id, categoria: 'Laboratorial' },
+      valor: item ? { ...item, racaIds: item.racaIds ?? [] } : { especieId: this.especieFiltro() || d.listas.especies[0]?.id, categoria: 'Laboratorial', racaIds: [] },
       confirmar: item ? 'Salvar alterações' : 'Incluir',
       salvar: v => this.catalogo.salvarItem(l.colecao, { ...item, ...v, ativo: item?.ativo ?? true } as Partial<ItemLista>),
     }).pipe(filter(Boolean)).subscribe(() => { this.snack.open('Lista atualizada.', 'Fechar', { duration: 2500 }); this.recarga.next(); });

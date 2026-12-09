@@ -42,7 +42,8 @@
       <div class="pv-table-wrap">
         <table mat-table [dataSource]="s.itens">
           <ng-container matColumnDef="nome"><th mat-header-cell *matHeaderCellDef>Usuário</th>
-            <td mat-cell *matCellDef="let u"><b>{{ u.nome }}</b><span class="cell-sub">{{ u.login }} · {{ u.email }}</span></td></ng-container>
+            <td mat-cell *matCellDef="let u"><span class="com-foto"><app-avatar [fotoId]="u.fotoId" tipo="pessoa" [tamanho]="36" [nome]="u.nome" />
+              <span><b>{{ u.nome }}</b><span class="cell-sub">{{ u.login }} · {{ u.email }}</span></span></span></td></ng-container>
           <ng-container matColumnDef="perfis"><th mat-header-cell *matHeaderCellDef>Perfil</th>
             <td mat-cell *matCellDef="let u">
               <span class="pv-tags">@for (p of perfisDe(u); track p) { <span class="pv-tag">{{ rotuloPerfil(p) }}</span> }</span>

@@ -29,6 +29,9 @@ yarn-error.log
 !.vscode/mcp.json
 .history/*
 
+# Arquivos enviados pela API mock (fotos e resultados de exames: dados pessoais, não versionar)
+/server/uploads/
+
 # Miscellaneous
 /.angular/cache
 .sass-cache/

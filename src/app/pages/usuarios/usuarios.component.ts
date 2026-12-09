@@ -21,6 +21,7 @@ import { UsuarioSistema } from '../../core/models/usuario.models';
 import { mensagemDeErro } from '../../core/util/http-error';
 import { DialogosService } from '../../shared/dialogs/dialogos.service';
 import { listaPaginada } from '../../shared/lista-paginada';
+import { AvatarComponent } from '../../shared/avatar.component';
 import { PageHeaderComponent } from '../../shared/page-header.component';
 import { StatusBadgeComponent } from '../../shared/status-badge.component';
 
@@ -31,6 +32,7 @@ type FiltroSituacao = 'ativos' | 'inativos' | 'todos';
   imports: [
     DatePipe, RouterLink, MatButtonModule, MatCardModule, MatFormFieldModule, MatIconModule, MatInputModule, MatPaginatorModule,
     MatProgressBarModule, MatSelectModule, MatSnackBarModule, MatTableModule, MatTooltipModule, PageHeaderComponent, StatusBadgeComponent,
+    AvatarComponent,
   ],
   templateUrl: './usuarios.component.html',
   styleUrl: './usuarios.component.scss',

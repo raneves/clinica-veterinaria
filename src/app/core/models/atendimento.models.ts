@@ -1,5 +1,5 @@
 // Atendimento clínico completo (RF-04 a RF-28). A API monta o número, a data e hora, a situação e o histórico.
-import { Animal, DataIso, Responsavel, StatusAtendimento } from './clinica.models';
+import { Animal, DataIso, Exame, Responsavel, StatusAtendimento } from './clinica.models';
 
 export type TipoAtendimento = 'Primeira consulta' | 'Retorno' | 'Nova consulta';
 export type Secao = 'abertura' | 'peso' | 'anamnese' | 'exame' | 'raciocinio' | 'procedimentos' | 'prescricao' | 'retorno' | 'geral';
@@ -84,7 +84,7 @@ export type NovoItemPrescricao = Partial<ItemPrescricao> & { atendimentoId: numb
 export interface ReceituarioResumo { id: number; tipo: 'Simples' | 'Controle especial'; emitidoEm: string; prescritor: PessoaRef; vias: string[]; }
 export interface Receituario extends ReceituarioResumo {
   atendimentoId: number; numeroAtendimento: string;
-  clinica: { nome: string; ies: string; endereco: string; cidade: string; uf: string; telefone: string; cnpj: string; rt: PessoaRef | null };
+  clinica: { nome: string; ies: string; endereco: string; cidade: string; uf: string; telefone: string; cnpj: string; logoId?: string | null; rt: PessoaRef | null };
   paciente: { nome: string; prontuario: string; especie: string; raca: string; sexo: string; nascimento: DataIso; pesoKg: number | null };
   responsavel: { nome: string; cpf: string; telefone: string; endereco: string; municipio: string; uf: string };
   itens: ItemPrescricao[];
@@ -93,6 +93,8 @@ export interface Receituario extends ReceituarioResumo {
 export interface ClinicaCadastro {
   id: string; sigla: string; nome: string; ies: string; logradouro: string; cidade: string; uf: string;
   telefone: string; cnpj: string; endereco: string; ativo: boolean;
+  /** Logomarca (RF-41): id do arquivo na API; sai no cabeçalho das receitas. */
+  logoId?: string | null;
 }
 
 /** Tudo o que a tela do atendimento precisa (GET /atendimentos/numero/:numero). */
@@ -102,6 +104,8 @@ export interface AtendimentoCompleto {
   origem: { atendimento: { id: number; numero: string; data: DataIso; tipo: string; diagnostico: string; retornoPrevisto: DataIso | null };
     ultimoPeso: Pesagem | null; prescricoes: ItemPrescricao[] } | null;
   retornos: { id: number; numero: string; data: DataIso; status: StatusAtendimento }[];
+  /** Exames pedidos ou trazidos neste atendimento, com os resultados anexados (RF-50). */
+  exames: Exame[];
   secoes: Record<Secao, string>;
 }
 
@@ -133,7 +137,11 @@ export interface Medicamento {
   id: number; nomeComercial: string; principioAtivo: string; classeTerapeutica: string; apresentacao: string;
   concentracao: number; unidadeConcentracao: string; controleEspecial: boolean; ativo: boolean;
 }
-export interface ItemLista { id: number; nome: string; ativo: boolean; categoria?: string; especieId?: number; codigo?: string; exigeDescricao?: boolean; ordem?: number; }
+export interface ItemLista {
+  id: number; nome: string; ativo: boolean; categoria?: string; especieId?: number; codigo?: string; exigeDescricao?: boolean; ordem?: number;
+  /** Pelagem (RF-49): raças em que a pelagem existe; vazio = todas. */
+  racaIds?: number[];
+}
 export interface FaixaReferencia {
   id: number; especieId: number; parametroId: number; minimo: number; maximo: number; vigenteDesde: DataIso; vigenteAte: DataIso | null; fonte: string;
 }

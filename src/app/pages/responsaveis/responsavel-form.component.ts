@@ -28,6 +28,7 @@ import { cnpjValido, cpfValido, soDigitos, validarCnpj, validarCpf, validarMaior
 import { PageHeaderComponent } from '../../shared/page-header.component';
 import { EmpresaDetalhesDialogComponent } from './empresa-detalhes-dialog.component';
 import { StatusBadgeComponent, TomBadge } from '../../shared/status-badge.component';
+import { FotoCampoComponent } from '../../shared/foto-campo.component';
 
 const PADRAO_TELEFONE = /^\(\d{2}\) \d{4,5}-\d{4}$/;
 
@@ -36,7 +37,7 @@ const PADRAO_TELEFONE = /^\(\d{2}\) \d{4,5}-\d{4}$/;
   imports: [
     ReactiveFormsModule, RouterLink, MatStepperModule, MatCardModule, MatFormFieldModule, MatInputModule, MatSelectModule,
     MatChipsModule, MatButtonModule, MatIconModule, MatListModule, MatProgressBarModule, MatProgressSpinnerModule, MatSnackBarModule,
-    PageHeaderComponent, StatusBadgeComponent,
+    PageHeaderComponent, StatusBadgeComponent, FotoCampoComponent,
   ],
   templateUrl: './responsavel-form.component.html',
   styleUrl: './responsavel-form.component.scss',
@@ -71,6 +72,8 @@ export class ResponsavelFormComponent {
     uf: ['', Validators.required],
     origem: [''],
     origemOutro: [''],
+    /** Foto da pessoa (opcional, RF-01): id do arquivo enviado. */
+    fotoId: this.fb.control<string | null>(null),
   });
 
   readonly cepStatus = signal<'ok' | 'nao-encontrado' | null>(null);
@@ -143,7 +146,7 @@ export class ResponsavelFormComponent {
       next: r => {
         const { id: _id, ativo: _ativo, ...dados } = r;
         this.form.patchValue({
-          complemento: '', origemOutro: '', ...dados,
+          complemento: '', origemOutro: '', ...dados, fotoId: r.fotoId ?? null,
           telefone: mascara.telefone(r.telefone), telefone2: mascara.telefone(r.telefone2), cpf: mascara.cpf(r.cpf),
           cnpj: mascara.cnpj(r.cnpj), cep: mascara.cep(r.cep),
         }, { emitEvent: false });

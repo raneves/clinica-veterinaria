@@ -33,10 +33,13 @@
     </mat-menu>
 
     <button class="usuario" [matMenuTriggerFor]="mu" aria-label="Menu do usuário">
-      <span class="avatar">{{ iniciais() }}</span><span class="rot">{{ u.nome }}</span><mat-icon>arrow_drop_down</mat-icon>
+      <app-avatar class="avatar" [fotoId]="u.fotoId" tipo="pessoa" [tamanho]="30" [nome]="u.nome" /><span class="rot">{{ u.nome }}</span><mat-icon>arrow_drop_down</mat-icon>
     </button>
     <mat-menu #mu="matMenu" xPosition="before">
-      <div class="menu-usuario"><b>{{ u.nome }}</b><span>{{ u.email }}</span></div>
+      <div class="menu-usuario com-foto">
+        <app-avatar [fotoId]="u.fotoId" tipo="pessoa" [tamanho]="44" [nome]="u.nome" />
+        <div><b>{{ u.nome }}</b><span>{{ u.email }}</span></div>
+      </div>
       <a mat-menu-item routerLink="/minha-conta"><mat-icon>account_circle</mat-icon>Minha conta</a>
       <button mat-menu-item (click)="sair()"><mat-icon>logout</mat-icon>Sair</button>
     </mat-menu>

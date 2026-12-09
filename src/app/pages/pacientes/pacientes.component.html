@@ -31,7 +31,7 @@
         <table mat-table [dataSource]="s.itens">
           <ng-container matColumnDef="nome"><th mat-header-cell *matHeaderCellDef>Paciente</th>
             <td mat-cell *matCellDef="let a">
-              <span class="paciente"><span class="av"><mat-icon>{{ icone(a) }}</mat-icon></span>
+              <span class="paciente">@if (a.fotoId) { <app-avatar [fotoId]="a.fotoId" tipo="animal" [tamanho]="36" [nome]="a.nome" /> } @else { <span class="av"><mat-icon>{{ icone(a) }}</mat-icon></span> }
                 <span><b>{{ a.nome }}</b><span class="cell-sub num">{{ a.prontuario }}</span></span></span></td></ng-container>
           <ng-container matColumnDef="especie"><th mat-header-cell *matHeaderCellDef>Espécie</th>
             <td mat-cell *matCellDef="let a">{{ especie(a) }}@if (a.raca) { · {{ a.raca }} }<span class="cell-sub">{{ sexo(a) }}</span></td></ng-container>

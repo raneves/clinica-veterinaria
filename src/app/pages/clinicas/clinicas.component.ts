@@ -1,5 +1,6 @@
 // RF-41: clínicas que usam o sistema (nome, IES, endereço, cidade e RT), usadas no número do atendimento e no cabeçalho
 // do prontuário e das receitas. Cada atendimento pertence a uma clínica; o usuário pode atuar em mais de uma (perfil por clínica).
+// A logomarca (opcional) sai no cabeçalho dos receituários.
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { BehaviorSubject, catchError, filter, forkJoin, map, of, switchMap } from 'rxjs';
@@ -20,6 +21,7 @@ import { DialogosService } from '../../shared/dialogs/dialogos.service';
 import { TelefonePipe } from '../../shared/formato.pipes';
 import { PageHeaderComponent } from '../../shared/page-header.component';
 import { StatusBadgeComponent } from '../../shared/status-badge.component';
+import { AvatarComponent } from '../../shared/avatar.component';
 
 const UFS = ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'];
 
@@ -27,7 +29,7 @@ interface Linha extends ClinicaCadastro { rt: string; }
 
 @Component({
   selector: 'app-clinicas',
-  imports: [RouterLink, MatButtonModule, MatCardModule, MatIconModule, MatTableModule, MatTooltipModule, PageHeaderComponent, StatusBadgeComponent, TelefonePipe],
+  imports: [RouterLink, MatButtonModule, MatCardModule, MatIconModule, MatTableModule, MatTooltipModule, PageHeaderComponent, StatusBadgeComponent, TelefonePipe, AvatarComponent],
   template: `
     <div class="pv-page">
       <app-page-header titulo="Clínicas" subtitulo="Unidades que usam o sistema. Os dados aparecem no cabeçalho do prontuário e das receitas; a sigla entra no número do atendimento."
@@ -41,7 +43,8 @@ interface Linha extends ClinicaCadastro { rt: string; }
           <div class="pv-table-wrap">
             <table mat-table [dataSource]="linhas() ?? []">
               <ng-container matColumnDef="nome"><th mat-header-cell *matHeaderCellDef>Clínica</th>
-                <td mat-cell *matCellDef="let c"><b>{{ c.nome }}</b><span class="cell-sub">{{ c.ies }} · sigla <span class="num">{{ c.sigla }}</span></span></td></ng-container>
+                <td mat-cell *matCellDef="let c"><span class="com-logo"><app-avatar [fotoId]="c.logoId" tipo="logo" [tamanho]="40" [nome]="c.nome" />
+                  <span><b>{{ c.nome }}</b><span class="cell-sub">{{ c.ies }} · sigla <span class="num">{{ c.sigla }}</span></span></span></span></td></ng-container>
               <ng-container matColumnDef="endereco"><th mat-header-cell *matHeaderCellDef>Endereço</th>
                 <td mat-cell *matCellDef="let c">{{ c.logradouro || '—' }}<span class="cell-sub">{{ c.cidade }}/{{ c.uf }}@if (c.telefone) { · {{ c.telefone | telefone }} }</span></td></ng-container>
               <ng-container matColumnDef="rt"><th mat-header-cell *matHeaderCellDef>Responsável técnico</th><td mat-cell *matCellDef="let c">{{ c.rt }}</td></ng-container>
@@ -60,7 +63,7 @@ interface Linha extends ClinicaCadastro { rt: string; }
       </mat-card>
     </div>
   `,
-  styles: [':host { display: block; }'],
+  styles: [':host { display: block; } .com-logo { display: flex; align-items: center; gap: 12px; > span { display: flex; flex-direction: column; min-width: 0; } }'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClinicasComponent {
@@ -98,8 +101,9 @@ export class ClinicasComponent {
         { nome: 'uf', rotulo: 'UF', tipo: 'select', obrigatorio: true, opcoes: UFS },
         { nome: 'telefone', rotulo: 'Telefone', tipo: 'texto' },
         { nome: 'cnpj', rotulo: 'CNPJ', tipo: 'texto' },
+        { nome: 'logoId', rotulo: 'Logomarca', tipo: 'imagem', imagem: 'logo', dica: 'Opcional. Sai no cabeçalho dos receituários. PNG com fundo transparente fica melhor.' },
       ],
-      valor: c ? { ...c } : { uf: 'PR' }, confirmar: c ? 'Salvar alterações' : 'Incluir',
+      valor: c ? { ...c, logoId: c.logoId ?? null } : { uf: 'PR', logoId: null }, confirmar: c ? 'Salvar alterações' : 'Incluir',
       salvar: v => this.catalogo.salvarClinica({ ...c, ...v, ativo: c?.ativo ?? true } as Partial<ClinicaCadastro>, !!c),
     }).pipe(filter(Boolean)).subscribe(() => { this.snack.open('Clínica salva.', 'Fechar', { duration: 2500 }); this.recarga.next(); });
   }

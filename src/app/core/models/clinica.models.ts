@@ -9,6 +9,8 @@ export interface Responsavel {
   id: number; nome: string; cpf: string; cnpj?: string; dataNascimento: DataIso;
   telefone: string; telefone2?: string; cep?: string; logradouro?: string; numero?: string; complemento?: string;
   bairro?: string; municipio: string; uf: string; origem?: string; origemOutro?: string; ativo?: boolean;
+  /** Foto da pessoa (opcional): id do arquivo na API. */
+  fotoId?: string | null;
 }
 export type NovoResponsavel = Omit<Responsavel, 'id'>;
 
@@ -25,6 +27,8 @@ export interface Animal {
   especieId: number; especie: string; especieDescricao: string; racaId: number | null; raca: string;
   sexo: SexoAnimal; castrado: boolean; nascimento: DataIso; nascimentoEstimado: boolean;
   pelagem: string; consentimento: Consentimento; proximoRetorno: DataIso | null;
+  /** Foto do animal (opcional): id do arquivo na API. */
+  fotoId?: string | null;
 }
 export type NovoAnimal = Omit<Animal, 'id' | 'prontuario' | 'cadastro' | 'especie' | 'raca'> & Partial<Pick<Animal, 'prontuario' | 'cadastro'>>;
 export interface AnimalComResponsavel extends Animal { responsavel: Responsavel; }
@@ -43,7 +47,13 @@ export interface Prescricao {
   via: string; frequencia: string; duracao: string; receita: string; desfecho: string;
 }
 export type NovaPrescricao = Omit<Prescricao, 'id'>;
-export interface Exame { id: number; animalId: number; data: DataIso; nome: string; info: string; icone: string; pendente: boolean; }
+/** Resultado de exame anexado (RF-50): PDF ou imagem guardados na API. */
+export interface AnexoExame { arquivoId: string; nome: string; tipo: string; tamanho: number; enviadoEm: string; enviadoPor: { id: number | null; nome: string } }
+export interface Exame {
+  id: number; animalId: number; data: DataIso; nome: string; info: string; icone: string; pendente: boolean;
+  /** Atendimento em que o exame foi pedido ou trazido (exames antigos não têm). */
+  atendimentoId?: number | null; anexos?: AnexoExame[];
+}
 export type NovoExame = Omit<Exame, 'id'>;
 export interface Vacina {
   id: number; animalId: number; nome: string; data: DataIso; lote: string; registroEm: DataIso; registroOrigem: string;
@@ -87,5 +97,5 @@ export interface ResponsavelTecnico {
 export type NovoResponsavelTecnico = Omit<ResponsavelTecnico, 'id'>;
 export interface UsuarioResumo {
   id: number; nome: string; login: string; email: string; perfil: string; ativo: boolean;
-  crmv: { numero: string; uf: string; situacao: string } | null;
+  crmv: { numero: string; uf: string; situacao: string } | null; fotoId?: string | null;
 }

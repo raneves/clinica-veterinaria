@@ -10,3 +10,9 @@ export function mensagemDeErro(e: unknown, padrao = 'Não foi possível concluir
   }
   return padrao;
 }
+
+/** Como `mensagemDeErro`, mas também aceita `Error` com mensagem própria (ex.: validação de arquivo no navegador). */
+export function mensagemDeFalha(e: unknown, padrao?: string): string {
+  if (e instanceof Error && !(e instanceof HttpErrorResponse) && e.message) return e.message;
+  return mensagemDeErro(e, padrao);
+}

@@ -21,6 +21,7 @@ import { TelefonePipe } from '../../shared/formato.pipes';
 import { mensagemDeErro } from '../../core/util/http-error';
 import { DialogosService } from '../../shared/dialogs/dialogos.service';
 import { listaPaginada } from '../../shared/lista-paginada';
+import { AvatarComponent } from '../../shared/avatar.component';
 import { PageHeaderComponent } from '../../shared/page-header.component';
 import { AberturaAtendimentoService } from '../atendimento/abertura-atendimento.service';
 
@@ -28,7 +29,7 @@ import { AberturaAtendimentoService } from '../atendimento/abertura-atendimento.
   selector: 'app-pacientes',
   imports: [
     RouterLink, MatButtonModule, MatCardModule, MatFormFieldModule, MatIconModule, MatInputModule, MatPaginatorModule,
-    MatProgressBarModule, MatSnackBarModule, MatTableModule, MatTooltipModule, PageHeaderComponent, TelefonePipe,
+    MatProgressBarModule, MatSnackBarModule, MatTableModule, MatTooltipModule, PageHeaderComponent, TelefonePipe, AvatarComponent,
   ],
   templateUrl: './pacientes.component.html',
   styleUrl: './pacientes.component.scss',

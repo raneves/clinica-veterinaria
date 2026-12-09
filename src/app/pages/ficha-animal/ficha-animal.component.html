@@ -28,7 +28,7 @@
     <mat-card class="hero">
       <div class="hero-main">
         <div class="hero-top">
-          <div class="avatar"><mat-icon>pets</mat-icon></div>
+          <app-avatar class="avatar" [fotoId]="animal.fotoId" tipo="animal" [tamanho]="64" [nome]="animal.nome" />
           <div>
             <h1>{{ animal.nome }}</h1>
             <p class="sub">Prontuário nº <span class="num">{{ animal.prontuario }}</span> · cadastrado em {{ animal.cadastro | date: 'dd/MM/yyyy' }}</p>
@@ -51,7 +51,7 @@
         </div>
       </div>
       <dl class="hero-side">
-        <div><dt>Responsável</dt><dd><a [routerLink]="['/responsaveis', responsavel.id, 'editar']">{{ responsavel.nome }}</a></dd></div>
+        <div><dt>Responsável</dt><dd class="resp"><app-avatar [fotoId]="responsavel.fotoId" tipo="pessoa" [tamanho]="28" [nome]="responsavel.nome" /><a [routerLink]="['/responsaveis', responsavel.id, 'editar']">{{ responsavel.nome }}</a></dd></div>
         <div><dt>Telefone</dt><dd class="num">{{ responsavel.telefone | telefone }}</dd></div>
         <div><dt>Município</dt><dd>{{ responsavel.municipio }}/{{ responsavel.uf }}</dd></div>
         <div><dt>Outros pacientes do responsável</dt><dd>@for (o of f.outrosAnimais; track o.id) { <a [routerLink]="['/ficha-animal', o.id]">{{ o.nome }} ({{ especie(o) | lowercase }})</a> } @empty { — }</dd></div>
@@ -272,16 +272,17 @@
         <mat-tab>
           <ng-template mat-tab-label>Exames <span class="pv-count">{{ exames.length }}</span></ng-template>
           <div class="tab-body">
-            <div class="tab-head"><span class="muted">Exames solicitados e laudos.</span>
+            <div class="tab-head"><span class="muted">Exames solicitados e resultados (PDF ou imagem). O resultado pode ser anexado quando chegar.</span>
               <button mat-flat-button (click)="novo('exame')"><mat-icon>add</mat-icon>Novo exame</button></div>
             @if (exames.length) {
               <div class="pv-table-wrap">
                 <table mat-table [dataSource]="exames">
                   <ng-container matColumnDef="data"><th mat-header-cell *matHeaderCellDef>Data</th><td mat-cell *matCellDef="let x" class="num">{{ x.data | date: 'dd/MM/yyyy' }}</td></ng-container>
                   <ng-container matColumnDef="nome"><th mat-header-cell *matHeaderCellDef>Exame</th>
-                    <td mat-cell *matCellDef="let x"><span class="exame"><mat-icon [class.pendente]="x.pendente">{{ x.icone }}</mat-icon><span><b>{{ x.nome }}</b><span class="cell-sub">{{ x.info }}</span></span></span></td></ng-container>
+                    <td mat-cell *matCellDef="let x"><span class="exame"><mat-icon [class.pendente]="x.pendente">{{ x.icone }}</mat-icon><span><b>{{ x.nome }}</b><span class="cell-sub">{{ x.info }}</span>
+                      <app-anexos-exame [exame]="x" (alterado)="recarregar()" /></span></span></td></ng-container>
                   <ng-container matColumnDef="situacao"><th mat-header-cell *matHeaderCellDef>Situação</th>
-                    <td mat-cell *matCellDef="let x"><app-status-badge [texto]="x.pendente ? 'Aguardando' : 'Laudo disponível'" [tom]="x.pendente ? 'warning' : 'success'" /></td></ng-container>
+                    <td mat-cell *matCellDef="let x"><app-status-badge [texto]="x.pendente ? 'Aguardando' : x.anexos?.length ? 'Resultado anexado' : 'Laudo disponível'" [tom]="x.pendente ? 'warning' : 'success'" /></td></ng-container>
                   <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
                     <td mat-cell *matCellDef="let x">
                       <button mat-icon-button (click)="editar('exame', x)" matTooltip="Editar" [attr.aria-label]="'Editar ' + x.nome"><mat-icon>edit</mat-icon></button>
