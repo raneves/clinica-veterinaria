@@ -2,6 +2,8 @@
 //   todos   → /atendimentos          (todos, com filtro de situação)
 //   revisao → /revisao               (fila do professor: só "Em revisão", o mais antigo primeiro)
 //   meus    → /meus-atendimentos     (do aluno logado)
+// "Atendimentos" e "Meus atendimentos" abrem no QUADRO (cards por situação); o botão Lista volta à tabela. A escolha fica
+// guardada neste navegador. A fila de revisão continua em lista (ordem de chegada).
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -17,17 +19,27 @@ import { MatTableModule } from '@angular/material/table';
 import { environment } from '../../../environments/environment';
 import { AtendimentoListaService } from '../../core/api/atendimento-lista.service';
 import { AuthService } from '../../core/auth.service';
+import { ColunaQuadroId } from '../../core/api/atendimento-lista.service';
 import { listaPaginada } from '../../shared/lista-paginada';
+import { QuadroAtendimentosComponent } from './quadro-atendimentos.component';
 import { PageHeaderComponent } from '../../shared/page-header.component';
 import { StatusBadgeComponent } from '../../shared/status-badge.component';
 
 export type ModoAtendimentos = 'todos' | 'revisao' | 'meus';
 
-const TEXTOS: Record<ModoAtendimentos, { titulo: string; subtitulo: string; vazio: string }> = {
-  todos: { titulo: 'Atendimentos', subtitulo: 'Todos os atendimentos da clínica, do mais recente para o mais antigo.', vazio: 'Nenhum atendimento encontrado.' },
-  revisao: { titulo: 'Fila de revisão', subtitulo: 'Atendimentos enviados pelos alunos e aguardando validação. O que espera há mais tempo aparece primeiro.', vazio: 'Nenhum atendimento aguardando revisão.' },
-  meus: { titulo: 'Meus atendimentos', subtitulo: 'Histórico dos atendimentos em que você é o aluno responsável.', vazio: 'Você ainda não tem atendimentos.' },
+const TEXTOS: Record<ModoAtendimentos, { titulo: string; subtitulo: string; subtituloQuadro: string; vazio: string }> = {
+  todos: { titulo: 'Atendimentos', subtitulo: 'Todos os atendimentos da clínica, do mais recente para o mais antigo.',
+    subtituloQuadro: 'Todos os atendimentos da clínica, organizados por situação. Do mais recente para o mais antigo em cada coluna.', vazio: 'Nenhum atendimento encontrado.' },
+  revisao: { titulo: 'Fila de revisão', subtitulo: 'Atendimentos enviados pelos alunos e aguardando validação. O que espera há mais tempo aparece primeiro.',
+    subtituloQuadro: '', vazio: 'Nenhum atendimento aguardando revisão.' },
+  meus: { titulo: 'Meus atendimentos', subtitulo: 'Histórico dos atendimentos em que você é o aluno responsável.',
+    subtituloQuadro: 'Seus atendimentos organizados por situação.', vazio: 'Você ainda não tem atendimentos.' },
 };
+const CHAVE_VISAO = 'pv.atendimentos.visao';
+type Visao = 'quadro' | 'lista';
+function visaoGuardada(): Visao {
+  try { return localStorage.getItem(CHAVE_VISAO) === 'lista' ? 'lista' : 'quadro'; } catch { return 'quadro'; }
+}
 /** Aluno de demonstração: no modo demo, quem não é aluno vê os atendimentos dele em "Meus atendimentos". */
 const ALUNO_DEMO = 'Ana Lima';
 
@@ -35,11 +47,11 @@ const ALUNO_DEMO = 'Ana Lima';
   selector: 'app-atendimentos',
   imports: [
     DatePipe, RouterLink, MatButtonModule, MatCardModule, MatFormFieldModule, MatIconModule, MatInputModule, MatPaginatorModule,
-    MatProgressBarModule, MatSelectModule, MatTableModule, PageHeaderComponent, StatusBadgeComponent,
+    MatProgressBarModule, MatSelectModule, MatTableModule, PageHeaderComponent, StatusBadgeComponent, QuadroAtendimentosComponent,
   ],
   template: `
-    <div class="pv-page">
-      <app-page-header [titulo]="texto().titulo" [subtitulo]="texto().subtitulo"
+    <div class="pv-page" [class.largo]="emQuadro()">
+      <app-page-header [titulo]="texto().titulo" [subtitulo]="emQuadro() ? texto().subtituloQuadro : texto().subtitulo"
                        [trilha]="[{ rotulo: 'Início', rota: '/inicio' }, { rotulo: texto().titulo }]">
         @if (modo() === 'todos') { <a mat-flat-button routerLink="/atendimentos/novo"><mat-icon>add</mat-icon>Abrir atendimento</a> }
       </app-page-header>
@@ -52,7 +64,15 @@ const ALUNO_DEMO = 'Ana Lima';
             <input matInput type="search" placeholder="Buscar por animal, número, diagnóstico ou aluno" aria-label="Buscar atendimento"
                    [value]="lista.termo()" (input)="lista.buscar($any($event.target).value)">
           </mat-form-field>
-          @if (modo() === 'todos') {
+          @if (emQuadro()) {
+            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filtro">
+              <mat-label>Situação</mat-label>
+              <mat-select [value]="coluna()" (selectionChange)="coluna.set($event.value)">
+                <mat-option value="">Todas</mat-option>
+                @for (x of colunasQuadro; track x.id) { <mat-option [value]="x.id">{{ x.nome }}</mat-option> }
+              </mat-select>
+            </mat-form-field>
+          } @else if (modo() === 'todos') {
             <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filtro">
               <mat-label>Situação</mat-label>
               <mat-select [value]="situacao()" (selectionChange)="situacao.set($event.value)">
@@ -61,11 +81,22 @@ const ALUNO_DEMO = 'Ana Lima';
               </mat-select>
             </mat-form-field>
           }
-          <span class="muted num">{{ s.total }} {{ s.total === 1 ? 'atendimento' : 'atendimentos' }}</span>
+          @if (modo() !== 'revisao') {
+            <div class="visao" role="group" aria-label="Forma de exibição">
+              <button type="button" [class.ativo]="emQuadro()" [attr.aria-pressed]="emQuadro()" (click)="mudarVisao('quadro')"><mat-icon>view_kanban</mat-icon>Quadro</button>
+              <button type="button" [class.ativo]="!emQuadro()" [attr.aria-pressed]="!emQuadro()" (click)="mudarVisao('lista')"><mat-icon>view_list</mat-icon>Lista</button>
+            </div>
+          }
+          @let qtd = emQuadro() ? totalQuadro() : s.total;
+          <span class="muted num">{{ qtd }} {{ qtd === 1 ? 'atendimento' : 'atendimentos' }}</span>
         </div>
         @if (modo() === 'meus' && demo()) {
           <p class="demo-aviso"><mat-icon>info</mat-icon>Modo demonstração: você não é aluno, então esta tela mostra os atendimentos de {{ alunoDemo }}.</p>
         }
+        @if (emQuadro()) {
+          <app-quadro-atendimentos [termo]="lista.termo()" [situacao]="coluna()" [aluno]="modo() === 'meus' ? nomeAluno() : undefined"
+                                   (total)="totalQuadro.set($event)" />
+        } @else {
         @if (s.carregando) { <mat-progress-bar mode="indeterminate" /> }
 
         @if (s.erro) {
@@ -98,12 +129,20 @@ const ALUNO_DEMO = 'Ana Lima';
         }
         <mat-paginator [length]="s.total" [pageSize]="lista.tamanho()" [pageIndex]="lista.pagina() - 1"
                        [pageSizeOptions]="[10, 25, 50]" (page)="lista.irPara($event)" showFirstLastButtons aria-label="Paginação" />
+        }
       </mat-card>
     </div>
   `,
   styles: [`
     :host { display: block; }
+    // no quadro a página usa a largura da tela (até 1680 px) para caberem as 5 colunas
+    .pv-page.largo { max-width: 1680px; }
     .filtro { flex: 0 1 220px; }
+    .visao { display: inline-flex; padding: 4px; border-radius: 12px; background: var(--pv-surface-alt); border: 1px solid var(--pv-border);
+      button { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 0; border-radius: 9px; background: none; font: inherit; font-size: 13.5px;
+        color: var(--pv-text-muted); cursor: pointer; mat-icon { font-size: 18px; width: 18px; height: 18px; } }
+      button.ativo { background: #fff; color: var(--pv-primary-700); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+      button:focus-visible { outline: 3px solid var(--pv-primary-300); outline-offset: 1px; } }
     .paciente { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } }
     .muted { color: var(--pv-text-muted); font-size: 13.5px; }
     .demo-aviso { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 20px; font-size: 13px; color: var(--pv-text-muted);
@@ -123,9 +162,24 @@ export class AtendimentosComponent {
   readonly situacao = signal('');
   readonly colunas = ['numero', 'paciente', 'tipo', 'equipe', 'status', 'acoes'];
 
+  /** Quadro (cards por situação) ou lista (tabela). A fila de revisão é sempre lista. */
+  readonly visao = signal<Visao>(visaoGuardada());
+  readonly emQuadro = computed(() => this.modo() !== 'revisao' && this.visao() === 'quadro');
+  readonly colunasQuadro: { id: ColunaQuadroId; nome: string }[] = [
+    { id: 'avaliacao', nome: 'Em avaliação' }, { id: 'andamento', nome: 'Em andamento' }, { id: 'validado', nome: 'Validado' },
+    { id: 'devolvido', nome: 'Devolvido' }, { id: 'concluido', nome: 'Concluído' },
+  ];
+  readonly coluna = signal<ColunaQuadroId | ''>('');
+  readonly totalQuadro = signal(0);
+
+  mudarVisao(v: Visao): void {
+    this.visao.set(v);
+    try { localStorage.setItem(CHAVE_VISAO, v); } catch { /* navegador sem armazenamento: vale só nesta visita */ }
+  }
+
   /** No modo demonstração, quem não é aluno enxerga "Meus atendimentos" como o aluno de demonstração. */
   readonly demo = computed(() => environment.modoDemo && this.auth.perfil() !== 'aluno');
-  private readonly nomeAluno = computed(() => (this.demo() ? ALUNO_DEMO : (this.auth.usuario()?.nome ?? '')));
+  readonly nomeAluno = computed(() => (this.demo() ? ALUNO_DEMO : (this.auth.usuario()?.nome ?? '')));
 
   readonly lista = listaPaginada(c => {
     const modo = this.modo();

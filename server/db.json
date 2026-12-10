@@ -317,7 +317,7 @@
         "pesquisa": true,
         "ensino": true
       },
-      "proximoRetorno": "2027-06-15",
+      "proximoRetorno": "2026-12-10",
       "id": 14,
       "especie": "Gato",
       "raca": "SRD"
@@ -1245,6 +1245,268 @@
         "crmv": "CRMV-PR 12345"
       },
       "id": 23
+    },
+    {
+      "animalId": 14,
+      "clinicaId": "lda",
+      "numero": "LDA-2026-000102",
+      "data": "2026-12-09",
+      "dataHora": "2026-12-09T22:27:18.185Z",
+      "tipo": "Primeira consulta",
+      "atendimentoOrigemId": null,
+      "queixaPrincipal": "fssdfas",
+      "equipe": {
+        "alunos": [],
+        "professores": [
+          {
+            "id": 1,
+            "nome": "Prof. Carlos Mendes",
+            "crmv": "CRMV-PR 12345"
+          }
+        ]
+      },
+      "aluno": "",
+      "professor": "Prof. Carlos Mendes",
+      "diagnostico": "fssdfas",
+      "status": "Em andamento",
+      "pesoKg": null,
+      "escoreCorporal": null,
+      "anamnese": {},
+      "exameFisico": {},
+      "sinaisVitais": {},
+      "raciocinio": {
+        "problemas": []
+      },
+      "diagnosticoPrincipal": {},
+      "procedimentos": [],
+      "retorno": null,
+      "retornoPrevisto": null,
+      "comentarios": [],
+      "adendos": [],
+      "historico": [
+        {
+          "acao": "Aberto",
+          "dataHora": "2026-12-09T22:27:18.185Z",
+          "usuario": {
+            "id": 1,
+            "nome": "Prof. Carlos Mendes",
+            "crmv": "CRMV-PR 12345"
+          },
+          "detalhe": null
+        }
+      ],
+      "criadoPor": {
+        "id": 1,
+        "nome": "Prof. Carlos Mendes",
+        "crmv": "CRMV-PR 12345"
+      },
+      "id": 24
+    },
+    {
+      "animalId": 14,
+      "clinicaId": "lda",
+      "numero": "LDA-2026-000103",
+      "data": "2026-12-09",
+      "dataHora": "2026-12-09T22:48:55.631Z",
+      "tipo": "Primeira consulta",
+      "atendimentoOrigemId": null,
+      "queixaPrincipal": "aawr",
+      "equipe": {
+        "alunos": [],
+        "professores": [
+          {
+            "id": 1,
+            "nome": "Prof. Carlos Mendes",
+            "crmv": "CRMV-PR 12345"
+          }
+        ]
+      },
+      "aluno": "",
+      "professor": "Prof. Carlos Mendes",
+      "diagnostico": "Babesiose",
+      "status": "Em andamento",
+      "pesoKg": 12,
+      "escoreCorporal": 1,
+      "anamnese": {},
+      "exameFisico": {},
+      "sinaisVitais": {},
+      "raciocinio": {
+        "problemas": [
+          {
+            "descricao": "vomito",
+            "diferenciais": [],
+            "planoDiagnostico": "f",
+            "exames": [
+              "Análise de líquidos cavitários"
+            ],
+            "planoTerapeutico": "f"
+          }
+        ]
+      },
+      "diagnosticoPrincipal": {
+        "diagnosticoId": 12,
+        "nome": "Babesiose",
+        "suspeita": "",
+        "prognostico": "Favorável"
+      },
+      "procedimentos": [],
+      "retorno": null,
+      "retornoPrevisto": "2026-12-10",
+      "comentarios": [],
+      "adendos": [],
+      "historico": [
+        {
+          "acao": "Aberto",
+          "dataHora": "2026-12-09T22:48:55.631Z",
+          "usuario": {
+            "id": 1,
+            "nome": "Prof. Carlos Mendes",
+            "crmv": "CRMV-PR 12345"
+          },
+          "detalhe": null
+        }
+      ],
+      "criadoPor": {
+        "id": 1,
+        "nome": "Prof. Carlos Mendes",
+        "crmv": "CRMV-PR 12345"
+      },
+      "id": 25,
+      "atualizadoEm": "2026-12-09T22:55:52.040Z"
+    },
+    {
+      "animalId": 14,
+      "clinicaId": "lda",
+      "numero": "LDA-2026-000104",
+      "data": "2026-12-10",
+      "dataHora": "2026-12-10T00:34:11.989Z",
+      "tipo": "Primeira consulta",
+      "atendimentoOrigemId": null,
+      "queixaPrincipal": "sdfsf",
+      "equipe": {
+        "alunos": [],
+        "professores": [
+          {
+            "id": 1,
+            "nome": "Prof. Carlos Mendes",
+            "crmv": "CRMV-PR 12345"
+          }
+        ]
+      },
+      "aluno": "",
+      "professor": "Prof. Carlos Mendes",
+      "diagnostico": "sdfsf",
+      "status": "Em andamento",
+      "pesoKg": 10,
+      "escoreCorporal": 1,
+      "anamnese": {},
+      "exameFisico": {
+        "parametros": {
+          "pulso": "Regular",
+          "hidratacao": "Hidratado",
+          "mucosas": "Pálida",
+          "consciencia": "Deprimido",
+          "comportamento": "Inquieto",
+          "ectoparasitas": "Não",
+          "estadoNutricional": "Magro"
+        },
+        "sistemas": {
+          "Estado geral": {
+            "situacao": "Normal",
+            "descricao": ""
+          },
+          "Pele e anexos": {
+            "situacao": "Normal",
+            "descricao": ""
+          },
+          "Linfonodos": {
+            "situacao": "Normal",
+            "descricao": ""
+          },
+          "Olhos": {
+            "situacao": "Normal",
+            "descricao": ""
+          },
+          "Ouvidos": {
+            "situacao": "Normal",
+            "descricao": ""
+          },
+          "Cavidade oral": {
+            "situacao": "Alterado",
+            "descricao": "fsfd"
+          },
+          "Sistema respiratório": {
+            "situacao": "Normal",
+            "descricao": ""
+          },
+          "Sistema cardiovascular": {
+            "situacao": "Normal",
+            "descricao": ""
+          },
+          "Sistema digestório e abdome": {
+            "situacao": "Normal",
+            "descricao": ""
+          },
+          "Sistema urinário": {
+            "situacao": "Normal",
+            "descricao": ""
+          },
+          "Sistema reprodutor e glândulas mamárias": {
+            "situacao": "Normal",
+            "descricao": ""
+          },
+          "Sistema musculoesquelético": {
+            "situacao": "Normal",
+            "descricao": ""
+          },
+          "Sistema nervoso": {
+            "situacao": "Normal",
+            "descricao": ""
+          },
+          "Sistema endócrino": {
+            "situacao": "Normal",
+            "descricao": ""
+          },
+          "Região perineal e anal": {
+            "situacao": "Normal",
+            "descricao": ""
+          }
+        }
+      },
+      "sinaisVitais": {
+        "fc": null,
+        "fr": null,
+        "temp": null,
+        "tpc": null
+      },
+      "raciocinio": {
+        "problemas": []
+      },
+      "diagnosticoPrincipal": {},
+      "procedimentos": [],
+      "retorno": null,
+      "retornoPrevisto": null,
+      "comentarios": [],
+      "adendos": [],
+      "historico": [
+        {
+          "acao": "Aberto",
+          "dataHora": "2026-12-10T00:34:11.989Z",
+          "usuario": {
+            "id": 1,
+            "nome": "Prof. Carlos Mendes",
+            "crmv": "CRMV-PR 12345"
+          },
+          "detalhe": null
+        }
+      ],
+      "criadoPor": {
+        "id": 1,
+        "nome": "Prof. Carlos Mendes",
+        "crmv": "CRMV-PR 12345"
+      },
+      "id": 26,
+      "atualizadoEm": "2026-12-10T00:34:59.092Z"
     }
   ],
   "prescricoes": [
@@ -4042,6 +4304,48 @@
         "crmv": "CRMV-PR 12345"
       },
       "id": 22
+    },
+    {
+      "atendimentoId": 25,
+      "animalId": 14,
+      "data": "2026-12-09",
+      "dataHora": "2026-12-09T22:53:53.941Z",
+      "pesoKg": 10,
+      "escoreCorporal": 1,
+      "registradoPor": {
+        "id": 1,
+        "nome": "Prof. Carlos Mendes",
+        "crmv": "CRMV-PR 12345"
+      },
+      "id": 23
+    },
+    {
+      "atendimentoId": 25,
+      "animalId": 14,
+      "data": "2026-12-09",
+      "dataHora": "2026-12-09T22:54:02.862Z",
+      "pesoKg": 12,
+      "escoreCorporal": 1,
+      "registradoPor": {
+        "id": 1,
+        "nome": "Prof. Carlos Mendes",
+        "crmv": "CRMV-PR 12345"
+      },
+      "id": 24
+    },
+    {
+      "atendimentoId": 26,
+      "animalId": 14,
+      "data": "2026-12-10",
+      "dataHora": "2026-12-10T00:34:20.744Z",
+      "pesoKg": 10,
+      "escoreCorporal": 1,
+      "registradoPor": {
+        "id": 1,
+        "nome": "Prof. Carlos Mendes",
+        "crmv": "CRMV-PR 12345"
+      },
+      "id": 25
     }
   ],
   "receituarios": [],

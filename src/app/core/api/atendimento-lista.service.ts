@@ -7,6 +7,18 @@ import { Animal, Atendimento } from '../models/clinica.models';
 import { Pagina } from './crud.service';
 
 export interface AtendimentoComPaciente extends Atendimento { animal: Animal | null; }
+
+/** Quadro de atendimentos (cards por situação). */
+export type ColunaQuadroId = 'avaliacao' | 'andamento' | 'validado' | 'devolvido' | 'concluido';
+export interface CartaoAtendimento {
+  id: number; numero: string; data: string; tipo: string; status: string; coluna: ColunaQuadroId;
+  queixa: string; diagnostico: string; alunos: string; professores: string;
+  animal: { id: number; nome: string; especie: string; raca: string; sexo: string; idade: string; pesoKg: number | null; prontuario: string; fotoId: string | null } | null;
+  responsavel: { id: number; nome: string; telefone: string; municipio: string; uf: string; fotoId: string | null; pacientes: number; desde: string | null } | null;
+}
+export interface ColunaQuadro { id: ColunaQuadroId; nome: string; descricao: string; total: number; cards: CartaoAtendimento[]; }
+export interface QuadroAtendimentos { total: number; colunas: ColunaQuadro[]; }
+export interface ConsultaQuadro { q?: string; situacao?: ColunaQuadroId | ''; aluno?: string; limites?: Partial<Record<ColunaQuadroId, number>>; }
 export interface ConsultaAtendimentos {
   q?: string; pagina: number; tamanho: number; status?: string; aluno?: string; maisAntigoPrimeiro?: boolean;
 }
@@ -38,6 +50,17 @@ export class AtendimentoListaService {
         );
       }),
     );
+  }
+
+  /** Quadro: atendimentos da clínica ativa agrupados por situação (até 20 por coluna; `limites` amplia uma coluna). */
+  quadro(c: ConsultaQuadro): Observable<QuadroAtendimentos> {
+    let p = new HttpParams();
+    if (c.q) p = p.set('q', c.q);
+    if (c.situacao) p = p.set('situacao', c.situacao);
+    if (c.aluno) p = p.set('aluno', c.aluno);
+    const limites = Object.entries(c.limites ?? {}).map(([k, v]) => `${k}:${v}`).join(',');
+    if (limites) p = p.set('limites', limites);
+    return this.http.get<QuadroAtendimentos>(`${this.api}/atendimentos/quadro`, { params: p });
   }
 
   /** Atendimento mais antigo aguardando revisão (botão "Revisar próximo"). */

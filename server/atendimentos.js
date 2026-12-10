@@ -151,6 +151,89 @@ function registrar(server, router, { usuarios }) {
   });
 
   /** Atendimento completo pelo número (RF-04), com pesagens, prescrições, receitas e o atendimento de origem. */
+  // ---------- Quadro de atendimentos (cards por situação) ----------
+  // Colunas: Em avaliação = enviado à revisão do professor; Validado = validado e com retorno previsto ainda não feito;
+  // Concluído = validado sem nada pendente (sem retorno previsto ou com o retorno já realizado).
+  const COLUNAS_QUADRO = [
+    { id: 'avaliacao', nome: 'Em avaliação', descricao: 'Enviados à revisão do professor' },
+    { id: 'andamento', nome: 'Em andamento', descricao: 'Em registro pelo aluno' },
+    { id: 'validado', nome: 'Validado', descricao: 'Validados, com retorno previsto' },
+    { id: 'devolvido', nome: 'Devolvido', descricao: 'Devolvidos ao aluno para correção' },
+    { id: 'concluido', nome: 'Concluído', descricao: 'Validados e sem pendências' },
+  ];
+  const normQ = (v) => texto(v).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  function idade(nascimento) {
+    if (!nascimento) return '';
+    const n = new Date(`${nascimento}T00:00:00Z`), h = new Date();
+    let meses = (h.getUTCFullYear() - n.getUTCFullYear()) * 12 + (h.getUTCMonth() - n.getUTCMonth()) - (h.getUTCDate() < n.getUTCDate() ? 1 : 0);
+    if (meses < 0) return '';
+    if (meses < 1) return 'menos de 1 mês';
+    if (meses < 12) return `${meses} ${meses === 1 ? 'mês' : 'meses'}`;
+    const anos = Math.floor(meses / 12);
+    return `${anos} ${anos === 1 ? 'ano' : 'anos'}`;
+  }
+  function colunaDe(a, db) {
+    if (a.status === 'Em revisão') return 'avaliacao';
+    if (a.status === 'Devolvido') return 'devolvido';
+    if (a.status === 'Validado') {
+      const pendente = a.retornoPrevisto && !db.atendimentos.some((x) => x.atendimentoOrigemId === a.id);
+      return pendente ? 'validado' : 'concluido';
+    }
+    return 'andamento';
+  }
+
+  server.get('/atendimentos/quadro', (req, res) => {
+    const db = estado();
+    const q = normQ(req.query.q);
+    const so = texto(req.query.situacao);
+    const aluno = normQ(req.query.aluno);
+    // limite de cards por coluna ("ver mais" aumenta só a coluna pedida): limites=avaliacao:40,validado:20
+    const limites = Object.fromEntries(texto(req.query.limites).split(',').map((x) => x.split(':')).filter(([k, v]) => k && Number(v) > 0).map(([k, v]) => [k, Math.min(500, Number(v))]));
+    const padrao = Math.min(500, Number(req.query.limite) || 20);
+    const animais = new Map(db.animais.map((x) => [x.id, x]));
+    const responsaveis = new Map(db.responsaveis.map((x) => [x.id, x]));
+    const ultimoPeso = new Map();
+    for (const p of [...db.pesagens].sort((x, y) => String(x.dataHora ?? x.data).localeCompare(String(y.dataHora ?? y.data)))) ultimoPeso.set(p.animalId, p.pesoKg);
+
+    const nomesAlunos = (a) => (a.equipe?.alunos ?? []).map((x) => x.nome).filter(Boolean);
+    const nomesProf = (a) => (a.equipe?.professores ?? []).map((x) => x.nome).filter(Boolean);
+    const diagnostico = (a) => texto(a.diagnosticoPrincipal?.nome) || texto(a.diagnosticoPrincipal?.suspeita) || texto(a.diagnostico);
+
+    const lista = db.atendimentos.filter((a) => a.clinicaId === req.clinicaId).filter((a) => {
+      if (aluno && !nomesAlunos(a).some((n) => normQ(n) === aluno) && normQ(a.aluno) !== aluno) return false;
+      if (!q) return true;
+      const animal = animais.get(a.animalId);
+      const resp = animal && responsaveis.get(animal.responsavelId);
+      return [a.numero, animal?.nome, resp?.nome, diagnostico(a), a.queixaPrincipal, a.aluno, a.professor, ...nomesAlunos(a), ...nomesProf(a)]
+        .some((v) => normQ(v).includes(q));
+    }).sort((x, y) => y.data.localeCompare(x.data) || y.id - x.id);
+
+    const cartao = (a) => {
+      const animal = animais.get(a.animalId);
+      const resp = animal && responsaveis.get(animal.responsavelId);
+      const pets = resp ? db.animais.filter((x) => x.responsavelId === resp.id) : [];
+      const desde = pets.map((x) => x.cadastro).filter(Boolean).sort()[0] ?? null;
+      return {
+        id: a.id, numero: a.numero, data: a.data, tipo: a.tipo, status: a.status, coluna: colunaDe(a, db),
+        queixa: texto(a.queixaPrincipal), diagnostico: diagnostico(a), alunos: nomesAlunos(a).join(', ') || texto(a.aluno), professores: nomesProf(a).join(', ') || texto(a.professor),
+        animal: animal ? {
+          id: animal.id, nome: animal.nome, especie: animal.especieDescricao || animal.especie, raca: animal.raca || 'SRD', sexo: animal.sexo === 'M' ? 'Macho' : animal.sexo === 'F' ? 'Fêmea' : animal.sexo || '',
+          idade: idade(animal.nascimento), pesoKg: ultimoPeso.get(animal.id) ?? null, prontuario: animal.prontuario ?? '', fotoId: animal.fotoId ?? null,
+        } : null,
+        responsavel: resp ? {
+          id: resp.id, nome: resp.nome, telefone: resp.telefone, municipio: resp.municipio, uf: resp.uf, fotoId: resp.fotoId ?? null,
+          pacientes: pets.length, desde,
+        } : null,
+      };
+    };
+
+    const colunas = COLUNAS_QUADRO.filter((c) => !so || c.id === so).map((c) => {
+      const daColuna = lista.filter((a) => colunaDe(a, db) === c.id);
+      return { ...c, total: daColuna.length, cards: daColuna.slice(0, limites[c.id] ?? padrao).map(cartao) };
+    });
+    res.json({ total: colunas.reduce((s, c) => s + c.total, 0), colunas });
+  });
+
   server.get(/^\/atendimentos\/numero\/([A-Za-z0-9-]+)$/, (req, res) => {
     const db = estado();
     const a = db.atendimentos.find((x) => x.numero === req.params[0]);
@@ -311,8 +394,8 @@ function registrar(server, router, { usuarios }) {
     const a = db.atendimentos.find((x) => x.id === Number(req.params[0]));
     if (!a) return recusar(res, 404, 'Atendimento não encontrado.');
     if (a.status !== 'Em andamento') return recusar(res, 409, 'Só é possível excluir atendimento em andamento (não enviado à revisão).');
-    if (db.pesagens.some((x) => x.atendimentoId === a.id) || db.prescricoes.some((x) => x.atendimentoId === a.id)) {
-      return recusar(res, 409, 'Este atendimento já tem peso ou prescrição registrados e não pode ser excluído.');
+    if (db.pesagens.some((x) => x.atendimentoId === a.id) || db.prescricoes.some((x) => x.atendimentoId === a.id) || db.exames.some((x) => x.atendimentoId === a.id)) {
+      return recusar(res, 409, 'Este atendimento já tem peso, prescrição ou exame registrados e não pode ser excluído.');
     }
     next();
   });

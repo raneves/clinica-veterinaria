@@ -80,7 +80,11 @@ function semearApoio() {
 semearApoio();
 
 const server = jsonServer.create();
-const router = jsonServer.router(ARQUIVO_DB);
+// Exclusão em cascata automática do json-server DESLIGADA: ao apagar um registro, ele procurava em todo o banco campos
+// terminados em "Id" e (1) quebrava com erro 500 quando o campo valia null (ex.: racaId de animal sem raça, medicamentoId
+// de prescrição digitada) e (2) podia apagar sem aviso registros que apontam para o excluído. As regras de exclusão
+// ficam explícitas em regras.js e atendimentos.js. (O front não usa _embed/_expand nem rotas aninhadas.)
+const router = jsonServer.router(ARQUIVO_DB, { foreignKeySuffix: '__semCascata' });
 
 const config = () => router.db.getState().config ?? {};
 const seguranca = () => ({ sessaoMinutos: 30, maxTentativas: 5, bloqueioMinutos: 15, senhaMinima: 6, recuperacaoMinutos: 30, ...config().seguranca });

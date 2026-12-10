@@ -150,11 +150,17 @@ export class SecaoExameComponent {
   protected salvar(): void {
     const f = this.form();
     if (!f) return;
-    if (f.invalid) { f.markAllAsTouched(); return; }
+    // Salva como rascunho mesmo incompleto: parâmetros e sistemas são cobrados ao enviar à revisão (pendências).
+    // Só impede valor inválido nos sinais vitais (negativo).
+    const sv = f.get('sinaisVitais')!;
+    if (sv.invalid) { sv.markAllAsTouched(); this.store.aviso('Confira os sinais vitais: o valor não pode ser negativo.'); return; }
     const v = f.getRawValue();
+    const faltam = this.d().parametrosClinicos.filter(p => !v.parametros[p.campo]).length
+      + this.d().sistemasExame.filter(n => !v.sistemas[n]?.situacao || (v.sistemas[n].situacao === 'Alterado' && !String(v.sistemas[n].descricao ?? '').trim())).length;
     const sinaisVitais = Object.fromEntries(Object.entries(v.sinaisVitais as Record<string, unknown>).map(([k, x]) => [k, x === '' || x === null ? null : Number(x)]));
     this.salvando.set(true);
-    this.store.salvar({ sinaisVitais, exameFisico: { parametros: v.parametros, sistemas: v.sistemas } }, 'Exame físico salvo.').subscribe({
+    const mensagem = faltam ? `Exame físico salvo. Faltam ${faltam} item(ns) para enviar à revisão.` : 'Exame físico salvo.';
+    this.store.salvar({ sinaisVitais, exameFisico: { parametros: v.parametros, sistemas: v.sistemas } }, mensagem).subscribe({
       next: () => { this.salvando.set(false); f.markAsPristine(); },
       error: () => this.salvando.set(false),
     });
