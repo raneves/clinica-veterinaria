@@ -11,7 +11,7 @@ npm run dev      # API (3000) + Angular (4200) juntos
 Requer Node 22.22.3+ (ou 24.15+/26).
 
 ## Telas e menu
-`/login` (T01) → `/inicio` (T02, por perfil). Menu: **Início**, **Buscar paciente** (T03), **Pacientes**, **Responsáveis**, **Ficha do animal**.
+`/login` (T01) → `/inicio` (T02, por perfil). O menu lateral é montado por perfil (`src/app/app.ts`) e agrupa: **Atendimento** (buscar paciente, abrir atendimento, atendimentos, meus atendimentos, fila de revisão, retornos, ficha do animal), **Cadastros** (responsáveis, pacientes, responsável técnico), **Acompanhamento** (meu portfólio / produção por aluno, indicadores, gestão docente) e **Administração** (usuários, clínicas, catálogo de medicamentos, listas e faixas). O acesso a cada rota é conferido por `perfilGuard`; o menu só mostra o que o perfil pode abrir. **Minha conta** (menu do usuário): dados pessoais, foto, troca de senha e clínicas/perfis.
 
 | Módulo | Rotas | O que faz |
 |---|---|---|
@@ -22,6 +22,11 @@ Requer Node 22.22.3+ (ou 24.15+/26).
 | Recuperação de senha | `/recuperar-senha`, `/redefinir-senha` | Link de uso único (em desenvolvimento, a API devolve o link) |
 
 Regras de integridade (API): responsável com pacientes e paciente com registros no prontuário não podem ser excluídos.
+
+## Clínica ativa
+Quem atua em mais de uma clínica troca de clínica pelo seletor da barra superior, sem novo login. O cliente envia o cabeçalho `X-Clinica` em toda requisição
+(`auth.interceptor.ts`); `server/clinica-ativa.js` confere o vínculo (403 se o usuário não atua na clínica), usa só os perfis dele naquela clínica e filtra por
+`clinicaId` as listas de atendimentos, agenda, retornos, fila de revisão e meus atendimentos. Responsáveis, pacientes e ficha são compartilhados entre clínicas.
 
 ## Login (onde mudar usuário/senha)
 `server/users.json` — reinicie a API depois de editar. Entra com **usuário/matrícula ou e-mail**. Senha padrão `123456`:
@@ -65,13 +70,17 @@ Datas em ISO (`yyyy-MM-dd`); a tela formata em `dd/MM/yyyy`.
 
 ## Estrutura
 ```
-server/                    API: server.js (auth), regras.js (validação/integridade), pacientes.js (busca), users.json, db.json
+server/                    API do json-server (módulos Node, carregados por server.js):
+                           server.js (auth, sessão, rotas gerais) · clinica-ativa.js (X-Clinica) · regras.js + validadores.js (validação/integridade)
+                           atendimentos.js · dados-clinicos.js · sinais.js · pacientes.js (busca) · usuarios.js · catalogos.js · relatorios.js
+                           arquivos.js (uploads) · texto.js (normalização de texto) · users.json · db.json
 src/app/shared             badge de situação, cabeçalho de página, diálogos (confirmar / formulário), lista paginada
 src/styles                 design system (tokens, tema Material, componentes)
 src/app/core/models        tipos do domínio
 src/app/core/api           CrudService (base REST) + services (Responsavel, Animal, prontuário, Ficha, Inicio, Busca, Dominio, Cep)
 src/app/core/interceptors  authInterceptor (Bearer + logout em 401)
-src/app/pages              login, recuperar/redefinir-senha, inicio, busca-paciente, responsaveis, pacientes, ficha-animal
+src/app/core/util          funções puras (máscaras, validadores, texto sem acento, animal, ART, erros HTTP)
+src/app/pages              uma pasta por tela (login, inicio, atendimento, atendimentos, ficha-animal, responsaveis, pacientes, usuarios, relatórios etc.)
 ```
 
 ## Fotos, logomarca e resultados de exames (`server/arquivos.js`)
@@ -97,3 +106,14 @@ Todo acesso HTTP passa por `src/app/core/api/*` e usa `environment.apiUrl`. O co
 `GET /recurso?q=&_page=&_limit=&_sort=&_order=` (lista; total no cabeçalho `X-Total-Count`), `GET/POST/PUT/DELETE /recurso/:id`,
 `POST /auth/login`, `GET /auth/config`, `POST /auth/recuperar-senha`, `POST /auth/redefinir-senha`, `GET /pacientes/busca`, `GET /dominios`.
 Se os nomes de parâmetros forem outros, ajuste só `CrudService` (`parametros()` e `listar()`).
+Para apontar para o Spring Boot, troque `apiUrl` em `src/environments/environment.ts` (ex.: `http://localhost:8080`) e libere CORS na API para os cabeçalhos
+`Authorization`, `Content-Type` e `X-Clinica`, expondo `X-Total-Count` e `X-Token-Renovado` (sessão deslizante). Para ambientes, crie `environment.prod.ts` e use `fileReplacements`.
+
+## Requisitos v1.6 (complemento)
+
+- **Agenda** (`/agenda`): dia/semana, fila "a agendar", avisos por WhatsApp (simulado, com plano B `wa.me`), respostas do responsável.
+- **Avisos e agenda** (`/avisos`, admin): antecedência, janela de envio, tentativas, duração da consulta, prazo de retorno por clínica e modelos de mensagem.
+- **Auditoria** (`/auditoria`, admin): trilha somente leitura (`server/auditoria.jsonl`) com antes/depois.
+- **Pesquisa e relatos** (`/pesquisa`): casos marcados para relato, TCLE, exportação anonimizada (CSV/JSON/dicionário).
+- **Atendimento**: "não foi possível avaliar", rascunho automático, retorno programado, aba "Termo e relato", solicitação e validação de exames, orientações ao responsável na receita.
+- **Backup** (RNF-08): `npm run backup` (cópia diária, 30 dias). **Catálogo por CSV** (RNF-18): `npm run catalogo -- arquivo.csv`.

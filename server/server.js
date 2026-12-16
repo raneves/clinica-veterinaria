@@ -18,6 +18,7 @@ const catalogos = require('./catalogos');
 const atendimentos = require('./atendimentos');
 const arquivos = require('./arquivos');
 const relatorios = require('./relatorios');
+const requisitos = require('./requisitos');
 
 const ARQUIVO_USUARIOS = path.join(__dirname, 'users.json');
 const usuarios = JSON.parse(fs.readFileSync(ARQUIVO_USUARIOS, 'utf8'));
@@ -75,6 +76,7 @@ function semearApoio() {
   if (catalogos.semear(db)) mudou = true;
   if (atendimentos.semear(db)) mudou = true;
   if (arquivos.semear(db)) mudou = true;
+  if (requisitos.semear(db)) mudou = true;
   if (mudou) fs.writeFileSync(ARQUIVO_DB, JSON.stringify(db, null, 1) + '\n');
 }
 semearApoio();
@@ -223,6 +225,7 @@ server.use((req, res, next) => {
 });
 
 clinicaAtiva.registrar(server, router); // logo após a sessão: define a clínica ativa e o perfil nela
+requisitos.registrar(server, router, { usuarios }); // auditoria, agenda, avisos, exames solicitados, responsáveis do animal, TCLE, exportação
 arquivos.registrar(server, router);
 pacientes.registrar(server, router);
 sinais.registrar(server, router);

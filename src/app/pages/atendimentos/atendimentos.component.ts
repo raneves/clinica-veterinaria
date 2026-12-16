@@ -61,8 +61,8 @@ const ALUNO_DEMO = 'Ana Lima';
         <div class="pv-toolbar-busca">
           <mat-form-field appearance="outline" subscriptSizing="dynamic">
             <mat-icon matPrefix>search</mat-icon>
-            <input matInput type="search" placeholder="Buscar por animal, número, diagnóstico ou aluno" aria-label="Buscar atendimento"
-                   [value]="lista.termo()" (input)="lista.buscar($any($event.target).value)">
+            <input #q matInput type="search" placeholder="Buscar por animal, número, diagnóstico ou aluno" aria-label="Buscar atendimento"
+                   [value]="lista.termo()" (input)="lista.buscar(q.value)">
           </mat-form-field>
           @if (emQuadro()) {
             <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filtro">

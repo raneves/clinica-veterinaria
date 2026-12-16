@@ -9,8 +9,8 @@
     <div class="pv-toolbar-busca">
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-icon matPrefix>search</mat-icon>
-        <input matInput type="search" placeholder="Buscar por nome, telefone ou município" aria-label="Buscar responsável"
-               [value]="lista.termo()" (input)="lista.buscar($any($event.target).value)">
+        <input #q matInput type="search" placeholder="Buscar por nome, telefone ou município" aria-label="Buscar responsável"
+               [value]="lista.termo()" (input)="lista.buscar(q.value)">
       </mat-form-field>
       <span class="muted num">{{ s.total }} {{ s.total === 1 ? 'responsável' : 'responsáveis' }}</span>
     </div>

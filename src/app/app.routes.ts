@@ -32,6 +32,10 @@ export const routes: Routes = [
       // Administração: catálogo de medicamentos (RF-17), clínicas (RF-41), listas e faixas (RF-42)
       { path: 'medicamentos', title: 'Catálogo de medicamentos', canActivate: [perfilGuard('admin')], loadComponent: () => import('./pages/medicamentos/medicamentos.component').then(m => m.MedicamentosComponent) },
       { path: 'clinicas', title: 'Clínicas', canActivate: [perfilGuard('admin')], loadComponent: () => import('./pages/clinicas/clinicas.component').then(m => m.ClinicasComponent) },
+      { path: 'agenda', title: 'Agenda', canActivate: [perfilGuard('recepcao', 'professor', 'admin', 'coord', 'rt')], loadComponent: () => import('./pages/agenda/agenda.component').then(m => m.AgendaComponent) },
+      { path: 'pesquisa', title: 'Pesquisa e relatos', canActivate: [perfilGuard('professor', 'rt', 'coord', 'pesquisador', 'admin')], loadComponent: () => import('./pages/pesquisa/pesquisa.component').then(m => m.PesquisaComponent) },
+      { path: 'auditoria', title: 'Auditoria', canActivate: [perfilGuard('admin')], loadComponent: () => import('./pages/auditoria/auditoria.component').then(m => m.AuditoriaComponent) },
+      { path: 'avisos', title: 'Avisos e agenda', canActivate: [perfilGuard('admin')], loadComponent: () => import('./pages/avisos/avisos.component').then(m => m.AvisosComponent) },
       { path: 'listas', title: 'Listas e faixas', canActivate: [perfilGuard('admin', 'professor', 'rt')], loadComponent: () => import('./pages/listas/listas.component').then(m => m.ListasComponent) },
 
       // Rota vazia usada na troca de clínica para recarregar a tela atual (ver App.recarregarTela).

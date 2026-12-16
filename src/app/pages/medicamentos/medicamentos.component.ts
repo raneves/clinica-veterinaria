@@ -20,8 +20,8 @@ import { mensagemDeErro } from '../../core/util/http-error';
 import { DialogosService } from '../../shared/dialogs/dialogos.service';
 import { PageHeaderComponent } from '../../shared/page-header.component';
 import { StatusBadgeComponent } from '../../shared/status-badge.component';
+import { semAcento } from '../../core/util/texto';
 
-const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const MODELO_CSV = 'nomeComercial;principioAtivo;classeTerapeutica;apresentacao;concentracao;unidadeConcentracao;controleEspecial\nDoxiciclina 100 mg;Doxiciclina;Antibiótico;Comprimido;100;mg/comprimido;não\n';
 
 @Component({
@@ -33,19 +33,20 @@ const MODELO_CSV = 'nomeComercial;principioAtivo;classeTerapeutica;apresentacao;
                        [trilha]="[{ rotulo: 'Início', rota: '/inicio' }, { rotulo: 'Medicamentos' }]">
         <button mat-stroked-button (click)="baixarModelo()"><mat-icon>download</mat-icon>Modelo CSV</button>
         <button mat-stroked-button (click)="arquivo.click()"><mat-icon>upload_file</mat-icon>Importar CSV</button>
-        <input #arquivo type="file" accept=".csv,text/csv" hidden (change)="importar($any($event.target))">
+        <input #arquivo type="file" accept=".csv,text/csv" hidden (change)="importar(arquivo)">
         <button mat-flat-button (click)="editar()"><mat-icon>add</mat-icon>Novo medicamento</button>
       </app-page-header>
       <mat-card>
         <div class="pv-toolbar-busca">
           <mat-form-field appearance="outline" subscriptSizing="dynamic">
             <mat-icon matPrefix>search</mat-icon>
-            <input matInput type="search" placeholder="Buscar por nome ou princípio ativo" aria-label="Buscar medicamento" [value]="termo()" (input)="termo.set($any($event.target).value)">
+            <input #q matInput type="search" placeholder="Buscar por nome ou princípio ativo" aria-label="Buscar medicamento" [value]="termo()" (input)="termo.set(q.value)">
           </mat-form-field>
           <mat-slide-toggle [checked]="inativos()" (change)="inativos.set($event.checked)">Mostrar desativados</mat-slide-toggle>
           <span class="muted num">{{ filtrados().length }} itens</span>
         </div>
         @if (lista() === null) { <div class="pv-state erro"><mat-icon>error</mat-icon><p>Não foi possível carregar o catálogo.</p></div> }
+        @else if (!filtrados().length) { <div class="pv-state"><mat-icon>medication</mat-icon><p>Nenhum medicamento encontrado para a busca.</p></div> }
         @else {
           <div class="pv-table-wrap">
             <table mat-table [dataSource]="filtrados()">
@@ -87,8 +88,8 @@ export class MedicamentosComponent {
   protected readonly lista = toSignal(this.recarga.pipe(switchMap(() => this.catalogo.medicamentos().pipe(map(l => l as Medicamento[] | null), catchError(() => of(null))))), { initialValue: [] as Medicamento[] | null });
   private readonly dominios = toSignal(this.atendimentos.dominios$.pipe(catchError(() => of(null))), { initialValue: null });
   protected readonly filtrados = computed(() => {
-    const q = norm(this.termo().trim());
-    return (this.lista() ?? []).filter(m => (this.inativos() || m.ativo) && (!q || norm(m.nomeComercial).includes(q) || norm(m.principioAtivo).includes(q)));
+    const q = semAcento(this.termo().trim());
+    return (this.lista() ?? []).filter(m => (this.inativos() || m.ativo) && (!q || semAcento(m.nomeComercial).includes(q) || semAcento(m.principioAtivo).includes(q)));
   });
 
   protected editar(m?: Medicamento): void {

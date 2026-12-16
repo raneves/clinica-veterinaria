@@ -1,0 +1,3 @@
+{"id":1,"dataHora":"2026-12-16T23:23:09.967Z","usuario":{"id":7,"nome":"Prof. Hélio"},"perfil":"admin","clinicaId":"lda","acao":"Alterou","metodo":"PUT","rota":"/animais/14","colecao":"animais","registroId":14,"numero":null,"animalId":14,"mudancas":null}
+{"id":2,"dataHora":"2026-12-16T23:24:37.581Z","usuario":{"id":7,"nome":"Prof. Hélio"},"perfil":"admin","clinicaId":"lda","acao":"Alterou","metodo":"PUT","rota":"/responsaveis/12","colecao":"responsaveis","registroId":12,"numero":"33","animalId":null,"mudancas":null}
+{"id":3,"dataHora":"2026-12-16T23:26:54.930Z","usuario":{"id":7,"nome":"Prof. Hélio"},"perfil":"admin","clinicaId":"lda","acao":"Criou","metodo":"POST","rota":"/agenda","colecao":"agenda","registroId":1,"numero":null,"animalId":15,"mudancas":null}

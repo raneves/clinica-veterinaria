@@ -9,7 +9,9 @@
     "test": "ng test",
     "api": "node server/server.js",
     "dev": "concurrently -n api,web -c yellow,cyan \"npm:api\" \"npm:start\"",
-    "api:watch": "node --watch server/server.js"
+    "api:watch": "node --watch server/server.js",
+    "backup": "node server/backup.js",
+    "catalogo": "node server/atualizar-catalogo.js"
   },
   "private": true,
   "packageManager": "npm@10.9.9",

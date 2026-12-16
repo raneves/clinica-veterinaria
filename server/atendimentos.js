@@ -6,14 +6,16 @@ const pad = (n, t) => String(n).padStart(t, '0');
 const agora = () => new Date().toISOString();
 const hojeIso = () => new Date().toISOString().slice(0, 10);
 const diasEntre = (de, ate) => Math.round((Date.parse(`${ate}T00:00:00Z`) - Date.parse(`${de}T00:00:00Z`)) / 86_400_000);
+const { semAcentoTrim } = require('./texto');
 const texto = (v) => String(v ?? '').trim();
 const preenchido = (v) => texto(v) !== '';
 
+const NAO_AVALIADO = 'Não foi possível avaliar';
 const PERFIS_CLINICOS = ['aluno', 'professor', 'rt'];
 const PERFIS_COM_CRMV = ['professor', 'rt'];
 const SECOES = {
   abertura: 'Abertura', peso: 'Peso', anamnese: 'Anamnese', exame: 'Exame físico', raciocinio: 'Raciocínio clínico',
-  procedimentos: 'Procedimentos', prescricao: 'Prescrição', retorno: 'Retorno', geral: 'Geral',
+  procedimentos: 'Procedimentos', prescricao: 'Prescrição', retorno: 'Retorno', anexos: 'Exames e resultados', geral: 'Geral',
 };
 
 const temPerfil = (u, perfis) => !!u && u.perfis.some((p) => perfis.includes(p.perfil));
@@ -61,6 +63,8 @@ function registrar(server, router, { usuarios }) {
   const recusar = (res, status, message, extra) => res.status(status).json({ message, ...(extra ?? {}) });
   const proximoId = (lista) => Math.max(0, ...lista.map((x) => Number(x.id)).filter(Number.isFinite)) + 1;
   const config = () => ({ retornoDiasMaximo: 30, ...estado().config?.atendimento });
+  /** RF-23: prazo de retorno da clínica; sem valor próprio, vale o padrão geral. */
+  const prazoRetorno = (clinicaId) => Number(estado().clinicas?.find((c) => c.id === clinicaId)?.retornoDiasMaximo) || config().retornoDiasMaximo;
   const atendimentoDb = (id) => router.db.get('atendimentos').find({ id: Number(id) });
   const usuario = (id) => usuarios.find((u) => u.id === Number(id));
 
@@ -113,13 +117,27 @@ function registrar(server, router, { usuarios }) {
     const faltaD = (dom.sistemasAnamnese ?? []).filter((n) => !sist[n]?.situacao || (sist[n].situacao === 'Sim' && !preenchido(sist[n].descricao)));
     if (faltaD.length) p.push({ secao: 'anamnese', texto: `Anamnese D: ${faltaD.length} sistema(s) sem resposta.` });
 
+    // "não foi possível avaliar" conta como preenchido quando traz o motivo (e o texto, se o motivo for "Outro") — RNF-14
+    const motivoOk = (x) => preenchido(x?.motivo) && (x.motivo !== 'Outro' || preenchido(x.justificativa));
     const sv = a.sinaisVitais ?? {};
-    if (['fc', 'fr', 'temp', 'tpc'].some((c) => typeof sv[c] !== 'number')) p.push({ secao: 'exame', texto: 'Sinais vitais (FC, FR, temperatura e TPC).' });
+    const faltaSv = ['fc', 'fr', 'temp', 'tpc'].filter((c) => typeof sv[c] !== 'number' && !motivoOk(sv.naoAvaliado?.[c]));
+    if (faltaSv.length) p.push({ secao: 'exame', texto: 'Sinais vitais (FC, FR, temperatura e TPC): informe o valor ou "não foi possível avaliar" com o motivo.' });
     const ef = a.exameFisico ?? {};
-    const faltaPar = (dom.parametrosClinicos ?? []).filter((x) => !preenchido(ef.parametros?.[x.campo]));
+    const faltaPar = (dom.parametrosClinicos ?? []).filter((x) => !(preenchido(ef.parametros?.[x.campo]) && (ef.parametros[x.campo] !== NAO_AVALIADO || motivoOk(ef.naoAvaliado?.[x.campo]))));
     if (faltaPar.length) p.push({ secao: 'exame', texto: `Parâmetros: ${faltaPar.map((x) => x.rotulo.toLowerCase()).join(', ')}.` });
-    const faltaSis = (dom.sistemasExame ?? []).filter((n) => !ef.sistemas?.[n]?.situacao || (ef.sistemas[n].situacao === 'Alterado' && !preenchido(ef.sistemas[n].descricao)));
+    const faltaSis = (dom.sistemasExame ?? []).filter((n) => {
+      const x = ef.sistemas?.[n];
+      if (!x?.situacao) return true;
+      if (x.situacao === 'Alterado') return !preenchido(x.descricao);
+      if (x.situacao === 'Não avaliado') return !motivoOk({ motivo: x.motivo, justificativa: x.descricao });
+      return false;
+    });
     if (faltaSis.length) p.push({ secao: 'exame', texto: `Avaliação por sistemas: ${faltaSis.length} sistema(s) sem avaliação.` });
+    // RF-12: com autorização de pesquisa, o escore corporal (ECC) é obrigatório
+    const animalA = db.animais.find((x) => x.id === a.animalId);
+    if (animalA?.consentimento?.tcle && animalA.consentimento.pesquisa && !(db.pesagens.some((x) => x.atendimentoId === a.id && x.escoreCorporal))) {
+      p.push({ secao: 'peso', texto: 'Escore corporal (ECC): obrigatório porque o caso tem autorização de pesquisa.' });
+    }
     if (!(a.raciocinio?.problemas ?? []).some((x) => preenchido(x.descricao))) p.push({ secao: 'raciocinio', texto: 'Lista de problemas (ao menos um).' });
 
     if (a.tipo === 'Retorno') {
@@ -131,6 +149,7 @@ function registrar(server, router, { usuarios }) {
     if (paraValidar) {
       const d = a.diagnosticoPrincipal ?? {};
       if (!preenchido(d.nome) && !preenchido(d.suspeita)) p.push({ secao: 'raciocinio', texto: 'Diagnóstico principal ou suspeita clínica (obrigatório para validar).' });
+      if (db.exames.some((x) => x.atendimentoId === a.id && x.validacao?.status === 'Pendente')) p.push({ secao: 'anexos', texto: 'Há pedidos de exame do aluno aguardando sua validação.' });
       if (db.prescricoes.some((x) => x.atendimentoId === a.id && x.situacao === 'Rascunho')) p.push({ secao: 'prescricao', texto: 'Há itens da prescrição em rascunho: assine ou exclua.' });
       if (a.tipo === 'Retorno' && !preenchido(a.retorno?.desfecho)) p.push({ secao: 'retorno', texto: 'Desfecho do caso.' });
     }
@@ -161,7 +180,7 @@ function registrar(server, router, { usuarios }) {
     { id: 'devolvido', nome: 'Devolvido', descricao: 'Devolvidos ao aluno para correção' },
     { id: 'concluido', nome: 'Concluído', descricao: 'Validados e sem pendências' },
   ];
-  const normQ = (v) => texto(v).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const normQ = semAcentoTrim;
   function idade(nascimento) {
     if (!nascimento) return '';
     const n = new Date(`${nascimento}T00:00:00Z`), h = new Date();
@@ -245,7 +264,7 @@ function registrar(server, router, { usuarios }) {
       atendimento: a,
       animal,
       responsavel: animal ? db.responsaveis.find((r) => r.id === animal.responsavelId) : null,
-      clinica: db.clinicas.find((c) => c.id === a.clinicaId) ?? null,
+      clinica: (() => { const c = db.clinicas.find((x) => x.id === a.clinicaId); return c ? { ...c, retornoDiasMaximo: prazoRetorno(c.id) } : null; })(),
       pesagens: db.pesagens.filter((x) => x.atendimentoId === a.id).sort((x, y) => x.dataHora.localeCompare(y.dataHora)),
       prescricoes: db.prescricoes.filter((x) => x.atendimentoId === a.id),
       receituarios: db.receituarios.filter((x) => x.atendimentoId === a.id).map(({ id, tipo, emitidoEm, prescritor, vias }) => ({ id, tipo, emitidoEm, prescritor, vias })),
@@ -265,7 +284,7 @@ function registrar(server, router, { usuarios }) {
     const db = estado();
     const animalId = Number(req.params[0]);
     const hoje = hojeIso();
-    const { retornoDiasMaximo } = config();
+    const retornoDiasMaximo = prazoRetorno(req.clinicaId);
     res.json(db.atendimentos.filter((a) => a.animalId === animalId && a.tipo !== 'Retorno')
       .sort((a, b) => b.data.localeCompare(a.data) || b.id - a.id)
       .map((a) => {
@@ -327,7 +346,7 @@ function registrar(server, router, { usuarios }) {
     if (c.tipo === 'Retorno') {
       const origem = db.atendimentos.find((a) => a.id === Number(c.atendimentoOrigemId));
       if (!origem || origem.animalId !== animal.id) return recusar(res, 422, 'Escolha o atendimento de origem do retorno.', { campos: ['atendimentoOrigemId'] });
-      const { retornoDiasMaximo } = config();
+      const retornoDiasMaximo = prazoRetorno(clinica.id);
       const dias = diasEntre(origem.data, hoje);
       if (dias > retornoDiasMaximo) return recusar(res, 422, `O atendimento de origem foi há ${dias} dias. Retorno vale até ${retornoDiasMaximo} dias; abra como nova consulta.`, { campos: ['tipo'] });
       atendimentoOrigemId = origem.id;
@@ -370,20 +389,15 @@ function registrar(server, router, { usuarios }) {
       if (eq.erro) return recusar(res, 422, eq.erro, { campos: ['equipe'] });
       equipe = eq.equipe;
     }
-    if (c.retornoPrevisto && c.retornoPrevisto < a.data) return recusar(res, 422, 'A data prevista de retorno não pode ser anterior ao atendimento.', { campos: ['retornoPrevisto'] });
     const diag = c.diagnosticoPrincipal ?? a.diagnosticoPrincipal ?? {};
     // campos que só a API muda: número, data e hora (RF-04), clínica, situação, comentários, adendos e histórico
-    const fixos = ['id', 'numero', 'data', 'dataHora', 'clinicaId', 'animalId', 'tipo', 'atendimentoOrigemId', 'status', 'comentarios', 'adendos', 'historico', 'criadoPor', 'validadoPor', 'validadoEm', 'pesoKg', 'escoreCorporal'];
+    const fixos = ['id', 'numero', 'data', 'dataHora', 'clinicaId', 'animalId', 'tipo', 'atendimentoOrigemId', 'status', 'comentarios', 'adendos', 'historico', 'criadoPor', 'validadoPor', 'validadoEm', 'pesoKg', 'escoreCorporal', 'retornoPrevisto', 'retornoProgramado', 'tcle', 'relatoCaso'];
     req.body = {
       ...a, ...c, ...Object.fromEntries(fixos.map((k) => [k, a[k]])), equipe,
       aluno: equipe.alunos.map((x) => x.nome).join(', '), professor: equipe.professores.map((x) => x.nome).join(', '),
       diagnostico: texto(diag.nome) || texto(diag.suspeita) || texto(c.queixaPrincipal ?? a.queixaPrincipal),
       atualizadoEm: agora(),
     };
-    // RF-28: a data prevista de retorno aparece na ficha do paciente
-    if ((c.retornoPrevisto ?? null) !== (a.retornoPrevisto ?? null)) {
-      router.db.get('animais').find({ id: a.animalId }).assign({ proximoRetorno: c.retornoPrevisto || null }).write();
-    }
     next();
   });
 
@@ -622,6 +636,8 @@ function registrar(server, router, { usuarios }) {
     c.icone ||= c.pendente ? 'hourglass_top' : 'description';
     c.info = texto(c.info);
     c.pendente = !!c.pendente;
+    c.situacao = c.anexos.length ? 'Resultado disponível' : c.pendente ? 'Solicitado' : 'Realizado';
+    c.dataSolicitacao = c.dataSolicitacao ?? c.data ?? hojeIso();
     c.registradoPor = pessoa(req.usuario);
     next();
   });
@@ -629,7 +645,9 @@ function registrar(server, router, { usuarios }) {
   server.put(/^\/exames\/(\d+)$/, (req, res, next) => {
     const atual = estado().exames.find((x) => x.id === Number(req.params[0]));
     if (!atual) return recusar(res, 404, 'Exame não encontrado.');
-    req.body = { ...req.body, anexos: atual.anexos ?? [], atendimentoId: atual.atendimentoId ?? null, registradoPor: atual.registradoPor ?? null };
+    const protegidos = Object.fromEntries(['situacao', 'solicitacaoId', 'dataSolicitacao', 'solicitadoPor', 'validacao', 'motivoCancelamento', 'historicoSituacao', 'historicoAnexos'].filter((k) => atual[k] !== undefined).map((k) => [k, atual[k]]));
+    req.body = { ...req.body, ...protegidos, anexos: atual.anexos ?? [], atendimentoId: atual.atendimentoId ?? null, registradoPor: atual.registradoPor ?? null };
+    if (atual.situacao === 'Cancelado' && req.body.pendente) req.body.pendente = false;
     next();
   });
   server.patch(/^\/exames\/\d+$/, (req, res) => recusar(res, 405, 'Use PUT com o exame completo.'));
@@ -651,7 +669,9 @@ function registrar(server, router, { usuarios }) {
     // texto gerado automaticamente acompanha os anexos; texto escrito pelo usuário é mantido
     const automatico = atual.pendente || !atual.info || atual.info === descreverAnexos(atual.anexos ?? []);
     const info = automatico ? descreverAnexos(anexos) : atual.info;
-    res.status(201).json(exame.assign({ anexos, pendente: false, icone: ICONE_ANEXO(anexos[0].tipo), info }).write());
+    if (atual.situacao === 'Cancelado') return recusar(res, 409, 'Exame cancelado não recebe resultado.');
+    const historicoSituacao = [...(atual.historicoSituacao ?? []), { de: atual.situacao ?? 'Solicitado', para: 'Resultado disponível', dataHora: agora(), usuario: pessoa(req.usuario), motivo: 'Arquivo anexado' }];
+    res.status(201).json(exame.assign({ anexos, pendente: false, situacao: 'Resultado disponível', historicoSituacao, icone: ICONE_ANEXO(anexos[0].tipo), info }).write());
   });
 
   server.delete(/^\/exames\/(\d+)\/anexos\/([0-9a-f-]{36})$/, (req, res) => {
@@ -667,7 +687,7 @@ function registrar(server, router, { usuarios }) {
     const historicoAnexos = [...(atual.historicoAnexos ?? []), { acao: 'Anexo removido', arquivoId: removido.arquivoId, nome: removido.nome, dataHora: agora(), usuario: pessoa(req.usuario) }];
     const automatico = atual.info === descreverAnexos(atual.anexos);
     const info = automatico ? (anexos.length ? descreverAnexos(anexos) : 'Sem resultado anexado') : atual.info;
-    res.json(exame.assign({ anexos, historicoAnexos, icone: anexos.length ? ICONE_ANEXO(anexos[0].tipo) : 'description', info }).write());
+    res.json(exame.assign({ anexos, historicoAnexos, ...(anexos.length ? {} : { situacao: 'Realizado' }), icone: anexos.length ? ICONE_ANEXO(anexos[0].tipo) : 'description', info }).write());
   });
 
   server.all(/^\/receituarios\/\d+$/, (req, res, next) => (['PUT', 'PATCH', 'DELETE'].includes(req.method) ? recusar(res, 409, 'Receituário emitido não é alterado nem apagado.') : next()));

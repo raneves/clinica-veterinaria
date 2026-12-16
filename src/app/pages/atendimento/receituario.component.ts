@@ -8,7 +8,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { catchError, map, of, switchMap } from 'rxjs';
 import { AtendimentoClinicoService } from '../../core/api/atendimento-clinico.service';
-import { Receituario } from '../../core/models/atendimento.models';
+import { RequisitosService } from '../../core/api/requisitos.service';
+import { ItemPrescricao, Receituario } from '../../core/models/atendimento.models';
 import { CpfPipe, TelefonePipe } from '../../shared/formato.pipes';
 import { unidadeVolume } from './secoes/secao-prescricao.component';
 import { AvatarComponent } from '../../shared/avatar.component';
@@ -19,7 +20,10 @@ import { AvatarComponent } from '../../shared/avatar.component';
   template: `
     @let r = receita();
     @if (r === undefined) { <p class="msg">Carregando…</p> }
-    @else if (r === null) { <p class="msg">Receituário não encontrado.</p> }
+    @else if (r === null) {
+      <div class="pv-state erro" role="alert"><mat-icon>error</mat-icon><p>Receituário não encontrado.</p>
+        <a mat-stroked-button routerLink="/atendimentos">Voltar para os atendimentos</a></div>
+    }
     @else {
       <div class="barra-acoes nao-imprimir">
         <a mat-button [routerLink]="['/atendimentos', r.numeroAtendimento]"><mat-icon>arrow_back</mat-icon>Voltar ao atendimento</a>
@@ -62,9 +66,24 @@ import { AvatarComponent } from '../../shared/avatar.component';
             }
           </ol>
 
+          <!-- RF-46: orientações práticas ao responsável (só na via que fica com ele) -->
+          @if (via === 'Responsável') {
+            <section class="orientacoes">
+              <h2>Orientações ao responsável</h2>
+              <ul>
+                @for (p of r.itens; track p.id) {
+                  <li><b>{{ p.medicamento }}</b>: dar {{ p.dose }}@if (p.volume) { ({{ p.volume | number: '1.0-2' : 'pt-BR' }} {{ unidade(p.unidadeConcentracao) }}) } por via {{ p.via.toLowerCase() }}.
+                    {{ horarios(p) }} {{ duracao(p, r.emitidoEm) }}</li>
+                }
+              </ul>
+              <p class="aviso-orient">Não interrompa nem troque o medicamento sem falar com a clínica. Em caso de vômito, reação ou piora, procure a clínica: {{ r.clinica.telefone ? (r.clinica.telefone | telefone) : r.clinica.nome }}.</p>
+            </section>
+          }
+
           <footer>
             <p>{{ r.clinica.cidade }}/{{ r.clinica.uf }}, {{ r.emitidoEm | date: "dd 'de' MMMM 'de' yyyy, HH:mm" }}</p>
             <div class="assinatura"><span></span><b>{{ r.prescritor.nome }}</b><small>Médico(a)-veterinário(a) · {{ r.prescritor.crmv }}</small></div>
+            @if (codigo()) { <p class="verificacao">Código de verificação: <b class="num">{{ codigo() }}</b> · confira em Receituários › verificar</p> }
             @if (r.tipo === 'Controle especial') {
               <div class="caixas">
                 <div class="caixa"><b>Identificação do comprador</b><span>Nome:</span><span>RG / órgão emissor:</span><span>Endereço:</span><span>Cidade / UF:</span><span>Telefone:</span></div>
@@ -88,6 +107,8 @@ import { AvatarComponent } from '../../shared/avatar.component';
     .ident { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; > div { display: flex; flex-direction: column; gap: 2px; } .rot { font-size: 11px; text-transform: uppercase; color: #555; } }
     .itens { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 14px; flex: 1;
       .med { display: flex; gap: 6px; flex-wrap: wrap; .qtd { margin-left: auto; font-weight: 600; } } .obs { font-style: italic; color: #333; } }
+    .orientacoes { border: 1px solid #999; border-radius: 4px; padding: 8px 12px; h2 { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; } ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; } .aviso-orient { margin: 6px 0 0; font-size: 11.5px; color: #333; } }
+    .verificacao { font-size: 11px; color: #333; }
     footer { display: flex; flex-direction: column; gap: 18px; p { margin: 0; text-align: right; } }
     .assinatura { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 300px; span { width: 100%; border-top: 1px solid #111; margin-bottom: 4px; } }
     .caixas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -110,6 +131,29 @@ export class ReceituarioComponent {
     switchMap(id => this.service.receituario(id).pipe(map(r => r as Receituario | null), catchError(() => of(null)))),
   ));
   protected readonly vias = computed(() => this.receita()?.vias ?? []);
+  private readonly req = inject(RequisitosService);
+  /** RNF-07: código que prova que o receituário emitido não foi alterado. */
+  protected readonly codigo = toSignal(toObservable(this.id).pipe(switchMap(id => this.req.verificacao(Number(id)).pipe(map(v => v.codigo), catchError(() => of(''))))), { initialValue: '' });
+
+  /** Horários sugeridos pela frequência (a clínica orienta; o responsável ajusta à sua rotina). */
+  protected horarios(p: ItemPrescricao): string {
+    const f = p.frequencia.toUpperCase();
+    if (f.startsWith('SID')) return 'Uma vez ao dia, de manhã (por exemplo, às 08:00).';
+    if (f.startsWith('BID')) return 'A cada 12 horas (por exemplo, às 08:00 e às 20:00).';
+    if (f.startsWith('TID')) return 'A cada 8 horas (por exemplo, às 06:00, 14:00 e 22:00).';
+    if (f.startsWith('QID')) return 'A cada 6 horas (por exemplo, às 06:00, 12:00, 18:00 e 00:00).';
+    if (f.includes('48')) return 'Um dia sim, um dia não, sempre no mesmo horário.';
+    if (f.startsWith('SEMANAL')) return 'Uma vez por semana, sempre no mesmo dia.';
+    if (f.includes('ÚNICA') || f.includes('UNICA')) return 'Dose única.';
+    return `${p.frequencia}.`;
+  }
+  /** Quantos dias e até quando (a partir da data da receita). */
+  protected duracao(p: ItemPrescricao, emitidoEm: string): string {
+    const n = Number(/\d+/.exec(p.duracao)?.[0]);
+    if (!n || !/dia/i.test(p.duracao)) return `Duração: ${p.duracao}.`;
+    const fim = new Date(emitidoEm); fim.setDate(fim.getDate() + n - 1);
+    return `Por ${n} dia${n > 1 ? 's' : ''}, até ${fim.toLocaleDateString('pt-BR')}.`;
+  }
   protected readonly unidade = unidadeVolume;
   protected imprimir(): void { window.print(); }
 }

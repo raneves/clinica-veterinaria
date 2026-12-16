@@ -1,6 +1,6 @@
 // RF-13 (lista de problemas em três quadros: problema, diagnósticos diferenciais e conduta), RF-14 (diagnóstico principal,
 // obrigatório para validar) e RF-28 (data prevista de retorno). Professor, médico-veterinário e RT podem incluir exames na lista (RF-04).
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
@@ -16,13 +16,15 @@ import { CatalogoService } from '../../../core/api/catalogo.service';
 import { AtendimentoClinico, ItemLista, Problema } from '../../../core/models/atendimento.models';
 import { DialogosService } from '../../../shared/dialogs/dialogos.service';
 import { AtendimentoStore } from '../atendimento.store';
+import { criarAutosave } from '../autosave';
+import { RetornoProgramadoComponent } from '../retorno-programado.component';
 import { NotasSecaoComponent } from './notas-secao.component';
+import { semAcento } from '../../../core/util/texto';
 
-const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 @Component({
   selector: 'app-secao-raciocinio',
-  imports: [ReactiveFormsModule, MatAutocompleteModule, MatButtonModule, MatChipsModule, MatFormFieldModule, MatIconModule, MatInputModule, MatSelectModule, MatTooltipModule, NotasSecaoComponent],
+  imports: [RetornoProgramadoComponent, ReactiveFormsModule, MatAutocompleteModule, MatButtonModule, MatChipsModule, MatFormFieldModule, MatIconModule, MatInputModule, MatSelectModule, MatTooltipModule, NotasSecaoComponent],
   template: `
     <app-notas-secao secao="raciocinio" />
     @if (form(); as f) {
@@ -70,7 +72,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
         <div formGroupName="diagnosticoPrincipal" class="pv-grid">
           <mat-form-field>
             <mat-label>Diagnóstico (lista padronizada)</mat-label>
-            <input matInput formControlName="nome" [matAutocomplete]="auto" (input)="filtroDiag.set($any($event.target).value)">
+            <input #q matInput formControlName="nome" [matAutocomplete]="auto" (input)="filtroDiag.set(q.value)">
             <mat-autocomplete #auto (optionSelected)="escolherDiagnostico(f, $event)">
               @for (x of diagnosticosFiltrados(); track x.id) { <mat-option [value]="x.nome">{{ x.nome }}</mat-option> }
             </mat-autocomplete>
@@ -81,12 +83,9 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
           <mat-form-field class="span-all"><mat-label>Suspeita clínica (texto livre)</mat-label><input matInput formControlName="suspeita" placeholder="Quando o diagnóstico ainda depende dos exames"></mat-form-field>
         </div>
 
+
         <h3>Retorno</h3>
-        <mat-form-field class="retorno">
-          <mat-label>Data prevista de retorno</mat-label>
-          <input matInput type="date" formControlName="retornoPrevisto" [min]="store.atendimento()?.data">
-          <mat-hint>Aparece na lista de retornos da recepção.</mat-hint>
-        </mat-form-field>
+        <app-retorno-programado />
 
         @if (editavel()) {
           <div class="rodape-secao"><span></span><button mat-flat-button type="submit" [disabled]="salvando() || f.pristine"><mat-icon>save</mat-icon>Salvar raciocínio clínico</button></div>
@@ -114,6 +113,7 @@ export class SecaoRaciocinioComponent {
   private readonly catalogo = inject(CatalogoService);
   private readonly dialogos = inject(DialogosService);
   private readonly fb = inject(FormBuilder);
+  private readonly ligarAutosave = criarAutosave(this.store, 'raciocinio', () => this.form(), () => this.parcial(), inject(DestroyRef));
 
   protected readonly form = signal<FormGroup | null>(null);
   protected readonly salvando = signal(false);
@@ -130,8 +130,8 @@ export class SecaoRaciocinioComponent {
     return [...grupos.entries()].map(([categoria, itens]) => ({ categoria, itens }));
   });
   protected readonly diagnosticosFiltrados = computed(() => {
-    const q = norm(this.filtroDiag());
-    return this.diagnosticos().filter(d => !q || norm(d.nome).includes(q)).slice(0, 30);
+    const q = semAcento(this.filtroDiag());
+    return this.diagnosticos().filter(d => !q || semAcento(d.nome).includes(q)).slice(0, 30);
   });
 
   constructor() {
@@ -158,10 +158,10 @@ export class SecaoRaciocinioComponent {
     const f = this.fb.group({
       problemas: this.fb.array((a.raciocinio?.problemas ?? []).map(p => this.problemaForm(p))),
       diagnosticoPrincipal: this.fb.group({ diagnosticoId: this.fb.control<number | null>(d.diagnosticoId ?? null), nome: [d.nome ?? ''], suspeita: [d.suspeita ?? ''], prognostico: [d.prognostico ?? ''] }),
-      retornoPrevisto: [a.retornoPrevisto ?? ''],
     });
     if (!(a.raciocinio?.problemas ?? []).length && this.editavel()) (f.controls.problemas as FormArray).push(this.problemaForm(), { emitEvent: false });
     if (!this.editavel()) f.disable({ emitEvent: false });
+    this.ligarAutosave(f);
     this.form.set(f);
   }
 
@@ -194,6 +194,16 @@ export class SecaoRaciocinioComponent {
     }).pipe(filter(Boolean)).subscribe(() => { this.store.aviso('Exame incluído na lista.'); this.recarregarExames.next(); });
   }
 
+  private parcial(): Partial<AtendimentoClinico> | null {
+    const f = this.form();
+    if (!f) return null;
+    const v = f.getRawValue();
+    const diag = v.diagnosticoPrincipal;
+    if (diag.diagnosticoId && this.diagnosticos().find(x => x.id === diag.diagnosticoId)?.nome !== diag.nome) diag.diagnosticoId = null;
+    const problemas = (v.problemas as Problema[]).filter(p => p.descricao?.trim() || p.diferenciais.length || p.planoDiagnostico?.trim() || p.planoTerapeutico?.trim());
+    return { raciocinio: { problemas }, diagnosticoPrincipal: diag };
+  }
+
   protected salvar(): void {
     const f = this.form();
     if (!f) return;
@@ -203,7 +213,7 @@ export class SecaoRaciocinioComponent {
     if (diag.diagnosticoId && this.diagnosticos().find(x => x.id === diag.diagnosticoId)?.nome !== diag.nome) diag.diagnosticoId = null;
     const problemas = (v.problemas as Problema[]).filter(p => p.descricao?.trim() || p.diferenciais.length || p.planoDiagnostico?.trim() || p.planoTerapeutico?.trim());
     this.salvando.set(true);
-    this.store.salvar({ raciocinio: { problemas }, diagnosticoPrincipal: diag, retornoPrevisto: v.retornoPrevisto || null }, 'Raciocínio clínico salvo.').subscribe({
+    this.store.salvar({ raciocinio: { problemas }, diagnosticoPrincipal: diag }, 'Raciocínio clínico salvo.').subscribe({
       next: () => { this.salvando.set(false); f.markAsPristine(); },
       error: () => this.salvando.set(false),
     });

@@ -2,7 +2,7 @@
 // O aluno redige o rascunho; o professor ou médico-veterinário assina, dando ciência do que o aluno prescreveu, e emite a receita.
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
@@ -18,6 +18,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { Observable, Subject, catchError, debounceTime, filter, of, switchMap } from 'rxjs';
 import { AtendimentoClinicoService } from '../../../core/api/atendimento-clinico.service';
 import { CatalogoService } from '../../../core/api/catalogo.service';
+import { RequisitosService } from '../../../core/api/requisitos.service';
+import { EventoPrescricao } from '../../../core/models/requisitos.models';
 import { ItemPrescricao, Medicamento, NovoItemPrescricao } from '../../../core/models/atendimento.models';
 import { DialogosService } from '../../../shared/dialogs/dialogos.service';
 import { StatusBadgeComponent } from '../../../shared/status-badge.component';
@@ -72,7 +74,7 @@ export function unidadeVolume(unidadeConcentracao: string): string {
         <h3>{{ form.controls.id.value ? 'Alterar item' : 'Novo item' }}</h3>
         <div class="campos">
           <mat-form-field class="dois"><mat-label>Medicamento (busque por nome ou princípio ativo)</mat-label>
-            <input matInput formControlName="medicamento" [matAutocomplete]="auto" (input)="busca$.next($any($event.target).value)" required>
+            <input #q matInput formControlName="medicamento" [matAutocomplete]="auto" (input)="busca$.next(q.value)" required>
             <mat-autocomplete #auto (optionSelected)="escolher($event)">
               @for (m of sugestoes(); track m.id) {
                 <mat-option [value]="m"><b>{{ m.nomeComercial }}</b> · {{ m.principioAtivo }} · {{ m.apresentacao }}@if (m.controleEspecial) { · <span class="ctrl">controle especial</span> }</mat-option>
@@ -178,6 +180,15 @@ export function unidadeVolume(unidadeConcentracao: string): string {
 export class SecaoPrescricaoComponent {
   protected readonly store = inject(AtendimentoStore);
   private readonly service = inject(AtendimentoClinicoService);
+  private readonly requisitos = inject(RequisitosService);
+  protected readonly eventos = toSignal(toObservable(computed(() => ({ id: this.store.atendimento()?.id, n: this.store.dados()?.prescricoes.length, t: this.store.dados()?.prescricoes.map(p => p.situacao + p.id).join() })))
+    .pipe(switchMap(({ id }) => (id ? this.requisitos.eventosPrescricao(id).pipe(catchError(() => of([] as EventoPrescricao[]))) : of([] as EventoPrescricao[])))), { initialValue: [] as EventoPrescricao[] });
+  protected resumo(e: EventoPrescricao): string {
+    const m = e.mudancas as Record<string, unknown> | null;
+    if (!m) return '';
+    if ('medicamento' in m && typeof m['medicamento'] === 'string') return String(m['medicamento']);
+    return Object.entries(m).map(([k, v]) => { const x = v as { antes?: unknown; depois?: unknown }; return `${k}: ${x?.antes ?? '—'} → ${x?.depois ?? '—'}`; }).join('; ');
+  }
   private readonly catalogo = inject(CatalogoService);
   private readonly dialogos = inject(DialogosService);
   private readonly fb = inject(FormBuilder);

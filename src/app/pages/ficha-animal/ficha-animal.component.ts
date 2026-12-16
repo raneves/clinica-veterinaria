@@ -14,6 +14,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { ExamesAbertosComponent } from './exames-abertos.component';
 import { DominioService } from '../../core/api/dominio.service';
 import { FichaService } from '../../core/api/ficha.service';
 import { AtendimentoService, ExameService, PrescricaoService, VacinaService } from '../../core/api/prontuario.services';
@@ -43,7 +44,7 @@ function mensagemErroFicha(e: unknown): string {
   imports: [
     DatePipe, DecimalPipe, LowerCasePipe, RouterLink, MatButtonModule, MatCardModule, MatChipsModule, MatIconModule,
     MatProgressSpinnerModule, MatSnackBarModule, MatTableModule, MatTabsModule, MatTooltipModule, StatusBadgeComponent, TelefonePipe,
-    AvatarComponent, AnexosExameComponent,
+    AvatarComponent, AnexosExameComponent, ExamesAbertosComponent,
   ],
   templateUrl: './ficha-animal.component.html',
   styleUrl: './ficha-animal.component.scss',

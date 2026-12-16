@@ -1,6 +1,6 @@
 // RF-15: tratamentos feitos durante a consulta. Os campos mudam conforme o tipo: medicamento aplicado (princípio ativo,
 // dose, volume e via), coleta de material biológico (material, forma e local) ou manejo de ferida (localização e materiais).
-import { ChangeDetectionStrategy, Component, effect, inject, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
@@ -13,6 +13,7 @@ import { Subject, catchError, debounceTime, of, switchMap } from 'rxjs';
 import { CatalogoService } from '../../../core/api/catalogo.service';
 import { AtendimentoClinico, Medicamento, Procedimento } from '../../../core/models/atendimento.models';
 import { AtendimentoStore } from '../atendimento.store';
+import { criarAutosave } from '../autosave';
 import { NotasSecaoComponent } from './notas-secao.component';
 
 @Component({
@@ -35,7 +36,7 @@ import { NotasSecaoComponent } from './notas-secao.component';
                 @case ('medicamento') {
                   <div class="campos">
                     <mat-form-field><mat-label>Medicamento</mat-label>
-                      <input matInput formControlName="medicamento" [matAutocomplete]="auto" (input)="busca$.next($any($event.target).value)">
+                      <input #q matInput formControlName="medicamento" [matAutocomplete]="auto" (input)="busca$.next(q.value)">
                       <mat-autocomplete #auto (optionSelected)="escolher(g, $event)">
                         @for (m of sugestoes(); track m.id) { <mat-option [value]="m">{{ m.nomeComercial }} · {{ m.apresentacao }}</mat-option> }
                       </mat-autocomplete></mat-form-field>
@@ -89,6 +90,7 @@ export class SecaoProcedimentosComponent {
   protected readonly store = inject(AtendimentoStore);
   private readonly catalogo = inject(CatalogoService);
   private readonly fb = inject(FormBuilder);
+  private readonly ligarAutosave = criarAutosave(this.store, 'procedimentos', () => this.form(), () => this.parcial(), inject(DestroyRef));
   protected readonly form = signal<FormGroup | null>(null);
   protected readonly salvando = signal(false);
   protected readonly editavel = signal(false);
@@ -118,6 +120,7 @@ export class SecaoProcedimentosComponent {
   private montar(a: AtendimentoClinico): void {
     const f = this.fb.group({ procedimentos: this.fb.array((a.procedimentos ?? []).map(p => this.item(p))) });
     if (!this.editavel()) f.disable({ emitEvent: false });
+    this.ligarAutosave(f);
     this.form.set(f);
   }
   protected lista(f: FormGroup): FormArray<FormGroup> { return f.get('procedimentos') as FormArray<FormGroup>; }
@@ -128,17 +131,24 @@ export class SecaoProcedimentosComponent {
   }
 
   /** Guarda só os campos do tipo escolhido. */
-  protected salvar(): void {
+  private parcial(): Partial<AtendimentoClinico> | null {
     const f = this.form();
-    if (!f) return;
+    if (!f) return null;
     const campos: Record<string, (keyof Procedimento)[]> = {
       medicamento: ['medicamento', 'principioAtivo', 'dose', 'volume', 'via'], coleta: ['material', 'forma', 'local'], ferida: ['localizacao', 'manejo', 'materiais'],
     };
     const procedimentos = (f.getRawValue().procedimentos as Procedimento[]).map(p => ({
       tipo: p.tipo, descricao: p.descricao?.trim() ?? '', ...Object.fromEntries(campos[p.tipo].map(c => [c, String(p[c] ?? '').trim()])),
     })) as Procedimento[];
+    return { procedimentos };
+  }
+
+  protected salvar(): void {
+    const f = this.form();
+    const p = this.parcial();
+    if (!f || !p) return;
     this.salvando.set(true);
-    this.store.salvar({ procedimentos }, 'Procedimentos salvos.').subscribe({
+    this.store.salvar(p, 'Procedimentos salvos.').subscribe({
       next: () => { this.salvando.set(false); f.markAsPristine(); },
       error: () => this.salvando.set(false),
     });

@@ -2,9 +2,10 @@
 // Indicadores são agregados e não trazem dados pessoais de responsáveis (RNF-15). O relatório por aluno (portfólio, RF-37)
 // mostra só os atendimentos do próprio aluno; coordenação, professor e administrador escolhem o aluno.
 // Filtros comuns: clinicaId (vazio = todas as clínicas do usuário), de e ate (data do atendimento, yyyy-MM-dd), especieId.
+const { semAcentoTrim } = require('./texto');
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const texto = (v) => String(v ?? '').trim();
-const norm = (s) => texto(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const norm = semAcentoTrim;
 const horasEntre = (de, ate) => (Date.parse(ate) - Date.parse(de)) / 3_600_000;
 const pct = (parte, total) => (total ? Math.round((parte / total) * 1000) / 10 : null);
 

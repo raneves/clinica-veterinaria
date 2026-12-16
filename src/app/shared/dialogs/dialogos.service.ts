@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Observable, map } from 'rxjs';
 import { ConfirmDialogComponent, DadosConfirmacao } from './confirm-dialog.component';
 import { DadosFormulario, FormDialogComponent } from './form-dialog.component';
+import { DadosTexto, MotivoDialogComponent } from './motivo-dialog.component';
 
 @Injectable({ providedIn: 'root' })
 export class DialogosService {
@@ -11,6 +12,12 @@ export class DialogosService {
   confirmar(dados: DadosConfirmacao): Observable<boolean> {
     return this.dialog.open<ConfirmDialogComponent, DadosConfirmacao, boolean>(ConfirmDialogComponent, { data: dados, width: '440px' })
       .afterClosed().pipe(map(Boolean));
+  }
+
+  /** Pede um texto (motivo, justificativa). Emite o texto, ou `null` se o usuário cancelar. */
+  pedirTexto(dados: DadosTexto): Observable<string | null> {
+    return this.dialog.open<MotivoDialogComponent, DadosTexto, string | null>(MotivoDialogComponent, { data: dados, width: '480px', maxWidth: '95vw' })
+      .afterClosed().pipe(map(v => v ?? null));
   }
 
   /** Abre o formulário; emite `true` se o registro foi salvo. */

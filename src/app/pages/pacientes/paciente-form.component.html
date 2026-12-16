@@ -26,6 +26,8 @@
         </mat-card-content>
       </mat-card>
 
+      @if (editando()) { <app-responsaveis-animal [animalId]="+id()!" /> }
+
       <mat-card>
         <mat-card-header><mat-card-title>Identificação do paciente</mat-card-title></mat-card-header>
         <mat-card-content class="grid">

@@ -27,6 +27,9 @@ export class AtendimentoClinicoService {
   /** Grava o atendimento inteiro; número, data, situação e histórico são mantidos pela API. */
   salvar(a: AtendimentoClinico): Observable<AtendimentoClinico> { return this.http.put<AtendimentoClinico>(`${this.api}/atendimentos/${a.id}`, a); }
 
+  /** RF-44: salvamento automático do rascunho (a API registra na auditoria como rascunho automático). */
+  salvarRascunho(a: AtendimentoClinico): Observable<AtendimentoClinico> { return this.http.put<AtendimentoClinico>(`${this.api}/atendimentos/${a.id}`, a, { params: { rascunho: 1 } }); }
+
   anteriores(animalId: number): Observable<AtendimentoAnterior[]> {
     return this.http.get<AtendimentoAnterior[]>(`${this.api}/animais/${animalId}/atendimentos-anteriores`);
   }

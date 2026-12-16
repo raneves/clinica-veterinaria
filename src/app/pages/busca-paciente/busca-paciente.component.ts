@@ -20,6 +20,7 @@ import { AnimalBusca, Escopo, ResultadoBusca } from '../../core/models/paciente.
 import { descricaoAnimal, iconeAnimal } from '../../core/util/animal.util';
 import { CpfPipe, TelefonePipe } from '../../shared/formato.pipes';
 import { StatusBadgeComponent } from '../../shared/status-badge.component';
+import { semAcento } from '../../core/util/texto';
 
 export interface Trecho { texto: string; destaque: boolean; }
 interface Estado { carregando: boolean; erro: boolean; resultados: ResultadoBusca[]; }
@@ -101,7 +102,7 @@ export class BuscaPacienteComponent {
   /** Divide o texto em trechos para destacar o que foi buscado, ignorando acentos. */
   destacar(texto: string, aplicar = true): Trecho[] {
     const termo = this.termo().trim();
-    const i = aplicar && termo ? this.norm(texto).indexOf(this.norm(termo)) : -1;
+    const i = aplicar && termo ? semAcento(texto).indexOf(semAcento(termo)) : -1;
     if (i < 0) return [{ texto, destaque: false }];
     return [
       { texto: texto.slice(0, i), destaque: false },
@@ -110,5 +111,4 @@ export class BuscaPacienteComponent {
     ];
   }
 
-  private norm(s: string): string { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
 }

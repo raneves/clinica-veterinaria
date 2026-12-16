@@ -57,6 +57,7 @@
         <div><dt>Outros pacientes do responsável</dt><dd>@for (o of f.outrosAnimais; track o.id) { <a [routerLink]="['/ficha-animal', o.id]">{{ o.nome }} ({{ especie(o) | lowercase }})</a> } @empty { — }</dd></div>
       </dl>
     </mat-card>
+    <app-exames-abertos [animalId]="animal.id" />
 
     <!-- Resumo -->
     <div class="stats">

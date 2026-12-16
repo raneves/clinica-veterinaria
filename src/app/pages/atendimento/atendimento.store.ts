@@ -65,6 +65,23 @@ export class AtendimentoStore {
     }));
   }
 
+  /** RF-44: situação do salvamento automático, mostrada no cabeçalho do atendimento. */
+  readonly rascunho = signal<{ estado: 'ocioso' | 'salvando' | 'salvo' | 'erro'; em: Date | null }>({ estado: 'ocioso', em: null });
+
+  /**
+   * Salva o rascunho sem aviso e sem recarregar os formulários (quem digita não perde o cursor).
+   * O que foi salvo entra no estado local para as demais seções partirem do dado atual.
+   */
+  salvarRascunho(parcial: Partial<AtendimentoClinico>): Observable<AtendimentoClinico | null> {
+    const a = this.atendimento();
+    if (!a) return of(null);
+    this.rascunho.update(r => ({ ...r, estado: 'salvando' }));
+    return this.service.salvarRascunho({ ...a, ...parcial }).pipe(
+      tap(novo => { this.dados.update(d => (d ? { ...d, atendimento: { ...novo, ...Object.fromEntries(Object.keys(parcial).map(k => [k, (parcial as Record<string, unknown>)[k]])) } as AtendimentoClinico } : d)); this.rascunho.set({ estado: 'salvo', em: new Date() }); }),
+      catchError(() => { this.rascunho.update(r => ({ ...r, estado: 'erro' })); return of(null); }),
+    );
+  }
+
   /** Atualiza o atendimento com a resposta de uma ação (enviar, devolver, validar, comentar). */
   aplicar(a: AtendimentoClinico): void { this.dados.update(d => (d ? { ...d, atendimento: a } : d)); }
 

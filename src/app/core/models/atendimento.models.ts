@@ -2,7 +2,7 @@
 import { Animal, DataIso, Exame, Responsavel, StatusAtendimento } from './clinica.models';
 
 export type TipoAtendimento = 'Primeira consulta' | 'Retorno' | 'Nova consulta';
-export type Secao = 'abertura' | 'peso' | 'anamnese' | 'exame' | 'raciocinio' | 'procedimentos' | 'prescricao' | 'retorno' | 'geral';
+export type Secao = 'abertura' | 'peso' | 'anamnese' | 'exame' | 'raciocinio' | 'procedimentos' | 'prescricao' | 'retorno' | 'anexos' | 'geral';
 
 export interface PessoaRef { id: number | null; nome: string; crmv?: string | null; }
 export interface Equipe { alunos: PessoaRef[]; professores: PessoaRef[]; }
@@ -20,9 +20,14 @@ export interface Anamnese {
 }
 
 /** RF-11 e RF-12. */
+export interface NaoAvaliado { motivo: string; justificativa?: string; }
+export const NAO_AVALIADO = 'Não foi possível avaliar';
 export interface ExameFisico {
   parametros?: Record<string, string>;
-  sistemas?: Record<string, { situacao: 'Normal' | 'Alterado' | ''; descricao: string }>;
+  /** Parâmetros marcados como "não foi possível avaliar", com o motivo (RF-12). */
+  naoAvaliado?: Record<string, NaoAvaliado>;
+  /** "Não avaliado": `motivo` e, no `descricao`, a justificativa (RF-11). */
+  sistemas?: Record<string, { situacao: 'Normal' | 'Alterado' | 'Não avaliado' | ''; descricao: string; motivo?: string }>;
 }
 
 /** RF-13: cada problema liga-se a seus diferenciais e ao plano diagnóstico e terapêutico. */
@@ -51,7 +56,7 @@ export interface Comentario { id: number; secao: Secao; texto: string; autor: Pe
 export interface Adendo { id: number; secao: Secao; texto: string; autor: PessoaRef; dataHora: string; }
 export interface EventoHistorico { acao: string; dataHora: string; usuario: PessoaRef; detalhe: string | null; }
 
-export interface SinaisVitais { fc?: number | null; fr?: number | null; temp?: number | null; tpc?: number | null; }
+export interface SinaisVitais { fc?: number | null; fr?: number | null; temp?: number | null; tpc?: number | null; naoAvaliado?: Record<string, NaoAvaliado>; }
 
 export interface AtendimentoClinico {
   id: number; animalId: number; clinicaId: string; numero: string; data: DataIso; dataHora: string;
@@ -63,6 +68,16 @@ export interface AtendimentoClinico {
   retorno: RegistroRetorno | null; retornoPrevisto: DataIso | null;
   comentarios: Comentario[]; adendos: Adendo[]; historico: EventoHistorico[];
   validadoPor?: PessoaRef | null; validadoEm?: string | null;
+  /** RF-29: TCLE do atendimento. */
+  tcle?: Tcle | null;
+  /** RF-31: potencial para relato de caso. */
+  relatoCaso?: { marcado: boolean; justificativa: string; por: PessoaRef; em: string } | null;
+  /** RF-53: como o retorno foi programado. */
+  retornoProgramado?: { tipo: 'data' | 'previsao' | 'dispensa'; data?: string; dias?: number; justificativa?: string; definidoPor: PessoaRef; em: string } | null;
+}
+export interface Tcle {
+  assinado: boolean; data: DataIso; versaoTermo: string; arquivoId: string; arquivoNome: string;
+  responsavel: { id: number; nome: string } | null; registradoPor: PessoaRef; registradoEm: string;
 }
 
 export interface Pesagem {
@@ -159,4 +174,6 @@ export interface DominiosClinicos {
   tiposProcedimento: { valor: TipoProcedimento; rotulo: string }[]; materiaisColeta: string[]; formasColeta: string[];
   apresentacoes: string[]; unidadesConcentracao: string[]; unidadesDose: string[]; frequencias: string[]; vias: string[];
   adesoes: string[]; gravidades: string[]; desfechosCaso: string[]; origens: string[]; ufs: string[];
+  motivosNaoAvaliado: string[]; vinculosResponsavel: string[]; tabelaEcc: { estado: string; min: number; max: number }[];
+  situacoesExame: string[]; situacoesAgenda: string[];
 }

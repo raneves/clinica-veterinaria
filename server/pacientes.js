@@ -1,5 +1,5 @@
 // Rotas de consulta que o json-server puro não faz: busca de paciente (sem acento) e atendidos recentemente.
-const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const { semAcento: norm } = require('./texto');
 const digitos = (s) => String(s ?? '').replace(/\D/g, '');
 const ESCOPOS = ['all', 'responsavel', 'pet', 'tel', 'cpf'];
 

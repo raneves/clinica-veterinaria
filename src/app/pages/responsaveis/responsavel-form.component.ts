@@ -21,6 +21,7 @@ import { CepService, Endereco } from '../../core/api/cep.service';
 import { CnpjService, EmpresaCnpj, ResultadoCnpj } from '../../core/api/cnpj.service';
 import { DominioService } from '../../core/api/dominio.service';
 import { ResponsavelService } from '../../core/api/responsavel.service';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { NovoResponsavel } from '../../core/models/clinica.models';
 import { mensagemDeErro } from '../../core/util/http-error';
 import { mascara } from '../../core/util/mascaras';
@@ -36,7 +37,7 @@ const PADRAO_TELEFONE = /^\(\d{2}\) \d{4,5}-\d{4}$/;
   selector: 'app-responsavel-form',
   imports: [
     ReactiveFormsModule, RouterLink, MatStepperModule, MatCardModule, MatFormFieldModule, MatInputModule, MatSelectModule,
-    MatChipsModule, MatButtonModule, MatIconModule, MatListModule, MatProgressBarModule, MatProgressSpinnerModule, MatSnackBarModule,
+    MatChipsModule, MatCheckboxModule, MatButtonModule, MatIconModule, MatListModule, MatProgressBarModule, MatProgressSpinnerModule, MatSnackBarModule,
     PageHeaderComponent, StatusBadgeComponent, FotoCampoComponent,
   ],
   templateUrl: './responsavel-form.component.html',
@@ -72,6 +73,8 @@ export class ResponsavelFormComponent {
     uf: ['', Validators.required],
     origem: [''],
     origemOutro: [''],
+    /** RF-61: consentimento para avisos por WhatsApp. */
+    aceitaWhatsapp: [false],
     /** Foto da pessoa (opcional, RF-01): id do arquivo enviado. */
     fotoId: this.fb.control<string | null>(null),
   });
@@ -146,7 +149,7 @@ export class ResponsavelFormComponent {
       next: r => {
         const { id: _id, ativo: _ativo, ...dados } = r;
         this.form.patchValue({
-          complemento: '', origemOutro: '', ...dados, fotoId: r.fotoId ?? null,
+          complemento: '', origemOutro: '', ...dados, aceitaWhatsapp: !!r.avisosWhatsapp?.aceita, fotoId: r.fotoId ?? null,
           telefone: mascara.telefone(r.telefone), telefone2: mascara.telefone(r.telefone2), cpf: mascara.cpf(r.cpf),
           cnpj: mascara.cnpj(r.cnpj), cep: mascara.cep(r.cep),
         }, { emitEvent: false });
@@ -226,8 +229,9 @@ export class ResponsavelFormComponent {
     }
     this.salvando.set(true);
     const v = this.form.getRawValue();
+    const { aceitaWhatsapp, ...resto } = v;
     const dados: NovoResponsavel = {
-      ...v, telefone: soDigitos(v.telefone), telefone2: soDigitos(v.telefone2), cpf: soDigitos(v.cpf), cnpj: soDigitos(v.cnpj), cep: soDigitos(v.cep),
+      ...resto, avisosWhatsapp: { aceita: aceitaWhatsapp, data: null }, telefone: soDigitos(v.telefone), telefone2: soDigitos(v.telefone2), cpf: soDigitos(v.cpf), cnpj: soDigitos(v.cnpj), cep: soDigitos(v.cep),
     };
     const id = Number(this.id());
     const requisicao = this.editando() ? this.service.atualizar(id, dados) : this.service.criar(dados);

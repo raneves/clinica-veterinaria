@@ -43,3 +43,5 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   li { padding: 8px 18px 8px 26px; background: var(--pv-neutral-bg); color: var(--pv-text-muted); font-size: 13.5px; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%);
     &:first-child { padding-left: 16px; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); }
     &.atual { background: var(--pv-primary-600); color: #fff; font-weight: 600; } } }
+
+.rascunho { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12.5px; color: var(--pv-text-muted); mat-icon { font-size: 16px; width: 16px; height: 16px; } &.erro { color: var(--pv-danger); } }

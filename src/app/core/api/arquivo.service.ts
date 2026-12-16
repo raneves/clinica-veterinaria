@@ -4,7 +4,7 @@ import { Observable, catchError, concatMap, from, map, of, shareReplay, tap, toA
 import { environment } from '../../../environments/environment';
 
 /** foto: responsável, paciente e usuário · logo: logomarca da clínica (RF-41) · exame: resultado de exame (RF-50). */
-export type CategoriaArquivo = 'foto' | 'logo' | 'exame';
+export type CategoriaArquivo = 'foto' | 'logo' | 'exame' | 'tcle';
 
 export interface ArquivoInfo {
   id: string; categoria: CategoriaArquivo; nome: string; tipo: string; tamanho: number;
@@ -44,7 +44,7 @@ export class ArquivoService {
   }
 
   /**
-   * RF-50: envia resultados de exames, um por vez. PDF vai como está (até 10 MB); foto de laudo é reduzida e regravada.
+   * RF-50: envia resultados de exames, um por vez. PDF vai como está (até 20 MB); foto de laudo é reduzida e regravada.
    * Erro de arquivo inválido chega como `Error` com a mensagem para o usuário.
    */
   enviarResultados(arquivos: File[]): Observable<ArquivoInfo[]> {
@@ -52,6 +52,11 @@ export class ArquivoService {
       concatMap(f => from(prepararResultado(f)).pipe(concatMap(({ blob, nome }) => this.enviar(blob, 'exame', nome)))),
       toArray(),
     );
+  }
+
+  /** RF-29: envia o TCLE assinado (PDF ou imagem, até 20 MB). */
+  enviarTcle(arquivo: File): Observable<ArquivoInfo> {
+    return from(prepararResultado(arquivo)).pipe(concatMap(({ blob, nome }) => this.enviar(blob, 'tcle', nome)));
   }
 
   /** Abre o arquivo em outra aba (PDF ou imagem). A aba é aberta já no clique, para o navegador não bloquear. */
@@ -84,13 +89,13 @@ export async function prepararImagem(arquivo: File, lado = 800, formato: 'image/
   return new Promise((ok, falha) => canvas.toBlob(b => (b ? ok(b) : falha(new Error('Não foi possível processar a imagem.'))), formato, 0.86));
 }
 
-const LIMITE_RESULTADO = 10 * 1024 * 1024;
+const LIMITE_RESULTADO = 20 * 1024 * 1024;
 const ehPdf = (f: File) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
 
 /** PDF: confere o tamanho. Imagem: reduz para no máximo 2400 px (legível para laudos) e regrava em JPEG. */
 async function prepararResultado(f: File): Promise<{ blob: Blob; nome: string }> {
   if (ehPdf(f)) {
-    if (f.size > LIMITE_RESULTADO) throw new Error(`${f.name} passa de 10 MB.`);
+    if (f.size > LIMITE_RESULTADO) throw new Error(`${f.name} passa de 20 MB.`);
     return { blob: f.type ? f : new Blob([f], { type: 'application/pdf' }), nome: f.name };
   }
   if (!f.type.startsWith('image/') && !/\.(hei[cf]|jpe?g|png|webp)$/i.test(f.name)) throw new Error(`${f.name}: envie PDF ou imagem.`);

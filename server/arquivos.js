@@ -12,7 +12,8 @@ const IMAGENS = ['image/jpeg', 'image/png', 'image/webp'];
 const CATEGORIAS = {
   foto: { rotulo: 'foto', tipos: IMAGENS, maxBytes: 3 * MB },
   logo: { rotulo: 'logomarca', tipos: IMAGENS, maxBytes: 2 * MB },
-  exame: { rotulo: 'resultado de exame', tipos: [...IMAGENS, 'application/pdf'], maxBytes: 10 * MB },
+  exame: { rotulo: 'resultado de exame', tipos: [...IMAGENS, 'application/pdf'], maxBytes: 20 * MB },
+  tcle: { rotulo: 'TCLE assinado', tipos: [...IMAGENS, 'application/pdf'], maxBytes: 20 * MB },
 };
 const EXTENSAO = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'application/pdf': 'pdf' };
 /** Maior corpo aceito em POST /arquivos (usado no body-parser do server.js). */

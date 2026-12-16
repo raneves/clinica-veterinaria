@@ -9,8 +9,8 @@
     <div class="pv-toolbar-busca">
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-icon matPrefix>search</mat-icon>
-        <input matInput type="search" placeholder="Buscar por nome, login ou e-mail" aria-label="Buscar usuário"
-               [value]="lista.termo()" (input)="lista.buscar($any($event.target).value)">
+        <input #q matInput type="search" placeholder="Buscar por nome, login ou e-mail" aria-label="Buscar usuário"
+               [value]="lista.termo()" (input)="lista.buscar(q.value)">
       </mat-form-field>
       <div class="filtros">
         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filtro">

@@ -34,14 +34,16 @@ import { NotasSecaoComponent } from './notas-secao.component';
           @else if (form.controls.pesoKg.hasError('pattern')) { <mat-error>Use números com até 2 casas (ex.: 12,35)</mat-error> }
         </mat-form-field>
         <mat-form-field class="ecc">
-          <mat-label>Escore corporal (1–9)</mat-label>
+          <mat-label>Escore corporal (1–9){{ exigeEcc() ? ' *' : '' }}</mat-label>
           <mat-select formControlName="escoreCorporal">
             <mat-option [value]="null">—</mat-option>
             @for (n of escores; track n) { <mat-option [value]="n">{{ n }}</mat-option> }
           </mat-select>
+          @if (estadoDoEcc(form.controls.escoreCorporal.value); as e) { <mat-hint>Estado nutricional correspondente: {{ e }} (cães e gatos)</mat-hint> }
         </mat-form-field>
         <button mat-flat-button type="submit" [disabled]="salvando()"><mat-icon>monitor_weight</mat-icon>{{ store.temPeso() ? 'Registrar nova pesagem' : 'Registrar peso' }}</button>
       </form>
+      @if (exigeEcc()) { <p class="aviso"><mat-icon>science</mat-icon>Este caso tem autorização de pesquisa: o escore corporal (ECC) é obrigatório.</p> }
       @if (!store.temPeso()) { <p class="aviso"><mat-icon>info</mat-icon>Registre o peso antes da anamnese. Ele também é usado no cálculo das doses.</p> }
     }
 
@@ -106,9 +108,17 @@ export class SecaoPesoComponent {
     { initialValue: [] as Pesagem[] },
   );
 
+  /** RF-12: com TCLE e autorização de pesquisa, o ECC é obrigatório. */
+  protected exigeEcc(): boolean { const c = this.store.dados()?.animal.consentimento; return !!c?.tcle && !!c.pesquisa; }
+  /** Estado nutricional que corresponde ao ECC, pela tabela editável em Listas e faixas. */
+  protected estadoDoEcc(ecc: number | null): string {
+    return ecc ? (this.store.dominios()?.tabelaEcc ?? []).find(x => ecc >= x.min && ecc <= x.max)?.estado ?? '' : '';
+  }
+
   protected registrar(): void {
     if (this.form.invalid) { this.form.markAllAsTouched(); return; }
     const v = this.form.getRawValue();
+    if (this.exigeEcc() && !v.escoreCorporal) { this.store.aviso('Informe o escore corporal (ECC): o caso tem autorização de pesquisa.'); return; }
     const peso = Number(String(v.pesoKg).replace(',', '.'));
     this.salvando.set(true);
     this.service.pesar(this.store.atendimento()!.id, peso, v.escoreCorporal).subscribe({

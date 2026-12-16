@@ -39,9 +39,9 @@
         @if (perfil() !== 'coord' && perfil() !== 'pesquisador') {
           <mat-form-field appearance="outline" subscriptSizing="dynamic" class="busca">
             <mat-icon matPrefix>search</mat-icon>
-            <input matInput type="search" [placeholder]="perfil() === 'recepcao' ? 'Responsável, animal ou telefone' : 'Buscar paciente'"
+            <input #q matInput type="search" [placeholder]="perfil() === 'recepcao' ? 'Responsável, animal ou telefone' : 'Buscar paciente'"
                    [attr.aria-label]="perfil() === 'recepcao' ? 'Buscar por responsável, animal ou telefone' : 'Buscar paciente'"
-                   (keyup.enter)="buscar($any($event.target).value)">
+                   (keyup.enter)="buscar(q.value)">
           </mat-form-field>
         }
         @switch (perfil()) {

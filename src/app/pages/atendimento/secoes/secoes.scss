@@ -10,3 +10,4 @@ h3 { margin: 8px 0 0; font-size: 15px; font-weight: 600; }
 .rodape-secao { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
   padding: 12px 0 4px; background: linear-gradient(to top, #fff 70%, rgba(255, 255, 255, 0)); }
 .bloco-titulo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.historico-presc { margin-top: 12px; summary { cursor: pointer; font-weight: 500; } ol { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; } }

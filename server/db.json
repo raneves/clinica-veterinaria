@@ -21,7 +21,9 @@
       "especieId": 1,
       "especieDescricao": "",
       "racaId": 1,
-      "castrado": true
+      "castrado": true,
+      "outrosResponsaveis": [],
+      "historicoPrincipal": []
     },
     {
       "id": 2,
@@ -44,7 +46,9 @@
       "especieId": 2,
       "especieDescricao": "",
       "racaId": 10,
-      "castrado": false
+      "castrado": false,
+      "outrosResponsaveis": [],
+      "historicoPrincipal": []
     },
     {
       "id": 3,
@@ -67,7 +71,9 @@
       "especieId": 1,
       "especieDescricao": "",
       "racaId": 1,
-      "castrado": false
+      "castrado": false,
+      "outrosResponsaveis": [],
+      "historicoPrincipal": []
     },
     {
       "id": 4,
@@ -90,7 +96,9 @@
       "especieId": 2,
       "especieDescricao": "",
       "racaId": 12,
-      "castrado": false
+      "castrado": false,
+      "outrosResponsaveis": [],
+      "historicoPrincipal": []
     },
     {
       "id": 5,
@@ -113,7 +121,9 @@
       "especieId": 5,
       "especieDescricao": "Coelho",
       "racaId": null,
-      "castrado": false
+      "castrado": false,
+      "outrosResponsaveis": [],
+      "historicoPrincipal": []
     },
     {
       "id": 6,
@@ -136,7 +146,9 @@
       "especieId": 1,
       "especieDescricao": "",
       "racaId": 2,
-      "castrado": false
+      "castrado": false,
+      "outrosResponsaveis": [],
+      "historicoPrincipal": []
     },
     {
       "id": 7,
@@ -159,7 +171,9 @@
       "especieId": 1,
       "especieDescricao": "",
       "racaId": 4,
-      "castrado": false
+      "castrado": false,
+      "outrosResponsaveis": [],
+      "historicoPrincipal": []
     },
     {
       "id": 8,
@@ -182,7 +196,9 @@
       "especieId": 2,
       "especieDescricao": "",
       "racaId": 11,
-      "castrado": true
+      "castrado": true,
+      "outrosResponsaveis": [],
+      "historicoPrincipal": []
     },
     {
       "id": 9,
@@ -205,7 +221,9 @@
       "especieId": 2,
       "especieDescricao": "",
       "racaId": 10,
-      "castrado": false
+      "castrado": false,
+      "outrosResponsaveis": [],
+      "historicoPrincipal": []
     },
     {
       "id": 10,
@@ -228,7 +246,9 @@
       "especieId": 1,
       "especieDescricao": "",
       "racaId": 5,
-      "castrado": false
+      "castrado": false,
+      "outrosResponsaveis": [],
+      "historicoPrincipal": []
     },
     {
       "id": 11,
@@ -251,7 +271,9 @@
       "especieId": 5,
       "especieDescricao": "Coelho",
       "racaId": null,
-      "castrado": false
+      "castrado": false,
+      "outrosResponsaveis": [],
+      "historicoPrincipal": []
     },
     {
       "id": 12,
@@ -274,7 +296,9 @@
       "especieId": 2,
       "especieDescricao": "",
       "racaId": 10,
-      "castrado": true
+      "castrado": true,
+      "outrosResponsaveis": [],
+      "historicoPrincipal": []
     },
     {
       "id": 13,
@@ -297,13 +321,15 @@
       "especieId": 1,
       "especieDescricao": "",
       "racaId": 1,
-      "castrado": true
+      "castrado": true,
+      "outrosResponsaveis": [],
+      "historicoPrincipal": []
     },
     {
       "prontuario": "LDA-P-000331",
       "cadastro": "2027-05-10",
       "responsavelId": 11,
-      "nome": "Amora1",
+      "nome": "Amora1x",
       "especieId": 2,
       "especieDescricao": "",
       "racaId": 10,
@@ -318,7 +344,10 @@
         "ensino": true
       },
       "proximoRetorno": "2026-12-10",
+      "fotoId": null,
       "id": 14,
+      "outrosResponsaveis": [],
+      "historicoPrincipal": [],
       "especie": "Gato",
       "raca": "SRD"
     },
@@ -344,7 +373,9 @@
       "fotoId": "87cf48af-1671-41dc-826c-bc1691fdc9d9",
       "id": 15,
       "especie": "Cão",
-      "raca": "Poodle"
+      "raca": "Poodle",
+      "outrosResponsaveis": [],
+      "historicoPrincipal": []
     },
     {
       "id": 16,
@@ -367,7 +398,9 @@
       "especieId": 2,
       "especieDescricao": "",
       "racaId": 10,
-      "castrado": true
+      "castrado": true,
+      "outrosResponsaveis": [],
+      "historicoPrincipal": []
     }
   ],
   "atendimentos": [
@@ -1585,7 +1618,8 @@
       "nome": "Ultrassom abdominal",
       "info": "Solicitado · aguardando laudo",
       "icone": "hourglass_top",
-      "pendente": true
+      "pendente": true,
+      "situacao": "Solicitado"
     },
     {
       "id": 2,
@@ -1594,7 +1628,8 @@
       "nome": "Hemograma e bioquímico",
       "info": "PDF · 2 páginas · sem alterações",
       "icone": "picture_as_pdf",
-      "pendente": false
+      "pendente": false,
+      "situacao": "Realizado"
     },
     {
       "id": 3,
@@ -1603,7 +1638,8 @@
       "nome": "Citologia otológica",
       "info": "PDF · Malassezia sp. em grande quantidade",
       "icone": "picture_as_pdf",
-      "pendente": false
+      "pendente": false,
+      "situacao": "Realizado"
     },
     {
       "id": 4,
@@ -1612,7 +1648,8 @@
       "nome": "Citologia de pele",
       "info": "3 imagens · inflamação neutrofílica",
       "icone": "image",
-      "pendente": false
+      "pendente": false,
+      "situacao": "Realizado"
     }
   ],
   "vacinas": [
@@ -2176,7 +2213,10 @@
     "atendimento": {
       "retornoDiasMaximo": 30
     },
-    "ajustesPlanilha": "2026-12-07"
+    "ajustesPlanilha": "2026-12-07",
+    "migracoes": {
+      "sistemasAnamnese9": true
+    }
   },
   "clinicas": [
     {
@@ -2268,7 +2308,11 @@
       "origemOutro": "",
       "cnpj": "",
       "dataNascimento": "1978-03-14",
-      "ativo": true
+      "ativo": true,
+      "avisosWhatsapp": {
+        "aceita": false,
+        "data": null
+      }
     },
     {
       "id": 2,
@@ -2287,7 +2331,11 @@
       "origemOutro": "",
       "cnpj": "",
       "dataNascimento": "1991-07-02",
-      "ativo": true
+      "ativo": true,
+      "avisosWhatsapp": {
+        "aceita": false,
+        "data": null
+      }
     },
     {
       "id": 3,
@@ -2306,7 +2354,11 @@
       "origemOutro": "",
       "cnpj": "",
       "dataNascimento": "1985-11-23",
-      "ativo": true
+      "ativo": true,
+      "avisosWhatsapp": {
+        "aceita": false,
+        "data": null
+      }
     },
     {
       "id": 4,
@@ -2325,7 +2377,11 @@
       "origemOutro": "",
       "cnpj": "",
       "dataNascimento": "1969-05-09",
-      "ativo": true
+      "ativo": true,
+      "avisosWhatsapp": {
+        "aceita": false,
+        "data": null
+      }
     },
     {
       "id": 5,
@@ -2344,7 +2400,11 @@
       "origemOutro": "",
       "cnpj": "",
       "dataNascimento": "1994-01-30",
-      "ativo": true
+      "ativo": true,
+      "avisosWhatsapp": {
+        "aceita": false,
+        "data": null
+      }
     },
     {
       "id": 6,
@@ -2363,7 +2423,11 @@
       "origemOutro": "",
       "cnpj": "",
       "dataNascimento": "1982-09-17",
-      "ativo": true
+      "ativo": true,
+      "avisosWhatsapp": {
+        "aceita": false,
+        "data": null
+      }
     },
     {
       "id": 7,
@@ -2382,7 +2446,11 @@
       "origemOutro": "",
       "cnpj": "",
       "dataNascimento": "1976-12-05",
-      "ativo": true
+      "ativo": true,
+      "avisosWhatsapp": {
+        "aceita": false,
+        "data": null
+      }
     },
     {
       "id": 8,
@@ -2401,7 +2469,11 @@
       "origemOutro": "",
       "cnpj": "",
       "dataNascimento": "1998-04-21",
-      "ativo": true
+      "ativo": true,
+      "avisosWhatsapp": {
+        "aceita": false,
+        "data": null
+      }
     },
     {
       "id": 9,
@@ -2420,7 +2492,11 @@
       "origemOutro": "",
       "cnpj": "",
       "dataNascimento": "1988-08-08",
-      "ativo": true
+      "ativo": true,
+      "avisosWhatsapp": {
+        "aceita": false,
+        "data": null
+      }
     },
     {
       "id": 10,
@@ -2439,7 +2515,11 @@
       "origemOutro": "",
       "cnpj": "",
       "dataNascimento": "1972-02-26",
-      "ativo": true
+      "ativo": true,
+      "avisosWhatsapp": {
+        "aceita": false,
+        "data": null
+      }
     },
     {
       "id": 11,
@@ -2458,7 +2538,11 @@
       "origemOutro": "",
       "cnpj": "",
       "dataNascimento": "1995-10-12",
-      "ativo": true
+      "ativo": true,
+      "avisosWhatsapp": {
+        "aceita": false,
+        "data": null
+      }
     },
     {
       "nome": "Renata Gomes",
@@ -2476,7 +2560,11 @@
       "uf": "PR",
       "origem": "Site",
       "origemOutro": "",
-      "fotoId": "9bdeae42-9d9b-4204-bc77-7782dc559bff",
+      "fotoId": "fc2c4bd2-a7a5-4740-bb57-6a526aa1327b",
+      "avisosWhatsapp": {
+        "aceita": false,
+        "data": null
+      },
       "id": 12,
       "ativo": true
     },
@@ -2497,7 +2585,11 @@
       "origemOutro": "",
       "cnpj": "",
       "dataNascimento": "1990-01-01",
-      "ativo": true
+      "ativo": true,
+      "avisosWhatsapp": {
+        "aceita": false,
+        "data": null
+      }
     },
     {
       "nome": "Romulo",
@@ -2516,7 +2608,11 @@
       "id": 14,
       "cnpj": "",
       "dataNascimento": "1983-03-03",
-      "ativo": true
+      "ativo": true,
+      "avisosWhatsapp": {
+        "aceita": false,
+        "data": null
+      }
     },
     {
       "nome": "Romulo Almeida Neves",
@@ -2535,7 +2631,11 @@
       "origem": "Outro",
       "origemOutro": "faculdade",
       "ativo": true,
-      "id": 15
+      "id": 15,
+      "avisosWhatsapp": {
+        "aceita": false,
+        "data": null
+      }
     }
   ],
   "dominios": {
@@ -2719,20 +2819,7 @@
       "Pele e anexos",
       "Musculoesquelético",
       "Neurológico",
-      "Oftálmico",
-      "Otológico",
-      "Endócrino",
-      "Linfático e hematopoiético",
-      "Cavidade oral e dentes",
-      "Apetite",
-      "Ingestão de água",
-      "Fezes",
-      "Urina",
-      "Vômito ou regurgitação",
-      "Tosse ou espirro",
-      "Prurido",
-      "Comportamento",
-      "Ectoparasitas"
+      "Oftálmico"
     ],
     "sistemasExame": [
       "Estado geral",
@@ -2929,6 +3016,68 @@
       "Eutanásia",
       "Encaminhado",
       "Perda de seguimento"
+    ],
+    "motivosNaoAvaliado": [
+      "Animal agressivo",
+      "Dor",
+      "Risco para o animal",
+      "Falta de equipamento",
+      "Outro"
+    ],
+    "vinculosResponsavel": [
+      "Tutor",
+      "Familiar",
+      "Cuidador",
+      "ONG ou prefeitura",
+      "Outro"
+    ],
+    "tabelaEcc": [
+      {
+        "estado": "Caquético",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "estado": "Magro",
+        "min": 2,
+        "max": 3
+      },
+      {
+        "estado": "Normal",
+        "min": 4,
+        "max": 5
+      },
+      {
+        "estado": "Sobrepeso",
+        "min": 6,
+        "max": 7
+      },
+      {
+        "estado": "Obeso",
+        "min": 8,
+        "max": 8
+      },
+      {
+        "estado": "Obeso mórbido",
+        "min": 9,
+        "max": 9
+      }
+    ],
+    "situacoesExame": [
+      "Solicitado",
+      "Realizado",
+      "Resultado disponível",
+      "Cancelado"
+    ],
+    "situacoesAgenda": [
+      "A agendar",
+      "Agendado",
+      "Avisado",
+      "Confirmado",
+      "Remarcar",
+      "Compareceu",
+      "Faltou",
+      "Cancelado"
     ]
   },
   "especies": [
@@ -4404,6 +4553,72 @@
         "nome": "Prof. Hélio"
       },
       "enviadoEm": "2026-12-16T22:15:07.896Z"
+    },
+    {
+      "id": "2c797ffb-e27d-4ffa-ab9b-00a1cfd73707",
+      "categoria": "foto",
+      "nome": "transferir.jpg",
+      "tipo": "image/jpeg",
+      "tamanho": 5978,
+      "arquivo": "foto/2c797ffb-e27d-4ffa-ab9b-00a1cfd73707.jpg",
+      "enviadoPor": {
+        "id": 7,
+        "nome": "Prof. Hélio"
+      },
+      "enviadoEm": "2026-12-16T23:24:23.006Z"
+    },
+    {
+      "id": "fc2c4bd2-a7a5-4740-bb57-6a526aa1327b",
+      "categoria": "foto",
+      "nome": "transferir.jpg",
+      "tipo": "image/jpeg",
+      "tamanho": 5978,
+      "arquivo": "foto/fc2c4bd2-a7a5-4740-bb57-6a526aa1327b.jpg",
+      "enviadoPor": {
+        "id": 7,
+        "nome": "Prof. Hélio"
+      },
+      "enviadoEm": "2026-12-16T23:24:35.437Z"
     }
-  ]
+  ],
+  "agenda": [
+    {
+      "id": 1,
+      "clinicaId": "lda",
+      "animalId": 15,
+      "professorId": 1,
+      "data": "2026-12-16",
+      "hora": "14:00",
+      "duracaoMin": 30,
+      "tipo": "Retorno",
+      "situacao": "Agendado",
+      "encaixe": false,
+      "atendimentoOrigemId": null,
+      "observacao": "",
+      "remarcacoes": [],
+      "criadoPor": {
+        "id": 7,
+        "nome": "Prof. Hélio",
+        "crmv": null
+      },
+      "criadoEm": "2026-12-16T23:26:54.926Z"
+    }
+  ],
+  "mensagens": [],
+  "modelosMensagem": [
+    {
+      "id": 1,
+      "nome": "Aviso de consulta ou retorno",
+      "ativo": true,
+      "texto": "Olá, {responsavel}! A {clinica} lembra que {animal} tem horário em {data} às {hora}. Responda 1 para confirmar, 2 para pedir outro horário ou 3 para cancelar."
+    },
+    {
+      "id": 2,
+      "nome": "Nova tentativa de aviso",
+      "ativo": true,
+      "texto": "Olá, {responsavel}. Não conseguimos confirmar o horário de {animal} em {data} às {hora} na {clinica}. Pode nos responder esta mensagem?"
+    }
+  ],
+  "prescricaoEventos": [],
+  "catalogoAtualizacoes": []
 }

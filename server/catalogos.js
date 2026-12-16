@@ -2,8 +2,9 @@
 // Regras: edição por tela, histórico de alterações, nada é apagado (item desativado continua nos registros antigos).
 const { DOMINIOS, PELAGENS, DIAGNOSTICOS, EXAMES, MEDICAMENTOS, CLINICAS, PLANILHA } = require('./dados-clinicos');
 const { normalizarReferencia } = require('./arquivos');
+const { semAcentoTrim } = require('./texto');
 
-const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
+const norm = semAcentoTrim;
 const agora = () => new Date().toISOString();
 const hojeIso = () => new Date().toISOString().slice(0, 10);
 

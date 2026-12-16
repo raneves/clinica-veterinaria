@@ -2,7 +2,8 @@
 // Em produção, ficam na API real (banco + gatilhos).
 const { digitos, cpfValido, cnpjValido, maiorDeIdade, telefoneValido } = require('./validadores');
 const { normalizarReferencia } = require('./arquivos');
-const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
+const { semAcentoTrim } = require('./texto');
+const norm = semAcentoTrim;
 
 const OBRIGATORIOS = {
   responsaveis: ['nome', 'cpf', 'dataNascimento', 'telefone', 'municipio', 'uf'],

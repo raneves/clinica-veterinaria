@@ -9,13 +9,24 @@ const DOMINIOS = {
   ambientes: ['Casa', 'Apartamento', 'Casa com quintal', 'Sítio ou chácara', 'Canil ou gatil', 'Outro'],
   acessosRua: ['Não', 'Sim, supervisionado', 'Sim, livre'],
   alimentacoes: ['Ração seca', 'Ração úmida', 'Alimentação natural', 'Comida caseira', 'Mista', 'Pastagem / volumoso'],
-  // RF-08 D: anamnese por sistemas (22 itens da ficha atual)
+  // RF-08 D / RF-60: anamnese por sistemas (9 itens; com A=4, B=6 e C=3 somam os 22 itens do RF-08). Editável em Listas e faixas.
   sistemasAnamnese: [
     'Digestório', 'Respiratório', 'Cardiovascular', 'Urinário', 'Reprodutor', 'Pele e anexos', 'Musculoesquelético',
-    'Neurológico', 'Oftálmico', 'Otológico', 'Endócrino', 'Linfático e hematopoiético', 'Cavidade oral e dentes',
-    'Apetite', 'Ingestão de água', 'Fezes', 'Urina', 'Vômito ou regurgitação', 'Tosse ou espirro', 'Prurido',
-    'Comportamento', 'Ectoparasitas',
+    'Neurológico', 'Oftálmico',
   ],
+  // RF-10, RF-11 e RF-12: motivos para "não foi possível avaliar" (proposta do analista, Pendências do requisito)
+  motivosNaoAvaliado: ['Animal agressivo', 'Dor', 'Risco para o animal', 'Falta de equipamento', 'Outro'],
+  // RF-54: vínculo dos outros responsáveis do animal
+  vinculosResponsavel: ['Tutor', 'Familiar', 'Cuidador', 'ONG ou prefeitura', 'Outro'],
+  // RF-12 e RF-42: estado nutricional ↔ ECC (cães e gatos). Outras espécies não têm correspondência automática.
+  tabelaEcc: [
+    { estado: 'Caquético', min: 1, max: 1 }, { estado: 'Magro', min: 2, max: 3 }, { estado: 'Normal', min: 4, max: 5 },
+    { estado: 'Sobrepeso', min: 6, max: 7 }, { estado: 'Obeso', min: 8, max: 8 }, { estado: 'Obeso mórbido', min: 9, max: 9 },
+  ],
+  // RF-55: situação de cada exame solicitado
+  situacoesExame: ['Solicitado', 'Realizado', 'Resultado disponível', 'Cancelado'],
+  // RF-56: situações da agenda
+  situacoesAgenda: ['A agendar', 'Agendado', 'Avisado', 'Confirmado', 'Remarcar', 'Compareceu', 'Faltou', 'Cancelado'],
   // RF-11: exame físico por sistemas (15 itens da ficha atual)
   sistemasExame: [
     'Estado geral', 'Pele e anexos', 'Linfonodos', 'Olhos', 'Ouvidos', 'Cavidade oral', 'Sistema respiratório',

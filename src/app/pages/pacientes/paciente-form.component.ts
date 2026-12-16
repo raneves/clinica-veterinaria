@@ -18,6 +18,7 @@ import { AnimalService } from '../../core/api/animal.service';
 import { DominioService } from '../../core/api/dominio.service';
 import { EspecieService } from '../../core/api/especie.service';
 import { CatalogoService } from '../../core/api/catalogo.service';
+import { ResponsaveisAnimalComponent } from './responsaveis-animal.component';
 import { ResponsavelService } from '../../core/api/responsavel.service';
 import { Animal, Especie, NovoAnimal, Raca, Responsavel, SexoAnimal } from '../../core/models/clinica.models';
 import { ItemLista } from '../../core/models/atendimento.models';
@@ -32,6 +33,7 @@ const responsavelEscolhido = (c: AbstractControl): ValidationErrors | null =>
 @Component({
   selector: 'app-paciente-form',
   imports: [
+    ResponsaveisAnimalComponent,
     ReactiveFormsModule, RouterLink, MatAutocompleteModule, MatButtonModule, MatCardModule, MatCheckboxModule, MatFormFieldModule,
     MatIconModule, MatInputModule, MatProgressBarModule, MatSelectModule, MatSnackBarModule, PageHeaderComponent, FotoCampoComponent,
   ],

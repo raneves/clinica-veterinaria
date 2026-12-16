@@ -2,11 +2,12 @@
 // Perfil por clínica, CRMV obrigatório para professor e RT, aluno vinculado a turma e semestre, desativação sem apagar histórico.
 const { digitos, cpfValido, telefoneValido } = require('./validadores');
 const { normalizarReferencia } = require('./arquivos');
+const { semAcento } = require('./texto');
 
 const PERFIS = ['recepcao', 'aluno', 'professor', 'coord', 'pesquisador', 'rt', 'admin'];
 const PERFIS_COM_CRMV = ['professor', 'rt'];
 const SITUACOES_CRMV = ['ATIVO', 'SUSPENSO', 'CANCELADO'];
-const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const norm = semAcento;
 
 const ehAdmin = (u) => !!u && u.ativo !== false && u.perfis.some((p) => p.perfil === 'admin');
 /** Visão completa (sem a senha). */

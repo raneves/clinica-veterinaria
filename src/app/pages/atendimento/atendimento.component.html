@@ -31,6 +31,12 @@
           </div>
         </div>
         <p class="queixa"><b>Queixa principal:</b> {{ a.queixaPrincipal || '—' }}</p>
+        @if (store.rascunho(); as r) {
+          @if (r.estado !== 'ocioso') {
+            <p class="rascunho" role="status" [class.erro]="r.estado === 'erro'"><mat-icon>{{ r.estado === 'salvando' ? 'sync' : r.estado === 'erro' ? 'cloud_off' : 'cloud_done' }}</mat-icon>
+              @switch (r.estado) { @case ('salvando') { Salvando rascunho… } @case ('erro') { Não foi possível salvar o rascunho agora. Use o botão Salvar da seção. } @default { Rascunho salvo às {{ r.em | date: 'HH:mm:ss' }} } }</p>
+          }
+        }
       </div>
       <dl class="cab-lado">
         <div><dt>Responsável</dt><dd>{{ d.responsavel.nome }}<span class="cell-sub num">{{ d.responsavel.telefone | telefone }}</span></dd></div>
@@ -65,6 +71,7 @@
                 @case ('prescricao') { <app-secao-prescricao /> }
                 @case ('retorno') { <app-secao-retorno (irParaPrescricao)="irPara('prescricao')" /> }
                 @case ('anexos') { <app-secao-exames-anexos /> }
+                @case ('consentimento') { <app-secao-consentimento /> }
                 @case ('revisao') {
                   <!-- RF-21 e RF-22 -->
                   <ol class="pv-fluxo" aria-label="Situação do atendimento">
@@ -73,6 +80,8 @@
                     }
                   </ol>
                   @if (a.status === 'Devolvido') { <p class="aviso-dev"><mat-icon>undo</mat-icon>Devolvido pelo professor. Corrija os pontos comentados e envie de novo.</p> }
+
+                  <section><h3>Retorno</h3><app-retorno-programado /></section>
 
                   @if (!store.validado()) {
                     <section>

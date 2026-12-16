@@ -11,6 +11,8 @@ export interface Responsavel {
   bairro?: string; municipio: string; uf: string; origem?: string; origemOutro?: string; ativo?: boolean;
   /** Foto da pessoa (opcional): id do arquivo na API. */
   fotoId?: string | null;
+  /** RF-61: aceite para receber avisos por WhatsApp (e quando decidiu). */
+  avisosWhatsapp?: { aceita: boolean; data: string | null };
 }
 export type NovoResponsavel = Omit<Responsavel, 'id'>;
 
@@ -29,6 +31,8 @@ export interface Animal {
   pelagem: string; consentimento: Consentimento; proximoRetorno: DataIso | null;
   /** Foto do animal (opcional): id do arquivo na API. */
   fotoId?: string | null;
+  /** RF-54: outros responsáveis (o principal fica em `responsavelId`); a API mantém estes campos. */
+  outrosResponsaveis?: { responsavelId: number; vinculo: string }[];
 }
 export type NovoAnimal = Omit<Animal, 'id' | 'prontuario' | 'cadastro' | 'especie' | 'raca'> & Partial<Pick<Animal, 'prontuario' | 'cadastro'>>;
 export interface AnimalComResponsavel extends Animal { responsavel: Responsavel; }
@@ -53,7 +57,12 @@ export interface Exame {
   id: number; animalId: number; data: DataIso; nome: string; info: string; icone: string; pendente: boolean;
   /** Atendimento em que o exame foi pedido ou trazido (exames antigos não têm). */
   atendimentoId?: number | null; anexos?: AnexoExame[];
+  /** RF-55: situação, data da solicitação e validação do pedido do aluno. */
+  situacao?: SituacaoExame; dataSolicitacao?: DataIso; motivoCancelamento?: string | null;
+  solicitadoPor?: { id: number; nome: string };
+  validacao?: { status: 'Pendente' | 'Validada' | 'Recusada' | 'Dispensada'; motivo?: string | null };
 }
+export type SituacaoExame = 'Solicitado' | 'Realizado' | 'Resultado disponível' | 'Cancelado';
 export type NovoExame = Omit<Exame, 'id'>;
 export interface Vacina {
   id: number; animalId: number; nome: string; data: DataIso; lote: string; registroEm: DataIso; registroOrigem: string;

@@ -1,6 +1,6 @@
 // RF-08 A a D: queixa principal e anamnese em quatro partes, navegáveis por página, com barra de progresso e cores.
 // Todos os campos são obrigatórios para enviar à revisão (vale responder "não" ou "nega"); dá para salvar parcial.
-import { ChangeDetectionStrategy, Component, effect, inject, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, signal, untracked } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
@@ -11,6 +11,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
 import { Anamnese, AtendimentoClinico, DominiosClinicos, ItemDataProduto } from '../../../core/models/atendimento.models';
 import { AtendimentoStore } from '../atendimento.store';
+import { criarAutosave } from '../autosave';
 import { NotasSecaoComponent } from './notas-secao.component';
 
 type Parte = 'A' | 'B' | 'C' | 'D';
@@ -99,7 +100,6 @@ const cheio = (v: unknown) => String(v ?? '').trim() !== '';
           @case ('D') {
             <div class="acoes-sistemas">
               <span class="muted">{{ respondidos() }} de {{ d().sistemasAnamnese.length }} sistemas respondidos. "Sim" exige descrição.</span>
-              @if (editavel()) { <button mat-stroked-button type="button" (click)="negarRestantes(f)"><mat-icon>done_all</mat-icon>Marcar os restantes como "nega"</button> }
             </div>
             <div formGroupName="sistemas" class="sistemas">
               @for (s of d().sistemasAnamnese; track s) {
@@ -149,6 +149,7 @@ const cheio = (v: unknown) => String(v ?? '').trim() !== '';
 export class SecaoAnamneseComponent {
   protected readonly store = inject(AtendimentoStore);
   private readonly fb = inject(FormBuilder);
+  private readonly ligarAutosave = criarAutosave(this.store, 'anamnese', () => this.form(), () => this.parcial(), inject(DestroyRef));
 
   protected readonly partes: { id: Parte; titulo: string }[] = [
     { id: 'A', titulo: 'Evolução da queixa' }, { id: 'B', titulo: 'Manejo geral' }, { id: 'C', titulo: 'Saúde progressiva' }, { id: 'D', titulo: 'Sistemas' },
@@ -202,6 +203,7 @@ export class SecaoAnamneseComponent {
     });
     if (!this.editavel()) f.disable({ emitEvent: false });
     f.valueChanges.subscribe(() => this.valor.set(f.getRawValue()));
+    this.ligarAutosave(f);
     this.form.set(f);
     this.valor.set(f.getRawValue());
   }
@@ -210,14 +212,6 @@ export class SecaoAnamneseComponent {
   protected itens(f: FormGroup, chave: string): FormArray { return f.get(['manejo', chave, 'itens']) as FormArray; }
   protected semItens(f: FormGroup, chave: string): boolean { return SEM_ITENS.includes(f.get(['manejo', chave, 'situacao'])?.value); }
   protected adicionarItem(f: FormGroup, chave: string): void { this.itens(f, chave).push(this.itemForm()); f.markAsDirty(); }
-
-  protected negarRestantes(f: FormGroup): void {
-    for (const s of this.d().sistemasAnamnese) {
-      const c = f.get(['sistemas', s, 'situacao']);
-      if (c && !c.value) c.setValue('Nega');
-    }
-    f.markAsDirty();
-  }
 
   protected mover(passo: number): void {
     const ids = this.partes.map(p => p.id);
@@ -247,12 +241,18 @@ export class SecaoAnamneseComponent {
     return Math.round((pesos / 4) * 100);
   }
 
+  private parcial(): Partial<AtendimentoClinico> | null {
+    const f = this.form();
+    if (!f) return null;
+    const { queixaPrincipal, ...anamnese } = f.getRawValue();
+    return { queixaPrincipal: String(queixaPrincipal ?? '').trim(), anamnese: anamnese as Anamnese };
+  }
+
   protected salvar(): void {
     const f = this.form();
     if (!f) return;
-    const { queixaPrincipal, ...anamnese } = f.getRawValue();
     this.salvando.set(true);
-    this.store.salvar({ queixaPrincipal: String(queixaPrincipal ?? '').trim(), anamnese: anamnese as Anamnese }, 'Anamnese salva.').subscribe({
+    this.store.salvar(this.parcial()!, 'Anamnese salva.').subscribe({
       next: () => { this.salvando.set(false); f.markAsPristine(); },
       error: () => this.salvando.set(false),
     });
