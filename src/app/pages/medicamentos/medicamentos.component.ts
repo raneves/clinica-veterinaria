@@ -1,7 +1,7 @@
 // RF-17: catálogo único de medicamentos para todas as clínicas. Busca por nome ou princípio ativo, cadastro, desativação
 // (o item continua nas prescrições antigas) e importação em lote por CSV.
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { DecimalPipe } from '@angular/common';
 import { BehaviorSubject, catchError, filter, map, of, switchMap } from 'rxjs';
 import { MatButtonModule } from '@angular/material/button';

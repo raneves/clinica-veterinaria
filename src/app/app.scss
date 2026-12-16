@@ -49,9 +49,9 @@
 // Celular e tablet: o menu abre por cima do conteúdo.
 .veu { display: none; }
 @media (max-width: 1020px) {
-  .lateral, .lateral.recolhido { position: absolute; z-index: 90; top: 0; bottom: 0; left: 0; width: 280px; padding: 12px 10px; transform: translateX(-100%); transition: transform .2s ease; box-shadow: 4px 0 16px rgba(20, 10, 15, .35);
+  .lateral, .lateral.recolhido { position: absolute; z-index: 90; top: 0; bottom: 0; left: 0; width: 280px; padding: 12px 10px; transform: translateX(-100%); transition: transform .2s ease;
     .rot, .seta { display: inline; } .seta { display: inline-block; } .nav-item { justify-content: flex-start; padding: 0 12px; } }
-  .lateral.aberta { transform: none; }
+  .lateral.aberta { transform: none; box-shadow: 4px 0 16px rgba(20, 10, 15, .35); }
   .veu { display: block; position: absolute; inset: 0; z-index: 80; background: rgba(20, 10, 15, .35); }
   .chip-barra .rot, .usuario .rot { display: none; }
 }

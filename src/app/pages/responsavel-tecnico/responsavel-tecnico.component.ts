@@ -74,7 +74,7 @@ export class ResponsavelTecnicoComponent {
         subtitulo: 'Só médicos-veterinários com CRMV ativo podem ser RT. O RT atual é encerrado no dia anterior ao início da nova vigência.',
         campos: [
           { nome: 'usuarioId', rotulo: 'Médico-veterinário', tipo: 'select', obrigatorio: true, inteira: true,
-            opcoes: candidatos.map(u => ({ valor: u.id, rotulo: `${u.nome} · CRMV-${u.crmv!.uf} ${u.crmv!.numero}` })) },
+            opcoes: candidatos.filter(u => u.crmv).map(u => ({ valor: u.id, rotulo: `${u.nome} · CRMV-${u.crmv!.uf} ${u.crmv!.numero}` })) },
           ...camposArt,
           { nome: 'vigenciaInicio', rotulo: 'Início da vigência', tipo: 'data', obrigatorio: true },
         ],

@@ -11,11 +11,6 @@ function classificar(db, especieId, codigo, valor) {
 }
 
 function registrar(server, router) {
-  server.get('/sinais-vitais/classificar', (req, res) => {
-    const db = router.db.getState();
-    res.json(classificar(db, Number(req.query.especieId), String(req.query.parametro ?? ''), Number(req.query.valor)));
-  });
-
   // sinais vitais do último atendimento que os registrou, já classificados
   server.get(/^\/animais\/(\d+)\/sinais-vitais$/, (req, res) => {
     const db = router.db.getState();

@@ -3,7 +3,7 @@
 // Devolvido · Concluído (validado e sem pendências). A API agrupa e limita cada coluna; "Ver mais" amplia só aquela coluna.
 // Passar o mouse (ou o foco do teclado) na foto do animal ou do responsável mostra os detalhes.
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, output, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';

@@ -1,7 +1,7 @@
 // RF-41: clínicas que usam o sistema (nome, IES, endereço, cidade e RT), usadas no número do atendimento e no cabeçalho
 // do prontuário e das receitas. Cada atendimento pertence a uma clínica; o usuário pode atuar em mais de uma (perfil por clínica).
 // A logomarca (opcional) sai no cabeçalho dos receituários.
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { BehaviorSubject, catchError, filter, forkJoin, map, of, switchMap } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
@@ -86,7 +86,6 @@ export class ClinicasComponent {
     })),
     map(l => l as Linha[] | null), catchError(() => of(null)),
   ))), { initialValue: [] as Linha[] | null });
-  protected readonly total = computed(() => this.linhas()?.length ?? 0);
 
   protected editar(c?: ClinicaCadastro): void {
     this.dialogos.formulario({

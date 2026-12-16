@@ -68,8 +68,4 @@ export class AtendimentoListaService {
     const p = new HttpParams().set('status', 'Em revisão').set('_sort', 'data,id').set('_order', 'asc,asc').set('_limit', 1);
     return this.http.get<Atendimento[]>(`${this.api}/atendimentos`, { params: p }).pipe(map(l => l[0] ?? null));
   }
-
-  porNumero(numero: string): Observable<Atendimento | null> {
-    return this.http.get<Atendimento[]>(`${this.api}/atendimentos`, { params: { numero } }).pipe(map(l => l[0] ?? null));
-  }
 }

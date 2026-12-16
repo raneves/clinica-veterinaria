@@ -31,7 +31,6 @@ export class AtendimentoStore {
   );
 
   readonly perfil = this.auth.perfil;
-  readonly usuarioId = computed(() => this.auth.usuario()?.id ?? null);
   /** Professor ou RT: valida, devolve, comenta, assina e emite receitas (a API confere o CRMV ativo). */
   readonly ehVeterinario = computed(() => ['professor', 'rt'].includes(this.perfil() ?? ''));
   readonly ehClinico = computed(() => PERFIS_CLINICOS.includes(this.perfil() ?? ''));
@@ -90,7 +89,5 @@ export class AtendimentoStore {
     return p.length ? p[p.length - 1].pesoKg : null;
   });
 
-  comentariosDa(secao: Secao) { return computed(() => (this.atendimento()?.comentarios ?? []).filter(c => c.secao === secao)); }
-  adendosDa(secao: Secao) { return computed(() => (this.atendimento()?.adendos ?? []).filter(c => c.secao === secao)); }
   readonly secoes = computed(() => this.dados()?.secoes ?? ({} as Record<Secao, string>));
 }

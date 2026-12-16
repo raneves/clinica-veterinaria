@@ -26,7 +26,6 @@ export class AtendimentoClinicoService {
   abrir(dados: NovoAtendimentoClinico): Observable<AtendimentoClinico> { return this.http.post<AtendimentoClinico>(`${this.api}/atendimentos`, dados); }
   /** Grava o atendimento inteiro; número, data, situação e histórico são mantidos pela API. */
   salvar(a: AtendimentoClinico): Observable<AtendimentoClinico> { return this.http.put<AtendimentoClinico>(`${this.api}/atendimentos/${a.id}`, a); }
-  excluir(id: number): Observable<void> { return this.http.delete<void>(`${this.api}/atendimentos/${id}`); }
 
   anteriores(animalId: number): Observable<AtendimentoAnterior[]> {
     return this.http.get<AtendimentoAnterior[]>(`${this.api}/animais/${animalId}/atendimentos-anteriores`);

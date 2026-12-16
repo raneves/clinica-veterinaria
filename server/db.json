@@ -323,13 +323,15 @@
       "raca": "SRD"
     },
     {
-      "id": 15,
-      "nome": "Kiara",
       "prontuario": "LDA-P-000332",
       "cadastro": "2027-06-15",
-      "especie": "Cão",
-      "raca": "Poodle",
+      "responsavelId": 12,
+      "nome": "Kiara",
+      "especieId": 1,
+      "especieDescricao": "",
+      "racaId": 3,
       "sexo": "F",
+      "castrado": false,
       "nascimento": "2020-12-01",
       "nascimentoEstimado": false,
       "pelagem": "Branco",
@@ -339,11 +341,10 @@
         "ensino": true
       },
       "proximoRetorno": null,
-      "responsavelId": 12,
-      "especieId": 1,
-      "especieDescricao": "",
-      "racaId": 3,
-      "castrado": false
+      "fotoId": "87cf48af-1671-41dc-826c-bc1691fdc9d9",
+      "id": 15,
+      "especie": "Cão",
+      "raca": "Poodle"
     },
     {
       "id": 16,
@@ -2460,11 +2461,12 @@
       "ativo": true
     },
     {
-      "id": 12,
       "nome": "Renata Gomes",
       "telefone": "43994556012",
       "telefone2": "",
       "cpf": "35792468109",
+      "cnpj": "",
+      "dataNascimento": "1980-06-19",
       "cep": "86047300",
       "logradouro": "Rua Bahia",
       "numero": "33",
@@ -2474,8 +2476,8 @@
       "uf": "PR",
       "origem": "Site",
       "origemOutro": "",
-      "cnpj": "",
-      "dataNascimento": "1980-06-19",
+      "fotoId": "9bdeae42-9d9b-4204-bc77-7782dc559bff",
+      "id": 12,
       "ativo": true
     },
     {
@@ -4350,5 +4352,58 @@
   ],
   "receituarios": [],
   "notificacoes": [],
-  "arquivos": []
+  "arquivos": [
+    {
+      "id": "87cf48af-1671-41dc-826c-bc1691fdc9d9",
+      "categoria": "foto",
+      "nome": "images.jpg",
+      "tipo": "image/jpeg",
+      "tamanho": 42544,
+      "arquivo": "foto/87cf48af-1671-41dc-826c-bc1691fdc9d9.jpg",
+      "enviadoPor": {
+        "id": 7,
+        "nome": "Prof. Hélio"
+      },
+      "enviadoEm": "2026-12-16T22:06:13.148Z"
+    },
+    {
+      "id": "9bdeae42-9d9b-4204-bc77-7782dc559bff",
+      "categoria": "foto",
+      "nome": "foto maria clara formatura.jpg",
+      "tipo": "image/jpeg",
+      "tamanho": 79653,
+      "arquivo": "foto/9bdeae42-9d9b-4204-bc77-7782dc559bff.jpg",
+      "enviadoPor": {
+        "id": 7,
+        "nome": "Prof. Hélio"
+      },
+      "enviadoEm": "2026-12-16T22:06:50.232Z"
+    },
+    {
+      "id": "d24d224e-7aac-4fc7-bc88-fa1e102979ba",
+      "categoria": "foto",
+      "nome": "9e43512b-6918-4339-a2f2-786236f49222.jpg",
+      "tipo": "image/jpeg",
+      "tamanho": 67776,
+      "arquivo": "foto/d24d224e-7aac-4fc7-bc88-fa1e102979ba.jpg",
+      "enviadoPor": {
+        "id": 7,
+        "nome": "Prof. Hélio"
+      },
+      "enviadoEm": "2026-12-16T22:07:10.260Z"
+    },
+    {
+      "id": "1fe902a9-b546-429e-b364-90902cebf2b3",
+      "categoria": "foto",
+      "nome": "1683631963096.jpg",
+      "tipo": "image/jpeg",
+      "tamanho": 39468,
+      "arquivo": "foto/1fe902a9-b546-429e-b364-90902cebf2b3.jpg",
+      "enviadoPor": {
+        "id": 7,
+        "nome": "Prof. Hélio"
+      },
+      "enviadoEm": "2026-12-16T22:15:07.896Z"
+    }
+  ]
 }

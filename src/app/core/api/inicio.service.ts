@@ -70,7 +70,6 @@ export class InicioService {
   indicadores(perfil: Perfil): Observable<Indicador[]> {
     return this.http.get<Indicador[]>(`${this.api}/indicadores`, { params: { perfil, _sort: 'ordem' } });
   }
-  especiesDoMes(): Observable<Barra[]> { return this.http.get<Barra[]>(`${this.api}/especiesMes`); }
   revisoesProfessor(): Observable<RevisaoProfessor[]> { return this.http.get<RevisaoProfessor[]>(`${this.api}/revisoesProfessor`); }
   portfolio(): Observable<Barra[]> { return this.http.get<Barra[]>(`${this.api}/portfolio`); }
 

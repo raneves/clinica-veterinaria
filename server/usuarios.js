@@ -100,6 +100,7 @@ function registrar(server, router, { usuarios, salvar, senhaMinima }) {
       if (req.query.ativo === 'true' && u.ativo === false) return false;
       if (req.query.ativo === 'false' && u.ativo !== false) return false;
       if (req.query.perfil && !u.perfis.some((p) => p.perfil === req.query.perfil)) return false;
+      if (req.query.comCrmv === 'true' && !(u.ativo !== false && u.crmv?.situacao === 'ATIVO')) return false;
       return true;
     });
     const campo = ['nome', 'login', 'email'].includes(req.query._sort) ? req.query._sort : 'nome';

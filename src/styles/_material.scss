@@ -37,3 +37,6 @@ html {
   --mat-tab-header-divider-color: var(--pv-border);
   --mat-snack-bar-container-shape: var(--pv-radius-sm);
 }
+
+// Grupos de botões (filtros): em tela estreita rolam na horizontal em vez de esconder opções.
+mat-button-toggle-group.mat-button-toggle-group { max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
