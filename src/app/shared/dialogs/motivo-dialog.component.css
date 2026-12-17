@@ -1,0 +1,9 @@
+.msg {
+  margin: 0 0 8px;
+  color: var(--pv-text-muted);
+  line-height: 22px;
+}
+
+.campo {
+  width: 100%;
+}

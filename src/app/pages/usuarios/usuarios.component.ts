@@ -35,7 +35,7 @@ type FiltroSituacao = 'ativos' | 'inativos' | 'todos';
     AvatarComponent,
   ],
   templateUrl: './usuarios.component.html',
-  styleUrl: './usuarios.component.scss',
+  styleUrl: './usuarios.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UsuariosComponent {

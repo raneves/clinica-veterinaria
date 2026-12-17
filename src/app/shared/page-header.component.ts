@@ -7,23 +7,8 @@ export interface MigalhaTrilha { rotulo: string; rota?: string; }
 @Component({
   selector: 'app-page-header',
   imports: [RouterLink],
-  template: `
-    @if (trilha().length) {
-      <nav class="pv-breadcrumb" aria-label="Caminho">
-        @for (m of trilha(); track m.rotulo; let last = $last) {
-          @if (m.rota && !last) { <a [routerLink]="m.rota">{{ m.rotulo }}</a> › } @else { {{ m.rotulo }} }
-        }
-      </nav>
-    }
-    <div class="pv-page-header">
-      <div>
-        <h1>{{ titulo() }}</h1>
-        @if (subtitulo()) { <p>{{ subtitulo() }}</p> }
-      </div>
-      <div class="pv-actions"><ng-content /></div>
-    </div>
-  `,
-  styles: [':host { display: flex; flex-direction: column; gap: 8px; }'],
+  templateUrl: './page-header.component.html',
+  styleUrl: './page-header.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PageHeaderComponent {

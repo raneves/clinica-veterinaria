@@ -1,0 +1,14 @@
+:host {
+  display: block;
+}
+
+.cartao {
+  max-width: 760px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding-top: 12px;
+}

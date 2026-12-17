@@ -18,55 +18,8 @@ import { PageHeaderComponent } from '../../shared/page-header.component';
 @Component({
   selector: 'app-avisos',
   imports: [ReactiveFormsModule, MatButtonModule, MatCardModule, MatCheckboxModule, MatFormFieldModule, MatIconModule, MatInputModule, PageHeaderComponent],
-  template: `
-    <div class="pv-page">
-      <app-page-header titulo="Avisos e agenda" subtitulo="Antecedência e horário dos avisos, prazo de retorno e modelos das mensagens enviadas por WhatsApp."
-                       [trilha]="[{ rotulo: 'Início', rota: '/inicio' }, { rotulo: 'Avisos e agenda' }]" />
-      @if (config(); as c) {
-        <p class="provedor"><mat-icon>info</mat-icon><span>Provedor de WhatsApp: <b>{{ c.provedor }}</b>. Em "simulado" nada sai de verdade; sem contrato com o provedor oficial, a recepção usa "Abrir conversa e registrar envio" na agenda. O responsável só recebe aviso se aceitou no cadastro.</span></p>
-        <h2>Regras por clínica</h2>
-        <div class="clinicas">
-          @for (cl of c.clinicas; track cl.id) {
-            <mat-card class="cartao">
-              <h3>{{ cl.nome }}</h3>
-              <form [formGroup]="form(cl)" (ngSubmit)="salvarClinica(cl)" novalidate class="form">
-                <mat-form-field subscriptSizing="dynamic"><mat-label>Avisar quantos dias antes</mat-label><input matInput type="number" min="0" max="30" formControlName="antecedenciaDias"></mat-form-field>
-                <mat-form-field subscriptSizing="dynamic"><mat-label>Novas tentativas (depois, telefone)</mat-label><input matInput type="number" min="0" max="3" formControlName="tentativas"></mat-form-field>
-                <mat-form-field subscriptSizing="dynamic"><mat-label>Enviar a partir de</mat-label><input matInput type="time" formControlName="horaInicio"></mat-form-field>
-                <mat-form-field subscriptSizing="dynamic"><mat-label>Enviar até</mat-label><input matInput type="time" formControlName="horaFim"></mat-form-field>
-                <mat-form-field subscriptSizing="dynamic"><mat-label>Duração da consulta (min)</mat-label><input matInput type="number" min="10" max="240" formControlName="duracaoMin"></mat-form-field>
-                <mat-form-field subscriptSizing="dynamic"><mat-label>Prazo de retorno (dias)</mat-label><input matInput type="number" min="1" max="365" formControlName="retornoDiasMaximo"></mat-form-field>
-                <mat-checkbox formControlName="automatico" class="inteira">Disparar os avisos automaticamente</mat-checkbox>
-                <div class="inteira"><button mat-flat-button type="submit" [disabled]="form(cl).pristine"><mat-icon>save</mat-icon>Salvar regras</button></div>
-              </form>
-            </mat-card>
-          }
-        </div>
-      }
-
-      <h2>Modelos de mensagem</h2>
-      <p class="muted">Campos que o sistema preenche: @for (c of campos(); track c) { <code>{{ '{' + c + '}' }}</code> }. A mensagem não leva dados clínicos.</p>
-      @for (m of modelos(); track m.id) {
-        <mat-card class="cartao">
-          <form [formGroup]="formModelo(m)" (ngSubmit)="salvarModelo(m)" novalidate class="col">
-            <mat-form-field subscriptSizing="dynamic"><mat-label>Nome do modelo</mat-label><input matInput formControlName="nome" required></mat-form-field>
-            <mat-form-field subscriptSizing="dynamic"><mat-label>Texto da mensagem</mat-label><textarea matInput rows="3" formControlName="texto" required></textarea></mat-form-field>
-            <mat-checkbox formControlName="ativo">Modelo ativo</mat-checkbox>
-            <div><button mat-flat-button type="submit" [disabled]="formModelo(m).pristine"><mat-icon>save</mat-icon>Salvar modelo</button></div>
-          </form>
-        </mat-card>
-      }
-      @if (erro()) { <p class="erro" role="alert"><mat-icon>error</mat-icon>{{ erro() }}</p> }
-    </div>
-  `,
-  styles: [`
-    h2 { margin: 16px 0 4px; font-size: 17px; } h3 { margin: 0 0 8px; font-size: 15px; }
-    .provedor { display: flex; gap: 8px; align-items: flex-start; margin: 0; color: var(--pv-info-fg); }
-    .clinicas { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 12px; }
-    .cartao { padding: 20px; } h2 { margin-top: 28px; } .form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; align-items: start; mat-form-field { width: 100%; } } .inteira { grid-column: 1 / -1; } .col { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; mat-form-field { width: 100%; } }
-    .muted { color: var(--pv-text-muted); margin: 0 0 8px; } code { background: var(--pv-surface-alt); padding: 1px 6px; border-radius: 4px; margin-right: 4px; }
-    .erro { display: flex; gap: 6px; align-items: center; color: var(--pv-danger); }
-  `],
+  templateUrl: './avisos.component.html',
+  styleUrl: './avisos.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvisosComponent {

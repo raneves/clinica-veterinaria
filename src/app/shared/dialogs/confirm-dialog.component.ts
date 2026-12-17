@@ -7,15 +7,8 @@ export interface DadosConfirmacao { titulo: string; mensagem: string; confirmar?
 @Component({
   selector: 'app-confirm-dialog',
   imports: [MatDialogModule, MatButtonModule],
-  template: `
-    <h2 mat-dialog-title>{{ dados.titulo }}</h2>
-    <mat-dialog-content><p class="msg">{{ dados.mensagem }}</p></mat-dialog-content>
-    <mat-dialog-actions align="end">
-      <button mat-button [mat-dialog-close]="false">{{ dados.cancelar ?? 'Cancelar' }}</button>
-      <button mat-flat-button [class.btn-perigo]="dados.perigo" [mat-dialog-close]="true" cdkFocusInitial>{{ dados.confirmar ?? 'Confirmar' }}</button>
-    </mat-dialog-actions>
-  `,
-  styles: ['.msg { margin: 0; color: var(--pv-text-muted); line-height: 22px; }'],
+  templateUrl: './confirm-dialog.component.html',
+  styleUrl: './confirm-dialog.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ConfirmDialogComponent {

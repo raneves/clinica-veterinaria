@@ -1,0 +1,12 @@
+:host {
+  display: block;
+}
+
+.muted {
+  color: var(--pv-text-muted);
+  font-size: 13.5px;
+}
+
+tr.inativo td {
+  color: var(--pv-text-subtle);
+}

@@ -1,0 +1,6 @@
+/* Estilos globais. A ordem importa: tema do Material, tokens, ajustes do Material, base e componentes. */
+@import './styles/theme.css';
+@import './styles/tokens.css';
+@import './styles/material.css';
+@import './styles/base.css';
+@import './styles/components.css';

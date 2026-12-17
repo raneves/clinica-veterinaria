@@ -19,42 +19,8 @@ import { PageHeaderComponent } from '../../shared/page-header.component';
 @Component({
   selector: 'app-unificar-cadastro',
   imports: [ReactiveFormsModule, MatButtonModule, MatCardModule, MatFormFieldModule, MatIconModule, MatInputModule, MatSelectModule, MatSnackBarModule, PageHeaderComponent],
-  template: `
-    <div class="pv-page">
-      <app-page-header titulo="Pedir unificação de cadastros"
-                       subtitulo="Informe quais cadastros estão duplicados. O administrador confere e unifica, sem perder o histórico."
-                       [trilha]="[{ rotulo: 'Início', rota: '/inicio' }, { rotulo: 'Buscar paciente', rota: '/pacientes' }, { rotulo: 'Unificação' }]" />
-      <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
-        <mat-card class="cartao">
-          <mat-card-content class="grid">
-            <mat-form-field appearance="outline">
-              <mat-label>O que está duplicado</mat-label>
-              <mat-select formControlName="tipo">
-                <mat-option value="paciente">Paciente (animal)</mat-option>
-                <mat-option value="responsavel">Responsável</mat-option>
-              </mat-select>
-            </mat-form-field>
-            <mat-form-field appearance="outline" class="span-all">
-              <mat-label>Quais cadastros e por que são o mesmo</mat-label>
-              <textarea matInput rows="5" formControlName="descricao" required
-                        placeholder="Ex.: Thor (prontuário LDA-000123) e Thor (LDA-000187) são o mesmo cão do mesmo responsável."></textarea>
-              <mat-hint>Cite nomes, prontuários ou telefones.</mat-hint>
-              @if (form.controls.descricao.invalid && form.controls.descricao.touched) { <mat-error>Descreva os cadastros duplicados (mínimo de 10 letras).</mat-error> }
-            </mat-form-field>
-          </mat-card-content>
-          <div class="pv-form-actions">
-            <button mat-button type="button" (click)="voltar()">Cancelar</button>
-            <span class="fim"><button mat-flat-button type="submit" [disabled]="enviando()"><mat-icon>send</mat-icon>Enviar pedido</button></span>
-          </div>
-        </mat-card>
-      </form>
-    </div>
-  `,
-  styles: [`
-    :host { display: block; }
-    .cartao { max-width: 760px; }
-    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; padding-top: 12px; }
-  `],
+  templateUrl: './unificar-cadastro.component.html',
+  styleUrl: './unificar-cadastro.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UnificarCadastroComponent {

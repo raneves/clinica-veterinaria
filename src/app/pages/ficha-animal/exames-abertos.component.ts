@@ -11,16 +11,8 @@ import { ExameAberto } from '../../core/models/requisitos.models';
 @Component({
   selector: 'app-exames-abertos',
   imports: [DatePipe, RouterLink, MatIconModule],
-  template: `
-    @if (lista().length) {
-      <div class="faixa" role="status">
-        <mat-icon>biotech</mat-icon>
-        <div><b>{{ lista().length }} exame(s) aguardando resultado</b>
-          <ul>@for (e of lista(); track e.id) { <li>{{ e.nome }} · {{ e.situacao }} · pedido em {{ e.dataSolicitacao | date: 'dd/MM/yyyy' }}@if (e.numero) { · <a [routerLink]="['/atendimentos', e.numero]">{{ e.numero }}</a> }@if (e.validacao === 'Pendente') { · aguardando validação do professor }</li> }</ul></div>
-      </div>
-    }
-  `,
-  styles: [`.faixa { display: flex; gap: 10px; padding: 10px 14px; margin: 8px 0; border: 1px solid var(--pv-warning-bd); background: var(--pv-warning-bg); border-radius: var(--pv-radius-sm); ul { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; } }`],
+  templateUrl: './exames-abertos.component.html',
+  styleUrl: './exames-abertos.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ExamesAbertosComponent {

@@ -36,7 +36,7 @@ type GrupoAcesso = FormGroup<{ clinicaId: FormControl<string>; nome: FormControl
     MatInputModule, MatProgressBarModule, MatSelectModule, MatSnackBarModule, PageHeaderComponent, StatusBadgeComponent, FotoCampoComponent,
   ],
   templateUrl: './usuario-form.component.html',
-  styleUrl: './usuario-form.component.scss',
+  styleUrl: './usuario-form.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UsuarioFormComponent {

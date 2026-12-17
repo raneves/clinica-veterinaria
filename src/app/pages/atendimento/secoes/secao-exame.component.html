@@ -1,0 +1,94 @@
+<app-notas-secao secao="exame" />
+@if (form(); as f) {
+  <form [formGroup]="f" (ngSubmit)="salvar()" novalidate>
+    <h3>Sinais vitais</h3>
+    <div formGroupName="sinaisVitais" class="sinais">
+      @for (s of sinais; track s.campo) {
+        @let c = classe(s.codigo, s.campo);
+        <div class="sinal" [class]="'sinal ' + (c.estado ?? 'VAZIO')">
+          @if (f.get(['sinaisVitais', 'na_' + s.campo, 'ativo'])?.value) {
+            <div class="nao-avaliado" [formGroupName]="'na_' + s.campo">
+              <b>{{ s.rotulo }}: não foi possível avaliar</b>
+              <mat-form-field subscriptSizing="fixed"><mat-label>Motivo</mat-label>
+                <mat-select formControlName="motivo" required>@for (m of d().motivosNaoAvaliado; track m) { <mat-option [value]="m">{{ m }}</mat-option> }</mat-select></mat-form-field>
+              @if (f.get(['sinaisVitais', 'na_' + s.campo, 'motivo'])?.value === 'Outro') {
+                <mat-form-field subscriptSizing="fixed"><mat-label>Justificativa</mat-label><input matInput formControlName="justificativa" required></mat-form-field>
+              }
+              @if (editavel()) { <button mat-button type="button" (click)="alternarSinal(f, s.campo, false)">Informar o valor</button> }
+            </div>
+          } @else {
+            <mat-form-field subscriptSizing="fixed">
+              <mat-label>{{ s.rotulo }}</mat-label>
+              <input matInput type="number" [formControlName]="s.campo" [step]="s.passo" min="0">
+              <span matTextSuffix>{{ s.unidade }}</span>
+              @if (c.minimo !== null && c.maximo !== null) { <mat-hint>Referência: {{ c.minimo | number: '1.0-1' : 'pt-BR' }} a {{ c.maximo | number: '1.0-1' : 'pt-BR' }} {{ s.unidade }}</mat-hint> }
+            </mat-form-field>
+            @if (editavel()) { <button mat-button type="button" class="nao-aval" (click)="alternarSinal(f, s.campo, true)">Não foi possível avaliar</button> }
+          }
+          @switch (c.estado) {
+            @case ('NORMAL') { <app-status-badge texto="Normal" tom="success" /> }
+            @case ('ABAIXO') { <app-status-badge texto="Abaixo da faixa" tom="info" /> }
+            @case ('ACIMA') { <app-status-badge texto="Acima da faixa" tom="danger" /> }
+            @case ('SEM_REFERENCIA') { <app-status-badge texto="Sem faixa para a espécie" tom="neutral" /> }
+          }
+        </div>
+      }
+    </div>
+
+    <h3>Parâmetros clínicos</h3>
+    <div formGroupName="parametros" class="parametros">
+      @for (p of d().parametrosClinicos; track p.campo) {
+        <div class="parametro">
+          <mat-form-field>
+            <mat-label>{{ p.rotulo }}</mat-label>
+            <mat-select [formControlName]="p.campo" required>
+              @for (o of p.opcoes; track o) { <mat-option [value]="o">{{ o }}</mat-option> }
+              <mat-option [value]="naoAvaliado">Não foi possível avaliar</mat-option>
+            </mat-select>
+            @if (p.campo === 'estadoNutricional' && dicaEcc(f.get(['parametros', p.campo])?.value); as dica) { <mat-hint>{{ dica }}</mat-hint> }
+          </mat-form-field>
+          @if (f.get(['parametros', p.campo])?.value === naoAvaliado) {
+            <div [formGroupName]="'na_' + p.campo" class="nao-avaliado">
+              <mat-form-field subscriptSizing="fixed"><mat-label>Motivo</mat-label>
+                <mat-select formControlName="motivo" required>@for (m of d().motivosNaoAvaliado; track m) { <mat-option [value]="m">{{ m }}</mat-option> }</mat-select></mat-form-field>
+              @if (f.get(['parametros', 'na_' + p.campo, 'motivo'])?.value === 'Outro') {
+                <mat-form-field subscriptSizing="fixed"><mat-label>Justificativa</mat-label><input matInput formControlName="justificativa" required></mat-form-field>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="bloco-titulo">
+      <h3>Avaliação por sistemas</h3>
+      <span class="muted">{{ avaliados() }} de {{ d().sistemasExame.length }} respondidos. "Alterado" exige descrição; "Não avaliado" exige o motivo.
+        @if (editavel()) { <button mat-stroked-button type="button" (click)="normalRestantes(f)"><mat-icon>done_all</mat-icon>Restantes normais</button> }</span>
+    </div>
+    <div formGroupName="sistemas" class="sistemas">
+      @for (s of d().sistemasExame; track s) {
+        <div [formGroupName]="s" class="sistema" [class.alterado]="f.get(['sistemas', s, 'situacao'])?.value === 'Alterado'">
+          <span class="nome">{{ s }}</span>
+          <mat-button-toggle-group formControlName="situacao" [attr.aria-label]="s" hideSingleSelectionIndicator>
+            <mat-button-toggle value="Normal">Normal</mat-button-toggle><mat-button-toggle value="Alterado">Alterado</mat-button-toggle><mat-button-toggle value="Não avaliado">Não avaliado</mat-button-toggle>
+          </mat-button-toggle-group>
+          @if (f.get(['sistemas', s, 'situacao'])?.value === 'Alterado') {
+            <mat-form-field class="desc" subscriptSizing="fixed"><mat-label>Descreva a alteração</mat-label><input matInput formControlName="descricao" required></mat-form-field>
+          }
+          @if (f.get(['sistemas', s, 'situacao'])?.value === 'Não avaliado') {
+            <mat-form-field class="desc" subscriptSizing="fixed"><mat-label>Motivo de não ter sido possível avaliar</mat-label>
+              <mat-select formControlName="motivo" required>@for (m of d().motivosNaoAvaliado; track m) { <mat-option [value]="m">{{ m }}</mat-option> }</mat-select></mat-form-field>
+            @if (f.get(['sistemas', s, 'motivo'])?.value === 'Outro') {
+              <mat-form-field class="desc" subscriptSizing="fixed"><mat-label>Justificativa</mat-label><input matInput formControlName="descricao" required></mat-form-field>
+            }
+          }
+        </div>
+      }
+    </div>
+
+    @if (editavel()) {
+      <div class="rodape-secao"><span class="muted">Valores fora da faixa ficam destacados, mas podem ser salvos.</span>
+        <button mat-flat-button type="submit" [disabled]="salvando() || f.pristine"><mat-icon>save</mat-icon>Salvar exame físico</button></div>
+    }
+  </form>
+}

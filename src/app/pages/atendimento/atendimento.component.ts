@@ -48,7 +48,7 @@ interface Aba { id: Secao | 'revisao' | 'anexos' | 'consentimento'; rotulo: stri
   ],
   providers: [AtendimentoStore],
   templateUrl: './atendimento.component.html',
-  styleUrl: './atendimento.component.scss',
+  styleUrl: './atendimento.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AtendimentoComponent {

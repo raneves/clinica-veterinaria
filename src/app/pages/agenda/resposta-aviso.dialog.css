@@ -1,0 +1,32 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: min(460px, 80vw);
+}
+
+.opcoes {
+  display: flex;
+  flex-direction: column;
+}
+
+.linha {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.inteira {
+  width: 100%;
+}
+
+.muted {
+  margin: 0;
+  color: var(--pv-text-muted);
+  font-size: 13px;
+}
+
+.erro {
+  color: var(--pv-danger);
+  margin: 0;
+}

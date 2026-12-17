@@ -32,7 +32,7 @@ const camposArt: CampoForm[] = [
   selector: 'app-responsavel-tecnico',
   imports: [DatePipe, MatButtonModule, MatCardModule, MatIconModule, MatProgressSpinnerModule, MatSnackBarModule, MatTableModule, PageHeaderComponent, StatusBadgeComponent],
   templateUrl: './responsavel-tecnico.component.html',
-  styleUrl: './responsavel-tecnico.component.scss',
+  styleUrl: './responsavel-tecnico.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResponsavelTecnicoComponent {

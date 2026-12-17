@@ -10,33 +10,8 @@ import { AtendimentoStore } from '../atendimento.store';
 @Component({
   selector: 'app-notas-secao',
   imports: [DatePipe, MatButtonModule, MatIconModule],
-  template: `
-    @for (c of comentarios(); track c.id) {
-      <div class="nota" [class.resolvida]="c.resolvido" role="note">
-        <mat-icon>{{ c.resolvido ? 'task_alt' : 'rate_review' }}</mat-icon>
-        <div class="corpo">
-          <span class="meta">Revisão · {{ c.autor.nome }} · {{ c.dataHora | date: 'dd/MM/yyyy HH:mm' }}@if (c.resolvido) { · resolvido }</span>
-          <span>{{ c.texto }}</span>
-        </div>
-        @if (!c.resolvido && podeResolver()) { <button mat-button type="button" (click)="resolver(c)">Marcar como resolvido</button> }
-      </div>
-    }
-    @for (a of adendos(); track a.id) {
-      <div class="nota adendo" role="note">
-        <mat-icon>post_add</mat-icon>
-        <div class="corpo"><span class="meta">Adendo · {{ a.autor.nome }}@if (a.autor.crmv) { ({{ a.autor.crmv }}) } · {{ a.dataHora | date: 'dd/MM/yyyy HH:mm' }}</span><span>{{ a.texto }}</span></div>
-      </div>
-    }
-  `,
-  styles: [`
-    :host { display: flex; flex-direction: column; gap: 8px; &:empty { display: none; } }
-    .nota { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: var(--pv-radius-sm); border: 1px solid var(--pv-warning-bd); background: var(--pv-warning-bg); color: var(--pv-warning-fg); font-size: 13.5px;
-      mat-icon { flex: none; font-size: 20px; width: 20px; height: 20px; margin-top: 1px; }
-      .corpo { flex: 1; display: flex; flex-direction: column; gap: 2px; color: var(--pv-text); }
-      .meta { font-size: 12px; color: var(--pv-text-muted); } }
-    .nota.resolvida { background: var(--pv-surface-alt); border-color: var(--pv-border); color: var(--pv-text-subtle); .corpo { color: var(--pv-text-muted); } }
-    .nota.adendo { background: var(--pv-info-bg); border-color: var(--pv-info-bd); color: var(--pv-info-fg); }
-  `],
+  templateUrl: './notas-secao.component.html',
+  styleUrl: './notas-secao.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotasSecaoComponent {

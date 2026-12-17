@@ -1,0 +1,71 @@
+.quadros-cab,
+.quadros {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: 12px;
+}
+
+.quadros-cab {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pv-text-muted);
+  padding: 0 12px;
+}
+
+.problemas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quadros {
+  padding: 12px;
+  border: 1px solid var(--pv-border);
+  border-radius: var(--pv-radius);
+  background: var(--pv-surface-alt);
+}
+
+.quadro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+}
+
+.n {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--pv-primary-600);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.remover {
+  align-self: flex-start;
+}
+
+.add {
+  align-self: flex-start;
+}
+
+.retorno {
+  width: 260px;
+}
+
+@media (max-width: 900px) {
+  .quadros-cab {
+    display: none;
+  }
+
+  .quadros {
+    grid-template-columns: 1fr;
+  }
+}

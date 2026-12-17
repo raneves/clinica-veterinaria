@@ -1,0 +1,36 @@
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 14px;
+  align-items: start;
+  padding-top: 8px;
+  min-width: min(560px, 80vw);
+}
+
+.form mat-form-field {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .form {
+    grid-template-columns: 1fr;
+    min-width: 0;
+  }
+}
+
+.inteira {
+  grid-column: 1 / -1;
+}
+
+.erro {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--pv-danger);
+  margin: 0 0 8px;
+}
+
+.muted {
+  color: var(--pv-text-muted);
+  margin: 0;
+}

@@ -31,6 +31,7 @@ export class InicioService {
       agenda: usa('recepcao', 'professor') ? get<AgendaHojeRow[]>('agendaHoje', { _sort: 'hora' }) : vazio<AgendaHojeRow>(),
       retornos: usa('recepcao', 'aluno', 'professor') ? get<RetornoRow[]>('retornos') : vazio<RetornoRow>(),
       fila: perfil === 'professor' ? get<FilaRevisaoRow[]>('filaRevisao', { _sort: 'enviadoHaMin' }) : vazio<FilaRevisaoRow>(),
+      emRevisao: perfil === 'professor' ? get<{ numero: string; animalId: number }[]>('atendimentos', { status: 'Em revisão' }) : vazio<{ numero: string; animalId: number }>(),
       meus: perfil === 'aluno' ? get<MeuAtendimentoRow[]>('meusAtendimentos') : vazio<MeuAtendimentoRow>(),
       portfolio: perfil === 'aluno' ? get<Barra[]>('portfolio') : vazio<Barra>(),
       especiesMes: perfil === 'coord' ? get<Barra[]>('especiesMes') : vazio<Barra>(),
@@ -48,7 +49,7 @@ export class InicioService {
       })) : [];
       const filaRevisao: ItemRevisao[] = c ? r.fila.map(f => ({
         animalId: f.animalId, animal: c.animal(f.animalId).nome, especie: c.especie(c.animal(f.animalId)), aluno: f.aluno,
-        enviado: haTempo(f.enviadoHaMin), oQueRevisar: f.oQueRevisar,
+        enviado: haTempo(f.enviadoHaMin), oQueRevisar: f.oQueRevisar, numero: r.emRevisao.find(a => a.animalId === f.animalId)?.numero,
       })) : [];
       return {
         saudacao: r.saudacao, indicadores: r.indicadores, atendimentosHoje,

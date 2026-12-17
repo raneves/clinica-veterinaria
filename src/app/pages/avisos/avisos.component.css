@@ -1,0 +1,76 @@
+h2 {
+  margin: 16px 0 4px;
+  font-size: 17px;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.provedor {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0;
+  color: var(--pv-info-fg);
+}
+
+.clinicas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 12px;
+}
+
+.cartao {
+  padding: 20px;
+}
+
+h2 {
+  margin-top: 28px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 14px;
+  align-items: start;
+}
+
+.form mat-form-field {
+  width: 100%;
+}
+
+.inteira {
+  grid-column: 1 / -1;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.col mat-form-field {
+  width: 100%;
+}
+
+.muted {
+  color: var(--pv-text-muted);
+  margin: 0 0 8px;
+}
+
+code {
+  background: var(--pv-surface-alt);
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+}
+
+.erro {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--pv-danger);
+}

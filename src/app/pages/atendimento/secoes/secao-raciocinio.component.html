@@ -1,0 +1,66 @@
+<app-notas-secao secao="raciocinio" />
+@if (form(); as f) {
+  <form [formGroup]="f" (ngSubmit)="salvar()" novalidate>
+    <div class="bloco-titulo">
+      <h3>Lista de problemas</h3>
+      @if (podeIncluirExame()) { <button mat-stroked-button type="button" (click)="incluirExame()"><mat-icon>playlist_add</mat-icon>Incluir exame na lista</button> }
+    </div>
+    <div class="quadros-cab" aria-hidden="true"><span>Problema</span><span>Diagnósticos diferenciais</span><span>Conduta: plano diagnóstico e terapêutico</span></div>
+    <div formArrayName="problemas" class="problemas">
+      @for (g of problemas(f).controls; track $index; let i = $index) {
+        <div [formGroupName]="i" class="quadros">
+          <div class="quadro">
+            <span class="n">{{ i + 1 }}</span>
+            <mat-form-field class="inteira"><mat-label>Problema</mat-label><textarea matInput rows="3" formControlName="descricao" required placeholder="Ex.: vômito agudo"></textarea></mat-form-field>
+            @if (editavel()) { <button mat-button type="button" class="remover" (click)="remover(f, i)"><mat-icon>delete_outline</mat-icon>Remover problema</button> }
+          </div>
+          <div class="quadro">
+            <mat-form-field class="inteira">
+              <mat-label>Diferenciais</mat-label>
+              <mat-chip-grid #grade [disabled]="!editavel()" aria-label="Diagnósticos diferenciais">
+                @for (dif of diferenciais(g); track dif) {
+                  <mat-chip-row (removed)="removerDiferencial(g, dif)">{{ dif }}<button matChipRemove [attr.aria-label]="'Remover ' + dif"><mat-icon>cancel</mat-icon></button></mat-chip-row>
+                }
+                <input placeholder="Digite e tecle Enter" [matChipInputFor]="grade" (matChipInputTokenEnd)="adicionarDiferencial(g, $event)">
+              </mat-chip-grid>
+            </mat-form-field>
+          </div>
+          <div class="quadro">
+            <mat-form-field class="inteira"><mat-label>Exames solicitados</mat-label>
+              <mat-select formControlName="exames" multiple>
+                @for (grupo of examesPorCategoria(); track grupo.categoria) {
+                  <mat-optgroup [label]="grupo.categoria">@for (e of grupo.itens; track e.id) { <mat-option [value]="e.nome">{{ e.nome }}</mat-option> }</mat-optgroup>
+                }
+              </mat-select></mat-form-field>
+            <mat-form-field class="inteira"><mat-label>Plano diagnóstico</mat-label><textarea matInput rows="2" formControlName="planoDiagnostico"></textarea></mat-form-field>
+            <mat-form-field class="inteira"><mat-label>Plano terapêutico</mat-label><textarea matInput rows="2" formControlName="planoTerapeutico"></textarea></mat-form-field>
+          </div>
+        </div>
+      } @empty { <p class="vazio">Nenhum problema listado. Inclua ao menos um.</p> }
+    </div>
+    @if (editavel()) { <button mat-stroked-button type="button" class="add" (click)="adicionar(f)"><mat-icon>add</mat-icon>Adicionar problema</button> }
+
+    <h3>Diagnóstico principal</h3>
+    <div formGroupName="diagnosticoPrincipal" class="pv-grid">
+      <mat-form-field>
+        <mat-label>Diagnóstico (lista padronizada)</mat-label>
+        <input #q matInput formControlName="nome" [matAutocomplete]="auto" (input)="filtroDiag.set(q.value)">
+        <mat-autocomplete #auto (optionSelected)="escolherDiagnostico(f, $event)">
+          @for (x of diagnosticosFiltrados(); track x.id) { <mat-option [value]="x.nome">{{ x.nome }}</mat-option> }
+        </mat-autocomplete>
+        <mat-hint>Obrigatório para validar (ou a suspeita clínica).</mat-hint>
+      </mat-form-field>
+      <mat-form-field><mat-label>Prognóstico</mat-label>
+        <mat-select formControlName="prognostico"><mat-option value="">—</mat-option>@for (p of store.dominios()?.prognosticos ?? []; track p) { <mat-option [value]="p">{{ p }}</mat-option> }</mat-select></mat-form-field>
+      <mat-form-field class="span-all"><mat-label>Suspeita clínica (texto livre)</mat-label><input matInput formControlName="suspeita" placeholder="Quando o diagnóstico ainda depende dos exames"></mat-form-field>
+    </div>
+
+
+    <h3>Retorno</h3>
+    <app-retorno-programado />
+
+    @if (editavel()) {
+      <div class="rodape-secao"><span></span><button mat-flat-button type="submit" [disabled]="salvando() || f.pristine"><mat-icon>save</mat-icon>Salvar raciocínio clínico</button></div>
+    }
+  </form>
+}

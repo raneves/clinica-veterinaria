@@ -1,0 +1,66 @@
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 4px 4px 12px;
+}
+
+.filtros mat-form-field {
+  width: 190px;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.tabela th,
+.tabela td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--pv-border);
+  vertical-align: top;
+}
+
+.tabela th {
+  color: var(--pv-text-muted);
+  font-weight: 500;
+}
+
+.tabela .vazio {
+  text-align: center;
+  color: var(--pv-text-muted);
+  padding: 24px;
+}
+
+.campo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.campo .antes {
+  color: var(--pv-danger);
+  text-decoration: line-through;
+  max-width: 280px;
+  overflow-wrap: anywhere;
+}
+
+.campo .depois {
+  color: var(--pv-success-fg, #146c2e);
+  max-width: 280px;
+  overflow-wrap: anywhere;
+}
+
+.campo mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+summary {
+  cursor: pointer;
+}

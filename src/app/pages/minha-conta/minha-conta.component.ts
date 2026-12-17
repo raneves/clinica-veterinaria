@@ -31,7 +31,7 @@ const iguais = (a: string, b: string) => (g: AbstractControl): ValidationErrors 
   selector: 'app-minha-conta',
   imports: [ReactiveFormsModule, MatButtonModule, MatCardModule, MatFormFieldModule, MatIconModule, MatInputModule, MatProgressBarModule, MatSnackBarModule, PageHeaderComponent, StatusBadgeComponent, CpfPipe, FotoCampoComponent],
   templateUrl: './minha-conta.component.html',
-  styleUrl: './minha-conta.component.scss',
+  styleUrl: './minha-conta.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MinhaContaComponent {

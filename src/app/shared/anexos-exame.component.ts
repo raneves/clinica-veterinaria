@@ -16,40 +16,8 @@ import { DialogosService } from './dialogs/dialogos.service';
 @Component({
   selector: 'app-anexos-exame',
   imports: [MatButtonModule, MatIconModule, MatProgressSpinnerModule, MatTooltipModule],
-  template: `
-    <div class="anexos">
-      @for (x of exame().anexos ?? []; track x.arquivoId) {
-        <span class="anexo">
-          <button type="button" class="abrir" (click)="abrir(x)" [matTooltip]="'Abrir · enviado por ' + x.enviadoPor.nome">
-            <mat-icon>{{ x.tipo === 'application/pdf' ? 'picture_as_pdf' : 'image' }}</mat-icon><span class="nome">{{ x.nome }}</span><small>{{ tamanho(x.tamanho) }}</small>
-          </button>
-          @if (podeRemover()) {
-            <button type="button" class="remover" (click)="remover(x)" [attr.aria-label]="'Remover anexo ' + x.nome" matTooltip="Remover anexo"><mat-icon>close</mat-icon></button>
-          }
-        </span>
-      }
-      @if (podeAnexar()) {
-        <button mat-button type="button" class="anexar" (click)="seletor.click()" [disabled]="enviando()">
-          @if (enviando()) { <mat-spinner diameter="16" /> } @else { <mat-icon>attach_file</mat-icon> }
-          {{ enviando() ? 'Enviando…' : (exame().anexos?.length ? 'Anexar mais' : 'Anexar resultado') }}
-        </button>
-      }
-      <input #seletor type="file" multiple accept="application/pdf,image/*" hidden (change)="aoEscolher($event)">
-    </div>
-  `,
-  styles: [`
-    :host { display: block; }
-    .anexos { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
-    .anexo { display: inline-flex; align-items: center; border: 1px solid var(--pv-border); border-radius: 999px; background: var(--pv-surface-alt); max-width: 100%; }
-    .abrir { display: inline-flex; align-items: center; gap: 6px; padding: 3px 4px 3px 10px; border: 0; background: none; font: inherit; font-size: 12.5px; color: var(--pv-text); cursor: pointer; min-width: 0;
-      mat-icon { font-size: 18px; width: 18px; height: 18px; color: var(--pv-primary-600); flex: none; }
-      .nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
-      small { color: var(--pv-text-subtle); flex: none; }
-      &:hover .nome { text-decoration: underline; } }
-    .remover { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-right: 3px; border: 0; border-radius: 50%; background: none; color: var(--pv-text-muted); cursor: pointer;
-      mat-icon { font-size: 16px; width: 16px; height: 16px; } &:hover { background: var(--pv-danger-bg); color: var(--pv-danger); } }
-    .anexar { --mat-button-text-container-height: 30px; font-size: 13px; mat-spinner { display: inline-block; margin-right: 6px; } }
-  `],
+  templateUrl: './anexos-exame.component.html',
+  styleUrl: './anexos-exame.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AnexosExameComponent {

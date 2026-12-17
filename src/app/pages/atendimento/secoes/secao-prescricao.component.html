@@ -1,0 +1,103 @@
+<app-notas-secao secao="prescricao" />
+@let d = store.dominios();
+<div class="bloco-titulo">
+  <span class="muted">Peso usado no cálculo: <b>{{ store.pesoAtual() !== null ? (store.pesoAtual() | number: '1.2-2' : 'pt-BR') + ' kg' : 'registre o peso' }}</b>
+    @if (store.ehVeterinario()) { · você assina a prescrição } @else { · seus itens ficam em rascunho até o professor assinar }</span>
+  <div class="acoes">
+    @if (podeEditar() && !editando()) { <button mat-stroked-button (click)="novo()"><mat-icon>add</mat-icon>Adicionar item</button> }
+    @if (store.ehVeterinario() && rascunhos().length && podeEditar()) { <button mat-flat-button (click)="assinarTodos()"><mat-icon>draw</mat-icon>Assinar {{ rascunhos().length }} em rascunho</button> }
+    @if (store.ehVeterinario() && itens().length) {
+      <button mat-flat-button (click)="emitir()" [disabled]="rascunhos().length > 0" [matTooltip]="rascunhos().length ? 'Assine todos os itens antes' : ''"><mat-icon>receipt_long</mat-icon>Emitir receituário</button>
+    }
+  </div>
+</div>
+
+@if (editando()) {
+  <form class="editor" [formGroup]="form" (ngSubmit)="salvarItem(false)" novalidate>
+    <h3>{{ form.controls.id.value ? 'Alterar item' : 'Novo item' }}</h3>
+    <div class="campos">
+      <mat-form-field class="dois"><mat-label>Medicamento (busque por nome ou princípio ativo)</mat-label>
+        <input #q matInput formControlName="medicamento" [matAutocomplete]="auto" (input)="busca$.next(q.value)" required>
+        <mat-autocomplete #auto (optionSelected)="escolher($event)">
+          @for (m of sugestoes(); track m.id) {
+            <mat-option [value]="m"><b>{{ m.nomeComercial }}</b> · {{ m.principioAtivo }} · {{ m.apresentacao }}@if (m.controleEspecial) { · <span class="ctrl">controle especial</span> }</mat-option>
+          }
+        </mat-autocomplete>
+        @if (form.controls.controleEspecial.value) { <mat-hint class="ctrl">Controle especial: gera receita em 2 vias</mat-hint> }
+      </mat-form-field>
+      <mat-form-field><mat-label>Princípio ativo</mat-label><input matInput formControlName="principioAtivo" required></mat-form-field>
+      <mat-form-field><mat-label>Apresentação farmacêutica</mat-label>
+        <mat-select formControlName="apresentacao" required>@for (o of d?.apresentacoes ?? []; track o) { <mat-option [value]="o">{{ o }}</mat-option> }</mat-select></mat-form-field>
+      <mat-form-field><mat-label>Concentração</mat-label><input matInput type="number" formControlName="concentracao" min="0" step="any" required></mat-form-field>
+      <mat-form-field><mat-label>Unidade da concentração</mat-label>
+        <mat-select formControlName="unidadeConcentracao" required>@for (o of d?.unidadesConcentracao ?? []; track o) { <mat-option [value]="o">{{ o }}</mat-option> }</mat-select></mat-form-field>
+      <mat-form-field><mat-label>Dose</mat-label><input matInput type="number" formControlName="doseValor" min="0" step="any" required></mat-form-field>
+      <mat-form-field><mat-label>Unidade de medida</mat-label>
+        <mat-select formControlName="doseUnidade" required>@for (o of d?.unidadesDose ?? []; track o) { <mat-option [value]="o">{{ o }}</mat-option> }</mat-select></mat-form-field>
+      <mat-form-field><mat-label>Via de administração</mat-label>
+        <mat-select formControlName="via" required>@for (o of d?.vias ?? []; track o) { <mat-option [value]="o">{{ o }}</mat-option> }</mat-select></mat-form-field>
+      <mat-form-field><mat-label>Frequência</mat-label>
+        <mat-select formControlName="frequencia" required>@for (o of d?.frequencias ?? []; track o) { <mat-option [value]="o">{{ o }}</mat-option> }</mat-select></mat-form-field>
+      <mat-form-field><mat-label>Duração do tratamento</mat-label><input matInput formControlName="duracao" placeholder="Ex.: 7 dias" required></mat-form-field>
+      <mat-form-field><mat-label>Quantidade total necessária</mat-label><input matInput formControlName="quantidadeTotal" placeholder="Ex.: 14 comprimidos" required></mat-form-field>
+    </div>
+
+    <div class="calculo" [class.diferente]="volumeDiferente()">
+      <mat-icon>calculate</mat-icon>
+      <div class="txt">
+        @if (calculado(); as c) {
+          <span>Volume por administração = dose × peso ÷ concentração = {{ valores().doseValor }} × {{ store.pesoAtual() | number: '1.2-2' : 'pt-BR' }} ÷ {{ valores().concentracao }} = <b>{{ c.valor | number: '1.0-2' : 'pt-BR' }} {{ c.unidade }}</b></span>
+        } @else { <span>O volume é calculado quando há peso, dose por kg (mg, mcg ou UI) e concentração compatível.</span> }
+        @if (volumeDiferente()) { <span class="alerta"><mat-icon>warning</mat-icon>O volume informado é diferente do calculado. Confira antes de salvar.</span> }
+      </div>
+      <mat-form-field class="vol" subscriptSizing="dynamic" floatLabel="always"><mat-label>Volume por administração</mat-label>
+        <input matInput type="number" formControlName="volume" min="0" step="any"><span matTextSuffix>{{ calculado()?.unidade ?? '' }}</span></mat-form-field>
+      @if (calculado()) { <button mat-button type="button" (click)="usarCalculado()">Usar o calculado</button> }
+    </div>
+
+    <mat-form-field class="inteira"><mat-label>Orientações para o responsável (opcional)</mat-label><input matInput formControlName="observacao"></mat-form-field>
+    @if (erro()) { <div class="pv-erro-form" role="alert">{{ erro() }}</div> }
+    <div class="rodape-secao">
+      <button mat-button type="button" (click)="cancelar()"><mat-icon>close</mat-icon>Cancelar</button>
+      <span class="fim">
+        <button mat-stroked-button type="submit" [disabled]="salvando()"><mat-icon>save</mat-icon>{{ store.ehVeterinario() ? 'Salvar como rascunho' : 'Salvar rascunho' }}</button>
+        @if (store.ehVeterinario()) { <button mat-flat-button type="button" (click)="salvarItem(true)" [disabled]="salvando()"><mat-icon>save</mat-icon>Salvar e assinar</button> }
+      </span>
+    </div>
+  </form>
+}
+
+@if (itens().length) {
+  <div class="pv-table-wrap">
+    <table mat-table [dataSource]="itens()">
+      <ng-container matColumnDef="medicamento"><th mat-header-cell *matHeaderCellDef>Medicamento</th>
+        <td mat-cell *matCellDef="let p"><b>{{ p.medicamento }}</b><span class="cell-sub">{{ p.principioAtivo }} · {{ p.apresentacao }} {{ p.concentracao }} {{ p.unidadeConcentracao }}</span></td></ng-container>
+      <ng-container matColumnDef="posologia"><th mat-header-cell *matHeaderCellDef>Posologia</th>
+        <td mat-cell *matCellDef="let p">{{ p.dose }} · {{ p.via }} · {{ p.frequencia }}<span class="cell-sub">{{ p.duracao }} · total {{ p.quantidadeTotal }}</span></td></ng-container>
+      <ng-container matColumnDef="volume"><th mat-header-cell *matHeaderCellDef>Volume</th>
+        <td mat-cell *matCellDef="let p" class="num">{{ p.volume !== null ? (p.volume | number: '1.0-2' : 'pt-BR') + ' ' + unidade(p.unidadeConcentracao) : '—' }}@if (p.volumeEditado) { <mat-icon class="mini" matTooltip="Alterado em relação ao cálculo">edit</mat-icon> }</td></ng-container>
+      <ng-container matColumnDef="situacao"><th mat-header-cell *matHeaderCellDef>Situação</th>
+        <td mat-cell *matCellDef="let p">
+          <app-status-badge [texto]="p.situacao" [tom]="p.situacao === 'Assinada' ? 'success' : 'warning'" />
+          @if (p.controleEspecial) { <app-status-badge texto="Receita controlada" /> }
+          <span class="cell-sub">@if (p.assinadoPor) { por {{ p.assinadoPor.nome }} } @else { redigido por {{ p.redigidoPor.nome }} }</span></td></ng-container>
+      <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
+        <td mat-cell *matCellDef="let p">@if (podeEditar()) {
+          <button mat-icon-button (click)="editar(p)" matTooltip="Alterar" [attr.aria-label]="'Alterar ' + p.medicamento"><mat-icon>edit</mat-icon></button>
+          <button mat-icon-button (click)="excluir(p)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + p.medicamento"><mat-icon>delete_outline</mat-icon></button> }</td></ng-container>
+      <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+      <tr mat-row *matRowDef="let row; columns: colunas"></tr>
+    </table>
+  </div>
+} @else if (!editando()) { <p class="vazio">Nenhum item prescrito neste atendimento.</p> }
+
+@if (receituarios().length) {
+  <h3>Receituários emitidos</h3>
+  <ul class="receitas">
+    @for (r of receituarios(); track r.id) {
+      <li><mat-icon>{{ r.tipo === 'Controle especial' ? 'local_pharmacy' : 'description' }}</mat-icon>
+        <span><b>{{ r.tipo === 'Controle especial' ? 'Controle especial (2 vias)' : 'Receituário simples' }}</b> · {{ r.emitidoEm | date: 'dd/MM/yyyy HH:mm' }} · {{ r.prescritor.nome }}</span>
+        <a mat-button [routerLink]="['/receituarios', r.id]" target="_blank"><mat-icon>print</mat-icon>Abrir / imprimir</a></li>
+    }
+  </ul>
+}

@@ -1,0 +1,98 @@
+@if (salvando() || carregando()) { <mat-progress-bar mode="indeterminate" /> }
+<h2 mat-dialog-title>Abrir atendimento</h2>
+<form [formGroup]="form" (ngSubmit)="abrir()" novalidate>
+  <mat-dialog-content>
+    <p class="sub"><b>{{ dados.animal.nome }}</b> · prontuário {{ dados.animal.prontuario }} · responsável {{ dados.responsavel.nome }}<br>
+      O número do atendimento, a data e a hora são gerados pelo sistema e não podem ser alterados.</p>
+    @if (erro()) { <div class="pv-erro-form" role="alert">{{ erro() }}</div> }
+
+    <div class="bloco">
+      <span class="rotulo">Tipo de atendimento *</span>
+      <mat-button-toggle-group formControlName="tipo" aria-label="Tipo de atendimento" class="tipos">
+        @for (t of tipos; track t) { <mat-button-toggle [value]="t">{{ t }}</mat-button-toggle> }
+      </mat-button-toggle-group>
+    </div>
+
+    @if (form.controls.tipo.value === 'Retorno') {
+      <mat-form-field class="inteira">
+        <mat-label>Atendimento de origem</mat-label>
+        <mat-select formControlName="atendimentoOrigemId" required>
+          @for (a of anteriores(); track a.id) {
+            <mat-option [value]="a.id" [disabled]="!a.elegivel">
+              {{ a.numero }} · {{ a.data | date: 'dd/MM/yyyy' }} · {{ a.diagnostico || a.tipo }}
+              @if (!a.elegivel) { (há {{ a.dias }} dias: abra como nova consulta) }
+            </mat-option>
+          } @empty { <mat-option disabled>Este paciente não tem atendimento anterior.</mat-option> }
+        </mat-select>
+        <mat-hint>Retorno só vale até {{ prazo() }} dias após a consulta de origem. Depois disso, é nova consulta.</mat-hint>
+        @if (form.controls.atendimentoOrigemId.hasError('required')) { <mat-error>Escolha o atendimento de origem</mat-error> }
+      </mat-form-field>
+      @if (origemEscolhida(); as o) {
+        <div class="aviso info"><mat-icon>history</mat-icon><span>Último peso na origem: <b>{{ o.ultimoPesoKg ?? '—' }} kg</b>. A prescrição anterior aparece na aba Retorno do atendimento.</span></div>
+      }
+    }
+
+    <mat-form-field class="inteira">
+      <mat-label>Queixa principal</mat-label>
+      <textarea matInput rows="2" formControlName="queixaPrincipal" required placeholder="O que trouxe o animal hoje, nas palavras do responsável"></textarea>
+      @if (form.controls.queixaPrincipal.hasError('required')) { <mat-error>Obrigatória na recepção</mat-error> }
+    </mat-form-field>
+
+    <div class="pv-dialog-grid">
+      <mat-form-field>
+        <mat-label>Professor(es) responsável(is)</mat-label>
+        <mat-select formControlName="professores" multiple required>
+          @for (p of equipe().professores; track p.id) { <mat-option [value]="p.id">{{ p.nome }} · {{ p.crmv }}</mat-option> }
+        </mat-select>
+        <mat-hint>Só aparecem professores e médicos-veterinários com CRMV ativo.</mat-hint>
+        @if (form.controls.professores.hasError('required')) { <mat-error>Informe ao menos um professor</mat-error> }
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Aluno(s)</mat-label>
+        <mat-select formControlName="alunos" multiple>
+          @for (a of equipe().alunos; track a.id) { <mat-option [value]="a.id">{{ a.nome }}</mat-option> }
+        </mat-select>
+        <mat-hint>Sem aluno, o próprio professor faz o atendimento.</mat-hint>
+      </mat-form-field>
+    </div>
+
+    <div class="anexos">
+      <span class="rotulo">Resultados de exames trazidos pelo responsável (opcional)</span>
+      @if (arquivos().length) {
+        <mat-form-field class="inteira" subscriptSizing="dynamic">
+          <mat-label>Exame</mat-label>
+          <input matInput formControlName="exameNome" placeholder="Ex.: Hemograma, Ultrassom abdominal">
+          <mat-hint>Mais exames e resultados podem ser anexados depois, na aba Exames e resultados.</mat-hint>
+        </mat-form-field>
+      }
+      <div class="lista">
+        @for (f of arquivos(); track $index) {
+          <span class="arq"><mat-icon>{{ f.type === 'application/pdf' ? 'picture_as_pdf' : 'image' }}</mat-icon>{{ f.name }} <small>{{ tamanho(f.size) }}</small>
+            <button type="button" (click)="tirarArquivo($index)" [attr.aria-label]="'Tirar ' + f.name"><mat-icon>close</mat-icon></button></span>
+        }
+        <button mat-stroked-button type="button" (click)="seletor.click()"><mat-icon>attach_file</mat-icon>{{ arquivos().length ? 'Mais arquivos' : 'Anexar resultado' }}</button>
+      </div>
+      <input #seletor type="file" multiple accept="application/pdf,image/*" hidden (change)="escolherArquivos($event)">
+    </div>
+
+    @if (perguntarOrigem) {
+      <div class="pv-dialog-grid">
+        <mat-form-field>
+          <mat-label>Como o responsável conheceu a clínica?</mat-label>
+          <mat-select formControlName="origemResponsavel">
+            <mat-option value="">Não informado</mat-option>
+            @for (o of origensLista(); track o) { <mat-option [value]="o">{{ o }}</mat-option> }
+          </mat-select>
+          <mat-hint>Perguntado só no primeiro atendimento do responsável.</mat-hint>
+        </mat-form-field>
+        @if (form.controls.origemResponsavel.value === 'Outro') {
+          <mat-form-field><mat-label>Qual?</mat-label><input matInput formControlName="origemOutro" required></mat-form-field>
+        }
+      </div>
+    }
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close [disabled]="salvando()"><mat-icon>close</mat-icon>Cancelar</button>
+    <button mat-flat-button type="submit" [disabled]="salvando() || carregando()"><mat-icon>add</mat-icon>Abrir atendimento</button>
+  </mat-dialog-actions>
+</form>

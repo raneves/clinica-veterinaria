@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
@@ -12,34 +13,9 @@ import { mensagemDeErro } from '../../core/util/http-error';
 
 @Component({
   selector: 'app-resposta-aviso-dialog',
-  imports: [ReactiveFormsModule, MatDialogModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatRadioModule],
-  template: `
-    <h2 mat-dialog-title>Resposta do responsável</h2>
-    <mat-dialog-content>
-      <form [formGroup]="form" class="form">
-        <mat-radio-group formControlName="tipo" aria-label="Resposta" class="opcoes">
-          <mat-radio-button value="confirma">Confirma o horário</mat-radio-button>
-          <mat-radio-button value="outro-horario">Pede outro horário</mat-radio-button>
-          <mat-radio-button value="cancela">Cancela</mat-radio-button>
-          <mat-radio-button value="texto">Outra resposta (texto livre)</mat-radio-button>
-        </mat-radio-group>
-        @if (form.controls.tipo.value === 'outro-horario') {
-          <div class="linha"><mat-form-field><mat-label>Data sugerida</mat-label><input matInput type="date" formControlName="novaData"></mat-form-field>
-            <mat-form-field><mat-label>Hora sugerida</mat-label><input matInput type="time" formControlName="novaHora"></mat-form-field></div>
-          <p class="muted">A nova data só vale depois de a recepção aceitar na agenda.</p>
-        }
-        @if (['texto', 'outro-horario', 'cancela'].includes(form.controls.tipo.value)) {
-          <mat-form-field class="inteira"><mat-label>Texto da resposta{{ form.controls.tipo.value === 'texto' ? '' : ' (opcional)' }}</mat-label><textarea matInput rows="2" formControlName="texto"></textarea></mat-form-field>
-        }
-        @if (erro()) { <p class="erro" role="alert">{{ erro() }}</p> }
-      </form>
-    </mat-dialog-content>
-    <mat-dialog-actions align="end">
-      <button mat-button type="button" mat-dialog-close>Cancelar</button>
-      <button mat-flat-button type="button" (click)="salvar()" [disabled]="salvando()">Registrar</button>
-    </mat-dialog-actions>
-  `,
-  styles: ['.form { display: flex; flex-direction: column; gap: 8px; min-width: min(460px, 80vw); } .opcoes { display: flex; flex-direction: column; } .linha { display: flex; gap: 12px; flex-wrap: wrap; } .inteira { width: 100%; } .muted { margin: 0; color: var(--pv-text-muted); font-size: 13px; } .erro { color: var(--pv-danger); margin: 0; }'],
+  imports: [ReactiveFormsModule, MatDialogModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatRadioModule],
+  templateUrl: './resposta-aviso.dialog.html',
+  styleUrl: './resposta-aviso.dialog.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RespostaAvisoDialogComponent {

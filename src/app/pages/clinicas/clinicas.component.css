@@ -1,0 +1,15 @@
+:host {
+  display: block;
+}
+
+.com-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.com-logo > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}

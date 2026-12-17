@@ -1,0 +1,278 @@
+:host {
+  display: block;
+}
+
+.etapas {
+  border-radius: var(--pv-radius-lg);
+  border: 1px solid var(--pv-border);
+}
+
+.etapas ::ng-deep .mat-horizontal-content-container {
+  display: none;
+}
+
+.cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.colA {
+  flex: 999 1 600px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.colB {
+  flex: 1 1 280px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 16px;
+}
+
+@media (max-width: 900px) {
+  .colB {
+    position: static;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  padding-top: 12px;
+}
+
+.span-all {
+  grid-column: 1 / -1;
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+@media (max-width: 520px) {
+  .span-2 {
+    grid-column: 1 / -1;
+  }
+}
+
+mat-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+mat-card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+mat-card-title mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.cep {
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cep mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.cep.ok {
+  color: var(--pv-success-fg);
+}
+
+.cep.warn {
+  color: var(--pv-danger-fg);
+}
+
+.dup {
+  background: var(--pv-warning-bg);
+  border-color: var(--pv-warning-bd);
+  box-shadow: none;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 14px 16px;
+  color: var(--pv-warning-fg);
+}
+
+.dup > mat-icon {
+  color: var(--pv-warning);
+}
+
+.dup .grow {
+  flex: 999 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dup b {
+  font-weight: 600;
+}
+
+.dup .acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dup .amber[mat-flat-button] {
+  --mat-button-filled-container-color: var(--pv-warning);
+  --mat-button-filled-label-text-color: #fff;
+}
+
+.dup .amber[mat-stroked-button] {
+  --mat-button-outlined-label-text-color: var(--pv-warning-fg);
+  --mat-button-outlined-outline-color: var(--pv-warning-bd);
+}
+
+mat-chip-listbox {
+  display: block;
+  margin: 8px 0;
+}
+
+.outro {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 8px;
+}
+
+mat-list-item {
+  color: var(--pv-text-muted);
+  --mat-list-list-item-leading-icon-color: var(--pv-text-subtle);
+}
+
+mat-list-item.ok {
+  color: var(--pv-text);
+  --mat-list-list-item-leading-icon-color: var(--pv-success);
+}
+
+.muted {
+  margin: 0;
+}
+
+.privacy {
+  background: var(--pv-surface-alt);
+  box-shadow: none;
+}
+
+.aviso-cpf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-radius: var(--pv-radius);
+  background: var(--pv-danger-bg);
+  color: var(--pv-danger-fg);
+  border: 1px solid var(--pv-danger-bd);
+  font-size: 14px;
+}
+
+.aviso-cpf mat-icon {
+  color: var(--pv-danger);
+}
+
+.aviso-cpf span {
+  flex: 1 1 260px;
+}
+
+/* CNPJ com a empresa ao lado */
+.cnpj-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 16px;
+}
+
+.cnpj-campo {
+  flex: 0 1 340px;
+  min-width: 240px;
+}
+
+.cnpj-info {
+  flex: 1 1 280px;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--pv-radius);
+  background: var(--pv-surface-alt);
+  border: 1px solid var(--pv-border);
+  color: var(--pv-text-muted);
+  font-size: 13.5px;
+}
+
+.empresa {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.empresa b {
+  color: var(--pv-text);
+  font-weight: 600;
+  font-size: 14.5px;
+}
+
+.empresa app-status-badge {
+  margin-top: 4px;
+}
+
+.empresa small {
+  color: var(--pv-text-subtle);
+  font-size: 11.5px;
+}
+
+.empresa-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 8px;
+}
+
+.aviso-cnpj {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--pv-warning-fg);
+}
+
+.aviso-cnpj mat-icon {
+  flex: none;
+  color: var(--pv-warning);
+}
+
+.aviso-cnpj.neutro {
+  color: var(--pv-text-muted);
+}
+
+.aviso-cnpj.neutro mat-icon {
+  color: var(--pv-text-subtle);
+}

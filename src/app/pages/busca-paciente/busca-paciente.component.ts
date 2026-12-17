@@ -34,7 +34,7 @@ const ABERTOS = ['Em andamento', 'Em revisão', 'Devolvido'];
     MatButtonToggleModule, MatListModule, MatChipsModule, MatDividerModule, MatProgressSpinnerModule, StatusBadgeComponent, CpfPipe, TelefonePipe,
   ],
   templateUrl: './busca-paciente.component.html',
-  styleUrl: './busca-paciente.component.scss',
+  styleUrl: './busca-paciente.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BuscaPacienteComponent {

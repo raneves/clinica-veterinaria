@@ -1,0 +1,22 @@
+<div class="foto-campo" [class.desabilitado]="desabilitado()">
+  <button type="button" class="miniatura" (click)="escolher()" [disabled]="desabilitado() || enviando()"
+          [attr.aria-label]="valor() ? 'Trocar ' + rotuloMinusculo() : 'Adicionar ' + rotuloMinusculo()">
+    <app-avatar [fotoId]="valor()" [tipo]="tipo()" [tamanho]="tamanho()" [nome]="nome()" />
+    @if (!desabilitado()) { <span class="camera" aria-hidden="true"><mat-icon>photo_camera</mat-icon></span> }
+  </button>
+  <div class="info">
+    <span class="rotulo">{{ rotulo() }}</span>
+    <span class="dica">{{ dica() }}</span>
+    @if (!desabilitado()) {
+      <div class="botoes">
+        <button mat-stroked-button type="button" (click)="escolher()" [disabled]="enviando()">
+          <mat-icon>{{ valor() ? 'swap_horiz' : 'add_a_photo' }}</mat-icon>{{ valor() ? 'Trocar' : 'Adicionar' }}
+        </button>
+        @if (valor()) { <button mat-button type="button" (click)="remover()" [disabled]="enviando()"><mat-icon>delete_outline</mat-icon>Remover</button> }
+      </div>
+    }
+    @if (enviando()) { <mat-progress-bar mode="indeterminate" aria-label="Enviando imagem" /> }
+    @if (erro()) { <span class="erro" role="alert">{{ erro() }}</span> }
+  </div>
+  <input #seletor type="file" [accept]="tipo() === 'logo' ? 'image/png,image/jpeg,image/webp' : 'image/*'" hidden (change)="aoEscolher($event)">
+</div>

@@ -1,0 +1,84 @@
+.origem {
+  border: 1px solid var(--pv-info-bd);
+  background: var(--pv-info-bg);
+  border-radius: var(--pv-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.origem .cab {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.origem .cab mat-icon {
+  color: var(--pv-info);
+}
+
+.origem .cab a {
+  color: inherit;
+}
+
+.origem .cab .peso {
+  margin-left: auto;
+}
+
+.origem .presc {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 13.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.efeito {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 0.8fr auto;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+  .efeito {
+    grid-template-columns: 1fr;
+  }
+}
+
+.add {
+  align-self: flex-start;
+}
+
+.desfecho {
+  width: 320px;
+  max-width: 100%;
+}
+
+.dica {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  color: var(--pv-info-fg);
+  font-size: 13.5px;
+}
+
+.dica mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}

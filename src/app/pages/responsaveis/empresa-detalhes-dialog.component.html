@@ -1,0 +1,24 @@
+<h2 mat-dialog-title>Detalhes da empresa</h2>
+<mat-dialog-content>
+  <p class="aviso"><mat-icon>info</mat-icon>Dados da Receita Federal, consultados agora, só para conferência. Não são salvos no cadastro.</p>
+
+  <div class="cab">
+    <b>{{ e.razaoSocial || '—' }}</b>
+    @if (e.nomeFantasia) { <span>{{ e.nomeFantasia }}</span> }
+    <app-status-badge [texto]="e.situacao || 'Situação não informada'" [tom]="tom()" />
+  </div>
+
+  <dl class="grade">
+    <div><dt>CNPJ</dt><dd class="num">{{ e.cnpj | cnpj }}</dd></div>
+    <div><dt>Situação cadastral</dt><dd>{{ e.situacao || '—' }}@if (e.dataSituacao) { <span class="sub"> desde {{ e.dataSituacao | date: 'dd/MM/yyyy' }}</span> }</dd></div>
+    <div><dt>Abertura</dt><dd>{{ e.abertura ? (e.abertura | date: 'dd/MM/yyyy') : '—' }}</dd></div>
+    <div><dt>Porte</dt><dd>{{ e.porte || '—' }}</dd></div>
+    <div class="larga"><dt>Natureza jurídica</dt><dd>{{ e.naturezaJuridica || '—' }}</dd></div>
+    <div class="larga"><dt>Atividade principal</dt><dd>{{ e.atividade || '—' }}</dd></div>
+    <div class="larga"><dt>Endereço</dt><dd>{{ endereco() || '—' }}</dd></div>
+  </dl>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Fechar</button>
+  @if (temEndereco()) { <button mat-flat-button [mat-dialog-close]="true"><mat-icon>place</mat-icon>Usar endereço da empresa</button> }
+</mat-dialog-actions>

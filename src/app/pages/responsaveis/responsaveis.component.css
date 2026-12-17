@@ -1,0 +1,11 @@
+.com-foto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.com-foto > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}

@@ -1,0 +1,11 @@
+@if (itens().length) {
+  <div class="barras" role="list">
+    @for (b of itens(); track b.rotulo) {
+      <div class="linha" role="listitem">
+        <span class="rot" [title]="b.rotulo">{{ b.rotulo }}</span>
+        <div class="trilho" aria-hidden="true"><div class="barra" [style.width.%]="(b.valor / maior()) * 100"></div></div>
+        <span class="num">{{ b.valor }}@if (b.percentual !== undefined && b.percentual !== null) { <small>{{ b.percentual | number: '1.0-1' : 'pt-BR' }}%</small> }</span>
+      </div>
+    }
+  </div>
+} @else { <p class="vazio">{{ vazio() }}</p> }

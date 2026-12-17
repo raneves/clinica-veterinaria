@@ -47,7 +47,7 @@ function mensagemErroFicha(e: unknown): string {
     AvatarComponent, AnexosExameComponent, ExamesAbertosComponent,
   ],
   templateUrl: './ficha-animal.component.html',
-  styleUrl: './ficha-animal.component.scss',
+  styleUrl: './ficha-animal.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FichaAnimalComponent {

@@ -30,7 +30,7 @@ type ErroLogin =
     MatCheckboxModule, MatDividerModule, MatListModule, MatProgressBarModule, MatSnackBarModule,
   ],
   templateUrl: './login.component.html',
-  styleUrl: './login.component.scss',
+  styleUrl: './login.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginComponent {

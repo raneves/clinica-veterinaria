@@ -1,0 +1,131 @@
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.editor {
+  border: 1px solid var(--pv-primary-200);
+  border-radius: var(--pv-radius);
+  padding: 12px 16px 4px;
+  background: var(--pv-primary-50);
+}
+
+.editor h3 {
+  margin: 0 0 8px;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.campos .dois {
+  grid-column: span 2;
+}
+
+@media (max-width: 900px) {
+  .campos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .campos .dois {
+    grid-column: 1 / -1;
+  }
+}
+
+.calculo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: var(--pv-radius-sm);
+  border: 1px solid var(--pv-info-bd);
+  background: #fff;
+}
+
+.calculo > mat-icon {
+  color: var(--pv-info);
+}
+
+.calculo .txt {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13.5px;
+}
+
+.calculo .vol {
+  width: 220px;
+}
+
+.calculo.diferente {
+  border-color: var(--pv-warning-bd);
+  background: var(--pv-warning-bg);
+}
+
+.alerta {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--pv-warning-fg);
+}
+
+.alerta mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.ctrl {
+  color: var(--pv-primary-700);
+  font-weight: 600;
+}
+
+.fim {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mini {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+  color: var(--pv-warning);
+}
+
+td app-status-badge {
+  margin-right: 4px;
+}
+
+.receitas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.receitas li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--pv-border);
+  border-radius: var(--pv-radius-sm);
+}
+
+.receitas li span {
+  flex: 1;
+  font-size: 13.5px;
+}
+
+.receitas li mat-icon {
+  color: var(--pv-primary-600);
+}

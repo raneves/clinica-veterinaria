@@ -1,0 +1,16 @@
+@for (c of comentarios(); track c.id) {
+  <div class="nota" [class.resolvida]="c.resolvido" role="note">
+    <mat-icon>{{ c.resolvido ? 'task_alt' : 'rate_review' }}</mat-icon>
+    <div class="corpo">
+      <span class="meta">Revisão · {{ c.autor.nome }} · {{ c.dataHora | date: 'dd/MM/yyyy HH:mm' }}@if (c.resolvido) { · resolvido }</span>
+      <span>{{ c.texto }}</span>
+    </div>
+    @if (!c.resolvido && podeResolver()) { <button mat-button type="button" (click)="resolver(c)">Marcar como resolvido</button> }
+  </div>
+}
+@for (a of adendos(); track a.id) {
+  <div class="nota adendo" role="note">
+    <mat-icon>post_add</mat-icon>
+    <div class="corpo"><span class="meta">Adendo · {{ a.autor.nome }}@if (a.autor.crmv) { ({{ a.autor.crmv }}) } · {{ a.dataHora | date: 'dd/MM/yyyy HH:mm' }}</span><span>{{ a.texto }}</span></div>
+  </div>
+}

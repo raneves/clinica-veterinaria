@@ -25,44 +25,8 @@ export const FILTRO_INICIAL: FiltroRelatorio = { clinicaId: '', de: '', ate: '',
 @Component({
   selector: 'app-filtro-relatorio',
   imports: [MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, MatSelectModule],
-  template: `
-    <div class="filtros" role="search" aria-label="Filtros do relatório">
-      <mat-form-field subscriptSizing="dynamic" class="clinica">
-        <mat-label>Clínica</mat-label>
-        <mat-select [value]="filtro().clinicaId" (selectionChange)="alterar({ clinicaId: $event.value })">
-          @if (clinicas().length > 1) { <mat-option value="">Todas as minhas clínicas</mat-option> }
-          @for (c of clinicas(); track c.id) { <mat-option [value]="c.id">{{ c.nome }}</mat-option> }
-        </mat-select>
-      </mat-form-field>
-      <mat-form-field subscriptSizing="dynamic" class="data">
-        <mat-label>De</mat-label>
-        <input matInput type="date" [value]="filtro().de" [max]="filtro().ate || null" (change)="alterar({ de: valor($event) })">
-      </mat-form-field>
-      <mat-form-field subscriptSizing="dynamic" class="data">
-        <mat-label>Até</mat-label>
-        <input matInput type="date" [value]="filtro().ate" [min]="filtro().de || null" (change)="alterar({ ate: valor($event) })">
-      </mat-form-field>
-      @if (comEspecie()) {
-        <mat-form-field subscriptSizing="dynamic" class="especie">
-          <mat-label>Espécie</mat-label>
-          <mat-select [value]="filtro().especieId" (selectionChange)="alterar({ especieId: $event.value })">
-            <mat-option [value]="null">Todas</mat-option>
-            @for (e of especies(); track e.id) { <mat-option [value]="e.id">{{ e.nome }}</mat-option> }
-          </mat-select>
-        </mat-form-field>
-      }
-      <div class="atalhos">
-        @for (p of periodos; track p.dias) { <button mat-button type="button" (click)="periodo(p.dias)">{{ p.rotulo }}</button> }
-      </div>
-    </div>
-  `,
-  styles: [`
-    :host { display: block; }
-    .filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-    .clinica { width: 260px; } .data { width: 170px; } .especie { width: 190px; }
-    .atalhos { display: flex; flex-wrap: wrap; gap: 2px; button { --mat-button-text-container-height: 32px; font-size: 13px; } }
-    @media (max-width: 600px) { .clinica, .data, .especie { width: 100%; } }
-  `],
+  templateUrl: './filtro-relatorio.component.html',
+  styleUrl: './filtro-relatorio.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FiltroRelatorioComponent {

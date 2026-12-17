@@ -13,7 +13,7 @@ const TONS: Record<string, TomBadge> = {
 /** Selo de situação com cor semântica (ex.: Validado, Em revisão). */
 @Component({
   selector: 'app-status-badge',
-  template: `<span [class]="tomFinal()">{{ texto() }}</span>`,
+  templateUrl: './status-badge.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StatusBadgeComponent {

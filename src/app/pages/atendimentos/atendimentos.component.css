@@ -1,0 +1,83 @@
+:host {
+  display: block;
+}
+
+/* no quadro a página usa a largura da tela (até 1680 px) para caberem as 5 colunas */
+.pv-page.largo {
+  max-width: 1680px;
+}
+
+.filtro {
+  flex: 0 1 220px;
+}
+
+.visao {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--pv-surface-alt);
+  border: 1px solid var(--pv-border);
+}
+
+.visao button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--pv-text-muted);
+  cursor: pointer;
+}
+
+.visao button mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.visao button.ativo {
+  background: #fff;
+  color: var(--pv-primary-700);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.visao button:focus-visible {
+  outline: 3px solid var(--pv-primary-300);
+  outline-offset: 1px;
+}
+
+.paciente {
+  color: inherit;
+  text-decoration: none;
+}
+
+.paciente:hover {
+  text-decoration: underline;
+}
+
+.muted {
+  color: var(--pv-text-muted);
+  font-size: 13.5px;
+}
+
+.demo-aviso {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 20px;
+  font-size: 13px;
+  color: var(--pv-text-muted);
+}
+
+.demo-aviso mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}

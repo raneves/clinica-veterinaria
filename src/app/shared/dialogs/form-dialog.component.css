@@ -1,0 +1,13 @@
+:host {
+  display: block;
+  min-width: min(560px, 90vw);
+}
+
+.sub {
+  margin: 0 0 12px;
+  color: var(--pv-text-muted);
+}
+
+.campo-imagem {
+  margin-bottom: 8px;
+}

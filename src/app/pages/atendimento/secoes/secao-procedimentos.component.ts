@@ -19,71 +19,8 @@ import { NotasSecaoComponent } from './notas-secao.component';
 @Component({
   selector: 'app-secao-procedimentos',
   imports: [ReactiveFormsModule, MatAutocompleteModule, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, MatSelectModule, NotasSecaoComponent],
-  template: `
-    <app-notas-secao secao="procedimentos" />
-    @if (form(); as f) {
-      @let d = store.dominios();
-      <form [formGroup]="f" (ngSubmit)="salvar()" novalidate>
-        <div formArrayName="procedimentos" class="lista">
-          @for (g of lista(f).controls; track $index; let i = $index) {
-            <div [formGroupName]="i" class="proc">
-              <div class="topo">
-                <mat-form-field class="tipo"><mat-label>Tipo</mat-label>
-                  <mat-select formControlName="tipo" required>@for (t of d?.tiposProcedimento ?? []; track t.valor) { <mat-option [value]="t.valor">{{ t.rotulo }}</mat-option> }</mat-select></mat-form-field>
-                @if (editavel()) { <button mat-icon-button type="button" (click)="lista(f).removeAt(i); f.markAsDirty()" aria-label="Remover procedimento"><mat-icon>delete_outline</mat-icon></button> }
-              </div>
-              @switch (g.get('tipo')?.value) {
-                @case ('medicamento') {
-                  <div class="campos">
-                    <mat-form-field><mat-label>Medicamento</mat-label>
-                      <input #q matInput formControlName="medicamento" [matAutocomplete]="auto" (input)="busca$.next(q.value)">
-                      <mat-autocomplete #auto (optionSelected)="escolher(g, $event)">
-                        @for (m of sugestoes(); track m.id) { <mat-option [value]="m">{{ m.nomeComercial }} · {{ m.apresentacao }}</mat-option> }
-                      </mat-autocomplete></mat-form-field>
-                    <mat-form-field><mat-label>Princípio ativo</mat-label><input matInput formControlName="principioAtivo"></mat-form-field>
-                    <mat-form-field><mat-label>Dose</mat-label><input matInput formControlName="dose" placeholder="Ex.: 0,2 mg/kg"></mat-form-field>
-                    <mat-form-field><mat-label>Volume</mat-label><input matInput formControlName="volume" placeholder="Ex.: 0,5 mL"></mat-form-field>
-                    <mat-form-field><mat-label>Via</mat-label>
-                      <mat-select formControlName="via">@for (v of d?.vias ?? []; track v) { <mat-option [value]="v">{{ v }}</mat-option> }</mat-select></mat-form-field>
-                  </div>
-                }
-                @case ('coleta') {
-                  <div class="campos">
-                    <mat-form-field><mat-label>Material coletado</mat-label>
-                      <mat-select formControlName="material">@for (m of d?.materiaisColeta ?? []; track m) { <mat-option [value]="m">{{ m }}</mat-option> }</mat-select></mat-form-field>
-                    <mat-form-field><mat-label>Forma de coleta</mat-label>
-                      <mat-select formControlName="forma">@for (m of d?.formasColeta ?? []; track m) { <mat-option [value]="m">{{ m }}</mat-option> }</mat-select></mat-form-field>
-                    <mat-form-field><mat-label>Local</mat-label><input matInput formControlName="local" placeholder="Ex.: veia cefálica esquerda"></mat-form-field>
-                  </div>
-                }
-                @case ('ferida') {
-                  <div class="campos">
-                    <mat-form-field><mat-label>Localização da ferida</mat-label><input matInput formControlName="localizacao"></mat-form-field>
-                    <mat-form-field><mat-label>Como foi o manejo</mat-label><input matInput formControlName="manejo" placeholder="Ex.: limpeza, desbridamento, curativo"></mat-form-field>
-                    <mat-form-field><mat-label>Materiais utilizados</mat-label><input matInput formControlName="materiais"></mat-form-field>
-                  </div>
-                }
-              }
-              <mat-form-field class="inteira"><mat-label>Observação</mat-label><input matInput formControlName="descricao"></mat-form-field>
-            </div>
-          } @empty { <p class="vazio">Nenhum procedimento registrado nesta consulta.</p> }
-        </div>
-        @if (editavel()) {
-          <div class="rodape-secao">
-            <button mat-stroked-button type="button" (click)="adicionar(f)"><mat-icon>add</mat-icon>Adicionar procedimento</button>
-            <button mat-flat-button type="submit" [disabled]="salvando() || f.pristine"><mat-icon>save</mat-icon>Salvar procedimentos</button>
-          </div>
-        }
-      </form>
-    }
-  `,
-  styleUrl: './secoes.scss',
-  styles: [`
-    .lista { display: flex; flex-direction: column; gap: 12px; }
-    .proc { border: 1px solid var(--pv-border); border-radius: var(--pv-radius); padding: 12px 12px 4px; background: var(--pv-surface-alt); }
-    .topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; .tipo { width: 300px; max-width: 100%; } }
-    .campos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; @media (max-width: 900px) { grid-template-columns: 1fr; } }
-  `],
+  templateUrl: './secao-procedimentos.component.html',
+  styleUrls: ['./secoes.css', './secao-procedimentos.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SecaoProcedimentosComponent {

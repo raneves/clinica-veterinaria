@@ -18,13 +18,33 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { environment } from '../../../environments/environment';
 import { InicioService } from '../../core/api/inicio.service';
 import { AuthService } from '../../core/auth.service';
-import { Barra, InicioDados, Perfil, Situacao } from '../../core/models/inicio.models';
+import { Barra, Indicador, InicioDados, Perfil, Situacao } from '../../core/models/inicio.models';
+import { LinkCartao, podeAcessar } from '../../core/acesso';
 import { TelefonePipe } from '../../shared/formato.pipes';
 import { statusArt } from '../../core/util/art.util';
 import { StatusBadgeComponent } from '../../shared/status-badge.component';
 
 interface Estado { carregando: boolean; erro: boolean; dados: InicioDados | null; }
 const CARREGANDO: Estado = { carregando: true, erro: false, dados: null };
+
+/** Para onde leva cada cartão de indicador (id da coleção `indicadores`). Se a API mandar `rota`, ela vale. */
+const LINK_INDICADOR: Record<number, LinkCartao> = {
+  // recepção
+  1: { rota: '/atendimentos' }, 2: { rota: '/atendimentos', params: { situacao: 'Em andamento' } }, 3: { rota: '/retornos' }, 4: { rota: '/retornos' },
+  // aluno
+  5: { rota: '/meus-atendimentos' }, 6: { rota: '/meus-atendimentos' }, 7: { rota: '/meus-atendimentos' }, 8: { rota: '/portfolio' },
+  // professor
+  9: { rota: '/revisao' }, 10: { rota: '/revisao' }, 11: { rota: '/atendimentos', params: { situacao: 'Validado' } },
+  12: { rota: '/atendimentos', params: { situacao: 'Em andamento' } },
+  // coordenação
+  13: { rota: '/indicadores' }, 14: { rota: '/indicadores' }, 15: { rota: '/indicadores' }, 16: { rota: '/gestao-docente' },
+  // pesquisador
+  17: { rota: '/indicadores' }, 18: { rota: '/indicadores' }, 19: { rota: '/pesquisa' }, 20: { rota: '/indicadores' },
+  // responsável técnico
+  21: { rota: '/responsavel-tecnico' }, 22: { rota: '/responsavel-tecnico' }, 23: { rota: '/responsavel-tecnico' }, 24: { rota: '/responsavel-tecnico' },
+  // administrador
+  25: { rota: '/usuarios' }, 26: { rota: '/usuarios' }, 27: { rota: '/listas' }, 28: { rota: '/clinicas' },
+};
 
 @Component({
   selector: 'app-inicio',
@@ -33,7 +53,7 @@ const CARREGANDO: Estado = { carregando: true, erro: false, dados: null };
     MatFormFieldModule, MatInputModule, MatTableModule, MatListModule, MatProgressBarModule, MatProgressSpinnerModule, StatusBadgeComponent, TelefonePipe,
   ],
   templateUrl: './inicio.component.html',
-  styleUrl: './inicio.component.scss',
+  styleUrl: './inicio.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InicioComponent {
@@ -67,6 +87,18 @@ export class InicioComponent {
   readonly colunasDocentes = ['professor', 'pendentes', 'validadosMes', 'tempoMedio'];
 
   readonly statusArt = statusArt;
+
+  /**
+   * Link do cartão, ou null quando o usuário logado não pode abrir a tela de destino
+   * (no modo demonstração ele pode estar vendo os cartões de outro perfil).
+   */
+  linkDe(i: Indicador): LinkCartao | null {
+    const link = i.rota ? { rota: i.rota, params: i.params } : LINK_INDICADOR[i.id];
+    return link && podeAcessar(this.auth.perfil(), link.rota) ? link : null;
+  }
+
+  /** No modo demonstração o usuário vê a tela de outro perfil: só mostra atalhos para telas que ele pode abrir. */
+  pode(rota: string): boolean { return podeAcessar(this.auth.perfil(), rota); }
 
   percentual(b: Barra, lista: Barra[]): number { return (b.valor / Math.max(...lista.map(x => x.valor))) * 100; }
   buscar(termo: string): void { this.router.navigate(['/pacientes'], { queryParams: { q: termo.trim() || null } }); }

@@ -148,7 +148,7 @@
 
       <mat-card>
         <div class="pv-form-actions">
-          <a mat-button routerLink="/usuarios">Cancelar</a>
+          <a mat-button routerLink="/usuarios"><mat-icon>close</mat-icon>Cancelar</a>
           <span class="fim"><button mat-flat-button type="submit" [disabled]="salvando() || carregando()"><mat-icon>save</mat-icon>{{ editando() ? 'Salvar alterações' : 'Cadastrar usuário' }}</button></span>
         </div>
       </mat-card>

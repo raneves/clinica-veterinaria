@@ -1,0 +1,454 @@
+/* Estrutura: barra no topo, menu à esquerda, rodapé embaixo; só o conteúdo do meio rola. */
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.corpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  position: relative;
+}
+
+.conteudo {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.conteudo > * {
+  flex-shrink: 0;
+}
+
+/* Barra superior: marca, clínica, avisos e usuário. */
+.barra {
+  flex: none;
+  position: relative;
+  z-index: 100;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 16px 0 10px;
+  background: var(--pv-primary-800);
+  color: #fff;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 2px 8px rgba(30, 10, 20, 0.18);
+}
+
+.botao-menu {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 6px;
+}
+
+.botao-menu:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.marca {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--pv-primary-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mark mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.espaco {
+  flex: 1 1 auto;
+}
+
+.chip-barra,
+.usuario {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chip-barra mat-icon,
+.usuario mat-icon {
+  font-size: 19px;
+  width: 19px;
+  height: 19px;
+}
+
+.chip-barra:hover:not(.estatico),
+.usuario:hover:not(.estatico) {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.chip-barra.estatico {
+  cursor: default;
+}
+
+.chip-barra .rot,
+.usuario .rot {
+  white-space: nowrap;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* foto do usuário (sem foto: imagem padrão), com contorno claro sobre a barra escura */
+.usuario .avatar {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+.menu-usuario.com-foto {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-usuario.com-foto > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.menu-usuario {
+  padding: 10px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--pv-border);
+  margin-bottom: 4px;
+}
+
+.menu-usuario span {
+  font-size: 12.5px;
+  color: var(--pv-text-muted);
+}
+
+.avisos {
+  position: relative;
+}
+
+.bolha {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #ffb4a9;
+  color: var(--pv-primary-900);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
+
+/* Menu lateral (esquerda): mesma cor da barra superior e do rodapé; o texto é claro. */
+.lateral {
+  flex: none;
+  width: 256px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--pv-primary-800);
+  color: #fff;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 10px;
+  transition: width 0.18s ease;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+.lateral nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+
+.nav-item mat-icon {
+  flex: none;
+  font-size: 21px;
+  width: 21px;
+  height: 21px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.nav-item .rot {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-item .seta {
+  margin-left: auto;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.nav-item:hover mat-icon {
+  color: #fff;
+}
+
+.nav-item:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+.nav-item.ativo {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.nav-item.ativo mat-icon {
+  color: #fff;
+}
+
+.nav-item.grupo.ativo {
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+
+.nav-item.grupo.ativo mat-icon {
+  color: #fff;
+}
+
+.subitens {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 2px 0 6px 22px;
+  padding-left: 8px;
+  border-left: 2px solid rgba(255, 255, 255, 0.16);
+}
+
+.nav-item.sub {
+  min-height: 38px;
+  font-size: 13.5px;
+  font-weight: 400;
+  gap: 10px;
+}
+
+.nav-item.sub mat-icon {
+  font-size: 19px;
+  width: 19px;
+  height: 19px;
+}
+
+.nav-item.sub.ativo {
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #ffb4a9;
+}
+
+/* Recolhido: só ícones (computador). */
+.lateral.recolhido {
+  width: 68px;
+  padding: 12px 8px;
+}
+
+.lateral.recolhido .rot,
+.lateral.recolhido .seta {
+  display: none;
+}
+
+.lateral.recolhido .nav-item {
+  justify-content: center;
+  padding: 0;
+}
+
+/* Celular e tablet: o menu abre por cima do conteúdo. */
+.veu {
+  display: none;
+}
+
+@media (max-width: 1020px) {
+  .lateral,
+  .lateral.recolhido {
+    position: absolute;
+    z-index: 90;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 280px;
+    padding: 12px 10px;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+
+  .lateral .rot,
+  .lateral .seta,
+  .lateral.recolhido .rot,
+  .lateral.recolhido .seta {
+    display: inline;
+  }
+
+  .lateral .seta,
+  .lateral.recolhido .seta {
+    display: inline-block;
+  }
+
+  .lateral .nav-item,
+  .lateral.recolhido .nav-item {
+    justify-content: flex-start;
+    padding: 0 12px;
+  }
+
+  .lateral.aberta {
+    transform: none;
+    box-shadow: 4px 0 16px rgba(20, 10, 15, 0.35);
+  }
+
+  .veu {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 80;
+    background: rgba(20, 10, 15, 0.35);
+  }
+
+  .chip-barra .rot,
+  .usuario .rot {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .titulo {
+    display: none;
+  }
+}
+
+/* Rodapé com a mesma cor da barra superior. */
+.rodape {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding: 14px 24px;
+  background: var(--pv-primary-800);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 12.5px;
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+
+.rodape b {
+  color: #fff;
+  font-weight: 600;
+}
+
+.rodape .lgpd {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rodape .lgpd mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  color: #ffb4a9;
+}
+
+@media (max-width: 700px) {
+  .rodape {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 16px;
+  }
+}
+
+/* Impressão (receituário): só o conteúdo da página. */
+@media print {
+  :host {
+    height: auto;
+    overflow: visible;
+    display: block;
+  }
+
+  .barra,
+  .rodape,
+  .lateral,
+  .veu {
+    display: none !important;
+  }
+
+  .corpo,
+  .conteudo {
+    overflow: visible;
+    display: block;
+  }
+}

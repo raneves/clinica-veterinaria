@@ -1,0 +1,34 @@
+.lista,
+.hist {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.lista li,
+.hist li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.novo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.novo mat-form-field {
+  width: 260px;
+}
+
+.hist {
+  font-size: 13px;
+  color: var(--pv-text-muted);
+}
+
+summary {
+  cursor: pointer;
+}

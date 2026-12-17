@@ -1,0 +1,72 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.atual {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--pv-success-bd);
+  background: var(--pv-success-bg);
+  border-radius: var(--pv-radius-sm);
+}
+
+.atual.dispensa {
+  border-color: var(--pv-border);
+  background: var(--pv-surface-alt);
+}
+
+.atual mat-icon {
+  flex: none;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.campos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.inteira {
+  width: 100%;
+  max-width: 560px;
+}
+
+.aviso,
+.erro {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.aviso mat-icon,
+.erro mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.aviso {
+  color: var(--pv-warning-fg, #8a5300);
+}
+
+.erro {
+  color: var(--pv-danger);
+}
+
+.muted {
+  margin: 0;
+}

@@ -1,0 +1,22 @@
+:host {
+  display: inline-flex;
+  flex: none;
+  line-height: 0;
+}
+
+img {
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--pv-primary-50);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+img.logo {
+  border-radius: var(--pv-radius-sm);
+  object-fit: contain;
+  background: #fff;
+}
+
+img.logo.padrao {
+  background: var(--pv-surface-alt);
+}

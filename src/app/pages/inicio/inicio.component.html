@@ -52,11 +52,11 @@
           @case ('aluno') {
             @if (continuar) { <a mat-flat-button [routerLink]="['/atendimentos', continuar.numero]"><mat-icon>play_arrow</mat-icon>Continuar {{ continuar.animal }}</a> }
           }
-          @case ('professor') { <a mat-flat-button routerLink="/revisao/proximo"><mat-icon>rate_review</mat-icon>Revisar próximo</a> }
-          @case ('coord') { <a mat-flat-button routerLink="/indicadores"><mat-icon>insights</mat-icon>Abrir painel de indicadores</a> }
-          @case ('pesquisador') { <a mat-flat-button routerLink="/indicadores"><mat-icon>insights</mat-icon>Abrir indicadores</a> }
-          @case ('rt') { <a mat-flat-button routerLink="/responsavel-tecnico"><mat-icon>workspace_premium</mat-icon>Gerenciar RT e ART</a> }
-          @case ('admin') { <a mat-flat-button routerLink="/responsavel-tecnico"><mat-icon>workspace_premium</mat-icon>Responsável técnico</a> }
+          @case ('professor') { @if (pode('/revisao/proximo')) { <a mat-flat-button class="pv-btn-revisar" routerLink="/revisao/proximo"><mat-icon>rate_review</mat-icon>Revisar próximo<mat-icon iconPositionEnd class="seta">arrow_forward</mat-icon></a> } }
+          @case ('coord') { @if (pode('/indicadores')) { <a mat-flat-button routerLink="/indicadores"><mat-icon>insights</mat-icon>Abrir painel de indicadores</a> } }
+          @case ('pesquisador') { @if (pode('/indicadores')) { <a mat-flat-button routerLink="/indicadores"><mat-icon>insights</mat-icon>Abrir indicadores</a> } }
+          @case ('rt') { @if (pode('/responsavel-tecnico')) { <a mat-flat-button routerLink="/responsavel-tecnico"><mat-icon>workspace_premium</mat-icon>Gerenciar RT e ART</a> } }
+          @case ('admin') { @if (pode('/responsavel-tecnico')) { <a mat-flat-button routerLink="/responsavel-tecnico"><mat-icon>workspace_premium</mat-icon>Responsável técnico</a> } }
         }
       </div>
     </div>
@@ -64,10 +64,13 @@
     <!-- indicadores do perfil -->
     <div class="stats">
       @for (i of indicadores; track i.id) {
-        <mat-card class="stat" [class.alert]="i.alerta">
-          <span class="ic"><mat-icon>{{ i.icone }}</mat-icon></span>
-          <div><b>{{ i.valor }}</b><span>{{ i.rotulo }}</span></div>
-        </mat-card>
+        @let l = linkDe(i);
+        <a class="pv-cartao-link" [routerLink]="l?.rota ?? null" [queryParams]="l?.params ?? null" [attr.aria-label]="l ? i.valor + ' ' + i.rotulo + ': abrir' : null">
+          <mat-card class="stat" [class.alert]="i.alerta">
+            <span class="ic"><mat-icon>{{ i.icone }}</mat-icon></span>
+            <div><b>{{ i.valor }}</b><span>{{ i.rotulo }}</span></div>
+          </mat-card>
+        </a>
       }
     </div>
 
@@ -76,7 +79,7 @@
         @switch (perfil()) {
           @case ('recepcao') {
             <mat-card>
-              <mat-card-header><mat-card-title>Atendimentos de hoje</mat-card-title><a mat-button routerLink="/atendimentos">Ver todos</a></mat-card-header>
+              <mat-card-header><mat-card-title>Atendimentos de hoje</mat-card-title>@if (pode('/atendimentos')) { <a mat-button routerLink="/atendimentos">Ver todos</a> }</mat-card-header>
               <div class="table-wrap">
                 <table mat-table [dataSource]="atendimentosHoje">
                   <ng-container matColumnDef="hora"><th mat-header-cell *matHeaderCellDef>Hora</th><td mat-cell *matCellDef="let a" class="num">{{ a.hora }}</td></ng-container>
@@ -93,7 +96,7 @@
           }
           @case ('aluno') {
             <mat-card>
-              <mat-card-header><mat-card-title>Meus atendimentos</mat-card-title><a mat-button routerLink="/meus-atendimentos">Ver histórico</a></mat-card-header>
+              <mat-card-header><mat-card-title>Meus atendimentos</mat-card-title>@if (pode('/meus-atendimentos')) { <a mat-button routerLink="/meus-atendimentos">Ver histórico</a> }</mat-card-header>
               <mat-list>
                 @for (m of meusAtendimentos; track m.numero) {
                   <mat-list-item lines="2">
@@ -115,7 +118,7 @@
           }
           @case ('professor') {
             <mat-card>
-              <mat-card-header><mat-card-title>Fila de revisão</mat-card-title><a mat-button routerLink="/revisao">Ver fila completa</a></mat-card-header>
+              <mat-card-header><mat-card-title>Fila de revisão</mat-card-title>@if (pode('/revisao')) { <a mat-button routerLink="/revisao">Ver fila completa</a> }</mat-card-header>
               <div class="table-wrap">
                 <table mat-table [dataSource]="filaRevisao">
                   <ng-container matColumnDef="animal"><th mat-header-cell *matHeaderCellDef>Animal</th><td mat-cell *matCellDef="let r"><b>{{ r.animal }}</b><span class="sub">{{ r.especie }}</span></td></ng-container>
@@ -123,7 +126,8 @@
                   <ng-container matColumnDef="enviado"><th mat-header-cell *matHeaderCellDef>Enviado</th><td mat-cell *matCellDef="let r" class="num">{{ r.enviado }}</td></ng-container>
                   <ng-container matColumnDef="oQueRevisar"><th mat-header-cell *matHeaderCellDef>O que revisar</th><td mat-cell *matCellDef="let r">{{ r.oQueRevisar }}</td></ng-container>
                   <ng-container matColumnDef="acao"><th mat-header-cell *matHeaderCellDef><span class="cdk-visually-hidden">Ação</span></th>
-                    <td mat-cell *matCellDef="let r"><a mat-stroked-button [routerLink]="['/ficha-animal', r.animalId]">Revisar</a></td></ng-container>
+                    <td mat-cell *matCellDef="let r" class="acao"><a mat-flat-button class="pv-btn-revisar" [routerLink]="r.numero ? ['/atendimentos', r.numero] : ['/ficha-animal', r.animalId]"
+                                                                         [attr.aria-label]="'Revisar o atendimento de ' + r.animal"><mat-icon>rate_review</mat-icon>Revisar<mat-icon iconPositionEnd class="seta">arrow_forward</mat-icon></a></td></ng-container>
                   <tr mat-header-row *matHeaderRowDef="colunasFila"></tr>
                   <tr mat-row *matRowDef="let row; columns: colunasFila"></tr>
                 </table>
@@ -146,7 +150,7 @@
           }
           @case ('coord') {
             <mat-card>
-              <mat-card-header><mat-card-title>Atendimentos do mês por espécie</mat-card-title><a mat-button routerLink="/indicadores">Ver indicadores</a></mat-card-header>
+              <mat-card-header><mat-card-title>Atendimentos do mês por espécie</mat-card-title>@if (pode('/indicadores')) { <a mat-button routerLink="/indicadores">Ver indicadores</a> }</mat-card-header>
               <mat-card-content class="bars">
                 @for (b of especiesMes; track b.id) {
                   <div class="bar-row"><span>{{ b.rotulo }}</span><mat-progress-bar mode="determinate" [value]="percentual(b, especiesMes)" [attr.aria-label]="b.rotulo" /><span class="num">{{ b.valor }}</span></div>
@@ -154,7 +158,7 @@
               </mat-card-content>
             </mat-card>
             <mat-card>
-              <mat-card-header><mat-card-title>Revisões por professor</mat-card-title><a mat-button routerLink="/gestao-docente">Gestão docente</a></mat-card-header>
+              <mat-card-header><mat-card-title>Revisões por professor</mat-card-title>@if (pode('/gestao-docente')) { <a mat-button routerLink="/gestao-docente">Gestão docente</a> }</mat-card-header>
               <div class="table-wrap">
                 <table mat-table [dataSource]="revisoesProfessor">
                   <ng-container matColumnDef="professor"><th mat-header-cell *matHeaderCellDef>Professor</th><td mat-cell *matCellDef="let p">{{ p.professor }}</td></ng-container>
@@ -175,7 +179,7 @@
               <mat-card-content class="atalhos">
                 <a mat-stroked-button routerLink="/responsaveis"><mat-icon>groups</mat-icon>Responsáveis</a>
                 <a mat-stroked-button routerLink="/animais"><mat-icon>pets</mat-icon>Pacientes</a>
-                <a mat-stroked-button routerLink="/responsavel-tecnico"><mat-icon>workspace_premium</mat-icon>Responsável técnico e ART</a>
+                @if (pode('/responsavel-tecnico')) { <a mat-stroked-button routerLink="/responsavel-tecnico"><mat-icon>workspace_premium</mat-icon>Responsável técnico e ART</a> }
               </mat-card-content>
             </mat-card>
           }
@@ -195,7 +199,7 @@
           }
           @case ('aluno') {
             <mat-card>
-              <mat-card-header><mat-card-title>Meu portfólio no semestre</mat-card-title><a mat-button routerLink="/portfolio">Abrir portfólio</a></mat-card-header>
+              <mat-card-header><mat-card-title>Meu portfólio no semestre</mat-card-title>@if (pode('/portfolio')) { <a mat-button routerLink="/portfolio">Abrir portfólio</a> }</mat-card-header>
               <mat-card-content class="bars">
                 @for (b of portfolio; track b.id) {
                   <div class="bar-row"><span>{{ b.rotulo }}</span><mat-progress-bar mode="determinate" [value]="percentual(b, portfolio)" [attr.aria-label]="b.rotulo" /><span class="num">{{ b.valor }}</span></div>
@@ -225,7 +229,7 @@
 <!-- lista de retornos reutilizada por recepção, aluno e professor -->
 <ng-template #listaRetornos let-lista let-titulo="titulo" let-telefone="telefone">
   <mat-card>
-    <mat-card-header><mat-card-title>{{ titulo }}</mat-card-title>@if (telefone) { <a mat-button routerLink="/retornos">Ver lista</a> }</mat-card-header>
+    <mat-card-header><mat-card-title>{{ titulo }}</mat-card-title>@if (telefone) { @if (pode('/retornos')) { <a mat-button routerLink="/retornos">Ver lista</a> } }</mat-card-header>
     <ul class="retornos">
       @for (r of lista; track r.animalId) {
         <li>
@@ -247,7 +251,7 @@
 <!-- cartão do responsável técnico vigente (RT e administrador) -->
 <ng-template #cartaoRt let-rt>
   <mat-card>
-    <mat-card-header><mat-card-title>Responsável técnico da clínica</mat-card-title><a mat-button routerLink="/responsavel-tecnico">Gerenciar</a></mat-card-header>
+    <mat-card-header><mat-card-title>Responsável técnico da clínica</mat-card-title>@if (pode('/responsavel-tecnico')) { <a mat-button routerLink="/responsavel-tecnico">Gerenciar</a> }</mat-card-header>
     <mat-card-content>
       @if (rt) {
         <div class="rt">

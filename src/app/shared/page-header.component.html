@@ -1,0 +1,14 @@
+@if (trilha().length) {
+  <nav class="pv-breadcrumb" aria-label="Caminho">
+    @for (m of trilha(); track m.rotulo; let last = $last) {
+      @if (m.rota && !last) { <a [routerLink]="m.rota">{{ m.rotulo }}</a> › } @else { {{ m.rotulo }} }
+    }
+  </nav>
+}
+<div class="pv-page-header">
+  <div>
+    <h1>{{ titulo() }}</h1>
+    @if (subtitulo()) { <p>{{ subtitulo() }}</p> }
+  </div>
+  <div class="pv-actions"><ng-content /></div>
+</div>

@@ -29,7 +29,7 @@ import { PageHeaderComponent } from '../../shared/page-header.component';
     AvatarComponent,
   ],
   templateUrl: './responsaveis.component.html',
-  styles: ['.com-foto { display: flex; align-items: center; gap: 12px; > span { display: flex; flex-direction: column; min-width: 0; } }'],
+  styleUrl: './responsaveis.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResponsaveisComponent {

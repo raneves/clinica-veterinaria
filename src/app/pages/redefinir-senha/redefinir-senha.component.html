@@ -29,8 +29,8 @@
             <input matInput [type]="mostrar() ? 'text' : 'password'" formControlName="confirmacao" autocomplete="new-password" required>
             @if (form.hasError('diferentes') && form.controls.confirmacao.touched) { <mat-error>As senhas não conferem</mat-error> }
           </mat-form-field>
-          <button mat-flat-button type="submit" class="cheio" [disabled]="enviando()">Salvar nova senha</button>
-          <a mat-button class="cheio" routerLink="/login">Cancelar</a>
+          <button mat-flat-button type="submit" class="cheio" [disabled]="enviando()"><mat-icon>save</mat-icon>Salvar nova senha</button>
+          <a mat-button class="cheio" routerLink="/login"><mat-icon>close</mat-icon>Cancelar</a>
         </form>
       }
     </div>

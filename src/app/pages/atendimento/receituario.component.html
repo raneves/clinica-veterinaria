@@ -1,0 +1,76 @@
+@let r = receita();
+@if (r === undefined) { <p class="msg">Carregando…</p> }
+@else if (r === null) {
+  <div class="pv-state erro" role="alert"><mat-icon>error</mat-icon><p>Receituário não encontrado.</p>
+    <a mat-stroked-button routerLink="/atendimentos">Voltar para os atendimentos</a></div>
+}
+@else {
+  <div class="barra-acoes nao-imprimir">
+    <a mat-button [routerLink]="['/atendimentos', r.numeroAtendimento]"><mat-icon>arrow_back</mat-icon>Voltar ao atendimento</a>
+    <button mat-flat-button (click)="imprimir()"><mat-icon>print</mat-icon>Imprimir ou salvar em PDF</button>
+  </div>
+  @for (via of r.vias; track via; let i = $index) {
+    <article class="folha">
+      <header>
+        <!-- RF-19, RF-20 e RF-41: logomarca da clínica no cabeçalho -->
+        @if (r.clinica.logoId) { <app-avatar class="logo" [fotoId]="r.clinica.logoId" tipo="logo" [tamanho]="64" [nome]="r.clinica.nome" /> }
+        <div class="clinica">
+          <h1>{{ r.clinica.nome }}</h1>
+          <p>{{ r.clinica.ies }}@if (r.clinica.cnpj) { · CNPJ {{ r.clinica.cnpj }} }</p>
+          <p>{{ r.clinica.endereco }}@if (r.clinica.endereco) { · } {{ r.clinica.cidade }}/{{ r.clinica.uf }}@if (r.clinica.telefone) { · {{ r.clinica.telefone | telefone }} }</p>
+          @if (r.clinica.rt) { <p>Responsável técnico: {{ r.clinica.rt.nome }} · {{ r.clinica.rt.crmv }}</p> }
+        </div>
+        <div class="tipo">
+          <b>{{ r.tipo === 'Controle especial' ? 'Receituário de controle especial' : 'Receituário' }}</b>
+          @if (r.tipo === 'Controle especial') { <span>{{ i + 1 }}ª via · {{ via }}</span> }
+          <span class="num">Atendimento {{ r.numeroAtendimento }}</span>
+        </div>
+      </header>
+
+      <section class="ident">
+        <div><span class="rot">Responsável (proprietário)</span><b>{{ r.responsavel.nome }}</b>
+          <span>CPF {{ r.responsavel.cpf | cpf }} · {{ r.responsavel.telefone | telefone }}</span>
+          <span>{{ r.responsavel.endereco }}@if (r.responsavel.endereco) { · } {{ r.responsavel.municipio }}/{{ r.responsavel.uf }}</span></div>
+        <div><span class="rot">Paciente</span><b>{{ r.paciente.nome }}</b>
+          <span>{{ r.paciente.especie }}@if (r.paciente.raca) { · {{ r.paciente.raca }} } · {{ r.paciente.sexo === 'M' ? 'macho' : 'fêmea' }}@if (r.paciente.pesoKg) { · {{ r.paciente.pesoKg | number: '1.2-2' : 'pt-BR' }} kg }</span>
+          <span>Prontuário {{ r.paciente.prontuario }}</span></div>
+      </section>
+
+      <ol class="itens">
+        @for (p of r.itens; track p.id) {
+          <li>
+            <div class="med"><b>{{ p.medicamento }}</b> <span>({{ p.principioAtivo }}) · {{ p.apresentacao }} {{ p.concentracao }} {{ p.unidadeConcentracao }}</span><span class="qtd">{{ p.quantidadeTotal }}</span></div>
+            <div>Uso {{ p.via }}: {{ p.dose }}@if (p.volume) { ({{ p.volume | number: '1.0-2' : 'pt-BR' }} {{ unidade(p.unidadeConcentracao) }} por administração) }, {{ p.frequencia }}, por {{ p.duracao }}.</div>
+            @if (p.observacao) { <div class="obs">{{ p.observacao }}</div> }
+          </li>
+        }
+      </ol>
+
+      <!-- RF-46: orientações práticas ao responsável (só na via que fica com ele) -->
+      @if (via === 'Responsável') {
+        <section class="orientacoes">
+          <h2>Orientações ao responsável</h2>
+          <ul>
+            @for (p of r.itens; track p.id) {
+              <li><b>{{ p.medicamento }}</b>: dar {{ p.dose }}@if (p.volume) { ({{ p.volume | number: '1.0-2' : 'pt-BR' }} {{ unidade(p.unidadeConcentracao) }}) } por via {{ p.via.toLowerCase() }}.
+                {{ horarios(p) }} {{ duracao(p, r.emitidoEm) }}</li>
+            }
+          </ul>
+          <p class="aviso-orient">Não interrompa nem troque o medicamento sem falar com a clínica. Em caso de vômito, reação ou piora, procure a clínica: {{ r.clinica.telefone ? (r.clinica.telefone | telefone) : r.clinica.nome }}.</p>
+        </section>
+      }
+
+      <footer>
+        <p>{{ r.clinica.cidade }}/{{ r.clinica.uf }}, {{ r.emitidoEm | date: "dd 'de' MMMM 'de' yyyy, HH:mm" }}</p>
+        <div class="assinatura"><span></span><b>{{ r.prescritor.nome }}</b><small>Médico(a)-veterinário(a) · {{ r.prescritor.crmv }}</small></div>
+        @if (codigo()) { <p class="verificacao">Código de verificação: <b class="num">{{ codigo() }}</b> · confira em Receituários › verificar</p> }
+        @if (r.tipo === 'Controle especial') {
+          <div class="caixas">
+            <div class="caixa"><b>Identificação do comprador</b><span>Nome:</span><span>RG / órgão emissor:</span><span>Endereço:</span><span>Cidade / UF:</span><span>Telefone:</span></div>
+            <div class="caixa"><b>Identificação do fornecedor</b><span></span><span></span><span>Assinatura do farmacêutico:</span><span>Data:</span></div>
+          </div>
+        }
+      </footer>
+    </article>
+  }
+}

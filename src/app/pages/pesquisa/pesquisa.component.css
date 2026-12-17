@@ -1,0 +1,68 @@
+.export {
+  padding: 16px 20px;
+}
+
+.export h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.export .botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: flex-end;
+  padding: 4px 4px 12px;
+}
+
+.filtros .busca {
+  width: 320px;
+}
+
+.filtros .grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.filtros .grupo .rot {
+  font-size: 12px;
+  color: var(--pv-text-muted);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.tabela th,
+.tabela td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--pv-border);
+  vertical-align: top;
+}
+
+.tabela th {
+  color: var(--pv-text-muted);
+  font-weight: 500;
+}
+
+.tabela .vazio {
+  text-align: center;
+  color: var(--pv-text-muted);
+  padding: 24px;
+}
+
+.muted {
+  color: var(--pv-text-muted);
+  margin: 4px 0 8px;
+}

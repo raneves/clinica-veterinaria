@@ -14,14 +14,8 @@ const PADRAO: Record<TipoAvatar, string> = {
 /** Foto de pessoa ou paciente (ou logomarca). Sem foto, mostra a imagem padrão do tipo. */
 @Component({
   selector: 'app-avatar',
-  template: `<img [src]="url() ?? padrao()" [alt]="descricao()" [style.width.px]="tamanho()" [style.height.px]="tamanho()"
-                  [class.logo]="tipo() === 'logo'" [class.padrao]="!url()" loading="lazy" decoding="async">`,
-  styles: [`
-    :host { display: inline-flex; flex: none; line-height: 0; }
-    img { border-radius: 50%; object-fit: cover; background: var(--pv-primary-50); box-shadow: 0 0 0 1px rgba(0, 0, 0, .06); }
-    img.logo { border-radius: var(--pv-radius-sm); object-fit: contain; background: #fff; }
-    img.logo.padrao { background: var(--pv-surface-alt); }
-  `],
+  templateUrl: './avatar.component.html',
+  styleUrl: './avatar.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarComponent {

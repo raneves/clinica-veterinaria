@@ -1,0 +1,36 @@
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.proc {
+  border: 1px solid var(--pv-border);
+  border-radius: var(--pv-radius);
+  padding: 12px 12px 4px;
+  background: var(--pv-surface-alt);
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.topo .tipo {
+  width: 300px;
+  max-width: 100%;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .campos {
+    grid-template-columns: 1fr;
+  }
+}

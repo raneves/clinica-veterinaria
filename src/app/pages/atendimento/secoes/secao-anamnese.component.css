@@ -1,0 +1,151 @@
+.partes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 760px) {
+  .partes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.parte {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--pv-radius);
+  border: 1px solid var(--pv-border);
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  color: var(--pv-text-muted);
+}
+
+.parte .letra {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pv-neutral-bg);
+  font-weight: 600;
+  flex: none;
+}
+
+.parte .txt {
+  flex: 1;
+  font-size: 13.5px;
+}
+
+.parte mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--pv-text-subtle);
+}
+
+.parte.ok {
+  border-color: var(--pv-success-bd);
+}
+
+.parte.ok .letra {
+  background: var(--pv-success-bg);
+  color: var(--pv-success-fg);
+}
+
+.parte.ok mat-icon {
+  color: var(--pv-success);
+}
+
+.parte.atual {
+  border-color: var(--pv-primary-500);
+  box-shadow: 0 0 0 1px var(--pv-primary-500) inset;
+  color: var(--pv-text);
+}
+
+.parte.atual .letra {
+  background: var(--pv-primary-600);
+  color: #fff;
+}
+
+.caixa {
+  border: 1px solid var(--pv-border);
+  border-radius: var(--pv-radius);
+  padding: 8px 16px 12px;
+  margin: 0;
+}
+
+.caixa legend {
+  padding: 0 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.caixa .sit {
+  width: 260px;
+  max-width: 100%;
+}
+
+.itens {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.acoes-sistemas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.sistemas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+}
+
+@media (max-width: 900px) {
+  .sistemas {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sistema {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 6px 10px;
+  border-radius: var(--pv-radius-sm);
+  border: 1px solid var(--pv-border);
+}
+
+.sistema .nome {
+  flex: 1 1 140px;
+  font-size: 14px;
+}
+
+.sistema .desc {
+  flex: 1 1 100%;
+}
+
+.sistema.sim {
+  border-color: var(--pv-warning-bd);
+  background: var(--pv-warning-bg);
+}

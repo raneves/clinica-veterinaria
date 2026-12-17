@@ -1,0 +1,102 @@
+<app-notas-secao secao="anamnese" />
+@if (form(); as f) {
+  <form [formGroup]="f" (ngSubmit)="salvar()" novalidate>
+    <mat-form-field class="inteira">
+      <mat-label>Queixa principal</mat-label>
+      <textarea matInput rows="2" formControlName="queixaPrincipal" required></textarea>
+      <mat-hint>Registrada na recepção; o aluno ou professor pode complementar.</mat-hint>
+    </mat-form-field>
+
+    <div class="progresso">
+      <mat-progress-bar mode="determinate" [value]="percentual()" />
+      <span class="num">{{ percentual() }}% preenchido</span>
+    </div>
+    <nav class="partes" aria-label="Partes da anamnese">
+      @for (p of partes; track p.id) {
+        <button type="button" class="parte" [class.atual]="parte() === p.id" [class.ok]="completa(p.id)" (click)="parte.set(p.id)" [attr.aria-current]="parte() === p.id">
+          <span class="letra">{{ p.id }}</span><span class="txt">{{ p.titulo }}</span>
+          <mat-icon>{{ completa(p.id) ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
+        </button>
+      }
+    </nav>
+
+    @switch (parte()) {
+      @case ('A') {
+        <div formGroupName="queixa" class="pv-grid">
+          <mat-form-field><mat-label>Tempo de evolução</mat-label><input matInput formControlName="tempoEvolucao" placeholder="Ex.: 3 dias"></mat-form-field>
+          <mat-form-field><mat-label>Tipo de evolução</mat-label>
+            <mat-select formControlName="tipoEvolucao">@for (o of d().tiposEvolucao; track o) { <mat-option [value]="o">{{ o }}</mat-option> }</mat-select></mat-form-field>
+          <mat-form-field><mat-label>Tratamento prévio</mat-label><textarea matInput rows="2" formControlName="tratamentoPrevio" placeholder="O que já foi dado, dose e por quanto tempo. Se nenhum: nega"></textarea></mat-form-field>
+          <mat-form-field><mat-label>Resposta ao tratamento</mat-label>
+            <mat-select formControlName="respostaTratamento">@for (o of d().respostasTratamento; track o) { <mat-option [value]="o">{{ o }}</mat-option> }</mat-select></mat-form-field>
+        </div>
+      }
+      @case ('B') {
+        <div formGroupName="manejo" class="col">
+          <div class="pv-grid">
+            <mat-form-field><mat-label>Comportamento</mat-label><input matInput formControlName="comportamento" placeholder="Ex.: dócil em casa, ansioso com visitas"></mat-form-field>
+            <mat-form-field><mat-label>Alimentação</mat-label>
+              <mat-select formControlName="alimentacao">@for (o of d().alimentacoes; track o) { <mat-option [value]="o">{{ o }}</mat-option> }</mat-select></mat-form-field>
+            <mat-form-field><mat-label>Detalhe da alimentação</mat-label><input matInput formControlName="alimentacaoDetalhe" placeholder="Marca, quantidade e frequência"></mat-form-field>
+            <mat-form-field><mat-label>Ambiente em que vive</mat-label>
+              <mat-select formControlName="ambiente">@for (o of d().ambientes; track o) { <mat-option [value]="o">{{ o }}</mat-option> }</mat-select></mat-form-field>
+            <mat-form-field><mat-label>Acesso à rua</mat-label>
+              <mat-select formControlName="acessoRua">@for (o of d().acessosRua; track o) { <mat-option [value]="o">{{ o }}</mat-option> }</mat-select></mat-form-field>
+          </div>
+          @for (bloco of blocosDataProduto; track bloco.chave) {
+            <fieldset [formGroupName]="bloco.chave" class="caixa">
+              <legend>{{ bloco.titulo }}</legend>
+              <mat-form-field class="sit"><mat-label>Situação</mat-label>
+                <mat-select formControlName="situacao">@for (o of bloco.situacoes; track o) { <mat-option [value]="o">{{ o }}</mat-option> }</mat-select></mat-form-field>
+              @if (!semItens(f, bloco.chave)) {
+                <div formArrayName="itens" class="itens">
+                  @for (g of itens(f, bloco.chave).controls; track $index; let i = $index) {
+                    <div [formGroupName]="i" class="item">
+                      <mat-form-field><mat-label>Produto</mat-label><input matInput formControlName="produto" required></mat-form-field>
+                      <mat-form-field><mat-label>Data</mat-label><input matInput type="date" formControlName="data" required></mat-form-field>
+                      @if (editavel()) { <button mat-icon-button type="button" (click)="itens(f, bloco.chave).removeAt(i); f.markAsDirty()" aria-label="Remover"><mat-icon>close</mat-icon></button> }
+                    </div>
+                  }
+                  @if (editavel()) { <button mat-stroked-button type="button" (click)="adicionarItem(f, bloco.chave)"><mat-icon>add</mat-icon>Adicionar {{ bloco.item }}</button> }
+                </div>
+              }
+            </fieldset>
+          }
+        </div>
+      }
+      @case ('C') {
+        <div formGroupName="saude" class="pv-grid">
+          <mat-form-field class="span-all"><mat-label>Doenças anteriores</mat-label><textarea matInput rows="2" formControlName="doencasAnteriores" placeholder="Se nenhuma: nega"></textarea></mat-form-field>
+          <mat-form-field class="span-all"><mat-label>Medicação contínua</mat-label><textarea matInput rows="2" formControlName="medicacaoContinua" placeholder="Se nenhuma: nega"></textarea></mat-form-field>
+          <mat-form-field class="span-all"><mat-label>Demais queixas</mat-label><textarea matInput rows="2" formControlName="demaisQueixas" placeholder="Se nenhuma: nega"></textarea></mat-form-field>
+        </div>
+      }
+      @case ('D') {
+        <div class="acoes-sistemas">
+          <span class="muted">{{ respondidos() }} de {{ d().sistemasAnamnese.length }} sistemas respondidos. "Sim" exige descrição.</span>
+        </div>
+        <div formGroupName="sistemas" class="sistemas">
+          @for (s of d().sistemasAnamnese; track s) {
+            <div [formGroupName]="s" class="sistema" [class.sim]="f.get(['sistemas', s, 'situacao'])?.value === 'Sim'">
+              <span class="nome">{{ s }}</span>
+              <mat-button-toggle-group formControlName="situacao" [attr.aria-label]="s" hideSingleSelectionIndicator>
+                <mat-button-toggle value="Nega">Nega</mat-button-toggle><mat-button-toggle value="Sim">Sim</mat-button-toggle>
+              </mat-button-toggle-group>
+              @if (f.get(['sistemas', s, 'situacao'])?.value === 'Sim') {
+                <mat-form-field class="desc" subscriptSizing="fixed"><mat-label>Descreva</mat-label><input matInput formControlName="descricao" required></mat-form-field>
+              }
+            </div>
+          }
+        </div>
+      }
+    }
+
+    <div class="rodape-secao">
+      <div>
+        @if (parte() !== 'A') { <button mat-button type="button" (click)="mover(-1)"><mat-icon>chevron_left</mat-icon>Anterior</button> }
+        @if (parte() !== 'D') { <button mat-button type="button" (click)="mover(1)">Próxima<mat-icon iconPositionEnd>chevron_right</mat-icon></button> }
+      </div>
+      @if (editavel()) { <button mat-flat-button type="submit" [disabled]="salvando() || f.pristine"><mat-icon>save</mat-icon>Salvar anamnese</button> }
+    </div>
+  </form>
+}

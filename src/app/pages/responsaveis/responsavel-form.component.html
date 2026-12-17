@@ -176,13 +176,13 @@
           <mat-checkbox formControlName="aceitaWhatsapp">O responsável aceita receber avisos por WhatsApp neste telefone</mat-checkbox>
         </mat-card-content>
         <div class="pv-form-actions">
-          <a mat-button routerLink="/responsaveis">Cancelar</a>
+          <a mat-button routerLink="/responsaveis"><mat-icon>close</mat-icon>Cancelar</a>
           <span class="fim">
             @if (editando()) {
               <button mat-flat-button type="submit" [disabled]="salvando() || carregando()"><mat-icon>save</mat-icon>Salvar alterações</button>
             } @else {
-              <button mat-stroked-button type="button" [disabled]="salvando()" (click)="salvar(false)">Salvar</button>
-              <button mat-flat-button type="submit" [disabled]="salvando()">Salvar e cadastrar paciente<mat-icon iconPositionEnd>arrow_forward</mat-icon></button>
+              <button mat-stroked-button type="button" [disabled]="salvando()" (click)="salvar(false)"><mat-icon>save</mat-icon>Salvar</button>
+              <button mat-flat-button type="submit" [disabled]="salvando()"><mat-icon>save</mat-icon>Salvar e cadastrar paciente<mat-icon iconPositionEnd>arrow_forward</mat-icon></button>
             }
           </span>
         </div>

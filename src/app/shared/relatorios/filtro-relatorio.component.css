@@ -1,0 +1,41 @@
+:host {
+  display: block;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.clinica {
+  width: 260px;
+}
+
+.data {
+  width: 170px;
+}
+
+.especie {
+  width: 190px;
+}
+
+.atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.atalhos button {
+  --mat-button-text-container-height: 32px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .clinica,
+  .data,
+  .especie {
+    width: 100%;
+  }
+}

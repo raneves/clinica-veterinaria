@@ -24,7 +24,7 @@ const ehGrupo = (e: EntradaMenu): e is GrupoMenu => 'itens' in e;
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, MatButtonModule, MatIconModule, MatMenuModule, MatTooltipModule, AvatarComponent],
   templateUrl: './app.html',
-  styleUrl: './app.scss',
+  styleUrl: './app.css',
 })
 export class App {
   protected readonly auth = inject(AuthService);

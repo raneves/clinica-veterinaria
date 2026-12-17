@@ -1,0 +1,45 @@
+<div class="pv-page">
+  <app-page-header titulo="Gestão docente" subtitulo="Atendimentos supervisionados, validados e pendentes por professor, com o tempo médio até a validação."
+                   [trilha]="[{ rotulo: 'Início', rota: '/inicio' }, { rotulo: 'Gestão docente' }]">
+    <button mat-stroked-button (click)="exportar()" [disabled]="!estado().linhas?.length"><mat-icon>download</mat-icon>Exportar para Excel</button>
+  </app-page-header>
+
+  <mat-card class="filtro"><app-filtro-relatorio [(filtro)]="filtro" [comEspecie]="false" /></mat-card>
+
+  @let e = estado();
+  @if (totais()) {
+    <div class="mini">
+      @for (x of cartoes(); track x.rotulo) {
+        <a class="pv-cartao-link" [routerLink]="x.link?.rota ?? null" [queryParams]="x.link?.params ?? null"
+           [attr.aria-label]="x.link ? x.valor + ' ' + x.rotulo + ': abrir a lista' : null">
+          <div class="item" [class.alerta]="x.alerta"><b>{{ x.valor }}</b><span>{{ x.rotulo }}</span></div></a>
+      }
+    </div>
+  }
+  <mat-card>
+    @if (carregando()) { <mat-progress-bar mode="indeterminate" aria-label="Calculando" /> }
+    @if (e.erro) {
+      <div class="pv-state erro" role="alert"><mat-icon>error</mat-icon><p>{{ e.erro }}</p></div>
+    } @else if (e.linhas; as lista) {
+      <div class="pv-table-wrap">
+        <table mat-table [dataSource]="lista">
+          <ng-container matColumnDef="professor"><th mat-header-cell *matHeaderCellDef>Professor</th>
+            <td mat-cell *matCellDef="let p"><b>{{ p.professor }}</b>@if (p.crmv) { <span class="cell-sub">{{ p.crmv }}</span> }</td></ng-container>
+          <ng-container matColumnDef="supervisionados"><th mat-header-cell *matHeaderCellDef class="right">Supervisionados</th><td mat-cell *matCellDef="let p" class="num right">{{ p.supervisionados }}</td></ng-container>
+          <ng-container matColumnDef="validados"><th mat-header-cell *matHeaderCellDef class="right">Validados</th><td mat-cell *matCellDef="let p" class="num right">{{ p.validados }}</td></ng-container>
+          <ng-container matColumnDef="pendentes"><th mat-header-cell *matHeaderCellDef class="right">Pendentes</th>
+            <td mat-cell *matCellDef="let p" class="num right" [class.alerta]="p.pendentes > 0">{{ p.pendentes }}</td></ng-container>
+          <ng-container matColumnDef="devolvidos"><th mat-header-cell *matHeaderCellDef class="right">Devolvidos</th><td mat-cell *matCellDef="let p" class="num right">{{ p.devolvidos }}</td></ng-container>
+          <ng-container matColumnDef="tempoMedio"><th mat-header-cell *matHeaderCellDef class="right" matTooltip="Do envio à revisão até a validação">Tempo médio até validar</th>
+            <td mat-cell *matCellDef="let p" class="num right">{{ duracao(p.tempoMedioHoras) }}@if (p.validacoesMedidas) { <span class="cell-sub">{{ p.validacoesMedidas }} {{ p.validacoesMedidas === 1 ? 'validação medida' : 'validações medidas' }}</span> }</td></ng-container>
+          <ng-container matColumnDef="maisAntigo"><th mat-header-cell *matHeaderCellDef class="right">Pendência mais antiga</th>
+            <td mat-cell *matCellDef="let p" class="num right">{{ duracao(p.pendenteMaisAntigoHoras) }}</td></ng-container>
+          <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+          <tr mat-row *matRowDef="let row; columns: colunas"></tr>
+        </table>
+        @if (!lista.length) { <p class="vazio">Nenhum atendimento supervisionado no período.</p> }
+      </div>
+      <p class="nota">O tempo só é medido em atendimentos enviados à revisão pelo sistema. Atendimentos importados de antes não têm essa data.</p>
+    }
+  </mat-card>
+</div>

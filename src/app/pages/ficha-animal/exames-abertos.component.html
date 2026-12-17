@@ -1,0 +1,7 @@
+@if (lista().length) {
+  <div class="faixa" role="status">
+    <mat-icon>biotech</mat-icon>
+    <div><b>{{ lista().length }} exame(s) aguardando resultado</b>
+      <ul>@for (e of lista(); track e.id) { <li>{{ e.nome }} · {{ e.situacao }} · pedido em {{ e.dataSolicitacao | date: 'dd/MM/yyyy' }}@if (e.numero) { · <a [routerLink]="['/atendimentos', e.numero]">{{ e.numero }}</a> }@if (e.validacao === 'Pendente') { · aguardando validação do professor }</li> }</ul></div>
+  </div>
+}

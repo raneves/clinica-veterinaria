@@ -1,0 +1,63 @@
+@if (salvando()) { <mat-progress-bar mode="indeterminate" /> }
+<h2 mat-dialog-title>{{ dados.titulo }}</h2>
+<form [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+  <mat-dialog-content>
+    @if (dados.subtitulo) { <p class="sub">{{ dados.subtitulo }}</p> }
+    @if (erro()) { <div class="pv-erro-form" role="alert">{{ erro() }}</div> }
+    <div class="pv-dialog-grid">
+      @for (c of dados.campos; track c.nome) {
+        @switch (c.tipo) {
+          @case ('checkbox') {
+            <mat-checkbox [formControlName]="c.nome" class="inteira" color="primary">{{ c.rotulo }}</mat-checkbox>
+          }
+          @case ('imagem') {
+            <app-foto-campo [formControlName]="c.nome" class="inteira campo-imagem" [tipo]="c.imagem ?? 'logo'" [rotulo]="c.rotulo" [tamanho]="72"
+                            [dica]="c.dica ?? 'Opcional. PNG, JPG ou WebP.'" />
+          }
+          @case ('multiselect') {
+            <mat-form-field appearance="outline" [class.inteira]="c.inteira">
+              <mat-label>{{ c.rotulo }}</mat-label>
+              <mat-select [formControlName]="c.nome" multiple [required]="!!c.obrigatorio">
+                @for (o of opcoes(c); track o.valor) { <mat-option [value]="o.valor">{{ o.rotulo }}</mat-option> }
+              </mat-select>
+              @if (c.dica) { <mat-hint>{{ c.dica }}</mat-hint> }
+              @if (form.get(c.nome)?.hasError('required')) { <mat-error>Obrigatório</mat-error> }
+            </mat-form-field>
+          }
+          @case ('select') {
+            <mat-form-field appearance="outline" [class.inteira]="c.inteira">
+              <mat-label>{{ c.rotulo }}</mat-label>
+              <mat-select [formControlName]="c.nome" [required]="!!c.obrigatorio">
+                @if (!c.obrigatorio) { <mat-option [value]="''">—</mat-option> }
+                @for (o of opcoes(c); track o.valor) { <mat-option [value]="o.valor">{{ o.rotulo }}</mat-option> }
+              </mat-select>
+              @if (form.get(c.nome)?.hasError('required')) { <mat-error>Obrigatório</mat-error> }
+            </mat-form-field>
+          }
+          @case ('area') {
+            <mat-form-field appearance="outline" class="inteira">
+              <mat-label>{{ c.rotulo }}</mat-label>
+              <textarea matInput rows="3" [formControlName]="c.nome" [required]="!!c.obrigatorio"></textarea>
+              @if (form.get(c.nome)?.hasError('required')) { <mat-error>Obrigatório</mat-error> }
+            </mat-form-field>
+          }
+          @default {
+            <mat-form-field appearance="outline" [class.inteira]="c.inteira">
+              <mat-label>{{ c.rotulo }}</mat-label>
+              <input matInput [formControlName]="c.nome" [required]="!!c.obrigatorio"
+                     [type]="c.tipo === 'numero' ? 'number' : c.tipo === 'data' ? 'date' : 'text'"
+                     [attr.min]="c.min" [attr.max]="c.max" [attr.step]="c.passo">
+              @if (c.dica) { <mat-hint>{{ c.dica }}</mat-hint> }
+              @if (form.get(c.nome)?.hasError('required')) { <mat-error>Obrigatório</mat-error> }
+              @else if (form.get(c.nome)?.hasError('min') || form.get(c.nome)?.hasError('max')) { <mat-error>Valor fora do intervalo</mat-error> }
+            </mat-form-field>
+          }
+        }
+      }
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close [disabled]="salvando()">Cancelar</button>
+    <button mat-flat-button type="submit" [disabled]="salvando()">{{ dados.confirmar ?? 'Salvar' }}</button>
+  </mat-dialog-actions>
+</form>

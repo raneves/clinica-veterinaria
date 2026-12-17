@@ -22,43 +22,8 @@ interface Opcao { animalId: number; rotulo: string; }
 @Component({
   selector: 'app-item-agenda-dialog',
   imports: [ReactiveFormsModule, MatDialogModule, MatAutocompleteModule, MatButtonModule, MatCheckboxModule, MatFormFieldModule, MatIconModule, MatInputModule, MatSelectModule],
-  template: `
-    <h2 mat-dialog-title>{{ dados.item ? (dados.item.hora ? 'Remarcar horário' : 'Marcar horário') : 'Novo horário na agenda' }}</h2>
-    <mat-dialog-content>
-      <form [formGroup]="form" class="form" novalidate>
-        @if (!dados.item) {
-          <mat-form-field class="inteira" subscriptSizing="dynamic">
-            <mat-label>Paciente (nome do animal, responsável ou telefone)</mat-label>
-            <input matInput [formControl]="busca" [matAutocomplete]="auto" required autocomplete="off">
-            <mat-autocomplete #auto="matAutocomplete" (optionSelected)="escolher($event.option.value)" [displayWith]="mostrar">
-              @for (o of opcoes(); track o.animalId) { <mat-option [value]="o">{{ o.rotulo }}</mat-option> }
-            </mat-autocomplete>
-            @if (form.controls.animalId.touched && !form.controls.animalId.value) { <mat-error>Escolha o paciente na lista</mat-error> }
-          </mat-form-field>
-        } @else { <p class="inteira"><b>{{ dados.item.animal }}</b> · {{ dados.item.responsavel }}</p> }
-        <mat-form-field subscriptSizing="dynamic"><mat-label>Tipo</mat-label><mat-select formControlName="tipo">@for (t of dados.opcoes.tipos; track t) { <mat-option [value]="t">{{ t }}</mat-option> }</mat-select></mat-form-field>
-        <mat-form-field subscriptSizing="dynamic"><mat-label>Professor</mat-label><mat-select formControlName="professorId"><mat-option [value]="null">Sem professor definido</mat-option>
-          @for (p of dados.opcoes.professores; track p.id) { <mat-option [value]="p.id">{{ p.nome }}</mat-option> }</mat-select></mat-form-field>
-        <mat-form-field subscriptSizing="dynamic"><mat-label>Data</mat-label><input matInput type="date" formControlName="data" required></mat-form-field>
-        <mat-form-field subscriptSizing="dynamic"><mat-label>Hora</mat-label><input matInput type="time" formControlName="hora"><mat-hint>Duração padrão: {{ dados.opcoes.config.duracaoMin }} min</mat-hint></mat-form-field>
-        @if (dados.item?.hora) { <mat-form-field class="inteira" subscriptSizing="dynamic"><mat-label>Motivo da remarcação (opcional)</mat-label><input matInput formControlName="motivo"></mat-form-field> }
-        <mat-form-field class="inteira" subscriptSizing="dynamic"><mat-label>Observação (opcional)</mat-label><input matInput formControlName="observacao"></mat-form-field>
-        @if (conflito()) { <mat-checkbox formControlName="encaixe" class="inteira">Marcar como encaixe: manter os dois horários do professor</mat-checkbox> }
-        @if (erro()) { <p class="erro inteira" role="alert"><mat-icon>error</mat-icon>{{ erro() }}</p> }
-        @if (dados.item?.remarcacoes?.length) {
-          <p class="inteira muted">Horário anterior guardado: {{ ultimaRemarcacao() }}</p>
-        }
-      </form>
-    </mat-dialog-content>
-    <mat-dialog-actions align="end">
-      <button mat-button type="button" mat-dialog-close>Cancelar</button>
-      <button mat-flat-button type="button" (click)="salvar()" [disabled]="salvando()">Salvar</button>
-    </mat-dialog-actions>
-  `,
-  styles: [`
-    .form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; align-items: start; padding-top: 8px; min-width: min(560px, 80vw); mat-form-field { width: 100%; } @media (max-width: 640px) { grid-template-columns: 1fr; min-width: 0; } }
-    .inteira { grid-column: 1 / -1; } .erro { display: flex; gap: 6px; align-items: center; color: var(--pv-danger); margin: 0 0 8px; } .muted { color: var(--pv-text-muted); margin: 0; }
-  `],
+  templateUrl: './item-agenda.dialog.html',
+  styleUrl: './item-agenda.dialog.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ItemAgendaDialogComponent {

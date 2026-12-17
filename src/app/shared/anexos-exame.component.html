@@ -1,0 +1,19 @@
+<div class="anexos">
+  @for (x of exame().anexos ?? []; track x.arquivoId) {
+    <span class="anexo">
+      <button type="button" class="abrir" (click)="abrir(x)" [matTooltip]="'Abrir · enviado por ' + x.enviadoPor.nome">
+        <mat-icon>{{ x.tipo === 'application/pdf' ? 'picture_as_pdf' : 'image' }}</mat-icon><span class="nome">{{ x.nome }}</span><small>{{ tamanho(x.tamanho) }}</small>
+      </button>
+      @if (podeRemover()) {
+        <button type="button" class="remover" (click)="remover(x)" [attr.aria-label]="'Remover anexo ' + x.nome" matTooltip="Remover anexo"><mat-icon>close</mat-icon></button>
+      }
+    </span>
+  }
+  @if (podeAnexar()) {
+    <button mat-button type="button" class="anexar" (click)="seletor.click()" [disabled]="enviando()">
+      @if (enviando()) { <mat-spinner diameter="16" /> } @else { <mat-icon>attach_file</mat-icon> }
+      {{ enviando() ? 'Enviando…' : (exame().anexos?.length ? 'Anexar mais' : 'Anexar resultado') }}
+    </button>
+  }
+  <input #seletor type="file" multiple accept="application/pdf,image/*" hidden (change)="aoEscolher($event)">
+</div>

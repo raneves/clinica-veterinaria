@@ -3,7 +3,8 @@ export type Perfil = 'recepcao' | 'aluno' | 'professor' | 'coord' | 'pesquisador
 export type Situacao = 'rasc' | 'rev' | 'dev' | 'val' | 'esp' | 'late';
 
 export interface PerfilInfo { id: Perfil; nome: string; papel: string; }
-export interface Indicador { id: number; perfil: Perfil; ordem: number; valor: string; rotulo: string; icone: string; alerta?: boolean; }
+/** `rota`/`params` opcionais: se a API mandar, o cartão vira link para lá (senão vale o mapa de inicio.component.ts). */
+export interface Indicador { id: number; perfil: Perfil; ordem: number; valor: string; rotulo: string; icone: string; alerta?: boolean; rota?: string; params?: Record<string, string>; }
 export interface Barra { id: number; rotulo: string; valor: number; }
 export interface RevisaoProfessor { id: number; professor: string; pendentes: number; validadosMes: number; tempoMedio: string; }
 
@@ -16,7 +17,8 @@ export interface MeuAtendimentoRow { id: number; animalId: number; numero: strin
 /** Visões prontas para o template. */
 export interface AtendimentoDia { hora: string; animal: string; especie: string; responsavel: string; tipo: string; situacao: Situacao; aluno: string; }
 export interface Retorno { animalId: number; animal: string; responsavel: string; telefone: string; quando: string; atrasado: boolean; }
-export interface ItemRevisao { animalId: number; animal: string; especie: string; aluno: string; enviado: string; oQueRevisar: string; }
+/** `numero`: atendimento em revisão do animal (o botão Revisar abre direto nele). */
+export interface ItemRevisao { animalId: number; animal: string; especie: string; aluno: string; enviado: string; oQueRevisar: string; numero?: string; }
 export interface MeuAtendimento { animalId: number; animal: string; numero: string; detalhe: string; situacao: Situacao; acao?: string; icone: string; }
 
 export interface RtResumo { nome: string; crmv: string; artNumero: string; artValidade?: string; vigenciaInicio: string; }

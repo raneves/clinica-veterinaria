@@ -32,7 +32,7 @@ import { AberturaAtendimentoService } from '../atendimento/abertura-atendimento.
     MatProgressBarModule, MatSnackBarModule, MatTableModule, MatTooltipModule, PageHeaderComponent, TelefonePipe, AvatarComponent,
   ],
   templateUrl: './pacientes.component.html',
-  styleUrl: './pacientes.component.scss',
+  styleUrl: './pacientes.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PacientesComponent {

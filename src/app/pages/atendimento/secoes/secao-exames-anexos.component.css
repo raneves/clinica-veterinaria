@@ -1,0 +1,121 @@
+.novo {
+  padding: 14px 16px;
+  border: 1px solid var(--pv-border);
+  border-radius: var(--pv-radius);
+  background: var(--pv-surface-alt);
+}
+
+.campos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.campos .nome {
+  flex: 1 1 260px;
+}
+
+.campos .info {
+  flex: 2 1 320px;
+}
+
+.cat {
+  color: var(--pv-text-muted);
+  font-size: 12.5px;
+}
+
+.solicitar {
+  padding: 14px 16px;
+  border: 1px solid var(--pv-border);
+  border-radius: var(--pv-radius);
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.solicitar h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.acoes-exame {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.arquivos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.escolhido {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px 2px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--pv-border);
+  font-size: 12.5px;
+}
+
+.escolhido mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--pv-primary-600);
+}
+
+.escolhido small {
+  color: var(--pv-text-subtle);
+}
+
+.escolhido button {
+  display: inline-flex;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--pv-text-muted);
+  padding: 2px;
+  border-radius: 50%;
+}
+
+.exame {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--pv-border);
+}
+
+.exame:last-of-type {
+  border-bottom: 0;
+}
+
+.exame > mat-icon {
+  color: var(--pv-primary-600);
+  flex: none;
+}
+
+.exame > mat-icon.pendente {
+  color: var(--pv-warning);
+}
+
+.exame .corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.exame .linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}

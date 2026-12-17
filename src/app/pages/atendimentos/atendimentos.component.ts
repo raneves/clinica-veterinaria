@@ -40,6 +40,9 @@ type Visao = 'quadro' | 'lista';
 function visaoGuardada(): Visao {
   try { return localStorage.getItem(CHAVE_VISAO) === 'lista' ? 'lista' : 'quadro'; } catch { return 'quadro'; }
 }
+/** Situação do atendimento → coluna do quadro (para o filtro vindo da URL valer nas duas visões). */
+const COLUNA_DA_SITUACAO: Record<string, ColunaQuadroId> = { 'Em andamento': 'andamento', 'Em revisão': 'avaliacao', Devolvido: 'devolvido', Validado: 'validado' };
+
 /** Aluno de demonstração: no modo demo, quem não é aluno vê os atendimentos dele em "Meus atendimentos". */
 const ALUNO_DEMO = 'Ana Lima';
 
@@ -49,105 +52,8 @@ const ALUNO_DEMO = 'Ana Lima';
     DatePipe, RouterLink, MatButtonModule, MatCardModule, MatFormFieldModule, MatIconModule, MatInputModule, MatPaginatorModule,
     MatProgressBarModule, MatSelectModule, MatTableModule, PageHeaderComponent, StatusBadgeComponent, QuadroAtendimentosComponent,
   ],
-  template: `
-    <div class="pv-page" [class.largo]="emQuadro()">
-      <app-page-header [titulo]="texto().titulo" [subtitulo]="emQuadro() ? texto().subtituloQuadro : texto().subtitulo"
-                       [trilha]="[{ rotulo: 'Início', rota: '/inicio' }, { rotulo: texto().titulo }]">
-        @if (modo() === 'todos') { <a mat-flat-button routerLink="/atendimentos/novo"><mat-icon>add</mat-icon>Abrir atendimento</a> }
-      </app-page-header>
-
-      <mat-card>
-        @let s = lista.estado();
-        <div class="pv-toolbar-busca">
-          <mat-form-field appearance="outline" subscriptSizing="dynamic">
-            <mat-icon matPrefix>search</mat-icon>
-            <input #q matInput type="search" placeholder="Buscar por animal, número, diagnóstico ou aluno" aria-label="Buscar atendimento"
-                   [value]="lista.termo()" (input)="lista.buscar(q.value)">
-          </mat-form-field>
-          @if (emQuadro()) {
-            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filtro">
-              <mat-label>Situação</mat-label>
-              <mat-select [value]="coluna()" (selectionChange)="coluna.set($event.value)">
-                <mat-option value="">Todas</mat-option>
-                @for (x of colunasQuadro; track x.id) { <mat-option [value]="x.id">{{ x.nome }}</mat-option> }
-              </mat-select>
-            </mat-form-field>
-          } @else if (modo() === 'todos') {
-            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filtro">
-              <mat-label>Situação</mat-label>
-              <mat-select [value]="situacao()" (selectionChange)="situacao.set($event.value)">
-                <mat-option value="">Todas</mat-option>
-                @for (x of situacoes; track x) { <mat-option [value]="x">{{ x }}</mat-option> }
-              </mat-select>
-            </mat-form-field>
-          }
-          @if (modo() !== 'revisao') {
-            <div class="visao" role="group" aria-label="Forma de exibição">
-              <button type="button" [class.ativo]="emQuadro()" [attr.aria-pressed]="emQuadro()" (click)="mudarVisao('quadro')"><mat-icon>view_kanban</mat-icon>Quadro</button>
-              <button type="button" [class.ativo]="!emQuadro()" [attr.aria-pressed]="!emQuadro()" (click)="mudarVisao('lista')"><mat-icon>view_list</mat-icon>Lista</button>
-            </div>
-          }
-          @let qtd = emQuadro() ? totalQuadro() : s.total;
-          <span class="muted num">{{ qtd }} {{ qtd === 1 ? 'atendimento' : 'atendimentos' }}</span>
-        </div>
-        @if (modo() === 'meus' && demo()) {
-          <p class="demo-aviso"><mat-icon>info</mat-icon>Modo demonstração: você não é aluno, então esta tela mostra os atendimentos de {{ alunoDemo }}.</p>
-        }
-        @if (emQuadro()) {
-          <app-quadro-atendimentos [termo]="lista.termo()" [situacao]="coluna()" [aluno]="modo() === 'meus' ? nomeAluno() : undefined"
-                                   (total)="totalQuadro.set($event)" />
-        } @else {
-        @if (s.carregando) { <mat-progress-bar mode="indeterminate" /> }
-
-        @if (s.erro) {
-          <div class="pv-state erro" role="alert"><mat-icon>error</mat-icon><p>Não foi possível carregar os atendimentos. Verifique se a API está rodando.</p>
-            <button mat-flat-button (click)="lista.recarregar()">Tentar novamente</button></div>
-        } @else if (!s.itens.length && !s.carregando) {
-          <div class="pv-state"><mat-icon>assignment</mat-icon><p>{{ texto().vazio }}</p></div>
-        } @else if (s.itens.length) {
-          <div class="pv-table-wrap">
-            <table mat-table [dataSource]="s.itens">
-              <ng-container matColumnDef="numero"><th mat-header-cell *matHeaderCellDef>Número</th>
-                <td mat-cell *matCellDef="let a"><span class="num">{{ a.numero }}</span><span class="cell-sub">{{ a.data | date: 'dd/MM/yyyy' }}</span></td></ng-container>
-              <ng-container matColumnDef="paciente"><th mat-header-cell *matHeaderCellDef>Paciente</th>
-                <td mat-cell *matCellDef="let a"><a class="paciente" [routerLink]="['/ficha-animal', a.animalId]"><b>{{ a.animal?.nome ?? '—' }}</b></a><span class="cell-sub">{{ a.animal?.especie }}@if (a.animal?.raca) { · {{ a.animal.raca }} }</span></td></ng-container>
-              <ng-container matColumnDef="tipo"><th mat-header-cell *matHeaderCellDef>Tipo e diagnóstico</th>
-                <td mat-cell *matCellDef="let a">{{ a.tipo }}<span class="cell-sub">{{ a.diagnostico }}</span></td></ng-container>
-              <ng-container matColumnDef="equipe"><th mat-header-cell *matHeaderCellDef>Aluno e professor</th>
-                <td mat-cell *matCellDef="let a">{{ a.aluno }}<span class="cell-sub">{{ a.professor }}</span></td></ng-container>
-              <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>Situação</th>
-                <td mat-cell *matCellDef="let a"><app-status-badge [texto]="a.status" /></td></ng-container>
-              <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
-                <td mat-cell *matCellDef="let a">
-                  @if (modo() === 'revisao') { <a mat-flat-button [routerLink]="['/atendimentos', a.numero]">Revisar</a> }
-                  @else { <a mat-stroked-button [routerLink]="['/atendimentos', a.numero]"><mat-icon>open_in_new</mat-icon>Abrir</a> }
-                </td></ng-container>
-              <tr mat-header-row *matHeaderRowDef="colunas"></tr>
-              <tr mat-row *matRowDef="let row; columns: colunas"></tr>
-            </table>
-          </div>
-        }
-        <mat-paginator [length]="s.total" [pageSize]="lista.tamanho()" [pageIndex]="lista.pagina() - 1"
-                       [pageSizeOptions]="[10, 25, 50]" (page)="lista.irPara($event)" showFirstLastButtons aria-label="Paginação" />
-        }
-      </mat-card>
-    </div>
-  `,
-  styles: [`
-    :host { display: block; }
-    // no quadro a página usa a largura da tela (até 1680 px) para caberem as 5 colunas
-    .pv-page.largo { max-width: 1680px; }
-    .filtro { flex: 0 1 220px; }
-    .visao { display: inline-flex; padding: 4px; border-radius: 12px; background: var(--pv-surface-alt); border: 1px solid var(--pv-border);
-      button { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 0; border-radius: 9px; background: none; font: inherit; font-size: 13.5px;
-        color: var(--pv-text-muted); cursor: pointer; mat-icon { font-size: 18px; width: 18px; height: 18px; } }
-      button.ativo { background: #fff; color: var(--pv-primary-700); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
-      button:focus-visible { outline: 3px solid var(--pv-primary-300); outline-offset: 1px; } }
-    .paciente { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } }
-    .muted { color: var(--pv-text-muted); font-size: 13.5px; }
-    .demo-aviso { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 20px; font-size: 13px; color: var(--pv-text-muted);
-      mat-icon { font-size: 18px; width: 18px; height: 18px; } }
-  `],
+  templateUrl: './atendimentos.component.html',
+  styleUrl: './atendimentos.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AtendimentosComponent {
@@ -160,6 +66,8 @@ export class AtendimentosComponent {
   readonly situacoes = ['Em andamento', 'Em revisão', 'Devolvido', 'Validado'];
   readonly alunoDemo = ALUNO_DEMO;
   readonly situacao = signal('');
+  /** `?situacao=Validado` na URL (links dos cartões de indicadores) já abre filtrado. */
+  readonly situacaoNaUrl = input<string | undefined>(undefined, { alias: 'situacao' });
   readonly colunas = ['numero', 'paciente', 'tipo', 'equipe', 'status', 'acoes'];
 
   /** Quadro (cards por situação) ou lista (tabela). A fila de revisão é sempre lista. */
@@ -192,6 +100,14 @@ export class AtendimentosComponent {
   });
 
   constructor() {
+    effect(() => {
+      const s = this.situacaoNaUrl();
+      untracked(() => {
+        if (!s || !this.situacoes.includes(s)) return;
+        this.situacao.set(s);
+        this.coluna.set(COLUNA_DA_SITUACAO[s] ?? '');
+      });
+    });
     // trocar o filtro de situação volta para a página 1 e consulta de novo
     effect(() => { this.situacao(); untracked(() => { this.lista.buscar(this.lista.termo()); this.lista.recarregar(); }); });
   }

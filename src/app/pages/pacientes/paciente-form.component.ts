@@ -38,7 +38,7 @@ const responsavelEscolhido = (c: AbstractControl): ValidationErrors | null =>
     MatIconModule, MatInputModule, MatProgressBarModule, MatSelectModule, MatSnackBarModule, PageHeaderComponent, FotoCampoComponent,
   ],
   templateUrl: './paciente-form.component.html',
-  styleUrl: './paciente-form.component.scss',
+  styleUrl: './paciente-form.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PacienteFormComponent {

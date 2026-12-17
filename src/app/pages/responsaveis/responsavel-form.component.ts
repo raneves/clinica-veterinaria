@@ -41,7 +41,7 @@ const PADRAO_TELEFONE = /^\(\d{2}\) \d{4,5}-\d{4}$/;
     PageHeaderComponent, StatusBadgeComponent, FotoCampoComponent,
   ],
   templateUrl: './responsavel-form.component.html',
-  styleUrl: './responsavel-form.component.scss',
+  styleUrl: './responsavel-form.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResponsavelFormComponent {

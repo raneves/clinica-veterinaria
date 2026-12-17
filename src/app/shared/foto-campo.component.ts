@@ -14,45 +14,8 @@ import { AvatarComponent, TipoAvatar } from './avatar.component';
   selector: 'app-foto-campo',
   imports: [MatButtonModule, MatIconModule, MatProgressBarModule, AvatarComponent],
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => FotoCampoComponent), multi: true }],
-  template: `
-    <div class="foto-campo" [class.desabilitado]="desabilitado()">
-      <button type="button" class="miniatura" (click)="escolher()" [disabled]="desabilitado() || enviando()"
-              [attr.aria-label]="valor() ? 'Trocar ' + rotuloMinusculo() : 'Adicionar ' + rotuloMinusculo()">
-        <app-avatar [fotoId]="valor()" [tipo]="tipo()" [tamanho]="tamanho()" [nome]="nome()" />
-        @if (!desabilitado()) { <span class="camera" aria-hidden="true"><mat-icon>photo_camera</mat-icon></span> }
-      </button>
-      <div class="info">
-        <span class="rotulo">{{ rotulo() }}</span>
-        <span class="dica">{{ dica() }}</span>
-        @if (!desabilitado()) {
-          <div class="botoes">
-            <button mat-stroked-button type="button" (click)="escolher()" [disabled]="enviando()">
-              <mat-icon>{{ valor() ? 'swap_horiz' : 'add_a_photo' }}</mat-icon>{{ valor() ? 'Trocar' : 'Adicionar' }}
-            </button>
-            @if (valor()) { <button mat-button type="button" (click)="remover()" [disabled]="enviando()"><mat-icon>delete_outline</mat-icon>Remover</button> }
-          </div>
-        }
-        @if (enviando()) { <mat-progress-bar mode="indeterminate" aria-label="Enviando imagem" /> }
-        @if (erro()) { <span class="erro" role="alert">{{ erro() }}</span> }
-      </div>
-      <input #seletor type="file" [accept]="tipo() === 'logo' ? 'image/png,image/jpeg,image/webp' : 'image/*'" hidden (change)="aoEscolher($event)">
-    </div>
-  `,
-  styles: [`
-    :host { display: block; }
-    .foto-campo { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .miniatura { position: relative; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; line-height: 0; }
-    .miniatura:disabled { cursor: default; }
-    .miniatura:focus-visible { outline: 3px solid var(--pv-primary-300); outline-offset: 3px; }
-    .camera { position: absolute; right: -2px; bottom: -2px; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
-      background: var(--pv-primary-700); color: #fff; box-shadow: 0 0 0 2px #fff; mat-icon { font-size: 16px; width: 16px; height: 16px; } }
-    .info { display: flex; flex-direction: column; gap: 4px; min-width: 200px; flex: 1; }
-    .rotulo { font-weight: 600; font-size: 14px; }
-    .dica { color: var(--pv-text-muted); font-size: 12.5px; }
-    .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-    .erro { color: var(--pv-danger-fg); font-size: 12.5px; }
-    mat-progress-bar { max-width: 260px; }
-  `],
+  templateUrl: './foto-campo.component.html',
+  styleUrl: './foto-campo.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FotoCampoComponent implements ControlValueAccessor {
