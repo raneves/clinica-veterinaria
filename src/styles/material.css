@@ -1,4 +1,4 @@
-/* Ajustes do Angular Material: superfícies neutras (sem tom rosado) e cor de marca nos controles. */
+/* Ajustes do Angular Material: superfícies neutras, roxo Cogna nos controles e botões em pílula (como no site da Cogna). */
 html {
   --mat-sys-primary: var(--pv-primary-600);
   --mat-sys-on-primary: #fff;
@@ -12,8 +12,8 @@ html {
   --mat-sys-surface-container-lowest: #fff;
   --mat-sys-surface-container-low: #fff;
   --mat-sys-surface-container: var(--pv-surface-alt);
-  --mat-sys-surface-container-high: #f3f1f4;
-  --mat-sys-surface-container-highest: #ece9ee;
+  --mat-sys-surface-container-high: #f2f1f6;
+  --mat-sys-surface-container-highest: #ebe9f1;
   --mat-sys-on-surface: var(--pv-text);
   --mat-sys-on-surface-variant: var(--pv-text-muted);
   --mat-sys-outline: var(--pv-border-strong);
@@ -26,14 +26,20 @@ html {
   --mat-card-title-text-size: 16px;
   --mat-card-title-text-weight: 600;
   --mat-card-subtitle-text-size: 13px;
-  --mat-button-filled-container-shape: var(--pv-radius-sm);
-  --mat-button-outlined-container-shape: var(--pv-radius-sm);
-  --mat-button-text-container-shape: var(--pv-radius-sm);
-  --mat-button-tonal-container-shape: var(--pv-radius-sm);
+  --mat-button-filled-container-shape: var(--pv-radius-pilula);
+  --mat-button-outlined-container-shape: var(--pv-radius-pilula);
+  --mat-button-text-container-shape: var(--pv-radius-pilula);
+  --mat-button-tonal-container-shape: var(--pv-radius-pilula);
   --mat-dialog-container-shape: var(--pv-radius-lg);
   --mat-dialog-container-color: #fff;
   --mat-table-background-color: #fff;
   --mat-tab-header-divider-color: var(--pv-border);
+  --mat-button-filled-label-text-weight: 600;
+  --mat-button-outlined-label-text-weight: 600;
+  --mat-button-text-label-text-weight: 600;
+  --mat-button-outlined-outline-color: var(--pv-primary-300);
+  --mat-button-outlined-label-text-color: var(--pv-primary-600);
+  --mat-button-toggle-shape: var(--pv-radius-pilula);
   --mat-snack-bar-container-shape: var(--pv-radius-sm);
 }
 

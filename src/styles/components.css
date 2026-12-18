@@ -517,3 +517,145 @@ body .mat-mdc-list-item-title {
   color: var(--pv-text-muted);
   font-size: 13.5px;
 }
+
+/* ---------- cartões que levam a outra tela (totais e indicadores) ---------- */
+/* Uso: <a class="pv-cartao-link" routerLink="..."><mat-card>…</mat-card></a>. Sem destino (routerLink null), fica só informativo. */
+.pv-cartao-link {
+  display: block;
+  position: relative;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--pv-radius-lg);
+}
+
+button.pv-cartao-link {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.pv-cartao-link > * {
+  height: 100%;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.pv-cartao-link:is([href], button) > * {
+  padding-right: 40px;
+}
+
+.pv-cartao-link:is([href], button):hover > *,
+.pv-cartao-link:is([href], button):focus-visible > * {
+  transform: translateY(-2px);
+  box-shadow: var(--pv-shadow-2);
+  border-color: var(--pv-primary-300);
+}
+
+.pv-cartao-link:focus-visible {
+  outline: 2px solid var(--pv-primary-400);
+  outline-offset: 3px;
+}
+
+/* seta à direita: aparece ao passar o mouse (em tela de toque fica sempre visível, mais clara) */
+.pv-cartao-link:is([href], button)::after {
+  content: 'chevron_right';
+  font-family: 'Material Icons';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--pv-primary-600);
+  opacity: 0;
+  transform: translate(-4px, -50%);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  pointer-events: none;
+}
+
+.pv-cartao-link:is([href], button):hover::after,
+.pv-cartao-link:is([href], button):focus-visible::after {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (hover: none) {
+  .pv-cartao-link:is([href], button)::after {
+    opacity: 0.55;
+    transform: translate(0, -50%);
+  }
+}
+
+/* ---------- botão Revisar: chamada para ação amarela, como os botões do site da Cogna ---------- */
+body .pv-btn-revisar.mat-mdc-button-base {
+  --mat-button-filled-container-height: 36px;
+  --mat-button-filled-container-shape: var(--pv-radius-pilula);
+  --mat-button-filled-horizontal-padding: 18px;
+  --mat-button-filled-icon-spacing: 6px;
+  --mat-button-filled-icon-offset: -4px;
+  --mat-button-filled-label-text-weight: 600;
+  --mat-button-filled-label-text-color: var(--pv-amarelo-texto);
+  --mat-button-filled-container-color: var(--pv-amarelo);
+  --mat-button-filled-state-layer-color: var(--pv-primary-900);
+  background-color: var(--pv-amarelo);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(42, 13, 85, 0.18), 0 6px 14px -6px rgba(201, 132, 0, 0.6);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+body .pv-btn-revisar.mat-mdc-button-base .mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+body .pv-btn-revisar.mat-mdc-button-base .seta {
+  transition: transform 0.15s ease;
+}
+
+body .pv-btn-revisar.mat-mdc-button-base:hover {
+  transform: translateY(-1px);
+  background-color: var(--pv-amarelo-hover);
+  box-shadow: 0 2px 4px rgba(42, 13, 85, 0.2), 0 10px 20px -8px rgba(201, 132, 0, 0.7);
+}
+
+body .pv-btn-revisar.mat-mdc-button-base:hover .seta {
+  transform: translateX(3px);
+}
+
+body .pv-btn-revisar.mat-mdc-button-base:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(42, 13, 85, 0.25);
+}
+
+body .pv-btn-revisar.mat-mdc-button-base:focus-visible {
+  outline: 2px solid var(--pv-primary-600);
+  outline-offset: 2px;
+}
+
+/* em tabela: mesma altura dos demais botões da linha */
+body .mat-mdc-cell .pv-btn-revisar.mat-mdc-button-base {
+  --mat-button-filled-container-height: 34px;
+  --mat-button-filled-horizontal-padding: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-cartao-link > *,
+  .pv-cartao-link::after,
+  body .pv-btn-revisar.mat-mdc-button-base,
+  body .pv-btn-revisar.mat-mdc-button-base .seta {
+    transition: none;
+  }
+
+  .pv-cartao-link:is([href], button):hover > *,
+  body .pv-btn-revisar.mat-mdc-button-base:hover,
+  body .pv-btn-revisar.mat-mdc-button-base:hover .seta {
+    transform: none;
+  }
+}

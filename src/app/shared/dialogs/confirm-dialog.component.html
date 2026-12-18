@@ -1,6 +1,6 @@
 <h2 mat-dialog-title>{{ dados.titulo }}</h2>
 <mat-dialog-content><p class="msg">{{ dados.mensagem }}</p></mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button mat-button [mat-dialog-close]="false">{{ dados.cancelar ?? 'Cancelar' }}</button>
-  <button mat-flat-button [class.btn-perigo]="dados.perigo" [mat-dialog-close]="true" cdkFocusInitial>{{ dados.confirmar ?? 'Confirmar' }}</button>
+  <button mat-button [mat-dialog-close]="false">@if (!dados.cancelar || dados.cancelar === 'Cancelar') { <mat-icon>close</mat-icon> }{{ dados.cancelar ?? 'Cancelar' }}</button>
+  <button mat-flat-button [class.btn-perigo]="dados.perigo" [mat-dialog-close]="true" cdkFocusInitial>@if (dados.confirmar?.startsWith('Salvar')) { <mat-icon>save</mat-icon> }{{ dados.confirmar ?? 'Confirmar' }}</button>
 </mat-dialog-actions>

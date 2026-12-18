@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { FormBuilder, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -30,13 +31,15 @@ export interface DadosFormulario {
 /** Diálogo de formulário genérico, descrito por uma lista de campos. */
 @Component({
   selector: 'app-form-dialog',
-  imports: [ReactiveFormsModule, MatDialogModule, MatButtonModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, FotoCampoComponent],
+  imports: [ReactiveFormsModule, MatDialogModule, MatButtonModule, MatIconModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, FotoCampoComponent],
   templateUrl: './form-dialog.component.html',
   styleUrl: './form-dialog.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FormDialogComponent {
   protected readonly dados = inject<DadosFormulario>(MAT_DIALOG_DATA);
+  /** Botão de confirmação que grava ("Salvar", "Salvar alterações"): leva o ícone de disquete. */
+  protected ehSalvar(): boolean { return (this.dados.confirmar ?? 'Salvar').startsWith('Salvar'); }
   private readonly ref = inject<MatDialogRef<FormDialogComponent, boolean>>(MatDialogRef);
   private readonly fb = inject(FormBuilder);
 

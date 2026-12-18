@@ -127,8 +127,8 @@
   flex-direction: column;
   gap: 10px;
   box-shadow:
-    0 1px 2px rgba(60, 20, 40, 0.06),
-    0 3px 8px rgba(60, 20, 40, 0.05);
+    0 1px 2px rgba(42, 13, 85, 0.06),
+    0 3px 8px rgba(42, 13, 85, 0.05);
   transition:
     transform 0.16s ease,
     box-shadow 0.16s ease;
@@ -138,8 +138,8 @@
 .card:focus-within {
   transform: translateY(-3px);
   box-shadow:
-    0 10px 24px rgba(60, 20, 40, 0.14),
-    0 2px 6px rgba(60, 20, 40, 0.08);
+    0 10px 24px rgba(42, 13, 85, 0.14),
+    0 2px 6px rgba(42, 13, 85, 0.08);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -271,7 +271,7 @@
   width: 220px;
   padding: 12px 14px;
   border-radius: 12px;
-  background: #2a1b23;
+  background: var(--pv-grafite);
   color: #fff;
   text-align: left;
   font-size: 12.5px;
@@ -285,7 +285,7 @@
 }
 
 .tip .sub {
-  color: #d9c3ce;
+  color: #c9cbd1;
 }
 
 .tip::after {
@@ -295,7 +295,7 @@
   left: 50%;
   margin-left: -7px;
   border: 7px solid transparent;
-  border-top-color: #2a1b23;
+  border-top-color: var(--pv-grafite);
 }
 
 .av:hover .tip,

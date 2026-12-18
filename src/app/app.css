@@ -37,11 +37,11 @@
   align-items: center;
   gap: 4px;
   padding: 0 16px 0 10px;
-  background: var(--pv-primary-800);
+  background: var(--pv-barra);
   color: #fff;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.06) inset,
-    0 2px 8px rgba(30, 10, 20, 0.18);
+    0 2px 10px rgba(42, 13, 85, 0.22);
 }
 
 .botao-menu {
@@ -179,8 +179,8 @@
   height: 17px;
   padding: 0 4px;
   border-radius: 9px;
-  background: #ffb4a9;
-  color: var(--pv-primary-900);
+  background: var(--pv-amarelo);
+  color: var(--pv-amarelo-texto);
   font-size: 11px;
   font-weight: 700;
   line-height: 17px;
@@ -193,7 +193,7 @@
   width: 256px;
   overflow-y: auto;
   overflow-x: hidden;
-  background: var(--pv-primary-800);
+  background: var(--pv-barra);
   color: #fff;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
   padding: 12px 10px;
@@ -309,7 +309,7 @@
 
 .nav-item.sub.ativo {
   font-weight: 600;
-  box-shadow: inset 3px 0 0 #ffb4a9;
+  box-shadow: inset 3px 0 0 var(--pv-amarelo);
 }
 
 /* Recolhido: só ícones (computador). */
@@ -367,7 +367,7 @@
 
   .lateral.aberta {
     transform: none;
-    box-shadow: 4px 0 16px rgba(20, 10, 15, 0.35);
+    box-shadow: 4px 0 16px rgba(30, 10, 60, 0.35);
   }
 
   .veu {
@@ -375,7 +375,7 @@
     position: absolute;
     inset: 0;
     z-index: 80;
-    background: rgba(20, 10, 15, 0.35);
+    background: rgba(30, 10, 60, 0.35);
   }
 
   .chip-barra .rot,
@@ -399,7 +399,7 @@
   justify-content: space-between;
   gap: 6px 24px;
   padding: 14px 24px;
-  background: var(--pv-primary-800);
+  background: var(--pv-barra);
   color: rgba(255, 255, 255, 0.82);
   font-size: 12.5px;
   box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.06) inset;
@@ -420,7 +420,7 @@
   font-size: 16px;
   width: 16px;
   height: 16px;
-  color: #ffb4a9;
+  color: var(--pv-amarelo);
 }
 
 @media (max-width: 700px) {

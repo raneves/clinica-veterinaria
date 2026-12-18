@@ -1,27 +1,41 @@
-/* Design tokens do Prontuário Vet. Use sempre var(--pv-*) nos componentes. */
+/* Design tokens do Prontuário Vet, na identidade visual Cogna (roxo, violeta e amarelo). Use sempre var(--pv-*) nos componentes. */
 :root {
-  /* marca (vinho) */
-  --pv-primary-50: #fbf1f4;
-  --pv-primary-100: #f5dde5;
-  --pv-primary-200: #ebbccb;
-  --pv-primary-300: #dc91ab;
-  --pv-primary-400: #c4668a;
-  --pv-primary-500: #a84469;
-  --pv-primary-600: #8f3558;
-  --pv-primary-700: #772a49;
-  --pv-primary-800: #5f213a;
-  --pv-primary-900: #481a2d;
+  /* marca: roxo Cogna (#521AA1 = 600) */
+  --pv-primary-50: #f5f0fc;
+  --pv-primary-100: #e9dff8;
+  --pv-primary-200: #d2bff0;
+  --pv-primary-300: #b294e4;
+  --pv-primary-400: #8f63d4;
+  --pv-primary-500: #6d36bd;
+  --pv-primary-600: #521aa1;
+  --pv-primary-700: #45168a;
+  --pv-primary-800: #391272;
+  --pv-primary-900: #2a0d55;
   --pv-primary: var(--pv-primary-600);
 
+  /* destaques: violeta (detalhes) e amarelo (chamadas para ação, como no site) */
+  --pv-violeta: #8926fd;
+  --pv-amarelo: #fcac07;
+  --pv-amarelo-hover: #ffbd2e;
+  --pv-amarelo-texto: #2a0d55;
+
+  /* barras (topo, menu lateral e rodapé) */
+  --pv-barra: var(--pv-primary-600);
+  --pv-barra-escura: var(--pv-primary-800);
+  --pv-grafite: #2d3035;
+
+  /* tipografia */
+  --pv-fonte: 'Kumbh Sans', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
   /* neutros */
-  --pv-bg: #f6f5f7;
+  --pv-bg: #f7f6fa;
   --pv-surface: #fff;
-  --pv-surface-alt: #faf9fb;
-  --pv-border: #e7e3e8;
-  --pv-border-strong: #d3ced6;
-  --pv-text: #1e1a20;
-  --pv-text-muted: #625d66;
-  --pv-text-subtle: #8a858d;
+  --pv-surface-alt: #fafafc;
+  --pv-border: #e6e4ec;
+  --pv-border-strong: #d1cedb;
+  --pv-text: #333436;
+  --pv-text-muted: #5e5a6b;
+  --pv-text-subtle: #8a8797;
 
   /* semânticas (fundo / texto / borda) */
   --pv-success-bg: #e8f5ee;
@@ -40,16 +54,17 @@
   --pv-danger-fg: #9c2219;
   --pv-danger-bd: #f4c1bc;
   --pv-danger: #b3261e;
-  --pv-neutral-bg: #efedf1;
-  --pv-neutral-fg: #4a454e;
-  --pv-neutral-bd: #dcd8de;
+  --pv-neutral-bg: #efeef3;
+  --pv-neutral-fg: #48455a;
+  --pv-neutral-bd: #dbd9e2;
 
   /* forma e elevação */
-  --pv-radius-sm: 6px;
-  --pv-radius: 10px;
-  --pv-radius-lg: 14px;
-  --pv-shadow-1: 0 1px 2px rgba(30, 20, 35, 0.05), 0 1px 3px rgba(30, 20, 35, 0.04);
-  --pv-shadow-2: 0 4px 12px rgba(30, 20, 35, 0.08), 0 2px 4px rgba(30, 20, 35, 0.05);
+  --pv-radius-sm: 8px;
+  --pv-radius: 12px;
+  --pv-radius-lg: 16px;
+  --pv-radius-pilula: 999px;
+  --pv-shadow-1: 0 1px 2px rgba(42, 13, 85, 0.05), 0 1px 3px rgba(42, 13, 85, 0.04);
+  --pv-shadow-2: 0 6px 16px rgba(42, 13, 85, 0.1), 0 2px 4px rgba(42, 13, 85, 0.05);
 
   /* aliases usados pelos estilos dos componentes anteriores */
   --primary: var(--pv-primary-600);
