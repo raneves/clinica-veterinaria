@@ -8,7 +8,7 @@ import { MatPaginatorIntl } from '@angular/material/paginator';
 import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { AppTitleStrategy } from './core/title.strategy';
-import { PaginatorPt } from './shared/paginator-pt';
+import { PaginatorPt } from './shared/util/paginator-pt';
 
 registerLocaleData(localePt);
 

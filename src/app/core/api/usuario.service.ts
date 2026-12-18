@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { Clinica } from '../auth.service';
+import { Clinica } from '../auth/auth.service';
 import { Dominios } from '../models/clinica.models';
 import { NovoUsuario, OpcoesUsuario, Turma, UsuarioSistema } from '../models/usuario.models';
 import { CrudService } from './crud.service';

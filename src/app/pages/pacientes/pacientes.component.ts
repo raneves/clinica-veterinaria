@@ -17,12 +17,12 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { AnimalService } from '../../core/api/animal.service';
 import { AnimalComResponsavel } from '../../core/models/clinica.models';
 import { idadeCurta, iconeAnimal, nomeEspecie, sexoRotulo } from '../../core/util/animal.util';
-import { TelefonePipe } from '../../shared/formato.pipes';
+import { TelefonePipe } from '../../shared/pipes/formato.pipes';
 import { mensagemDeErro } from '../../core/util/http-error';
 import { DialogosService } from '../../shared/dialogs/dialogos.service';
-import { listaPaginada } from '../../shared/lista-paginada';
-import { AvatarComponent } from '../../shared/avatar.component';
-import { PageHeaderComponent } from '../../shared/page-header.component';
+import { listaPaginada } from '../../shared/util/lista-paginada';
+import { AvatarComponent } from '../../shared/avatar/avatar.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { AberturaAtendimentoService } from '../atendimento/abertura-atendimento.service';
 
 @Component({

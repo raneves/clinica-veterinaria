@@ -12,15 +12,8 @@
         <input #q matInput type="search" placeholder="Buscar por animal, número, diagnóstico ou aluno" aria-label="Buscar atendimento"
                [value]="lista.termo()" (input)="lista.buscar(q.value)">
       </mat-form-field>
-      @if (emQuadro()) {
-        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filtro">
-          <mat-label>Situação</mat-label>
-          <mat-select [value]="coluna()" (selectionChange)="coluna.set($event.value)">
-            <mat-option value="">Todas</mat-option>
-            @for (x of colunasQuadro; track x.id) { <mat-option [value]="x.id">{{ x.nome }}</mat-option> }
-          </mat-select>
-        </mat-form-field>
-      } @else if (modo() === 'todos') {
+      <!-- no quadro a situação é escolhida pelas abas; na lista, por este filtro -->
+      @if (!emQuadro() && modo() === 'todos') {
         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filtro">
           <mat-label>Situação</mat-label>
           <mat-select [value]="situacao()" (selectionChange)="situacao.set($event.value)">
@@ -42,7 +35,7 @@
       <p class="demo-aviso"><mat-icon>info</mat-icon>Modo demonstração: você não é aluno, então esta tela mostra os atendimentos de {{ alunoDemo }}.</p>
     }
     @if (emQuadro()) {
-      <app-quadro-atendimentos [termo]="lista.termo()" [situacao]="coluna()" [aluno]="modo() === 'meus' ? nomeAluno() : undefined"
+      <app-quadro-atendimentos [termo]="lista.termo()" [(situacao)]="coluna" [aluno]="modo() === 'meus' ? nomeAluno() : undefined"
                                (total)="totalQuadro.set($event)" />
     } @else {
     @if (s.carregando) { <mat-progress-bar mode="indeterminate" /> }

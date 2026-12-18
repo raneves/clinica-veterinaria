@@ -11,13 +11,13 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { RelatorioService } from '../../core/api/relatorio.service';
-import { LinkCartao, podeAcessar } from '../../core/acesso';
-import { AuthService } from '../../core/auth.service';
+import { LinkCartao, podeAcessar } from '../../core/auth/acesso';
+import { AuthService } from '../../core/auth/auth.service';
 import { FiltroRelatorio, LinhaDocente } from '../../core/models/relatorio.models';
 import { mensagemDeErro } from '../../core/util/http-error';
-import { PageHeaderComponent } from '../../shared/page-header.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { descreverFiltro, exportarParaExcel } from '../../shared/relatorios/exportar';
-import { FILTRO_INICIAL, FiltroRelatorioComponent } from '../../shared/relatorios/filtro-relatorio.component';
+import { FILTRO_INICIAL, FiltroRelatorioComponent } from '../../shared/relatorios/filtro-relatorio/filtro-relatorio.component';
 
 /** "45 min", "3,5 h", "2,1 dias". */
 export function duracao(horas: number | null): string {

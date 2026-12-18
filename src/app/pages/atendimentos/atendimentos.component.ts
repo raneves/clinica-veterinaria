@@ -2,7 +2,7 @@
 //   todos   → /atendimentos          (todos, com filtro de situação)
 //   revisao → /revisao               (fila do professor: só "Em revisão", o mais antigo primeiro)
 //   meus    → /meus-atendimentos     (do aluno logado)
-// "Atendimentos" e "Meus atendimentos" abrem no QUADRO (cards por situação); o botão Lista volta à tabela. A escolha fica
+// "Atendimentos" e "Meus atendimentos" abrem no QUADRO (uma aba por situação, com o total em cima); o botão Lista volta à tabela. A escolha fica
 // guardada neste navegador. A fila de revisão continua em lista (ordem de chegada).
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
@@ -18,12 +18,12 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { environment } from '../../../environments/environment';
 import { AtendimentoListaService } from '../../core/api/atendimento-lista.service';
-import { AuthService } from '../../core/auth.service';
+import { AuthService } from '../../core/auth/auth.service';
 import { ColunaQuadroId } from '../../core/api/atendimento-lista.service';
-import { listaPaginada } from '../../shared/lista-paginada';
-import { QuadroAtendimentosComponent } from './quadro-atendimentos.component';
-import { PageHeaderComponent } from '../../shared/page-header.component';
-import { StatusBadgeComponent } from '../../shared/status-badge.component';
+import { listaPaginada } from '../../shared/util/lista-paginada';
+import { QuadroAtendimentosComponent } from './quadro-atendimentos/quadro-atendimentos.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
+import { StatusBadgeComponent } from '../../shared/status-badge/status-badge.component';
 
 export type ModoAtendimentos = 'todos' | 'revisao' | 'meus';
 
@@ -73,10 +73,7 @@ export class AtendimentosComponent {
   /** Quadro (cards por situação) ou lista (tabela). A fila de revisão é sempre lista. */
   readonly visao = signal<Visao>(visaoGuardada());
   readonly emQuadro = computed(() => this.modo() !== 'revisao' && this.visao() === 'quadro');
-  readonly colunasQuadro: { id: ColunaQuadroId; nome: string }[] = [
-    { id: 'avaliacao', nome: 'Em avaliação' }, { id: 'andamento', nome: 'Em andamento' }, { id: 'validado', nome: 'Validado' },
-    { id: 'devolvido', nome: 'Devolvido' }, { id: 'concluido', nome: 'Concluído' },
-  ];
+  /** Aba aberta no quadro ('' = Todos). */
   readonly coluna = signal<ColunaQuadroId | ''>('');
   readonly totalQuadro = signal(0);
 

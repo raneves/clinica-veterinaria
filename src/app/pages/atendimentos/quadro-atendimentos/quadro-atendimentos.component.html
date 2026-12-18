@@ -1,0 +1,65 @@
+@let e = estado();
+@let t = totais();
+
+<!-- uma aba por situação; o número em cima é o total da aba -->
+<nav mat-tab-nav-bar class="abas" [tabPanel]="painel" mat-stretch-tabs="false" aria-label="Situação dos atendimentos">
+  @for (a of abas; track a.id; let i = $index) {
+    <button type="button" mat-tab-link [active]="i === indiceAba()" (click)="trocarAba(i)" [class]="'aba-link ' + (a.id || 'todos')">
+      <span class="rotulo">
+        <mat-icon aria-hidden="true">{{ a.icone }}</mat-icon>{{ a.nome }}
+        @if (t) { <span class="contagem num" [class.zero]="!t[a.id]" [attr.aria-label]="t[a.id] + (t[a.id] === 1 ? ' atendimento' : ' atendimentos')">{{ t[a.id] }}</span> }
+      </span>
+    </button>
+  }
+</nav>
+
+<mat-tab-nav-panel #painel class="painel" [class.carregando]="carregando() && !!e.dados" [attr.aria-busy]="carregando()">
+  @if (carregando()) { <mat-progress-bar mode="indeterminate" aria-label="Carregando atendimentos" /> }
+
+  @if (e.erro) {
+    <div class="pv-state erro" role="alert"><mat-icon>error</mat-icon><p>Não foi possível carregar os atendimentos. Verifique se a API está rodando.</p>
+      <button mat-flat-button (click)="recarregar()">Tentar novamente</button></div>
+  } @else if (e.dados; as d) {
+    @if (!situacao()) {
+      <!-- Todos: colunas lado a lado -->
+      <div class="quadro">
+        @for (col of d.colunas; track col.id) {
+          <section [class]="'coluna ' + col.id" [attr.aria-label]="col.nome + ': ' + col.total">
+            <header class="cab" [matTooltip]="col.descricao" matTooltipPosition="above">
+              <span class="ic" aria-hidden="true"><mat-icon>{{ icone(col.id) }}</mat-icon></span>
+              <h2>{{ col.nome }}</h2>
+              <span class="qtd num">{{ col.total }}</span>
+            </header>
+            @for (c of col.cards; track c.id) {
+              <app-cartao-atendimento [cartao]="c" [situacao]="col.nome" />
+            } @empty {
+              <p class="vazio">Nenhum atendimento.</p>
+            }
+            @if (col.total > col.cards.length) {
+              <button mat-button class="mais" type="button" (click)="verMais(col.id, col.cards.length)">
+                <mat-icon>expand_more</mat-icon>Ver mais ({{ col.total - col.cards.length }})</button>
+            }
+          </section>
+        }
+      </div>
+    } @else {
+      <!-- uma situação: cartões em grade de largura fixa (poucos atendimentos não esticam) -->
+      @for (col of d.colunas; track col.id) {
+        <section [class]="'aba ' + col.id" [attr.aria-label]="col.nome + ': ' + col.total">
+          <p class="descricao"><mat-icon aria-hidden="true">{{ icone(col.id) }}</mat-icon>{{ col.descricao }}</p>
+          @if (col.cards.length) {
+            <div class="grade">
+              @for (c of col.cards; track c.id) { <app-cartao-atendimento [cartao]="c" [situacao]="col.nome" /> }
+            </div>
+          } @else {
+            <div class="pv-state"><mat-icon>{{ icone(col.id) }}</mat-icon><p>Nenhum atendimento nesta situação.</p></div>
+          }
+          @if (col.total > col.cards.length) {
+            <button mat-button class="mais" type="button" (click)="verMais(col.id, col.cards.length)">
+              <mat-icon>expand_more</mat-icon>Ver mais ({{ col.total - col.cards.length }})</button>
+          }
+        </section>
+      }
+    }
+  }
+</mat-tab-nav-panel>

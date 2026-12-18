@@ -9,13 +9,13 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
 import { ResponsavelTecnicoService } from '../../core/api/responsavel-tecnico.service';
-import { AuthService } from '../../core/auth.service';
+import { AuthService } from '../../core/auth/auth.service';
 import { ResponsavelTecnico, UsuarioResumo } from '../../core/models/clinica.models';
 import { statusArt } from '../../core/util/art.util';
 import { DialogosService } from '../../shared/dialogs/dialogos.service';
-import { CampoForm } from '../../shared/dialogs/form-dialog.component';
-import { PageHeaderComponent } from '../../shared/page-header.component';
-import { StatusBadgeComponent } from '../../shared/status-badge.component';
+import { CampoForm } from '../../shared/dialogs/form-dialog/form-dialog.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
+import { StatusBadgeComponent } from '../../shared/status-badge/status-badge.component';
 
 interface LinhaRt extends ResponsavelTecnico { nome: string; crmv: string; }
 interface Estado { carregando: boolean; erro: boolean; linhas: LinhaRt[]; }

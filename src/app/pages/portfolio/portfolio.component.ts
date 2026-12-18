@@ -14,14 +14,14 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { RelatorioService } from '../../core/api/relatorio.service';
-import { AuthService } from '../../core/auth.service';
+import { AuthService } from '../../core/auth/auth.service';
 import { AlunoOpcao, FiltroRelatorio, RelatorioAluno } from '../../core/models/relatorio.models';
 import { mensagemDeErro } from '../../core/util/http-error';
-import { PageHeaderComponent } from '../../shared/page-header.component';
-import { StatusBadgeComponent } from '../../shared/status-badge.component';
-import { BarrasComponent } from '../../shared/relatorios/barras.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
+import { StatusBadgeComponent } from '../../shared/status-badge/status-badge.component';
+import { BarrasComponent } from '../../shared/relatorios/barras/barras.component';
 import { descreverFiltro } from '../../shared/relatorios/exportar';
-import { FILTRO_INICIAL, FiltroRelatorioComponent } from '../../shared/relatorios/filtro-relatorio.component';
+import { FILTRO_INICIAL, FiltroRelatorioComponent } from '../../shared/relatorios/filtro-relatorio/filtro-relatorio.component';
 
 interface Estado { erro: string | null; dados: RelatorioAluno | null; }
 

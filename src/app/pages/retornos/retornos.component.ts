@@ -19,9 +19,9 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { AtendimentoClinicoService } from '../../core/api/atendimento-clinico.service';
 import { RetornoPrevisto } from '../../core/models/atendimento.models';
 import { mascara } from '../../core/util/mascaras';
-import { TelefonePipe } from '../../shared/formato.pipes';
-import { PageHeaderComponent } from '../../shared/page-header.component';
-import { StatusBadgeComponent, TomBadge } from '../../shared/status-badge.component';
+import { TelefonePipe } from '../../shared/pipes/formato.pipes';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
+import { StatusBadgeComponent, TomBadge } from '../../shared/status-badge/status-badge.component';
 
 const iso = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 const somarDias = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };

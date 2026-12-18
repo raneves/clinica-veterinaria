@@ -16,17 +16,17 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { EspecieService } from '../../core/api/especie.service';
 import { RelatorioService } from '../../core/api/relatorio.service';
-import { LinkCartao, podeAcessar } from '../../core/acesso';
-import { AuthService } from '../../core/auth.service';
+import { LinkCartao, podeAcessar } from '../../core/auth/acesso';
+import { AuthService } from '../../core/auth/auth.service';
 import { Especie } from '../../core/models/clinica.models';
 import {
   FiltroRelatorio, ItemContagem, RelatorioAcademico, RelatorioAcompanhamento, RelatorioClinico, RelatorioOrigem, RelatorioProducao,
 } from '../../core/models/relatorio.models';
 import { mensagemDeErro } from '../../core/util/http-error';
-import { PageHeaderComponent } from '../../shared/page-header.component';
-import { BarrasComponent } from '../../shared/relatorios/barras.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
+import { BarrasComponent } from '../../shared/relatorios/barras/barras.component';
 import { Planilha, descreverFiltro, exportarParaExcel } from '../../shared/relatorios/exportar';
-import { FILTRO_INICIAL, FiltroRelatorioComponent } from '../../shared/relatorios/filtro-relatorio.component';
+import { FILTRO_INICIAL, FiltroRelatorioComponent } from '../../shared/relatorios/filtro-relatorio/filtro-relatorio.component';
 
 interface Dados {
   producao: RelatorioProducao; clinicos: RelatorioClinico; acompanhamento: RelatorioAcompanhamento;

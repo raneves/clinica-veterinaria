@@ -1,0 +1,51 @@
+@let c = cartao();
+<article class="card">
+  <div class="topo">
+    <a class="numero num" [routerLink]="['/atendimentos', c.numero]">{{ c.numero }}</a>
+    <span class="selo"><span class="ponto"></span>{{ situacao() }}</span>
+  </div>
+
+  <div class="meio">
+    <div class="pessoa">
+      <button type="button" class="av" [attr.aria-label]="'Detalhes de ' + (c.animal?.nome ?? 'paciente')"
+              [attr.aria-describedby]="'tip-a-' + c.id">
+        <app-avatar [fotoId]="c.animal?.fotoId" tipo="animal" [tamanho]="52" [nome]="c.animal?.nome ?? ''" />
+        <span class="tip" role="tooltip" [id]="'tip-a-' + c.id">
+          <b>{{ c.animal?.nome ?? '—' }}</b>
+          <span>{{ c.animal?.especie }} · {{ c.animal?.raca }}</span>
+          <span>{{ c.animal?.sexo }}@if (c.animal?.idade) { · {{ c.animal?.idade }} }@if (c.animal?.pesoKg) { · {{ c.animal?.pesoKg | number: '1.1-2' : 'pt-BR' }} kg }</span>
+          @if (c.animal?.prontuario) { <span class="sub">Prontuário {{ c.animal?.prontuario }}</span> }
+          @if (c.queixa) { <span class="sub">Queixa: {{ c.queixa }}</span> }
+          @if (c.alunos) { <span class="sub">Aluno: {{ c.alunos }}</span> }
+        </span>
+      </button>
+      @if (c.animal) {
+        <a class="nome" [routerLink]="['/ficha-animal', c.animal.id]">{{ c.animal.nome }}</a>
+        <span class="papel">{{ c.animal.especie }} · {{ c.animal.raca }}</span>
+      } @else { <span class="nome">—</span> }
+    </div>
+
+    <div class="pessoa resp">
+      <button type="button" class="av" [attr.aria-label]="'Detalhes de ' + (c.responsavel?.nome ?? 'responsável')"
+              [attr.aria-describedby]="'tip-r-' + c.id">
+        <app-avatar [fotoId]="c.responsavel?.fotoId" tipo="pessoa" [tamanho]="52" [nome]="c.responsavel?.nome ?? ''" />
+        <span class="tip" role="tooltip" [id]="'tip-r-' + c.id">
+          <b>{{ c.responsavel?.nome ?? '—' }}</b>
+          @if (c.responsavel?.telefone) { <span>{{ c.responsavel?.telefone | telefone }}</span> }
+          @if (c.responsavel?.municipio) { <span>{{ c.responsavel?.municipio }}/{{ c.responsavel?.uf }}</span> }
+          <span class="sub">{{ c.responsavel?.pacientes }} {{ c.responsavel?.pacientes === 1 ? 'paciente' : 'pacientes' }}@if (c.responsavel?.desde) { · cliente desde {{ c.responsavel?.desde | date: 'MM/yyyy' }} }</span>
+        </span>
+      </button>
+      @if (c.responsavel) {
+        <a class="nome" [routerLink]="['/responsaveis', c.responsavel.id, 'editar']">{{ c.responsavel.nome }}</a>
+      } @else { <span class="nome">—</span> }
+      <span class="papel">Tutor</span>
+    </div>
+  </div>
+
+  <div class="rodape">
+    <span class="data"><mat-icon aria-hidden="true">event</mat-icon>{{ c.data | date: 'dd/MM/yyyy' }}@if (c.tipo === 'Retorno') { <mat-icon class="tipo" matTooltip="Retorno" aria-label="Retorno">event_repeat</mat-icon> }</span>
+    <a mat-icon-button class="abrir" [routerLink]="['/atendimentos', c.numero]" [attr.aria-label]="'Abrir atendimento ' + c.numero" matTooltip="Abrir atendimento">
+      <mat-icon>open_in_new</mat-icon></a>
+  </div>
+</article>

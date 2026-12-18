@@ -13,7 +13,7 @@ import { catchError, of } from 'rxjs';
 import { RequisitosService } from '../../core/api/requisitos.service';
 import { ConfigAvisos, ConfigAvisosClinica, ModeloMensagem } from '../../core/models/requisitos.models';
 import { mensagemDeErro } from '../../core/util/http-error';
-import { PageHeaderComponent } from '../../shared/page-header.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 
 @Component({
   selector: 'app-avisos',

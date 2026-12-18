@@ -11,7 +11,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { environment } from '../../../environments/environment';
-import { AuthService, ConfigPublica } from '../../core/auth.service';
+import { AuthService, ConfigPublica } from '../../core/auth/auth.service';
 import { mensagemDeErro } from '../../core/util/http-error';
 
 const confirmacaoIgual = (g: AbstractControl): ValidationErrors | null =>

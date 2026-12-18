@@ -3,7 +3,7 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, tap, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { AuthService } from '../auth.service';
+import { AuthService } from '../auth/auth.service';
 
 /**
  * - anexa o token e a clínica ativa nas chamadas à API;

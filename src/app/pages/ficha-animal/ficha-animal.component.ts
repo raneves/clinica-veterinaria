@@ -14,22 +14,22 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { ExamesAbertosComponent } from './exames-abertos.component';
+import { ExamesAbertosComponent } from './exames-abertos/exames-abertos.component';
 import { DominioService } from '../../core/api/dominio.service';
 import { FichaService } from '../../core/api/ficha.service';
 import { AtendimentoService, ExameService, PrescricaoService, VacinaService } from '../../core/api/prontuario.services';
 import { Atendimento, Prescricao, TipoEvento } from '../../core/models/clinica.models';
 import { nomeEspecie, sexoRotulo } from '../../core/util/animal.util';
 import { mensagemDeErro } from '../../core/util/http-error';
-import { TelefonePipe } from '../../shared/formato.pipes';
+import { TelefonePipe } from '../../shared/pipes/formato.pipes';
 import { DialogosService } from '../../shared/dialogs/dialogos.service';
-import { StatusBadgeComponent } from '../../shared/status-badge.component';
+import { StatusBadgeComponent } from '../../shared/status-badge/status-badge.component';
 import { ROTULO_REGISTRO, TipoRegistro, montarFormulario } from './ficha-formularios';
 import { EventoLinhaDoTempo, FichaVM, montarFichaVM } from './ficha-animal.view-model';
 import { AberturaAtendimentoService } from '../atendimento/abertura-atendimento.service';
 import { TipoAtendimento } from '../../core/models/atendimento.models';
-import { AnexosExameComponent } from '../../shared/anexos-exame.component';
-import { AvatarComponent } from '../../shared/avatar.component';
+import { AnexosExameComponent } from '../../shared/anexos-exame/anexos-exame.component';
+import { AvatarComponent } from '../../shared/avatar/avatar.component';
 
 interface Estado { carregando: boolean; erro: string | null; dados: FichaVM | null; }
 const CARREGANDO: Estado = { carregando: true, erro: null, dados: null };

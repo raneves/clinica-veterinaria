@@ -1,9 +1,9 @@
 import { Injectable, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Observable, map } from 'rxjs';
-import { ConfirmDialogComponent, DadosConfirmacao } from './confirm-dialog.component';
-import { DadosFormulario, FormDialogComponent } from './form-dialog.component';
-import { DadosTexto, MotivoDialogComponent } from './motivo-dialog.component';
+import { ConfirmDialogComponent, DadosConfirmacao } from './confirm-dialog/confirm-dialog.component';
+import { DadosFormulario, FormDialogComponent } from './form-dialog/form-dialog.component';
+import { DadosTexto, MotivoDialogComponent } from './motivo-dialog/motivo-dialog.component';
 
 @Injectable({ providedIn: 'root' })
 export class DialogosService {

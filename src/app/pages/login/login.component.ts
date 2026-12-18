@@ -15,7 +15,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatListModule } from '@angular/material/list';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { AuthService, Clinica, ConfigPublica, LoginResposta } from '../../core/auth.service';
+import { AuthService, Clinica, ConfigPublica, LoginResposta } from '../../core/auth/auth.service';
 
 type ErroLogin =
   | { tipo: 'credenciais'; restantes: number | null }

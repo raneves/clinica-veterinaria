@@ -74,20 +74,31 @@ server/                    API do json-server (módulos Node, carregados por ser
                            server.js (auth, sessão, rotas gerais) · clinica-ativa.js (X-Clinica) · regras.js + validadores.js (validação/integridade)
                            atendimentos.js · dados-clinicos.js · sinais.js · pacientes.js (busca) · usuarios.js · catalogos.js · relatorios.js
                            arquivos.js (uploads) · texto.js (normalização de texto) · users.json · db.json
-src/app/shared             badge de situação, cabeçalho de página, diálogos (confirmar / formulário), lista paginada
-src/styles                 design system (tokens, tema Material, componentes)
-src/app/core/models        tipos do domínio
+src/styles                 design system na identidade visual Unopar (tokens, tema Material, ajustes do Material, componentes)
 src/app/core/api           CrudService (base REST) + services (Responsavel, Animal, prontuário, Ficha, Inicio, Busca, Dominio, Cep)
+src/app/core/auth          AuthService (sessão) e acesso.ts (quem abre cada tela: rotas e atalhos)
+src/app/core/guards        authGuard, perfilGuard e guards do atendimento
 src/app/core/interceptors  authInterceptor (Bearer + logout em 401)
+src/app/core/models        tipos do domínio
 src/app/core/util          funções puras (máscaras, validadores, texto sem acento, animal, ART, erros HTTP)
-src/app/pages              uma pasta por tela (login, inicio, atendimento, atendimentos, ficha-animal, responsaveis, pacientes, usuarios, relatórios etc.)
+src/app/shared             componentes reutilizáveis, um por pasta (avatar, page-header, status-badge, foto-campo, anexos-exame,
+                           dialogs/*, relatorios/*), pipes/ e util/ (lista paginada, paginador em português)
+src/app/pages              uma pasta por funcionalidade (login, inicio, atendimento, atendimentos, ficha-animal, responsaveis...)
+
+Padrão das pastas: cada componente tem .ts, .html e .css com o mesmo nome. A tela principal fica na raiz da
+pasta da funcionalidade; os demais componentes dela (formulários, diálogos, quadros, seções) ficam em subpastas
+com o nome do componente. Services, stores e utilitários da funcionalidade ficam na raiz da pasta.
+  pages/atendimentos/
+    atendimentos.component.{ts,html,css}                tela (busca, lista ou quadro)
+    quadro-atendimentos/quadro-atendimentos.component.*  quadro com abas por situação
+    cartao-atendimento/cartao-atendimento.component.*    cartão de um atendimento
 ```
 
 ## Fotos, logomarca e resultados de exames (`server/arquivos.js`)
 | Requisito | Onde está |
 |---|---|
-| Foto (opcional) do responsável, do paciente e do usuário; foto do usuário na barra superior (sem foto: imagem padrão) | `shared/foto-campo.component.ts` (campo de formulário), `shared/avatar.component.ts`, `public/img/*.svg`; usuário troca a própria foto em **Minha conta** |
-| RF-41 logomarca da clínica, impressa no receituário | Clínicas › Alterar (campo Logomarca); `receituario.component.ts` |
+| Foto (opcional) do responsável, do paciente e do usuário; foto do usuário na barra superior (sem foto: imagem padrão) | `shared/foto-campo/foto-campo.component.ts` (campo de formulário), `shared/avatar/avatar.component.ts`, `public/img/*.svg`; usuário troca a própria foto em **Minha conta** |
+| RF-41 logomarca da clínica, impressa no receituário | Clínicas › Alterar (campo Logomarca); `atendimento/receituario/receituario.component.ts` |
 | RF-49 pelagem por raça (lista sem raça = vale para todas) | Listas e faixas › Pelagens; `paciente-form` mostra só as pelagens da raça; a API confere |
 | RF-50 resultados de exames (PDF ou imagem) na abertura ou depois, mesmo com o atendimento validado | diálogo Abrir atendimento, aba **Exames e resultados** do atendimento e aba Exames da ficha |
 

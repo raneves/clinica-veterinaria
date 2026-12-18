@@ -18,8 +18,8 @@ import { BuscaPacienteService } from '../../core/api/busca-paciente.service';
 import { Animal } from '../../core/models/clinica.models';
 import { AnimalBusca, Escopo, ResultadoBusca } from '../../core/models/paciente.models';
 import { descricaoAnimal, iconeAnimal } from '../../core/util/animal.util';
-import { CpfPipe, TelefonePipe } from '../../shared/formato.pipes';
-import { StatusBadgeComponent } from '../../shared/status-badge.component';
+import { CpfPipe, TelefonePipe } from '../../shared/pipes/formato.pipes';
+import { StatusBadgeComponent } from '../../shared/status-badge/status-badge.component';
 import { semAcento } from '../../core/util/texto';
 
 export interface Trecho { texto: string; destaque: boolean; }

@@ -1,8 +1,8 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './core/auth.guard';
-import { perfilGuard } from './core/perfil.guard';
-import { perfisDe } from './core/acesso';
-import { revisarProximoGuard } from './core/atendimento.guards';
+import { authGuard } from './core/guards/auth.guard';
+import { perfilGuard } from './core/guards/perfil.guard';
+import { perfisDe } from './core/auth/acesso';
+import { revisarProximoGuard } from './core/guards/atendimento.guards';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -17,18 +17,18 @@ export const routes: Routes = [
       { path: 'pacientes', title: 'Buscar paciente', loadComponent: () => import('./pages/busca-paciente/busca-paciente.component').then(m => m.BuscaPacienteComponent) },
 
       { path: 'responsaveis', title: 'Responsáveis', loadComponent: () => import('./pages/responsaveis/responsaveis.component').then(m => m.ResponsaveisComponent) },
-      { path: 'responsaveis/novo', title: 'Novo responsável', loadComponent: () => import('./pages/responsaveis/responsavel-form.component').then(m => m.ResponsavelFormComponent) },
-      { path: 'responsaveis/:id/editar', title: 'Editar responsável', loadComponent: () => import('./pages/responsaveis/responsavel-form.component').then(m => m.ResponsavelFormComponent) },
+      { path: 'responsaveis/novo', title: 'Novo responsável', loadComponent: () => import('./pages/responsaveis/responsavel-form/responsavel-form.component').then(m => m.ResponsavelFormComponent) },
+      { path: 'responsaveis/:id/editar', title: 'Editar responsável', loadComponent: () => import('./pages/responsaveis/responsavel-form/responsavel-form.component').then(m => m.ResponsavelFormComponent) },
 
       { path: 'animais', title: 'Pacientes', data: { modo: 'gestao' }, loadComponent: () => import('./pages/pacientes/pacientes.component').then(m => m.PacientesComponent) },
-      { path: 'animais/novo', title: 'Novo paciente', loadComponent: () => import('./pages/pacientes/paciente-form.component').then(m => m.PacienteFormComponent) },
-      { path: 'animais/:id/editar', title: 'Editar paciente', loadComponent: () => import('./pages/pacientes/paciente-form.component').then(m => m.PacienteFormComponent) },
+      { path: 'animais/novo', title: 'Novo paciente', loadComponent: () => import('./pages/pacientes/paciente-form/paciente-form.component').then(m => m.PacienteFormComponent) },
+      { path: 'animais/:id/editar', title: 'Editar paciente', loadComponent: () => import('./pages/pacientes/paciente-form/paciente-form.component').then(m => m.PacienteFormComponent) },
 
       { path: 'responsavel-tecnico', title: 'Responsável técnico', canActivate: [perfilGuard(...perfisDe('/responsavel-tecnico'))], loadComponent: () => import('./pages/responsavel-tecnico/responsavel-tecnico.component').then(m => m.ResponsavelTecnicoComponent) },
 
       { path: 'usuarios', title: 'Usuários', canActivate: [perfilGuard(...perfisDe('/usuarios'))], loadComponent: () => import('./pages/usuarios/usuarios.component').then(m => m.UsuariosComponent) },
-      { path: 'usuarios/novo', title: 'Novo usuário', canActivate: [perfilGuard(...perfisDe('/usuarios'))], loadComponent: () => import('./pages/usuarios/usuario-form.component').then(m => m.UsuarioFormComponent) },
-      { path: 'usuarios/:id/editar', title: 'Editar usuário', canActivate: [perfilGuard(...perfisDe('/usuarios'))], loadComponent: () => import('./pages/usuarios/usuario-form.component').then(m => m.UsuarioFormComponent) },
+      { path: 'usuarios/novo', title: 'Novo usuário', canActivate: [perfilGuard(...perfisDe('/usuarios'))], loadComponent: () => import('./pages/usuarios/usuario-form/usuario-form.component').then(m => m.UsuarioFormComponent) },
+      { path: 'usuarios/:id/editar', title: 'Editar usuário', canActivate: [perfilGuard(...perfisDe('/usuarios'))], loadComponent: () => import('./pages/usuarios/usuario-form/usuario-form.component').then(m => m.UsuarioFormComponent) },
 
       // Administração: catálogo de medicamentos (RF-17), clínicas (RF-41), listas e faixas (RF-42)
       { path: 'medicamentos', title: 'Catálogo de medicamentos', canActivate: [perfilGuard(...perfisDe('/medicamentos'))], loadComponent: () => import('./pages/medicamentos/medicamentos.component').then(m => m.MedicamentosComponent) },
@@ -47,7 +47,7 @@ export const routes: Routes = [
       { path: 'atendimentos', pathMatch: 'full', title: 'Atendimentos', data: { modo: 'todos' }, loadComponent: () => import('./pages/atendimentos/atendimentos.component').then(m => m.AtendimentosComponent) },
       { path: 'atendimentos/novo', title: 'Abrir atendimento', data: { modo: 'atendimento' }, loadComponent: () => import('./pages/pacientes/pacientes.component').then(m => m.PacientesComponent) },
       { path: 'atendimentos/:numero', title: 'Atendimento', loadComponent: () => import('./pages/atendimento/atendimento.component').then(m => m.AtendimentoComponent) },
-      { path: 'receituarios/:id', title: 'Receituário', loadComponent: () => import('./pages/atendimento/receituario.component').then(m => m.ReceituarioComponent) },
+      { path: 'receituarios/:id', title: 'Receituário', loadComponent: () => import('./pages/atendimento/receituario/receituario.component').then(m => m.ReceituarioComponent) },
       { path: 'meus-atendimentos', title: 'Meus atendimentos', data: { modo: 'meus' }, loadComponent: () => import('./pages/atendimentos/atendimentos.component').then(m => m.AtendimentosComponent) },
       { path: 'revisao', pathMatch: 'full', title: 'Fila de revisão', data: { modo: 'revisao' }, loadComponent: () => import('./pages/atendimentos/atendimentos.component').then(m => m.AtendimentosComponent) },
       { path: 'revisao/proximo', title: 'Revisar próximo', canActivate: [revisarProximoGuard], children: [] },

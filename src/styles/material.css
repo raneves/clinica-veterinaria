@@ -1,4 +1,4 @@
-/* Ajustes do Angular Material: superfícies neutras, roxo Cogna nos controles e botões em pílula (como no site da Cogna). */
+/* Ajustes do Angular Material: superfícies neutras, azul-marinho Unopar nos controles e botões em pílula (como no site da Unopar). */
 html {
   --mat-sys-primary: var(--pv-primary-600);
   --mat-sys-on-primary: #fff;
@@ -12,8 +12,8 @@ html {
   --mat-sys-surface-container-lowest: #fff;
   --mat-sys-surface-container-low: #fff;
   --mat-sys-surface-container: var(--pv-surface-alt);
-  --mat-sys-surface-container-high: #f2f1f6;
-  --mat-sys-surface-container-highest: #ebe9f1;
+  --mat-sys-surface-container-high: #f1f2f4;
+  --mat-sys-surface-container-highest: #e9ebee;
   --mat-sys-on-surface: var(--pv-text);
   --mat-sys-on-surface-variant: var(--pv-text-muted);
   --mat-sys-outline: var(--pv-border-strong);
@@ -33,7 +33,7 @@ html {
   --mat-dialog-container-shape: var(--pv-radius-lg);
   --mat-dialog-container-color: #fff;
   --mat-table-background-color: #fff;
-  --mat-tab-header-divider-color: var(--pv-border);
+  --mat-tab-divider-color: var(--pv-border);
   --mat-button-filled-label-text-weight: 600;
   --mat-button-outlined-label-text-weight: 600;
   --mat-button-text-label-text-weight: 600;

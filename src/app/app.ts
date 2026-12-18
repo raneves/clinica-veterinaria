@@ -8,11 +8,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { environment } from '../environments/environment';
-import { AuthService, ConfigPublica } from './core/auth.service';
+import { AuthService, ConfigPublica } from './core/auth/auth.service';
 import { AtendimentoClinicoService } from './core/api/atendimento-clinico.service';
 import { Notificacao } from './core/models/atendimento.models';
 import { Perfil } from './core/models/inicio.models';
-import { AvatarComponent } from './shared/avatar.component';
+import { AvatarComponent } from './shared/avatar/avatar.component';
 
 interface ItemMenu { rotulo: string; icone: string; rota: string; /** Se informado, só esses perfis veem o item. */ perfis?: Perfil[]; }
 /** Grupo com submenu. Se sobrar só um item visível para o perfil, ele aparece como link simples. */

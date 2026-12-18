@@ -17,12 +17,12 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { environment } from '../../../environments/environment';
 import { InicioService } from '../../core/api/inicio.service';
-import { AuthService } from '../../core/auth.service';
+import { AuthService } from '../../core/auth/auth.service';
 import { Barra, Indicador, InicioDados, Perfil, Situacao } from '../../core/models/inicio.models';
-import { LinkCartao, podeAcessar } from '../../core/acesso';
-import { TelefonePipe } from '../../shared/formato.pipes';
+import { LinkCartao, podeAcessar } from '../../core/auth/acesso';
+import { TelefonePipe } from '../../shared/pipes/formato.pipes';
 import { statusArt } from '../../core/util/art.util';
-import { StatusBadgeComponent } from '../../shared/status-badge.component';
+import { StatusBadgeComponent } from '../../shared/status-badge/status-badge.component';
 
 interface Estado { carregando: boolean; erro: boolean; dados: InicioDados | null; }
 const CARREGANDO: Estado = { carregando: true, erro: false, dados: null };

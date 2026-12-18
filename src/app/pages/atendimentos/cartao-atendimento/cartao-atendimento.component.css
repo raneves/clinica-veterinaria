@@ -1,0 +1,223 @@
+/* Cartão de um atendimento. As cores (--cartao, --borda, --selo, --cor, --texto) vêm da coluna ou da aba onde ele está. */
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.card {
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 12px 12px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow:
+    0 1px 2px rgba(4, 30, 66, 0.06),
+    0 3px 8px rgba(4, 30, 66, 0.05);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-3px);
+  box-shadow:
+    0 10px 24px rgba(4, 30, 66, 0.14),
+    0 2px 6px rgba(4, 30, 66, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+  }
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 6px;
+}
+
+.numero {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--pv-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.numero:hover {
+  text-decoration: underline;
+}
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: var(--selo);
+  color: var(--texto);
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.selo .ponto {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cor);
+}
+
+.meio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.pessoa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.resp {
+  border-left: 1px solid var(--borda);
+}
+
+.nome {
+  margin-top: 4px;
+  max-width: 100%;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pv-text);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nome:hover {
+  text-decoration: underline;
+}
+
+.papel {
+  max-width: 100%;
+  font-size: 11.5px;
+  color: var(--pv-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.av {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 50%;
+  cursor: default;
+  line-height: 0;
+}
+
+.av app-avatar {
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.av:focus-visible {
+  outline: 3px solid var(--pv-primary-300);
+  outline-offset: 3px;
+}
+
+.tip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  width: 220px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--pv-grafite);
+  color: #fff;
+  text-align: left;
+  font-size: 12.5px;
+  line-height: 1.5;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  flex-direction: column;
+}
+
+.tip b {
+  font-size: 15px;
+}
+
+.tip .sub {
+  color: #c9cbd1;
+}
+
+.tip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -7px;
+  border: 7px solid transparent;
+  border-top-color: var(--pv-grafite);
+}
+
+.av:hover .tip,
+.av:focus-visible .tip {
+  display: flex;
+}
+
+.rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4px;
+  border-top: 1px dashed var(--borda);
+}
+
+.data {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--pv-text-muted);
+  white-space: nowrap;
+}
+
+.data mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.data .tipo {
+  color: var(--texto);
+}
+
+.abrir {
+  color: var(--texto);
+}

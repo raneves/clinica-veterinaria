@@ -1,0 +1,285 @@
+:host {
+  display: block;
+}
+
+/* ---------- abas por situação ---------- */
+.abas {
+  padding: 0 12px;
+  border-bottom: 1px solid var(--pv-border);
+  --mat-tab-active-label-text-color: var(--pv-primary-600);
+  --mat-tab-active-focus-label-text-color: var(--pv-primary-600);
+  --mat-tab-active-hover-label-text-color: var(--pv-primary-600);
+  --mat-tab-active-indicator-color: var(--pv-primary-600);
+  --mat-tab-active-focus-indicator-color: var(--pv-primary-600);
+  --mat-tab-active-hover-indicator-color: var(--pv-primary-600);
+  --mat-tab-active-indicator-height: 3px;
+  --mat-tab-container-height: 56px;
+  --mat-tab-divider-height: 0;
+  --mat-tab-label-text-weight: 600;
+}
+
+/* espaço em cima do rótulo para o número (badge) não ser cortado */
+.abas .aba-link {
+  padding-top: 8px;
+  min-width: 0;
+}
+
+.rotulo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 14px;
+}
+
+/* total da aba: número em cima, no canto do rótulo */
+.contagem {
+  position: absolute;
+  top: -13px;
+  left: calc(100% - 8px);
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: var(--cor-aba, var(--pv-primary-600));
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.contagem.zero {
+  background: var(--pv-neutral-bg);
+  color: var(--pv-text-subtle);
+}
+
+.rotulo mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+/* cada aba usa a cor da sua situação no ícone e no número */
+.aba-link.avaliacao {
+  --cor-aba: #2f6db5;
+}
+.aba-link.andamento {
+  --cor-aba: #b07e00;
+}
+.aba-link.validado {
+  --cor-aba: #2e8a55;
+}
+.aba-link.devolvido {
+  --cor-aba: #c0392b;
+}
+.aba-link.concluido {
+  --cor-aba: #6b4fb3;
+}
+
+.aba-link:not(.todos) .rotulo mat-icon {
+  color: var(--cor-aba);
+}
+
+.aba-link:not(.todos) {
+}
+
+/* ---------- conteúdo ---------- */
+.painel {
+  display: block;
+  position: relative;
+}
+
+.painel mat-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+}
+
+/* durante a troca de aba o conteúdo anterior fica esmaecido até o novo chegar */
+.painel.carregando .quadro,
+.painel.carregando .aba {
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+/* 5 colunas a partir de ~1366 px de tela; em telas menores as colunas quebram linha (sem rolagem lateral, que cortaria os detalhes) */
+.quadro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(196px, 1fr));
+  gap: 12px;
+  align-items: start;
+  padding: 12px;
+}
+
+/* fundo da coluna, cartão, borda, selo e texto de cada situação (tons pastel) */
+/* cores da situação "Em avaliação" (padrão); as demais situações trocam as variáveis abaixo */
+.coluna,
+.aba {
+  --fundo: #eaf2fc;
+  --cartao: #f7fafe;
+  --borda: #cfe0f5;
+  --selo: #dceafb;
+  --cor: #2f6db5;
+  --texto: #1f4f8a;
+}
+
+.coluna {
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.andamento {
+  --fundo: #fdf5dc;
+  --cartao: #fffbee;
+  --borda: #f0dfa6;
+  --selo: #fbebb8;
+  --cor: #b07e00;
+  --texto: #704c00;
+}
+
+.validado {
+  --fundo: #e7f5ec;
+  --cartao: #f5fbf7;
+  --borda: #c7e6d1;
+  --selo: #d3efdd;
+  --cor: #2e8a55;
+  --texto: #1d5e39;
+}
+
+.devolvido {
+  --fundo: #fcebec;
+  --cartao: #fff7f7;
+  --borda: #f2cbce;
+  --selo: #f9d9db;
+  --cor: #c0392b;
+  --texto: #922a20;
+}
+
+.concluido {
+  --fundo: #f1ecfa;
+  --cartao: #faf8fe;
+  --borda: #dcd1f1;
+  --selo: #e6ddf7;
+  --cor: #6b4fb3;
+  --texto: #4f3a8c;
+}
+
+.cab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 2px;
+}
+
+.cab .ic {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--cor);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.cab .ic mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.cab h2 {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--texto);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cab .qtd {
+  min-width: 28px;
+  height: 26px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border-radius: 13px;
+  background: #fff;
+  color: var(--texto);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vazio {
+  margin: 4px;
+  color: var(--pv-text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.mais {
+  align-self: center;
+  color: var(--texto);
+}
+
+/* ---------- aba de uma situação: grade de cartões com largura fixa ---------- */
+.aba {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.descricao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--texto);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.descricao mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--cor);
+}
+
+/* colunas de 240–280 px: com poucos atendimentos os cartões continuam pequenos, alinhados à esquerda */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 280px));
+  gap: 12px;
+  align-items: start;
+}
+
+.aba .mais {
+  align-self: flex-start;
+}
+
+@media (max-width: 600px) {
+  .grade {
+    grid-template-columns: 1fr;
+  }
+}

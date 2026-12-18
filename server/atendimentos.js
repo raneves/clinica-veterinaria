@@ -246,11 +246,15 @@ function registrar(server, router, { usuarios }) {
       };
     };
 
+    // totais de todas as situações (mesmo com `situacao` filtrada): são os números das abas do quadro
+    const porColuna = Object.fromEntries(COLUNAS_QUADRO.map((c) => [c.id, []]));
+    for (const a of lista) porColuna[colunaDe(a, db)]?.push(a);
+    const totais = Object.fromEntries(COLUNAS_QUADRO.map((c) => [c.id, porColuna[c.id].length]));
     const colunas = COLUNAS_QUADRO.filter((c) => !so || c.id === so).map((c) => {
-      const daColuna = lista.filter((a) => colunaDe(a, db) === c.id);
+      const daColuna = porColuna[c.id];
       return { ...c, total: daColuna.length, cards: daColuna.slice(0, limites[c.id] ?? padrao).map(cartao) };
     });
-    res.json({ total: colunas.reduce((s, c) => s + c.total, 0), colunas });
+    res.json({ total: colunas.reduce((s, c) => s + c.total, 0), totalGeral: lista.length, totais, colunas });
   });
 
   server.get(/^\/atendimentos\/numero\/([A-Za-z0-9-]+)$/, (req, res) => {

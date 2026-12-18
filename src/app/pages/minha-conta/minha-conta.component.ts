@@ -14,15 +14,15 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { CepService } from '../../core/api/cep.service';
 import { MinhaContaService } from '../../core/api/minha-conta.service';
 import { UsuarioService } from '../../core/api/usuario.service';
-import { AuthService } from '../../core/auth.service';
+import { AuthService } from '../../core/auth/auth.service';
 import { MinhaConta } from '../../core/models/usuario.models';
 import { mascara } from '../../core/util/mascaras';
-import { CpfPipe } from '../../shared/formato.pipes';
+import { CpfPipe } from '../../shared/pipes/formato.pipes';
 import { mensagemDeErro } from '../../core/util/http-error';
 import { soDigitos } from '../../core/util/validadores';
-import { PageHeaderComponent } from '../../shared/page-header.component';
-import { StatusBadgeComponent } from '../../shared/status-badge.component';
-import { FotoCampoComponent } from '../../shared/foto-campo.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
+import { StatusBadgeComponent } from '../../shared/status-badge/status-badge.component';
+import { FotoCampoComponent } from '../../shared/foto-campo/foto-campo.component';
 
 const iguais = (a: string, b: string) => (g: AbstractControl): ValidationErrors | null =>
   g.get(a)?.value && g.get(a)?.value !== g.get(b)?.value ? { naoConfere: true } : null;

@@ -17,13 +17,13 @@ import { MatTableModule } from '@angular/material/table';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { CatalogoService, ColecaoLista } from '../../core/api/catalogo.service';
-import { AuthService } from '../../core/auth.service';
+import { AuthService } from '../../core/auth/auth.service';
 import { FaixaReferencia, ItemLista, ParametroVital, RegistroHistoricoLista } from '../../core/models/atendimento.models';
 import { mensagemDeErro } from '../../core/util/http-error';
-import { CampoForm } from '../../shared/dialogs/form-dialog.component';
+import { CampoForm } from '../../shared/dialogs/form-dialog/form-dialog.component';
 import { DialogosService } from '../../shared/dialogs/dialogos.service';
-import { PageHeaderComponent } from '../../shared/page-header.component';
-import { StatusBadgeComponent } from '../../shared/status-badge.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
+import { StatusBadgeComponent } from '../../shared/status-badge/status-badge.component';
 
 interface DefLista { colecao: ColecaoLista; titulo: string; singular: string; }
 const LISTAS: DefLista[] = [

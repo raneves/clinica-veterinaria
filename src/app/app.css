@@ -41,7 +41,7 @@
   color: #fff;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.06) inset,
-    0 2px 10px rgba(42, 13, 85, 0.22);
+    0 2px 10px rgba(4, 30, 66, 0.22);
 }
 
 .botao-menu {
@@ -179,8 +179,8 @@
   height: 17px;
   padding: 0 4px;
   border-radius: 9px;
-  background: var(--pv-amarelo);
-  color: var(--pv-amarelo-texto);
+  background: var(--pv-vermelho);
+  color: #fff;
   font-size: 11px;
   font-weight: 700;
   line-height: 17px;
@@ -367,7 +367,7 @@
 
   .lateral.aberta {
     transform: none;
-    box-shadow: 4px 0 16px rgba(30, 10, 60, 0.35);
+    box-shadow: 4px 0 16px rgba(4, 20, 45, 0.35);
   }
 
   .veu {
@@ -375,7 +375,7 @@
     position: absolute;
     inset: 0;
     z-index: 80;
-    background: rgba(30, 10, 60, 0.35);
+    background: rgba(4, 20, 45, 0.35);
   }
 
   .chip-barra .rot,

@@ -15,11 +15,11 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { catchError, combineLatest, debounceTime, of, startWith, switchMap } from 'rxjs';
 import { ArquivoService } from '../../core/api/arquivo.service';
 import { RequisitosService } from '../../core/api/requisitos.service';
-import { AuthService } from '../../core/auth.service';
+import { AuthService } from '../../core/auth/auth.service';
 import { CasoRelato } from '../../core/models/requisitos.models';
 import { mensagemDeErro } from '../../core/util/http-error';
-import { PageHeaderComponent } from '../../shared/page-header.component';
-import { StatusBadgeComponent } from '../../shared/status-badge.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
+import { StatusBadgeComponent } from '../../shared/status-badge/status-badge.component';
 
 @Component({
   selector: 'app-pesquisa',

@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, forkJoin, map, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Animal, Responsavel, ResponsavelTecnico, UsuarioResumo } from '../models/clinica.models';
-import { AuthService } from '../auth.service';
+import { AuthService } from '../auth/auth.service';
 import { nomeEspecie } from '../util/animal.util';
 import {
   AgendaHojeRow, AtendimentoDia, Barra, FilaRevisaoRow, Indicador, InicioDados, ItemRevisao, MeuAtendimento,

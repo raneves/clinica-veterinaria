@@ -18,10 +18,10 @@ import { ClinicaCadastro } from '../../core/models/atendimento.models';
 import { ResponsavelTecnico, UsuarioResumo } from '../../core/models/clinica.models';
 import { mensagemDeErro } from '../../core/util/http-error';
 import { DialogosService } from '../../shared/dialogs/dialogos.service';
-import { TelefonePipe } from '../../shared/formato.pipes';
-import { PageHeaderComponent } from '../../shared/page-header.component';
-import { StatusBadgeComponent } from '../../shared/status-badge.component';
-import { AvatarComponent } from '../../shared/avatar.component';
+import { TelefonePipe } from '../../shared/pipes/formato.pipes';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
+import { StatusBadgeComponent } from '../../shared/status-badge/status-badge.component';
+import { AvatarComponent } from '../../shared/avatar/avatar.component';
 
 const UFS = ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'];
 

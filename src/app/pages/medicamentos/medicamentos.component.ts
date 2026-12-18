@@ -18,8 +18,8 @@ import { CatalogoService } from '../../core/api/catalogo.service';
 import { Medicamento } from '../../core/models/atendimento.models';
 import { mensagemDeErro } from '../../core/util/http-error';
 import { DialogosService } from '../../shared/dialogs/dialogos.service';
-import { PageHeaderComponent } from '../../shared/page-header.component';
-import { StatusBadgeComponent } from '../../shared/status-badge.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
+import { StatusBadgeComponent } from '../../shared/status-badge/status-badge.component';
 import { semAcento } from '../../core/util/texto';
 
 const MODELO_CSV = 'nomeComercial;principioAtivo;classeTerapeutica;apresentacao;concentracao;unidadeConcentracao;controleEspecial\nDoxiciclina 100 mg;Doxiciclina;Antibiótico;Comprimido;100;mg/comprimido;não\n';

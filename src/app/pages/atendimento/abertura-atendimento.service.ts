@@ -5,7 +5,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { filter } from 'rxjs';
 import { TipoAtendimento } from '../../core/models/atendimento.models';
 import { Animal, Responsavel } from '../../core/models/clinica.models';
-import { AbrirAtendimentoDialog, DadosAbrirAtendimento, ResultadoAbertura } from './abrir-atendimento.dialog';
+import { AbrirAtendimentoDialog, DadosAbrirAtendimento, ResultadoAbertura } from './abrir-atendimento-dialog/abrir-atendimento.dialog';
 
 /** Abre o diálogo de abertura (RF-04) e, ao confirmar, leva para a tela do atendimento criado. */
 @Injectable({ providedIn: 'root' })

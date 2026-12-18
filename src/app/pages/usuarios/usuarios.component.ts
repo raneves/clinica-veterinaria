@@ -20,10 +20,10 @@ import { Perfil } from '../../core/models/inicio.models';
 import { UsuarioSistema } from '../../core/models/usuario.models';
 import { mensagemDeErro } from '../../core/util/http-error';
 import { DialogosService } from '../../shared/dialogs/dialogos.service';
-import { listaPaginada } from '../../shared/lista-paginada';
-import { AvatarComponent } from '../../shared/avatar.component';
-import { PageHeaderComponent } from '../../shared/page-header.component';
-import { StatusBadgeComponent } from '../../shared/status-badge.component';
+import { listaPaginada } from '../../shared/util/lista-paginada';
+import { AvatarComponent } from '../../shared/avatar/avatar.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
+import { StatusBadgeComponent } from '../../shared/status-badge/status-badge.component';
 
 type FiltroSituacao = 'ativos' | 'inativos' | 'todos';
 

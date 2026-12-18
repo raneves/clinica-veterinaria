@@ -17,7 +17,8 @@ export interface CartaoAtendimento {
   responsavel: { id: number; nome: string; telefone: string; municipio: string; uf: string; fotoId: string | null; pacientes: number; desde: string | null } | null;
 }
 export interface ColunaQuadro { id: ColunaQuadroId; nome: string; descricao: string; total: number; cards: CartaoAtendimento[]; }
-export interface QuadroAtendimentos { total: number; colunas: ColunaQuadro[]; }
+/** `total`: das colunas devolvidas · `totalGeral` e `totais`: de todas as situações (números das abas), com a mesma busca. */
+export interface QuadroAtendimentos { total: number; totalGeral: number; totais: Record<ColunaQuadroId, number>; colunas: ColunaQuadro[]; }
 export interface ConsultaQuadro { q?: string; situacao?: ColunaQuadroId | ''; aluno?: string; limites?: Partial<Record<ColunaQuadroId, number>>; }
 export interface ConsultaAtendimentos {
   q?: string; pagina: number; tamanho: number; status?: string; aluno?: string; maisAntigoPrimeiro?: boolean;

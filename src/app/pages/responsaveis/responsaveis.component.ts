@@ -15,11 +15,11 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { ResponsavelService } from '../../core/api/responsavel.service';
 import { Responsavel } from '../../core/models/clinica.models';
 import { mensagemDeErro } from '../../core/util/http-error';
-import { CpfPipe, TelefonePipe } from '../../shared/formato.pipes';
+import { CpfPipe, TelefonePipe } from '../../shared/pipes/formato.pipes';
 import { DialogosService } from '../../shared/dialogs/dialogos.service';
-import { listaPaginada } from '../../shared/lista-paginada';
-import { AvatarComponent } from '../../shared/avatar.component';
-import { PageHeaderComponent } from '../../shared/page-header.component';
+import { listaPaginada } from '../../shared/util/lista-paginada';
+import { AvatarComponent } from '../../shared/avatar/avatar.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 
 @Component({
   selector: 'app-responsaveis',

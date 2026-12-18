@@ -21,20 +21,20 @@ import { AtendimentoClinico, Pendencia, Secao } from '../../core/models/atendime
 import { nomeEspecie, sexoRotulo, idadeCurta } from '../../core/util/animal.util';
 import { mensagemDeErro } from '../../core/util/http-error';
 import { DialogosService } from '../../shared/dialogs/dialogos.service';
-import { TelefonePipe } from '../../shared/formato.pipes';
-import { StatusBadgeComponent } from '../../shared/status-badge.component';
+import { TelefonePipe } from '../../shared/pipes/formato.pipes';
+import { StatusBadgeComponent } from '../../shared/status-badge/status-badge.component';
 import { AtendimentoStore } from './atendimento.store';
-import { SecaoAnamneseComponent } from './secoes/secao-anamnese.component';
-import { SecaoExameComponent } from './secoes/secao-exame.component';
-import { SecaoPesoComponent } from './secoes/secao-peso.component';
-import { SecaoPrescricaoComponent } from './secoes/secao-prescricao.component';
-import { SecaoProcedimentosComponent } from './secoes/secao-procedimentos.component';
-import { SecaoRaciocinioComponent } from './secoes/secao-raciocinio.component';
-import { SecaoRetornoComponent } from './secoes/secao-retorno.component';
-import { SecaoExamesAnexosComponent } from './secoes/secao-exames-anexos.component';
-import { SecaoConsentimentoComponent } from './secoes/secao-consentimento.component';
-import { RetornoProgramadoComponent } from './retorno-programado.component';
-import { AvatarComponent } from '../../shared/avatar.component';
+import { SecaoAnamneseComponent } from './secoes/secao-anamnese/secao-anamnese.component';
+import { SecaoExameComponent } from './secoes/secao-exame/secao-exame.component';
+import { SecaoPesoComponent } from './secoes/secao-peso/secao-peso.component';
+import { SecaoPrescricaoComponent } from './secoes/secao-prescricao/secao-prescricao.component';
+import { SecaoProcedimentosComponent } from './secoes/secao-procedimentos/secao-procedimentos.component';
+import { SecaoRaciocinioComponent } from './secoes/secao-raciocinio/secao-raciocinio.component';
+import { SecaoRetornoComponent } from './secoes/secao-retorno/secao-retorno.component';
+import { SecaoExamesAnexosComponent } from './secoes/secao-exames-anexos/secao-exames-anexos.component';
+import { SecaoConsentimentoComponent } from './secoes/secao-consentimento/secao-consentimento.component';
+import { RetornoProgramadoComponent } from './retorno-programado/retorno-programado.component';
+import { AvatarComponent } from '../../shared/avatar/avatar.component';
 
 interface Aba { id: Secao | 'revisao' | 'anexos' | 'consentimento'; rotulo: string; icone: string; desabilitada?: boolean; dica?: string; }
 

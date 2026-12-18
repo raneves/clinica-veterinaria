@@ -6,7 +6,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Observable, catchError, forkJoin, of, tap } from 'rxjs';
 import { AtendimentoClinicoService } from '../../core/api/atendimento-clinico.service';
 import { CatalogoService } from '../../core/api/catalogo.service';
-import { AuthService } from '../../core/auth.service';
+import { AuthService } from '../../core/auth/auth.service';
 import { AtendimentoClinico, AtendimentoCompleto, FaixaReferencia, ParametroVital, Secao } from '../../core/models/atendimento.models';
 import { EstadoSinal } from '../../core/models/clinica.models';
 import { mensagemDeErro } from '../../core/util/http-error';

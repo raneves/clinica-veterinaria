@@ -2,7 +2,7 @@
 import { Observable } from 'rxjs';
 import { CrudService } from '../../core/api/crud.service';
 import { Dominios } from '../../core/models/clinica.models';
-import { CampoForm, DadosFormulario } from '../../shared/dialogs/form-dialog.component';
+import { CampoForm, DadosFormulario } from '../../shared/dialogs/form-dialog/form-dialog.component';
 
 export type TipoRegistro = 'atendimento' | 'prescricao' | 'exame' | 'vacina';
 type Servico = CrudService<{ id: number }, Record<string, unknown>>;

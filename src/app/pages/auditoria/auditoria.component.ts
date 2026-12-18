@@ -13,7 +13,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { catchError, combineLatest, debounceTime, of, startWith, switchMap } from 'rxjs';
 import { RequisitosService } from '../../core/api/requisitos.service';
 import { EventoAuditoria } from '../../core/models/requisitos.models';
-import { PageHeaderComponent } from '../../shared/page-header.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 
 @Component({
   selector: 'app-auditoria',
