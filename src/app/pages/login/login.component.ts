@@ -16,6 +16,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { AuthService, Clinica, ConfigPublica, LoginResposta } from '../../core/auth/auth.service';
+import { MarcaInstituicaoComponent } from '../../shared/marca-instituicao/marca-instituicao.component';
 
 type ErroLogin =
   | { tipo: 'credenciais'; restantes: number | null }
@@ -27,7 +28,7 @@ type ErroLogin =
   selector: 'app-login',
   imports: [
     ReactiveFormsModule, RouterLink, MatCardModule, MatFormFieldModule, MatInputModule, MatIconModule, MatButtonModule,
-    MatCheckboxModule, MatDividerModule, MatListModule, MatProgressBarModule, MatSnackBarModule,
+    MatCheckboxModule, MatDividerModule, MatListModule, MatProgressBarModule, MatSnackBarModule, MarcaInstituicaoComponent,
   ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',

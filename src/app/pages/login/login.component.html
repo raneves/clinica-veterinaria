@@ -1,8 +1,8 @@
 <!-- T01 · Login. Tela sem a mat-toolbar do app. -->
 <div class="page">
   <section class="brand" aria-label="Sobre o sistema">
+    <div class="logo"><app-marca-instituicao [tamanho]="44" />{{ config()?.produto?.nome }}</div>
     @if (config(); as c) {
-      <div class="logo"><span class="mark"><mat-icon>pets</mat-icon></span>{{ c.produto.nome }}</div>
       <div class="pitch">
         <h1>{{ c.produto.titulo }}</h1>
         <p>{{ c.produto.descricao }}</p>
@@ -11,8 +11,6 @@
         </ul>
       </div>
       <div class="foot">{{ c.produto.rodape }}</div>
-    } @else {
-      <div class="logo"><span class="mark"><mat-icon>pets</mat-icon></span></div>
     }
   </section>
 

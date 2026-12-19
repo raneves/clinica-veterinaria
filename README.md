@@ -8,6 +8,15 @@ npm install
 npm run dev      # API (3000) + Angular (4200) juntos
 # ou em dois terminais: npm run api  /  npm start
 ```
+
+## Testes
+```bash
+npm test -- --watch=false   # Vitest (ng test): marca, login, rodapé, validadores e cálculo de volume
+```
+
+## Marca da instituição
+O símbolo da Unopar fica em `public/img/marca/unopar-simbolo.svg` e é usado no favicon (`src/index.html`), no login e no rodapé
+(`shared/marca-instituicao`). Para trocar, substitua o arquivo mantendo o nome.
 Requer Node 22.22.3+ (ou 24.15+/26).
 
 ## Telas e menu

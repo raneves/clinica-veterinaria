@@ -80,7 +80,7 @@
 </div>
 @if (auth.usuario() && !paginaPublica()) {
   <footer class="rodape">
-    <span class="marca-rodape"><b>{{ nomeSistema }}</b>@if (config()?.produto?.rodape; as r) { · {{ r }} }</span>
+    <span class="marca-rodape"><app-marca-instituicao [tamanho]="28" /><b>{{ nomeSistema }}</b>@if (config()?.produto?.rodape; as r) { · {{ r }} }</span>
     <span class="lgpd"><mat-icon>lock</mat-icon>Dados protegidos conforme a LGPD. Cada acesso a prontuários é registrado.</span>
     <span class="copy">© {{ ano }} {{ nomeSistema }}</span>
   </footer>

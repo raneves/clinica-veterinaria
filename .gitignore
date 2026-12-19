@@ -31,6 +31,8 @@ yarn-error.log
 
 # Arquivos enviados pela API mock (fotos e resultados de exames: dados pessoais, não versionar)
 /server/uploads/
+/server/backups/
+/server/auditoria.jsonl
 
 # Miscellaneous
 /.angular/cache

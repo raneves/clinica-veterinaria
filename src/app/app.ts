@@ -13,6 +13,7 @@ import { AtendimentoClinicoService } from './core/api/atendimento-clinico.servic
 import { Notificacao } from './core/models/atendimento.models';
 import { Perfil } from './core/models/inicio.models';
 import { AvatarComponent } from './shared/avatar/avatar.component';
+import { MarcaInstituicaoComponent } from './shared/marca-instituicao/marca-instituicao.component';
 
 interface ItemMenu { rotulo: string; icone: string; rota: string; /** Se informado, só esses perfis veem o item. */ perfis?: Perfil[]; }
 /** Grupo com submenu. Se sobrar só um item visível para o perfil, ele aparece como link simples. */
@@ -22,7 +23,7 @@ const ehGrupo = (e: EntradaMenu): e is GrupoMenu => 'itens' in e;
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatButtonModule, MatIconModule, MatMenuModule, MatTooltipModule, AvatarComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatButtonModule, MatIconModule, MatMenuModule, MatTooltipModule, AvatarComponent, MarcaInstituicaoComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

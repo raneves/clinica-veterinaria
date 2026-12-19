@@ -405,6 +405,12 @@
   box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.06) inset;
 }
 
+.marca-rodape {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .rodape b {
   color: #fff;
   font-weight: 600;
