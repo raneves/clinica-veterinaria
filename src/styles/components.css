@@ -454,19 +454,154 @@ body .btn-perigo.mat-mdc-unelevated-button:not(:disabled) {
   border-color: var(--pv-info-bd);
 }
 
-/* botões dentro de tabelas: altura compacta e ícones discretos */
-body .mat-mdc-cell .mat-mdc-outlined-button,
-body .mat-mdc-cell .mat-mdc-unelevated-button {
-  --mat-button-outlined-container-height: 34px;
-  --mat-button-filled-container-height: 34px;
+/* ---------- ações das listas: ícone colorido com dica (tooltip) ---------- */
+/* Uso: <div class="pv-acoes"><button mat-icon-button class="pv-acao editar" matTooltip="Editar" aria-label="Editar Bidu"><mat-icon>edit</mat-icon></button></div>
+   Cores por significado: ficha (azul) · abrir (ciano) · novo e reativar (verde) · revisar (amarelo) · editar (violeta) · desativar (laranja) · excluir (vermelho).
+   Sem cor definida, fica neutro. "mini" é o tamanho reduzido, para usar ao lado de um texto. */
+.pv-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
-body .mat-mdc-cell .mat-mdc-icon-button {
-  --mat-icon-button-icon-color: var(--pv-text-muted);
+/* dentro de mat-list: o Material troca o display e o alinhamento do conteúdo à direita */
+body .mat-mdc-list-item.mat-mdc-list-item .pv-acoes.pv-acoes.mat-mdc-list-item-meta {
+  display: flex;
+  align-self: center;
+  margin-top: 0;
 }
 
-body .mat-mdc-cell .mat-mdc-icon-button:hover {
-  --mat-icon-button-icon-color: var(--pv-primary-700);
+body .mat-mdc-list-item.mat-mdc-list-item .pv-acoes.pv-acoes.mat-mdc-list-item-meta::before {
+  content: none;
+}
+
+body .pv-acao.mat-mdc-icon-button {
+  --acao-fundo: var(--pv-neutral-bg);
+  --acao-cor: var(--pv-neutral-fg);
+  --acao-cor-hover: #fff;
+  --acao-fundo-hover: var(--acao-cor);
+  --mat-icon-button-state-layer-size: 36px;
+  --mat-icon-button-touch-target-size: 44px;
+  --mat-icon-button-icon-size: 20px;
+  --mat-icon-button-icon-color: var(--acao-cor);
+  --mat-icon-button-state-layer-color: transparent;
+  --mat-icon-button-ripple-color: rgba(255, 255, 255, 0.25);
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 10px;
+  background-color: var(--acao-fundo);
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+body .pv-acao.mat-mdc-icon-button .mat-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  line-height: 20px;
+}
+
+body .pv-acao.mat-mdc-icon-button :is(.mat-mdc-button-persistent-ripple, .mat-mdc-button-ripple) {
+  border-radius: inherit;
+}
+
+body .pv-acao.mat-mdc-icon-button:is(:hover, :focus-visible, [aria-expanded='true']):not(:disabled) {
+  --mat-icon-button-icon-color: var(--acao-cor-hover);
+  background-color: var(--acao-fundo-hover);
+  box-shadow: 0 6px 14px -6px var(--acao-fundo-hover);
+  transform: translateY(-1px);
+}
+
+body .pv-acao.mat-mdc-icon-button:active {
+  transform: none;
+  box-shadow: none;
+}
+
+body .pv-acao.mat-mdc-icon-button:focus-visible {
+  outline: 2px solid var(--pv-primary-600);
+  outline-offset: 2px;
+}
+
+body .pv-acao.ficha {
+  --acao-fundo: #e3edfc;
+  --acao-cor: #1d5fc2;
+}
+
+body .pv-acao.abrir {
+  --acao-fundo: #dcf3f7;
+  --acao-cor: #0b7285;
+}
+
+body .pv-acao:is(.novo, .reativar) {
+  --acao-fundo: #dcf5e7;
+  --acao-cor: #12805c;
+}
+
+body .pv-acao.revisar {
+  --acao-fundo: #fff0bf;
+  --acao-cor: #8a5a00;
+  --acao-fundo-hover: var(--pv-amarelo);
+  --acao-cor-hover: var(--pv-amarelo-texto);
+}
+
+body .pv-acao.editar {
+  --acao-fundo: #ece7fd;
+  --acao-cor: #6741d9;
+}
+
+body .pv-acao.desativar {
+  --acao-fundo: #ffe9db;
+  --acao-cor: #c2410c;
+}
+
+body .pv-acao.excluir {
+  --acao-fundo: #fde4e2;
+  --acao-cor: #c62828;
+}
+
+body .pv-acao.mini.mat-mdc-icon-button {
+  --mat-icon-button-state-layer-size: 26px;
+  --mat-icon-button-touch-target-size: 34px;
+  --mat-icon-button-icon-size: 16px;
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 8px;
+}
+
+body .pv-acao.mini.mat-mdc-icon-button .mat-icon {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  line-height: 16px;
+}
+
+/* dica (tooltip) em todo o sistema */
+body .mat-mdc-tooltip {
+  --mat-tooltip-container-color: var(--pv-primary-900);
+  --mat-tooltip-supporting-text-color: #fff;
+  --mat-tooltip-container-shape: 8px;
+  --mat-tooltip-supporting-text-font: var(--pv-fonte);
+  --mat-tooltip-supporting-text-size: 12px;
+  --mat-tooltip-supporting-text-weight: 600;
+  --mat-tooltip-supporting-text-tracking: 0.01em;
+}
+
+body .mat-mdc-tooltip .mat-mdc-tooltip-surface {
+  padding: 6px 10px;
+  box-shadow: var(--pv-shadow-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .pv-acao.mat-mdc-icon-button {
+    transition: none;
+  }
+
+  body .pv-acao.mat-mdc-icon-button:hover {
+    transform: none;
+  }
 }
 
 body .mat-mdc-card-subtitle {
@@ -637,12 +772,6 @@ body .pv-btn-revisar.mat-mdc-button-base:active {
 body .pv-btn-revisar.mat-mdc-button-base:focus-visible {
   outline: 2px solid var(--pv-primary-600);
   outline-offset: 2px;
-}
-
-/* em tabela: mesma altura dos demais botões da linha */
-body .mat-mdc-cell .pv-btn-revisar.mat-mdc-button-base {
-  --mat-button-filled-container-height: 34px;
-  --mat-button-filled-horizontal-padding: 14px;
 }
 
 @media (prefers-reduced-motion: reduce) {

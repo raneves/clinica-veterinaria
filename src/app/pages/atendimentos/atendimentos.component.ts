@@ -16,6 +16,7 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { environment } from '../../../environments/environment';
 import { AtendimentoListaService } from '../../core/api/atendimento-lista.service';
 import { AuthService } from '../../core/auth/auth.service';
@@ -50,7 +51,7 @@ const ALUNO_DEMO = 'Ana Lima';
   selector: 'app-atendimentos',
   imports: [
     DatePipe, RouterLink, MatButtonModule, MatCardModule, MatFormFieldModule, MatIconModule, MatInputModule, MatPaginatorModule,
-    MatProgressBarModule, MatSelectModule, MatTableModule, PageHeaderComponent, StatusBadgeComponent, QuadroAtendimentosComponent,
+    MatProgressBarModule, MatSelectModule, MatTableModule, PageHeaderComponent, StatusBadgeComponent, QuadroAtendimentosComponent, MatTooltipModule,
   ],
   templateUrl: './atendimentos.component.html',
   styleUrl: './atendimentos.component.css',

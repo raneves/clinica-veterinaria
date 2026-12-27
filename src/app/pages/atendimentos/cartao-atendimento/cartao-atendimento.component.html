@@ -45,7 +45,7 @@
 
   <div class="rodape">
     <span class="data"><mat-icon aria-hidden="true">event</mat-icon>{{ c.data | date: 'dd/MM/yyyy' }}@if (c.tipo === 'Retorno') { <mat-icon class="tipo" matTooltip="Retorno" aria-label="Retorno">event_repeat</mat-icon> }</span>
-    <a mat-icon-button class="abrir" [routerLink]="['/atendimentos', c.numero]" [attr.aria-label]="'Abrir atendimento ' + c.numero" matTooltip="Abrir atendimento">
+    <a mat-icon-button class="pv-acao mini abrir" [routerLink]="['/atendimentos', c.numero]" [attr.aria-label]="'Ver atendimento ' + c.numero" matTooltip="Ver atendimento">
       <mat-icon>open_in_new</mat-icon></a>
   </div>
 </article>

@@ -36,11 +36,11 @@
           <ng-container matColumnDef="origem"><th mat-header-cell *matHeaderCellDef>Como conheceu</th>
             <td mat-cell *matCellDef="let r">{{ r.origem || '—' }}</td></ng-container>
           <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
-            <td mat-cell *matCellDef="let r">
-              <a mat-icon-button [routerLink]="['/animais/novo']" [queryParams]="{ responsavelId: r.id }" matTooltip="Novo paciente" [attr.aria-label]="'Novo paciente de ' + r.nome"><mat-icon>pets</mat-icon></a>
-              <a mat-icon-button [routerLink]="['/responsaveis', r.id, 'editar']" matTooltip="Editar" [attr.aria-label]="'Editar ' + r.nome"><mat-icon>edit</mat-icon></a>
-              <button mat-icon-button (click)="excluir(r)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + r.nome"><mat-icon>delete_outline</mat-icon></button>
-            </td></ng-container>
+            <td mat-cell *matCellDef="let r"><div class="pv-acoes">
+              <a mat-icon-button class="pv-acao novo" [routerLink]="['/animais/novo']" [queryParams]="{ responsavelId: r.id }" matTooltip="Novo paciente" [attr.aria-label]="'Novo paciente de ' + r.nome"><mat-icon>pets</mat-icon></a>
+              <a mat-icon-button class="pv-acao editar" [routerLink]="['/responsaveis', r.id, 'editar']" matTooltip="Editar" [attr.aria-label]="'Editar ' + r.nome"><mat-icon>edit</mat-icon></a>
+              <button mat-icon-button class="pv-acao excluir" (click)="excluir(r)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + r.nome"><mat-icon>delete_outline</mat-icon></button>
+            </div></td></ng-container>
           <tr mat-header-row *matHeaderRowDef="colunas"></tr>
           <tr mat-row *matRowDef="let row; columns: colunas"></tr>
         </table>

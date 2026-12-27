@@ -18,10 +18,10 @@
           <ng-container matColumnDef="situacao"><th mat-header-cell *matHeaderCellDef>Situação</th>
             <td mat-cell *matCellDef="let c"><app-status-badge [texto]="c.ativo ? 'Ativa' : 'Desativada'" [tom]="c.ativo ? 'success' : 'neutral'" /></td></ng-container>
           <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
-            <td mat-cell *matCellDef="let c">
-              <button mat-icon-button (click)="editar(c)" matTooltip="Alterar" [attr.aria-label]="'Alterar ' + c.nome"><mat-icon>edit</mat-icon></button>
-              <button mat-icon-button (click)="alternar(c)" [matTooltip]="c.ativo ? 'Desativar' : 'Reativar'"><mat-icon>{{ c.ativo ? 'block' : 'settings_backup_restore' }}</mat-icon></button>
-            </td></ng-container>
+            <td mat-cell *matCellDef="let c"><div class="pv-acoes">
+              <button mat-icon-button class="pv-acao editar" (click)="editar(c)" matTooltip="Editar" [attr.aria-label]="'Editar ' + c.nome"><mat-icon>edit</mat-icon></button>
+              <button mat-icon-button class="pv-acao" [class.desativar]="c.ativo" [class.reativar]="!c.ativo" (click)="alternar(c)" [matTooltip]="c.ativo ? 'Desativar' : 'Reativar'" [attr.aria-label]="(c.ativo ? 'Desativar ' : 'Reativar ') + c.nome"><mat-icon>{{ c.ativo ? 'block' : 'settings_backup_restore' }}</mat-icon></button>
+            </div></td></ng-container>
           <tr mat-header-row *matHeaderRowDef="colunas"></tr>
           <tr mat-row *matRowDef="let row; columns: colunas"></tr>
         </table>

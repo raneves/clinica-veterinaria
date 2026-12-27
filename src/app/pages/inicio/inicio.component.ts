@@ -15,6 +15,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatListModule } from '@angular/material/list';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { environment } from '../../../environments/environment';
 import { InicioService } from '../../core/api/inicio.service';
 import { AuthService } from '../../core/auth/auth.service';
@@ -50,7 +51,7 @@ const LINK_INDICADOR: Record<number, LinkCartao> = {
   selector: 'app-inicio',
   imports: [
     DatePipe, NgTemplateOutlet, RouterLink, MatCardModule, MatButtonModule, MatButtonToggleModule, MatIconModule,
-    MatFormFieldModule, MatInputModule, MatTableModule, MatListModule, MatProgressBarModule, MatProgressSpinnerModule, StatusBadgeComponent, TelefonePipe,
+    MatFormFieldModule, MatInputModule, MatTableModule, MatListModule, MatProgressBarModule, MatProgressSpinnerModule, StatusBadgeComponent, TelefonePipe, MatTooltipModule,
   ],
   templateUrl: './inicio.component.html',
   styleUrl: './inicio.component.css',
@@ -82,7 +83,7 @@ export class InicioComponent {
   );
 
   readonly colunasHoje = ['hora', 'animal', 'responsavel', 'tipo', 'situacao'];
-  readonly colunasFila = ['animal', 'aluno', 'enviado', 'oQueRevisar', 'acao'];
+  readonly colunasFila = ['animal', 'aluno', 'enviado', 'oQueRevisar', 'acoes'];
   readonly colunasAndamento = ['hora', 'animal', 'aluno', 'situacao'];
   readonly colunasDocentes = ['professor', 'pendentes', 'validadosMes', 'tempoMedio'];
 

@@ -79,7 +79,7 @@
           </div>
           <div class="acts">
             @if (r.duplicadoCom.length) { <app-status-badge texto="Telefone repetido" tom="warning" /> }
-            <a mat-button [routerLink]="['/responsaveis', r.responsavel.id, 'editar']">Ver cadastro</a>
+            <a mat-icon-button class="pv-acao editar" [routerLink]="['/responsaveis', r.responsavel.id, 'editar']" matTooltip="Editar responsável" [attr.aria-label]="'Editar ' + r.responsavel.nome"><mat-icon>edit</mat-icon></a>
           </div>
         </div>
 
@@ -89,10 +89,10 @@
               <mat-icon matListItemIcon>{{ icone(a) }}</mat-icon>
               <span matListItemTitle>@for (p of destacar(a.nome, escopo() === 'all' || escopo() === 'pet'); track $index) { @if (p.destaque) { <mark>{{ p.texto }}</mark> } @else { {{ p.texto }} } }</span>
               <span matListItemLine>{{ descricao(a) }} · {{ a.ultimoAtendimento ? (a.ultimoAtendimento.data | date: 'dd/MM/yyyy') : 'sem atendimentos' }}</span>
-              <div matListItemMeta class="acts">
+              <div matListItemMeta class="acts pv-acoes">
                 @if (statusAberto(a); as st) { <app-status-badge [texto]="st" /> }
-                <a mat-stroked-button [routerLink]="['/ficha-animal', a.id]"><mat-icon>folder_shared</mat-icon>Ficha</a>
-                @if (!statusAberto(a)) { <a mat-flat-button [routerLink]="['/ficha-animal', a.id]"><mat-icon>add</mat-icon>Abrir atendimento</a> }
+                <a mat-icon-button class="pv-acao ficha" [routerLink]="['/ficha-animal', a.id]" matTooltip="Ver ficha" [attr.aria-label]="'Ver ficha de ' + a.nome"><mat-icon>assignment</mat-icon></a>
+                @if (!statusAberto(a)) { <a mat-icon-button class="pv-acao novo" [routerLink]="['/ficha-animal', a.id]" matTooltip="Abrir atendimento" [attr.aria-label]="'Abrir atendimento de ' + a.nome"><mat-icon>add_circle</mat-icon></a> }
               </div>
             </mat-list-item>
             @if (!last) { <mat-divider /> }

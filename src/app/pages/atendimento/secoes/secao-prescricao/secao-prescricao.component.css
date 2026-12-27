@@ -126,6 +126,6 @@ td app-status-badge {
   font-size: 13.5px;
 }
 
-.receitas li mat-icon {
+.receitas li > mat-icon {
   color: var(--pv-primary-600);
 }

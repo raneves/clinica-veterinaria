@@ -40,14 +40,14 @@
           <ng-container matColumnDef="idade"><th mat-header-cell *matHeaderCellDef>Idade</th>
             <td mat-cell *matCellDef="let a">{{ idade(a) }}</td></ng-container>
           <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
-            <td mat-cell *matCellDef="let a">
-              @if (modo() === 'atendimento') { <button mat-flat-button (click)="abrirAtendimento(a)"><mat-icon>add</mat-icon>Abrir atendimento</button> }
-              @else { <a mat-stroked-button [routerLink]="['/ficha-animal', a.id]"><mat-icon>assignment</mat-icon>Ficha</a> }
+            <td mat-cell *matCellDef="let a"><div class="pv-acoes">
+              @if (modo() === 'atendimento') { <button mat-icon-button class="pv-acao novo" (click)="abrirAtendimento(a)" matTooltip="Abrir atendimento" [attr.aria-label]="'Abrir atendimento de ' + a.nome"><mat-icon>add_circle</mat-icon></button> }
+              @else { <a mat-icon-button class="pv-acao ficha" [routerLink]="['/ficha-animal', a.id]" matTooltip="Ver ficha" [attr.aria-label]="'Ver ficha de ' + a.nome"><mat-icon>assignment</mat-icon></a> }
               @if (gestao()) {
-                <a mat-icon-button [routerLink]="['/animais', a.id, 'editar']" matTooltip="Editar" [attr.aria-label]="'Editar ' + a.nome"><mat-icon>edit</mat-icon></a>
-                <button mat-icon-button (click)="excluir(a)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + a.nome"><mat-icon>delete_outline</mat-icon></button>
+                <a mat-icon-button class="pv-acao editar" [routerLink]="['/animais', a.id, 'editar']" matTooltip="Editar" [attr.aria-label]="'Editar ' + a.nome"><mat-icon>edit</mat-icon></a>
+                <button mat-icon-button class="pv-acao excluir" (click)="excluir(a)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + a.nome"><mat-icon>delete_outline</mat-icon></button>
               }
-            </td></ng-container>
+            </div></td></ng-container>
           <tr mat-header-row *matHeaderRowDef="colunas()"></tr>
           <tr mat-row *matRowDef="let row; columns: colunas()"></tr>
         </table>

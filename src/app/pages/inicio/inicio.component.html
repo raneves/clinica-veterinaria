@@ -103,11 +103,11 @@
                     <mat-icon matListItemIcon [class.late]="m.situacao === 'dev'">{{ m.icone }}</mat-icon>
                     <span matListItemTitle>{{ m.animal }}</span>
                     <span matListItemLine>{{ m.detalhe }}</span>
-                    <div matListItemMeta class="meta">
+                    <div matListItemMeta class="meta pv-acoes">
                       <app-status-badge [texto]="situacaoTexto[m.situacao]" />
                       @if (m.acao) {
-                        @if (m.situacao === 'rasc') { <a mat-flat-button [routerLink]="['/ficha-animal', m.animalId]">{{ m.acao }}</a> }
-                        @else { <a mat-stroked-button [routerLink]="['/ficha-animal', m.animalId]">{{ m.acao }}</a> }
+                        <a mat-icon-button class="pv-acao" [class.novo]="m.situacao === 'rasc'" [class.revisar]="m.situacao !== 'rasc'" [routerLink]="['/ficha-animal', m.animalId]"
+                           [matTooltip]="m.acao" [attr.aria-label]="m.acao + ': ' + m.animal"><mat-icon>{{ m.situacao === 'rasc' ? 'play_arrow' : 'comment' }}</mat-icon></a>
                       }
                     </div>
                   </mat-list-item>
@@ -125,9 +125,9 @@
                   <ng-container matColumnDef="aluno"><th mat-header-cell *matHeaderCellDef>Aluno</th><td mat-cell *matCellDef="let r">{{ r.aluno }}</td></ng-container>
                   <ng-container matColumnDef="enviado"><th mat-header-cell *matHeaderCellDef>Enviado</th><td mat-cell *matCellDef="let r" class="num">{{ r.enviado }}</td></ng-container>
                   <ng-container matColumnDef="oQueRevisar"><th mat-header-cell *matHeaderCellDef>O que revisar</th><td mat-cell *matCellDef="let r">{{ r.oQueRevisar }}</td></ng-container>
-                  <ng-container matColumnDef="acao"><th mat-header-cell *matHeaderCellDef><span class="cdk-visually-hidden">Ação</span></th>
-                    <td mat-cell *matCellDef="let r" class="acao"><a mat-flat-button class="pv-btn-revisar" [routerLink]="r.numero ? ['/atendimentos', r.numero] : ['/ficha-animal', r.animalId]"
-                                                                         [attr.aria-label]="'Revisar o atendimento de ' + r.animal"><mat-icon>rate_review</mat-icon>Revisar<mat-icon iconPositionEnd class="seta">arrow_forward</mat-icon></a></td></ng-container>
+                  <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="cdk-visually-hidden">Ação</span></th>
+                    <td mat-cell *matCellDef="let r"><div class="pv-acoes"><a mat-icon-button class="pv-acao revisar" [routerLink]="r.numero ? ['/atendimentos', r.numero] : ['/ficha-animal', r.animalId]"
+                                                        matTooltip="Revisar atendimento" [attr.aria-label]="'Revisar o atendimento de ' + r.animal"><mat-icon>rate_review</mat-icon></a></div></td></ng-container>
                   <tr mat-header-row *matHeaderRowDef="colunasFila"></tr>
                   <tr mat-row *matRowDef="let row; columns: colunasFila"></tr>
                 </table>

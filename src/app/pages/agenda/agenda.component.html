@@ -45,7 +45,7 @@
           <div class="quem"><b>{{ i.animal }}</b><span class="cell-sub">{{ i.responsavel }} · <span class="num">{{ i.telefone | telefone }}</span></span>
             @if (i.numeroOrigem) { <span class="cell-sub">Retorno de <a [routerLink]="['/atendimentos', i.numeroOrigem]">{{ i.numeroOrigem }}</a></span> }</div>
           <div class="prof-col">{{ i.professor ?? '—' }}</div>
-          <div class="acoes">@if (ehRecepcao()) { <button mat-flat-button (click)="marcar(i)"><mat-icon>event</mat-icon>Marcar horário</button> }</div>
+          <div class="acoes">@if (ehRecepcao()) { <button mat-icon-button class="pv-acao novo" (click)="marcar(i)" matTooltip="Marcar horário" [attr.aria-label]="'Marcar horário de ' + i.animal"><mat-icon>event</mat-icon></button> }</div>
         </div>
       } @empty { @if (!carregando()) { <div class="pv-state"><mat-icon>event_available</mat-icon><p>Nenhum retorno esperando horário.</p></div> } }
     } @else {
@@ -65,7 +65,7 @@
             </div>
             <div class="acoes">
               @if (ehRecepcao()) {
-                <button mat-icon-button [matMenuTriggerFor]="menu" [attr.aria-label]="'Ações de ' + i.animal"><mat-icon>more_vert</mat-icon></button>
+                <button mat-icon-button class="pv-acao" [matMenuTriggerFor]="menu" matTooltip="Mais ações" [attr.aria-label]="'Ações de ' + i.animal"><mat-icon>more_vert</mat-icon></button>
                 <mat-menu #menu="matMenu">
                   <button mat-menu-item (click)="remarcar(i)"><mat-icon>edit_calendar</mat-icon>Remarcar</button>
                   <button mat-menu-item (click)="avisar(i)" [disabled]="!i.hora"><mat-icon>chat</mat-icon>Avisar por WhatsApp</button>

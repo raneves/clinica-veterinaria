@@ -192,12 +192,12 @@
                   <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>Situação</th><td mat-cell *matCellDef="let a"><app-status-badge [texto]="a.status" /></td></ng-container>
                   <ng-container matColumnDef="peso"><th mat-header-cell *matHeaderCellDef class="right">Peso</th><td mat-cell *matCellDef="let a" class="num right">@if (a.pesoKg !== null) { {{ a.pesoKg | number: '1.2-2' : 'pt-BR' }} kg } @else { — }</td></ng-container>
                   <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
-                    <td mat-cell *matCellDef="let a">
-                      <a mat-icon-button [routerLink]="['/atendimentos', a.numero]" matTooltip="Abrir atendimento" [attr.aria-label]="'Abrir atendimento ' + a.numero"><mat-icon>open_in_new</mat-icon></a>
+                    <td mat-cell *matCellDef="let a"><div class="pv-acoes">
+                      <a mat-icon-button class="pv-acao abrir" [routerLink]="['/atendimentos', a.numero]" matTooltip="Ver atendimento" [attr.aria-label]="'Ver atendimento ' + a.numero"><mat-icon>open_in_new</mat-icon></a>
                       @if (a.status === 'Em andamento' && a.pesoKg === null) {
-                        <button mat-icon-button (click)="excluir('atendimento', a, 'o atendimento ' + a.numero)" matTooltip="Excluir (sem registros)" [attr.aria-label]="'Excluir atendimento ' + a.numero"><mat-icon>delete_outline</mat-icon></button>
+                        <button mat-icon-button class="pv-acao excluir" (click)="excluir('atendimento', a, 'o atendimento ' + a.numero)" matTooltip="Excluir (sem registros)" [attr.aria-label]="'Excluir atendimento ' + a.numero"><mat-icon>delete_outline</mat-icon></button>
                       }
-                    </td></ng-container>
+                    </div></td></ng-container>
                   <tr mat-header-row *matHeaderRowDef="colunasAtendimento"></tr>
                   <tr mat-row *matRowDef="let row; columns: colunasAtendimento"></tr>
                 </table>
@@ -258,10 +258,10 @@
                   <ng-container matColumnDef="desfecho"><th mat-header-cell *matHeaderCellDef>Desfecho</th>
                     <td mat-cell *matCellDef="let p">@if (p.desfecho) { <app-status-badge [texto]="p.desfecho" /> } @else { — }</td></ng-container>
                   <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
-                    <td mat-cell *matCellDef="let p">
-                      <button mat-icon-button (click)="editar('prescricao', p)" matTooltip="Editar" [attr.aria-label]="'Editar ' + p.medicamento"><mat-icon>edit</mat-icon></button>
-                      <button mat-icon-button (click)="excluir('prescricao', p, 'a prescrição de ' + p.medicamento)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + p.medicamento"><mat-icon>delete_outline</mat-icon></button>
-                    </td></ng-container>
+                    <td mat-cell *matCellDef="let p"><div class="pv-acoes">
+                      <button mat-icon-button class="pv-acao editar" (click)="editar('prescricao', p)" matTooltip="Editar" [attr.aria-label]="'Editar ' + p.medicamento"><mat-icon>edit</mat-icon></button>
+                      <button mat-icon-button class="pv-acao excluir" (click)="excluir('prescricao', p, 'a prescrição de ' + p.medicamento)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + p.medicamento"><mat-icon>delete_outline</mat-icon></button>
+                    </div></td></ng-container>
                   <tr mat-header-row *matHeaderRowDef="colunasPrescricao"></tr>
                   <tr mat-row *matRowDef="let row; columns: colunasPrescricao"></tr>
                 </table>
@@ -285,10 +285,10 @@
                   <ng-container matColumnDef="situacao"><th mat-header-cell *matHeaderCellDef>Situação</th>
                     <td mat-cell *matCellDef="let x"><app-status-badge [texto]="x.pendente ? 'Aguardando' : x.anexos?.length ? 'Resultado anexado' : 'Laudo disponível'" [tom]="x.pendente ? 'warning' : 'success'" /></td></ng-container>
                   <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
-                    <td mat-cell *matCellDef="let x">
-                      <button mat-icon-button (click)="editar('exame', x)" matTooltip="Editar" [attr.aria-label]="'Editar ' + x.nome"><mat-icon>edit</mat-icon></button>
-                      <button mat-icon-button (click)="excluir('exame', x, 'o exame ' + x.nome)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + x.nome"><mat-icon>delete_outline</mat-icon></button>
-                    </td></ng-container>
+                    <td mat-cell *matCellDef="let x"><div class="pv-acoes">
+                      <button mat-icon-button class="pv-acao editar" (click)="editar('exame', x)" matTooltip="Editar" [attr.aria-label]="'Editar ' + x.nome"><mat-icon>edit</mat-icon></button>
+                      <button mat-icon-button class="pv-acao excluir" (click)="excluir('exame', x, 'o exame ' + x.nome)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + x.nome"><mat-icon>delete_outline</mat-icon></button>
+                    </div></td></ng-container>
                   <tr mat-header-row *matHeaderRowDef="colunasExame"></tr>
                   <tr mat-row *matRowDef="let row; columns: colunasExame"></tr>
                 </table>
@@ -310,10 +310,10 @@
                   <ng-container matColumnDef="lote"><th mat-header-cell *matHeaderCellDef>Produto / lote</th><td mat-cell *matCellDef="let v">{{ v.lote || '—' }}</td></ng-container>
                   <ng-container matColumnDef="registro"><th mat-header-cell *matHeaderCellDef>Registrado em</th><td mat-cell *matCellDef="let v" class="num">{{ v.registroEm | date: 'dd/MM/yyyy' }} ({{ v.registroOrigem }})</td></ng-container>
                   <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
-                    <td mat-cell *matCellDef="let v">
-                      <button mat-icon-button (click)="editar('vacina', v)" matTooltip="Editar" [attr.aria-label]="'Editar vacina ' + v.nome"><mat-icon>edit</mat-icon></button>
-                      <button mat-icon-button (click)="excluir('vacina', v, 'a vacina ' + v.nome)" matTooltip="Excluir" [attr.aria-label]="'Excluir vacina ' + v.nome"><mat-icon>delete_outline</mat-icon></button>
-                    </td></ng-container>
+                    <td mat-cell *matCellDef="let v"><div class="pv-acoes">
+                      <button mat-icon-button class="pv-acao editar" (click)="editar('vacina', v)" matTooltip="Editar" [attr.aria-label]="'Editar vacina ' + v.nome"><mat-icon>edit</mat-icon></button>
+                      <button mat-icon-button class="pv-acao excluir" (click)="excluir('vacina', v, 'a vacina ' + v.nome)" matTooltip="Excluir" [attr.aria-label]="'Excluir vacina ' + v.nome"><mat-icon>delete_outline</mat-icon></button>
+                    </div></td></ng-container>
                   <tr mat-header-row *matHeaderRowDef="colunasVacina"></tr>
                   <tr mat-row *matRowDef="let row; columns: colunasVacina"></tr>
                 </table>

@@ -14,6 +14,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { BuscaPacienteService } from '../../core/api/busca-paciente.service';
 import { Animal } from '../../core/models/clinica.models';
 import { AnimalBusca, Escopo, ResultadoBusca } from '../../core/models/paciente.models';
@@ -31,7 +32,7 @@ const ABERTOS = ['Em andamento', 'Em revisão', 'Devolvido'];
   selector: 'app-busca-paciente',
   imports: [
     DatePipe, RouterLink, MatCardModule, MatFormFieldModule, MatInputModule, MatIconModule, MatButtonModule,
-    MatButtonToggleModule, MatListModule, MatChipsModule, MatDividerModule, MatProgressSpinnerModule, StatusBadgeComponent, CpfPipe, TelefonePipe,
+    MatButtonToggleModule, MatListModule, MatChipsModule, MatDividerModule, MatProgressSpinnerModule, StatusBadgeComponent, CpfPipe, TelefonePipe, MatTooltipModule,
   ],
   templateUrl: './busca-paciente.component.html',
   styleUrl: './busca-paciente.component.css',

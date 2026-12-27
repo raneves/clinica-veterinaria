@@ -82,9 +82,9 @@
           @if (p.controleEspecial) { <app-status-badge texto="Receita controlada" /> }
           <span class="cell-sub">@if (p.assinadoPor) { por {{ p.assinadoPor.nome }} } @else { redigido por {{ p.redigidoPor.nome }} }</span></td></ng-container>
       <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
-        <td mat-cell *matCellDef="let p">@if (podeEditar()) {
-          <button mat-icon-button (click)="editar(p)" matTooltip="Alterar" [attr.aria-label]="'Alterar ' + p.medicamento"><mat-icon>edit</mat-icon></button>
-          <button mat-icon-button (click)="excluir(p)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + p.medicamento"><mat-icon>delete_outline</mat-icon></button> }</td></ng-container>
+        <td mat-cell *matCellDef="let p"><div class="pv-acoes">@if (podeEditar()) {
+          <button mat-icon-button class="pv-acao editar" (click)="editar(p)" matTooltip="Editar" [attr.aria-label]="'Editar ' + p.medicamento"><mat-icon>edit</mat-icon></button>
+          <button mat-icon-button class="pv-acao excluir" (click)="excluir(p)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + p.medicamento"><mat-icon>delete_outline</mat-icon></button> }</div></td></ng-container>
       <tr mat-header-row *matHeaderRowDef="colunas"></tr>
       <tr mat-row *matRowDef="let row; columns: colunas"></tr>
     </table>
@@ -97,7 +97,7 @@
     @for (r of receituarios(); track r.id) {
       <li><mat-icon>{{ r.tipo === 'Controle especial' ? 'local_pharmacy' : 'description' }}</mat-icon>
         <span><b>{{ r.tipo === 'Controle especial' ? 'Controle especial (2 vias)' : 'Receituário simples' }}</b> · {{ r.emitidoEm | date: 'dd/MM/yyyy HH:mm' }} · {{ r.prescritor.nome }}</span>
-        <a mat-button [routerLink]="['/receituarios', r.id]" target="_blank"><mat-icon>print</mat-icon>Abrir / imprimir</a></li>
+        <a mat-icon-button class="pv-acao abrir" [routerLink]="['/receituarios', r.id]" target="_blank" matTooltip="Abrir ou imprimir" aria-label="Abrir ou imprimir o receituário"><mat-icon>print</mat-icon></a></li>
     }
   </ul>
 }
