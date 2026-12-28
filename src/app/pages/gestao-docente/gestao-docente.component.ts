@@ -18,6 +18,7 @@ import { mensagemDeErro } from '../../core/util/http-error';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { descreverFiltro, exportarParaExcel } from '../../shared/relatorios/exportar';
 import { FILTRO_INICIAL, FiltroRelatorioComponent } from '../../shared/relatorios/filtro-relatorio/filtro-relatorio.component';
+import { hojeIso } from '../../core/util/data';
 
 /** "45 min", "3,5 h", "2,1 dias". */
 export function duracao(horas: number | null): string {
@@ -78,7 +79,7 @@ export class GestaoDocenteComponent {
   protected exportar(): void {
     const l = this.estado().linhas ?? [];
     const f = this.filtro();
-    exportarParaExcel(`gestao-docente-${new Date().toISOString().slice(0, 10)}`, [{
+    exportarParaExcel(`gestao-docente-${hojeIso()}`, [{
       titulo: 'Gestão docente',
       cabecalho: ['Professor', 'CRMV', 'Supervisionados', 'Validados', 'Pendentes', 'Devolvidos', 'Em andamento', 'Tempo médio até validar (h)', 'Pendência mais antiga (h)'],
       linhas: l.map(p => [p.professor, p.crmv, p.supervisionados, p.validados, p.pendentes, p.devolvidos, p.emAndamento, p.tempoMedioHoras, p.pendenteMaisAntigoHoras]),

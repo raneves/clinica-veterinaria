@@ -23,7 +23,7 @@ const ROTULOS = {
 const DEPENDENTES_DO_ANIMAL = ['atendimentos', 'prescricoes', 'exames', 'vacinas', 'pesagens'];
 const AUXILIARES_DO_ANIMAL = ['agendaHoje', 'retornos', 'filaRevisao', 'meusAtendimentos'];
 const pad = (n, t) => String(n).padStart(t, '0');
-const hojeIso = () => new Date().toISOString().slice(0, 10);
+const { hojeIso } = require('./datas');
 const diaAnterior = (iso) => { const d = new Date(`${iso}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
 
 function registrar(server, router, { usuarios }) {

@@ -3,6 +3,7 @@
 // mostra só os atendimentos do próprio aluno; coordenação, professor e administrador escolhem o aluno.
 // Filtros comuns: clinicaId (vazio = todas as clínicas do usuário), de e ate (data do atendimento, yyyy-MM-dd), especieId.
 const { semAcentoTrim } = require('./texto');
+const { hojeIso } = require('./datas');
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const texto = (v) => String(v ?? '').trim();
 const norm = semAcentoTrim;
@@ -125,7 +126,7 @@ function registrar(server, router, { usuarios }) {
     const f = filtrar(req);
     if (f.erro) return recusar(res, 403, f.erro);
     const { lista, db } = f;
-    const hoje = new Date().toISOString().slice(0, 10);
+    const hoje = hojeIso();
     const previstos = lista.filter((a) => a.retornoPrevisto);
     const realizados = previstos.filter((a) => db.atendimentos.some((x) => x.atendimentoOrigemId === a.id));
     const vencidos = previstos.filter((a) => a.retornoPrevisto < hoje);

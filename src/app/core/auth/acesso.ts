@@ -39,5 +39,10 @@ export function podeAcessar(perfil: Perfil | null | undefined, rota: string): bo
   return !chave || (ACESSO[chave] as readonly Perfil[]).includes(perfil);
 }
 
+/** Lista de atendimentos que o perfil abre pelo menu (o aluno vê só os seus); `null` se ele não tem nenhuma. */
+export function listaDeAtendimentos(perfil: Perfil | null | undefined): string | null {
+  return ['/atendimentos', '/meus-atendimentos'].find(r => podeAcessar(perfil, r)) ?? null;
+}
+
 /** Link de um cartão de indicador: rota e filtros opcionais. */
 export interface LinkCartao { rota: string; params?: Record<string, string>; }

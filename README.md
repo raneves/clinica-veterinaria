@@ -15,7 +15,7 @@ npm test -- --watch=false   # Vitest (ng test): marca, login, rodapé, validador
 ```
 
 ## Marca da instituição
-O símbolo da Unopar fica em `public/img/marca/unopar-simbolo.svg` e é usado no favicon (`src/index.html`), no login e no rodapé
+O símbolo da Unopar fica em `public/img/marca/unopar-simbolo.png` e é usado no favicon (`src/index.html`), no login e no rodapé
 (`shared/marca-instituicao`). Para trocar, substitua o arquivo mantendo o nome.
 Requer Node 22.22.3+ (ou 24.15+/26).
 

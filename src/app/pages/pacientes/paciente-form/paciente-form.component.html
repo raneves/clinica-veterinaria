@@ -26,7 +26,7 @@
         </mat-card-content>
       </mat-card>
 
-      @if (editando()) { <app-responsaveis-animal [animalId]="+id()!" /> }
+      @if (editando()) { <app-responsaveis-animal [animalId]="+id()!" (principalTrocado)="form.controls.responsavel.setValue($event)" /> }
 
       <mat-card>
         <mat-card-header><mat-card-title>Identificação do paciente</mat-card-title></mat-card-header>

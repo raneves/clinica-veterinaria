@@ -16,11 +16,12 @@ import { DialogosService } from '../../shared/dialogs/dialogos.service';
 import { CampoForm } from '../../shared/dialogs/form-dialog/form-dialog.component';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { StatusBadgeComponent } from '../../shared/status-badge/status-badge.component';
+import { hojeIso } from '../../core/util/data';
 
 interface LinhaRt extends ResponsavelTecnico { nome: string; crmv: string; }
 interface Estado { carregando: boolean; erro: boolean; linhas: LinhaRt[]; }
 
-const hoje = (): string => new Date().toISOString().slice(0, 10);
+const hoje = hojeIso;
 const camposArt: CampoForm[] = [
   { nome: 'artNumero', rotulo: 'Número da ART', tipo: 'texto', obrigatorio: true, inteira: true },
   { nome: 'artEmissao', rotulo: 'Emissão da ART', tipo: 'data' },

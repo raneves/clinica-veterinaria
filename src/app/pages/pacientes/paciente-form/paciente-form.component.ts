@@ -25,6 +25,7 @@ import { ItemLista } from '../../../core/models/atendimento.models';
 import { FotoCampoComponent } from '../../../shared/foto-campo/foto-campo.component';
 import { mensagemDeErro } from '../../../core/util/http-error';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { hojeIso } from '../../../core/util/data';
 
 /** O campo de responsável só é válido quando um item da lista foi escolhido (e não apenas texto digitado). */
 const responsavelEscolhido = (c: AbstractControl): ValidationErrors | null =>
@@ -55,7 +56,7 @@ export class PacienteFormComponent {
   readonly editando = computed(() => !!this.id());
 
   readonly dominios = toSignal(inject(DominioService).dominios$.pipe(catchError(() => of(null))));
-  readonly hoje = new Date().toISOString().slice(0, 10);
+  readonly hoje = hojeIso();
 
   /**
    * RF-02 e RF-49: pelagem em lista (RF-42), conforme a raça escolhida (uma raça tem várias pelagens; pelagem sem raça

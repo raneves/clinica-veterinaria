@@ -2,7 +2,7 @@
 @if (r === undefined) { <p class="msg">Carregando…</p> }
 @else if (r === null) {
   <div class="pv-state erro" role="alert"><mat-icon>error</mat-icon><p>Receituário não encontrado.</p>
-    <a mat-stroked-button routerLink="/atendimentos">Voltar para os atendimentos</a></div>
+    <a mat-stroked-button [routerLink]="lista() ?? '/inicio'">{{ lista() ? 'Voltar para os atendimentos' : 'Voltar ao início' }}</a></div>
 }
 @else {
   <div class="barra-acoes nao-imprimir">

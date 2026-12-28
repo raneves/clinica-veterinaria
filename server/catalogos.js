@@ -6,7 +6,7 @@ const { semAcentoTrim } = require('./texto');
 
 const norm = semAcentoTrim;
 const agora = () => new Date().toISOString();
-const hojeIso = () => new Date().toISOString().slice(0, 10);
+const { hojeIso } = require('./datas');
 
 /** Coleções editáveis e quem pode alterá-las (o administrador pode todas). */
 const CATALOGOS = {

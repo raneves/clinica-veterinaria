@@ -14,6 +14,7 @@ import { ArquivoService, tamanhoLegivel } from '../../../../core/api/arquivo.ser
 import { RequisitosService } from '../../../../core/api/requisitos.service';
 import { StatusBadgeComponent } from '../../../../shared/status-badge/status-badge.component';
 import { AtendimentoStore } from '../../atendimento.store';
+import { hojeIso } from '../../../../core/util/data';
 
 @Component({
   selector: 'app-secao-consentimento',
@@ -28,7 +29,7 @@ export class SecaoConsentimentoComponent {
   private readonly arquivos = inject(ArquivoService);
   private readonly fb = inject(FormBuilder);
   protected readonly tamanho = tamanhoLegivel;
-  protected readonly hoje = new Date().toISOString().slice(0, 10);
+  protected readonly hoje = hojeIso();
   protected readonly arquivo = signal<File | null>(null);
   protected readonly salvando = signal(false);
   protected readonly erro = signal('');

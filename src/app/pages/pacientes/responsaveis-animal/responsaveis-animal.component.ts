@@ -1,5 +1,5 @@
 // RF-54: responsável principal, outros responsáveis com vínculo e histórico de trocas do principal.
-import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -32,6 +32,8 @@ export class ResponsaveisAnimalComponent {
   private readonly dialogos = inject(DialogosService);
   private readonly snack = inject(MatSnackBar);
   readonly animalId = input.required<number>();
+  /** Avisa o formulário do paciente: sem isso, salvar o cadastro depois da troca devolveria o principal antigo. */
+  readonly principalTrocado = output<Responsavel>();
   protected readonly dados = signal<ResponsaveisDoAnimal | null>(null);
   protected readonly opcoes = signal<Responsavel[]>([]);
   protected readonly busca = signal('');
@@ -60,6 +62,6 @@ export class ResponsaveisAnimalComponent {
   }
   protected tornarPrincipal(id: number, nome: string): void {
     this.dialogos.pedirTexto({ titulo: `Tornar ${nome} o principal`, rotulo: 'Motivo da troca', confirmar: 'Trocar' }).pipe(filter((m): m is string => !!m),
-      switchMap(m => this.req.trocarPrincipal(this.animalId(), id, this.dados()?.vinculos[0] ?? 'Outro', m))).subscribe({ next: d => this.aplicar(d), error: e => this.erro(e) });
+      switchMap(m => this.req.trocarPrincipal(this.animalId(), id, this.dados()?.vinculos[0] ?? 'Outro', m))).subscribe({ next: d => { this.aplicar(d); if (d.principal) this.principalTrocado.emit(d.principal); }, error: e => this.erro(e) });
   }
 }

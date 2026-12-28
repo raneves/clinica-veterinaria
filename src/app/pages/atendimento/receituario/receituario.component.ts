@@ -7,6 +7,8 @@ import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { catchError, map, of, switchMap } from 'rxjs';
+import { AuthService } from '../../../core/auth/auth.service';
+import { listaDeAtendimentos } from '../../../core/auth/acesso';
 import { AtendimentoClinicoService } from '../../../core/api/atendimento-clinico.service';
 import { RequisitosService } from '../../../core/api/requisitos.service';
 import { ItemPrescricao, Receituario } from '../../../core/models/atendimento.models';
@@ -25,6 +27,8 @@ export class ReceituarioComponent {
   /** Vem da rota `/receituarios/:id`. */
   readonly id = input.required<string>();
   private readonly service = inject(AtendimentoClinicoService);
+  private readonly auth = inject(AuthService);
+  protected readonly lista = computed(() => listaDeAtendimentos(this.auth.perfil()));
   /** `undefined` = carregando, `null` = não encontrado. */
   protected readonly receita = toSignal(toObservable(this.id).pipe(
     switchMap(id => this.service.receituario(id).pipe(map(r => r as Receituario | null), catchError(() => of(null)))),

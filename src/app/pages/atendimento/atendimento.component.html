@@ -5,12 +5,12 @@
   } @else if (erro()) {
     <mat-card class="pv-state erro" role="alert">
       <mat-icon>error</mat-icon><p>{{ erro() }}</p>
-      <a mat-flat-button routerLink="/atendimentos">Voltar para os atendimentos</a>
+      <a mat-flat-button [routerLink]="lista() ?? '/inicio'">{{ lista() ? 'Voltar para os atendimentos' : 'Voltar ao início' }}</a>
     </mat-card>
   } @else if (store.dados(); as d) {
     @let a = d.atendimento;
     <nav class="pv-breadcrumb" aria-label="Caminho">
-      <a routerLink="/inicio">Início</a> › <a routerLink="/atendimentos">Atendimentos</a> › {{ a.numero }}
+      <a routerLink="/inicio">Início</a> › @if (lista(); as l) { <a [routerLink]="l">Atendimentos</a> } @else { Atendimentos } › {{ a.numero }}
     </nav>
 
     <!-- Cabeçalho: número único, data e hora automáticas (RF-04), tipo (RF-05), equipe (RF-06) -->

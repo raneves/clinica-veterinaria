@@ -5,7 +5,7 @@ const path = require('path');
 
 const DIAS = Number(process.env.BACKUP_DIAS || 30);
 const destino = path.join(__dirname, 'backups');
-const carimbo = new Date().toISOString().slice(0, 10);
+const carimbo = require('./datas').hojeIso();
 const pasta = path.join(destino, carimbo);
 fs.mkdirSync(pasta, { recursive: true });
 for (const f of ['db.json', 'users.json', 'auditoria.jsonl']) {

@@ -4,7 +4,7 @@
 const { arquivoValido } = require('./arquivos');
 const pad = (n, t) => String(n).padStart(t, '0');
 const agora = () => new Date().toISOString();
-const hojeIso = () => new Date().toISOString().slice(0, 10);
+const { hojeIso } = require('./datas');
 const diasEntre = (de, ate) => Math.round((Date.parse(`${ate}T00:00:00Z`) - Date.parse(`${de}T00:00:00Z`)) / 86_400_000);
 const { semAcentoTrim } = require('./texto');
 const texto = (v) => String(v ?? '').trim();
@@ -149,7 +149,7 @@ function registrar(server, router, { usuarios }) {
     if (paraValidar) {
       const d = a.diagnosticoPrincipal ?? {};
       if (!preenchido(d.nome) && !preenchido(d.suspeita)) p.push({ secao: 'raciocinio', texto: 'Diagnóstico principal ou suspeita clínica (obrigatório para validar).' });
-      if (db.exames.some((x) => x.atendimentoId === a.id && x.validacao?.status === 'Pendente')) p.push({ secao: 'anexos', texto: 'Há pedidos de exame do aluno aguardando sua validação.' });
+      if (db.exames.some((x) => x.atendimentoId === a.id && x.validacao?.status === 'Pendente' && x.situacao !== 'Cancelado')) p.push({ secao: 'anexos', texto: 'Há pedidos de exame do aluno aguardando sua validação.' });
       if (db.prescricoes.some((x) => x.atendimentoId === a.id && x.situacao === 'Rascunho')) p.push({ secao: 'prescricao', texto: 'Há itens da prescrição em rascunho: assine ou exclua.' });
       if (a.tipo === 'Retorno' && !preenchido(a.retorno?.desfecho)) p.push({ secao: 'retorno', texto: 'Desfecho do caso.' });
     }

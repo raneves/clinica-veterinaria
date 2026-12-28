@@ -9,7 +9,7 @@ const { semAcentoTrim } = require('./texto');
 
 const ARQUIVO_AUDITORIA = path.join(__dirname, 'auditoria.jsonl'); // só recebe linhas novas: nunca é reescrito
 const agora = () => new Date().toISOString();
-const hojeIso = () => new Date().toISOString().slice(0, 10);
+const { diaLocal, hojeIso } = require('./datas');
 const texto = (v) => String(v ?? '').trim();
 const preenchido = (v) => texto(v) !== '';
 const temPerfil = (u, perfis) => !!u && u.perfis.some((p) => perfis.includes(p.perfil));
@@ -140,7 +140,7 @@ function registrar(server, router, { usuarios }) {
     const animais = estado().animais;
     let animalIds = null;
     if (p) animalIds = new Set(animais.filter((a) => semAcentoTrim(a.prontuario) === p || semAcentoTrim(a.nome).includes(p) || String(a.id) === p).map((a) => a.id));
-    const todos = lerAuditoria().filter((e) => (!de || e.dataHora.slice(0, 10) >= de) && (!ate || e.dataHora.slice(0, 10) <= ate)
+    const todos = lerAuditoria().filter((e) => (!de || diaLocal(e.dataHora) >= de) && (!ate || diaLocal(e.dataHora) <= ate)
       && (!u || semAcentoTrim(e.usuario?.nome).includes(u)) && (!acao || semAcentoTrim(e.acao).includes(acao))
       && (!animalIds || animalIds.has(e.animalId)));
     const limite = Math.min(500, Number(req.query.limite) || 100);

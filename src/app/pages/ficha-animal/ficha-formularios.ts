@@ -3,6 +3,7 @@ import { Observable } from 'rxjs';
 import { CrudService } from '../../core/api/crud.service';
 import { Dominios } from '../../core/models/clinica.models';
 import { CampoForm, DadosFormulario } from '../../shared/dialogs/form-dialog/form-dialog.component';
+import { hojeIso } from '../../core/util/data';
 
 export type TipoRegistro = 'atendimento' | 'prescricao' | 'exame' | 'vacina';
 type Servico = CrudService<{ id: number }, Record<string, unknown>>;
@@ -16,7 +17,7 @@ interface Definicao {
 
 const numeroOuNulo = (v: unknown): number | null => (typeof v === 'number' && !Number.isNaN(v) ? v : null);
 
-const hoje = (): string => new Date().toISOString().slice(0, 10);
+const hoje = hojeIso;
 
 function definicao(tipo: TipoRegistro, d: Dominios): Definicao {
   switch (tipo) {

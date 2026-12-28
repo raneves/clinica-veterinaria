@@ -57,6 +57,10 @@ export class RetornosComponent {
   protected periodo(inicio: number, fim: number): void { this.de.set(somarDias(inicio)); this.ate.set(somarDias(fim)); }
   protected tom(s: string): TomBadge { return TONS[s] ?? 'neutral'; }
   protected copiar(tel: string): void {
-    navigator.clipboard?.writeText(mascara.telefone(tel)).then(() => this.snack.open('Telefone copiado.', 'Fechar', { duration: 2000 }));
+    const numero = mascara.telefone(tel);
+    // sem permissão ou fora de HTTPS o navegador não copia: mostra o número em vez de falhar em silêncio
+    const falhou = () => this.snack.open(`Não foi possível copiar. Telefone: ${numero}`, 'Fechar', { duration: 6000 });
+    if (!navigator.clipboard) { falhou(); return; }
+    navigator.clipboard.writeText(numero).then(() => this.snack.open('Telefone copiado.', 'Fechar', { duration: 2000 }), falhou);
   }
 }

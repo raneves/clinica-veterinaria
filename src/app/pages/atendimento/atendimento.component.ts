@@ -16,6 +16,8 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Observable, filter, switchMap } from 'rxjs';
+import { AuthService } from '../../core/auth/auth.service';
+import { listaDeAtendimentos } from '../../core/auth/acesso';
 import { AtendimentoClinicoService } from '../../core/api/atendimento-clinico.service';
 import { AtendimentoClinico, Pendencia, Secao } from '../../core/models/atendimento.models';
 import { nomeEspecie, sexoRotulo, idadeCurta } from '../../core/util/animal.util';
@@ -57,6 +59,8 @@ export class AtendimentoComponent {
 
   protected readonly store = inject(AtendimentoStore);
   private readonly service = inject(AtendimentoClinicoService);
+  private readonly auth = inject(AuthService);
+  protected readonly lista = computed(() => listaDeAtendimentos(this.auth.perfil()));
   private readonly dialogos = inject(DialogosService);
   private readonly fb = inject(FormBuilder);
 

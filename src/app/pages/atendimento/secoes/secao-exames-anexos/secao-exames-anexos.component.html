@@ -51,11 +51,11 @@
     <div class="corpo">
       <div class="linha"><b>{{ e.nome }}</b>
         <app-status-badge [texto]="situacao(e)" [tom]="tomSituacao(e)" />
-        @if (e.validacao?.status === 'Pendente') { <app-status-badge texto="Pedido aguardando validação do professor" tom="warning" /> }
+        @if (e.validacao?.status === 'Pendente' && situacao(e) !== 'Cancelado') { <app-status-badge texto="Pedido aguardando validação do professor" tom="warning" /> }
         @if (e.validacao?.status === 'Recusada') { <app-status-badge texto="Pedido recusado" tom="danger" /> }</div>
       <span class="cell-sub">Solicitado em {{ (e.dataSolicitacao ?? e.data) | date: 'dd/MM/yyyy' }}@if (e.solicitadoPor) { por {{ e.solicitadoPor.nome }} }@if (e.info && e.info !== 'Solicitado') { · {{ e.info }} }@if (e.motivoCancelamento) { · motivo: {{ e.motivoCancelamento }} }</span>
       <div class="acoes-exame">
-        @if (e.validacao?.status === 'Pendente' && store.ehVeterinario()) {
+        @if (e.validacao?.status === 'Pendente' && situacao(e) !== 'Cancelado' && store.ehVeterinario()) {
           <button mat-stroked-button type="button" (click)="validarPedido(e, true)"><mat-icon>check</mat-icon>Validar pedido</button>
           <button mat-button type="button" (click)="validarPedido(e, false)">Recusar</button>
         }

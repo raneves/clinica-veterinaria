@@ -27,6 +27,7 @@ import { PageHeaderComponent } from '../../shared/page-header/page-header.compon
 import { BarrasComponent } from '../../shared/relatorios/barras/barras.component';
 import { Planilha, descreverFiltro, exportarParaExcel } from '../../shared/relatorios/exportar';
 import { FILTRO_INICIAL, FiltroRelatorioComponent } from '../../shared/relatorios/filtro-relatorio/filtro-relatorio.component';
+import { hojeIso } from '../../core/util/data';
 
 interface Dados {
   producao: RelatorioProducao; clinicos: RelatorioClinico; acompanhamento: RelatorioAcompanhamento;
@@ -134,7 +135,7 @@ export class IndicadoresComponent {
         linhas: d.origem.porMunicipio.map(m => [m.municipio, ...canais.map(c => m.canais[c] ?? 0), m.total]),
       });
     }
-    exportarParaExcel(`indicadores-${new Date().toISOString().slice(0, 10)}`, planilhas, this.descricao(f));
+    exportarParaExcel(`indicadores-${hojeIso()}`, planilhas, this.descricao(f));
   }
 
   private descricao(f: FiltroRelatorio): string {

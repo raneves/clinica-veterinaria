@@ -3,6 +3,7 @@
 const { digitos, cpfValido, telefoneValido } = require('./validadores');
 const { normalizarReferencia } = require('./arquivos');
 const { semAcento } = require('./texto');
+const { hojeIso } = require('./datas');
 
 const PERFIS = ['recepcao', 'aluno', 'professor', 'coord', 'pesquisador', 'rt', 'admin'];
 const PERFIS_COM_CRMV = ['professor', 'rt'];
@@ -149,7 +150,7 @@ function registrar(server, router, { usuarios, salvar, senhaMinima }) {
     if (u.id === req.usuario.id) return res.status(409).json({ message: 'Você não pode desativar o seu próprio usuário.' });
     if (ehAdmin(u) && adminsAtivos(u.id) === 0) return res.status(409).json({ message: 'Deve haver ao menos um administrador ativo no sistema.' });
     u.ativo = false;
-    u.desativadoEm = new Date().toISOString().slice(0, 10);
+    u.desativadoEm = hojeIso();
     u.motivoDesativacao = motivo;
     salvar();
     res.json(completo(u));
