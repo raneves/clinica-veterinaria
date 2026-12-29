@@ -20,7 +20,7 @@ import { EspecieService } from '../../../core/api/especie.service';
 import { CatalogoService } from '../../../core/api/catalogo.service';
 import { ResponsaveisAnimalComponent } from '../responsaveis-animal/responsaveis-animal.component';
 import { ResponsavelService } from '../../../core/api/responsavel.service';
-import { Animal, Especie, NovoAnimal, Raca, Responsavel, SexoAnimal } from '../../../core/models/clinica.models';
+import { Animal, Consentimento, Especie, NovoAnimal, Raca, Responsavel, SexoAnimal } from '../../../core/models/clinica.models';
 import { ItemLista } from '../../../core/models/atendimento.models';
 import { FotoCampoComponent } from '../../../shared/foto-campo/foto-campo.component';
 import { mensagemDeErro } from '../../../core/util/http-error';
@@ -85,7 +85,6 @@ export class PacienteFormComponent {
     nascimentoEstimado: this.fb.nonNullable.control(false),
     pelagem: this.fb.nonNullable.control(''),
     proximoRetorno: this.fb.nonNullable.control(''),
-    tcle: this.fb.nonNullable.control(false),
     pesquisa: this.fb.nonNullable.control(false),
     ensino: this.fb.nonNullable.control(false),
     /** Foto do animal (opcional, RF-02): id do arquivo enviado. */
@@ -95,6 +94,10 @@ export class PacienteFormComponent {
   readonly carregando = signal(false);
   readonly salvando = signal(false);
   private original: Animal | null = null;
+  /** RF-29: situação do TCLE (a API só a muda quando o termo é anexado no atendimento). */
+  readonly consentimento = signal<Consentimento | null>(null);
+  /** RF-54: outros responsáveis escolhidos no cadastro novo. */
+  protected outrosResponsaveis: { responsavelId: number; vinculo: string }[] = [];
 
   /** Sugestões do campo de responsável: busca no servidor conforme o texto digitado. */
   readonly sugestoes = toSignal(
@@ -131,12 +134,13 @@ export class PacienteFormComponent {
     ).subscribe({
       next: ({ a, r }) => {
         this.original = a;
+        this.consentimento.set(a.consentimento);
         this.pelagemAtual.set(a.pelagem ?? '');
         this.form.patchValue({
           responsavel: r, nome: a.nome, especieId: a.especieId, especieDescricao: a.especieDescricao, racaId: a.racaId, sexo: a.sexo,
           castrado: a.castrado, nascimento: a.nascimento,
           nascimentoEstimado: a.nascimentoEstimado, pelagem: a.pelagem, proximoRetorno: a.proximoRetorno ?? '',
-          tcle: a.consentimento.tcle, pesquisa: a.consentimento.pesquisa, ensino: a.consentimento.ensino, fotoId: a.fotoId ?? null,
+          pesquisa: a.consentimento.pesquisa, ensino: a.consentimento.ensino, fotoId: a.fotoId ?? null,
         });
         this.carregando.set(false);
         this.atualizarExigencias();
@@ -188,8 +192,8 @@ export class PacienteFormComponent {
       ...(this.original ? { prontuario: this.original.prontuario, cadastro: this.original.cadastro } : {}),
       responsavelId: responsavel.id, nome: v.nome.trim(), especieId: v.especieId!, especieDescricao: v.especieDescricao.trim(),
       racaId: v.racaId, sexo: v.sexo as SexoAnimal, castrado: v.castrado, nascimento: v.nascimento, nascimentoEstimado: v.nascimentoEstimado, pelagem: v.pelagem.trim(),
-      consentimento: { tcle: v.tcle, pesquisa: v.pesquisa, ensino: v.ensino }, proximoRetorno: v.proximoRetorno || null,
-      fotoId: v.fotoId,
+      consentimento: { tcle: this.original?.consentimento.tcle ?? false, pesquisa: v.pesquisa, ensino: v.ensino }, proximoRetorno: v.proximoRetorno || null,
+      fotoId: v.fotoId, ...(this.original ? {} : { outrosResponsaveis: this.outrosResponsaveis }),
     };
     this.salvando.set(true);
     const requisicao = this.original ? this.animais.atualizar(this.original.id, dados) : this.animais.criar(dados);

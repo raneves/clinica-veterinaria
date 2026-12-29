@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { semAcentoTrim } = require('./texto');
+const { capturarCorpo } = require('./captura');
 
 const ARQUIVO_AUDITORIA = path.join(__dirname, 'auditoria.jsonl'); // só recebe linhas novas: nunca é reescrito
 const agora = () => new Date().toISOString();
@@ -55,6 +56,16 @@ function semear(db) {
   for (const a of db.animais ?? []) {
     if (!Array.isArray(a.outrosResponsaveis)) { a.outrosResponsaveis = []; a.historicoPrincipal = a.historicoPrincipal ?? []; mudou = true; }
   }
+  // RF-29: o TCLE do paciente passa a valer só com o termo anexado num atendimento (data, versão e arquivo). A marcação antiga,
+  // feita sem arquivo, fica guardada em `tcleDeclarado` para a clínica saber quais termos precisa anexar.
+  if (!db.config.migracoes.tcleComArquivo) {
+    for (const a of db.animais ?? []) {
+      const c = a.consentimento;
+      if (!c?.tcle || (db.atendimentos ?? []).some((x) => x.animalId === a.id && x.tcle?.assinado && x.tcle.arquivoId)) continue;
+      a.consentimento = { ...c, tcle: false, tcleDeclarado: true };
+    }
+    db.config.migracoes.tcleComArquivo = true; mudou = true;
+  }
   // responsáveis: consentimento de contato (RF-61). Sem registro = não aceitou.
   for (const r of db.responsaveis ?? []) {
     if (!r.avisosWhatsapp) { r.avisosWhatsapp = { aceita: false, data: null }; mudou = true; }
@@ -78,11 +89,12 @@ function registrar(server, router, { usuarios }) {
   const ehAdmin = (req) => temPerfil(req.usuario, ['admin']);
 
   // =====================================================================================================
-  // Trilha de auditoria (RNF-05, RF-47): arquivo só de acréscimo, com usuário, data e hora, ação e antes/depois
+  // Trilha de auditoria (RNF-05, RF-47): arquivo só de acréscimo, com usuário, data e hora, ação (leituras do prontuário
+  // inclusive) e antes/depois
   // =====================================================================================================
   let seqAuditoria = 0;
   try { seqAuditoria = fs.readFileSync(ARQUIVO_AUDITORIA, 'utf8').split('\n').filter(Boolean).length; } catch { /* ainda não existe */ }
-  const NAO_AUDITAR = /^\/(auth|auditoria|notificacoes|arquivos|retornos-previstos|quadro|exportacao)(\/|$)|^\/animais\/\d+\/respons|^\/agenda\/\d+\/avisar$|^\/mensagens\/\d+\/resposta$/;
+  const NAO_AUDITAR = /^\/(auth|auditoria|notificacoes|arquivos|retornos-previstos|quadro|exportacao)(\/|$)|^\/animais\/\d+\/respons|^\/agenda\/\d+\/avisar$|^\/mensagens\/\d+\/resposta$|^\/atendimentos\/\d+\/pendencias$/; // pendencias: só consulta, não altera nada
 
   function limpar(valor) {
     if (Array.isArray(valor)) return valor.length > 30 ? [`(${valor.length} itens)`] : valor.map(limpar);
@@ -116,21 +128,50 @@ function registrar(server, router, { usuarios }) {
     if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) || NAO_AUDITAR.test(req.path)) return next();
     const [, colecao, idTexto, acaoRota] = req.path.split('/');
     const id = /^\d+$/.test(idTexto ?? '') ? Number(idTexto) : null;
-    const antes = id !== null && !acaoRota && estado()[colecao] ? JSON.parse(JSON.stringify((estado()[colecao] ?? []).find((x) => x.id === id) ?? null)) : null;
-    let corpo;
-    const json = res.json.bind(res);
-    res.json = (c) => { corpo = c; return json(c); };
-    res.on('finish', () => {
-      if (res.statusCode >= 400) return;
+    const lista = Array.isArray(estado()[colecao]) ? estado()[colecao] : [];
+    // o id da clínica é texto ("lda"); os demais são números
+    const antes = idTexto && !acaoRota ? JSON.parse(JSON.stringify(lista.find((x) => String(x.id) === idTexto) ?? null)) : null;
+    capturarCorpo(res, (corpo) => {
       const ref = corpo && !Array.isArray(corpo) ? corpo : null;
       const registro = ref ?? antes ?? {};
       const animalId = colecao === 'animais' ? (id ?? ref?.id) : registro.animalId ?? (colecao === 'atendimentos' && id ? estado().atendimentos.find((a) => a.id === id)?.animalId : undefined) ?? null;
-      const acao = req.query.rascunho ? 'Alterou (rascunho automático)' : req.method === 'POST' && !id ? 'Criou' : req.method === 'DELETE' ? 'Excluiu' : id && !acaoRota ? 'Alterou' : `Executou ${acaoRota ?? idTexto ?? colecao}`;
+      const acao = req.query.rascunho ? 'Alterou (rascunho automático)' : req.method === 'POST' && !idTexto ? 'Criou' : req.method === 'DELETE' ? 'Excluiu' : (id || antes) && !acaoRota ? 'Alterou' : `Executou ${acaoRota ?? idTexto ?? colecao}`;
       auditar(req, acao, {
         metodo: req.method, rota: req.path, colecao: colecao ?? null, registroId: id ?? ref?.id ?? null,
         numero: registro.numero ?? null, animalId, mudancas: antes && ref ? diferenca(antes, ref) : null,
       });
     });
+    next();
+  });
+
+  /** Leituras do prontuário que entram na trilha: ficha do animal, atendimento, receituário e arquivos de exame ou TCLE. */
+  function leituraDoProntuario(caminho) {
+    const db = estado();
+    let m = caminho.match(/^\/animais\/(\d+)$/);
+    if (m) return { acao: 'Consultou a ficha', colecao: 'animais', registroId: Number(m[1]), animalId: Number(m[1]) };
+    m = caminho.match(/^\/atendimentos\/(?:numero\/([A-Za-z0-9-]+)|(\d+))$/);
+    if (m) {
+      const a = db.atendimentos.find((x) => (m[1] ? x.numero === m[1] : x.id === Number(m[2])));
+      return a && { acao: 'Consultou o atendimento', colecao: 'atendimentos', registroId: a.id, numero: a.numero, animalId: a.animalId };
+    }
+    m = caminho.match(/^\/receituarios\/(\d+)$/);
+    if (m) {
+      const r = db.receituarios.find((x) => x.id === Number(m[1]));
+      return r && { acao: 'Consultou o receituário', colecao: 'receituarios', registroId: r.id, numero: r.numeroAtendimento, animalId: db.atendimentos.find((x) => x.id === r.atendimentoId)?.animalId ?? null };
+    }
+    m = caminho.match(/^\/arquivos\/([0-9a-f-]{36})\/conteudo$/);
+    if (m) {
+      const exame = db.exames.find((e) => (e.anexos ?? []).some((x) => x.arquivoId === m[1]));
+      if (exame) return { acao: 'Abriu o resultado de exame', colecao: 'exames', registroId: exame.id, animalId: exame.animalId };
+      const termo = db.atendimentos.find((x) => x.tcle?.arquivoId === m[1]);
+      if (termo) return { acao: 'Abriu o TCLE', colecao: 'atendimentos', registroId: termo.id, numero: termo.numero, animalId: termo.animalId };
+    }
+    return null;
+  }
+  server.use((req, res, next) => {
+    if (req.method !== 'GET') return next();
+    const lido = leituraDoProntuario(req.path);
+    if (lido) res.on('finish', () => { if (res.statusCode < 400) auditar(req, lido.acao, { metodo: 'GET', rota: req.path, numero: null, mudancas: null, ...lido }); });
     next();
   });
 
@@ -164,11 +205,7 @@ function registrar(server, router, { usuarios }) {
     if (!(m || assinar) || !['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) return next();
     const antes = m?.[1] ? JSON.parse(JSON.stringify(estado().prescricoes.find((p) => p.id === Number(m[1])) ?? null)) : null;
     const rascunhosAntes = assinar ? estado().prescricoes.filter((p) => p.atendimentoId === Number(assinar[1]) && p.situacao === 'Rascunho').map((p) => p.id) : [];
-    let corpo;
-    const json = res.json.bind(res);
-    res.json = (c) => { corpo = c; return json(c); };
-    res.on('finish', () => {
-      if (res.statusCode >= 400) return;
+    capturarCorpo(res, (corpo) => {
       const registrar1 = (prescricaoId, atendimentoId, acao, mudancas) => col('prescricaoEventos').push({
         id: proximoId(estado().prescricaoEventos), prescricaoId, atendimentoId, acao, dataHora: agora(), usuario: pessoa(req.usuario), mudancas,
       }).write();
@@ -280,6 +317,16 @@ function registrar(server, router, { usuarios }) {
   });
   server.patch(/^\/animais\/\d+$/, (req, res, next) => { delete req.body?.outrosResponsaveis; delete req.body?.historicoPrincipal; next(); });
 
+  // RF-29: o cadastro do paciente grava só as autorizações (pesquisa e ensino). O TCLE vem de POST /atendimentos/:id/tcle, com o arquivo.
+  server.use((req, res, next) => {
+    const m = req.path.match(/^\/animais(?:\/(\d+))?$/);
+    if (!m || !['POST', 'PUT', 'PATCH'].includes(req.method) || !req.body) return next();
+    const atual = m[1] ? animalDe(m[1])?.consentimento : null;
+    const c = req.body.consentimento ?? atual ?? {};
+    req.body.consentimento = { tcle: !!atual?.tcle, pesquisa: !!c.pesquisa, ensino: !!c.ensino, ...(atual?.tcleDeclarado ? { tcleDeclarado: true } : {}) };
+    next();
+  });
+
   // consentimento de contato do responsável (RF-61): guarda a data da decisão
   server.use((req, res, next) => {
     if (!/^\/responsaveis(\/\d+)?$/.test(req.path) || !['POST', 'PUT'].includes(req.method) || !req.body) return next();
@@ -371,7 +418,7 @@ function registrar(server, router, { usuarios }) {
       responsavel: principal ? { id: principal.id, nome: principal.nome } : null, // só o responsável principal assina (proposta do analista)
       registradoPor: pessoa(req.usuario), registradoEm: agora(), substitui: at.tcle?.assinado ? { data: at.tcle.data, versaoTermo: at.tcle.versaoTermo, arquivoId: at.tcle.arquivoId } : null,
     };
-    if (animal) gravarAnimal(animal.id, { consentimento: { ...(animal.consentimento ?? {}), tcle: true } });
+    if (animal) { const { tcleDeclarado, ...c } = animal.consentimento ?? {}; gravarAnimal(animal.id, { consentimento: { ...c, tcle: true } }); }
     res.status(201).json(a.assign({ tcle }).write());
   });
   server.post(/^\/atendimentos\/(\d+)\/relato-caso$/, (req, res) => {

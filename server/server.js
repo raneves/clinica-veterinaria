@@ -11,6 +11,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const pacientes = require('./pacientes');
 const clinicaAtiva = require('./clinica-ativa');
+const permissoes = require('./permissoes');
 const regras = require('./regras');
 const sinais = require('./sinais');
 const gestaoUsuarios = require('./usuarios');
@@ -141,7 +142,8 @@ server.use((req, res, next) => {
 // ---------- público ----------
 server.get('/auth/config', (req, res) => {
   const { produto, sso } = config();
-  res.json({ produto, sso, seguranca: seguranca() });
+  // sem endereço configurado, o botão de login institucional não aparece
+  res.json({ produto, sso: { ...sso, habilitado: !!(sso?.habilitado && sso.url) }, seguranca: seguranca() });
 });
 
 server.post('/auth/login', (req, res) => {
@@ -225,6 +227,7 @@ server.use((req, res, next) => {
 });
 
 clinicaAtiva.registrar(server, router); // logo após a sessão: define a clínica ativa e o perfil nela
+permissoes.registrar(server, router, { usuarios }); // RNF-04: quem lê e altera cada recurso (antes de todas as rotas)
 requisitos.registrar(server, router, { usuarios }); // auditoria, agenda, avisos, exames solicitados, responsáveis do animal, TCLE, exportação
 arquivos.registrar(server, router);
 pacientes.registrar(server, router);

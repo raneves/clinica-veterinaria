@@ -19,9 +19,10 @@
           } @else {
             <mat-form-field subscriptSizing="fixed">
               <mat-label>{{ s.rotulo }}</mat-label>
-              <input matInput type="number" [formControlName]="s.campo" [step]="s.passo" min="0">
+              <input matInput type="number" [formControlName]="s.campo" [step]="s.passo" [min]="limite(s.campo).min" [max]="limite(s.campo).max">
               <span matTextSuffix>{{ s.unidade }}</span>
               @if (c.minimo !== null && c.maximo !== null) { <mat-hint>Referência: {{ c.minimo | number: '1.0-1' : 'pt-BR' }} a {{ c.maximo | number: '1.0-1' : 'pt-BR' }} {{ s.unidade }}</mat-hint> }
+              @if (f.get(['sinaisVitais', s.campo])?.invalid) { <mat-error>Use de {{ limite(s.campo).min }} a {{ limite(s.campo).max }} {{ s.unidade }}</mat-error> }
             </mat-form-field>
             @if (editavel()) { <button mat-button type="button" class="nao-aval" (click)="alternarSinal(f, s.campo, true)">Não foi possível avaliar</button> }
           }

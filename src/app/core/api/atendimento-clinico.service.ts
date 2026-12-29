@@ -4,7 +4,7 @@ import { Observable, shareReplay } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
   Adendo, AtendimentoAnterior, AtendimentoClinico, AtendimentoCompleto, Comentario, DominiosClinicos, ItemPrescricao,
-  NovoAtendimentoClinico, NovoItemPrescricao, Notificacao, OpcoesEquipe, Pendencia, Pesagem, Receituario, RetornoPrevisto, Secao,
+  NovoAtendimentoClinico, NovoItemPrescricao, Notificacao, OpcoesEquipe, Pendencia, Pesagem, Receituario, ResumoAbertura, RetornoPrevisto, Secao,
 } from '../models/atendimento.models';
 
 /**
@@ -18,7 +18,6 @@ export class AtendimentoClinicoService {
 
   /** Listas de apoio do atendimento, carregadas uma vez. */
   readonly dominios$: Observable<DominiosClinicos> = this.http.get<DominiosClinicos>(`${this.api}/dominios`).pipe(shareReplay({ bufferSize: 1, refCount: false }));
-  readonly config$: Observable<{ retornoDiasMaximo: number }> = this.http.get<{ retornoDiasMaximo: number }>(`${this.api}/atendimentos/config`).pipe(shareReplay({ bufferSize: 1, refCount: false }));
 
   porNumero(numero: string): Observable<AtendimentoCompleto> {
     return this.http.get<AtendimentoCompleto>(`${this.api}/atendimentos/numero/${encodeURIComponent(numero)}`);
@@ -33,6 +32,8 @@ export class AtendimentoClinicoService {
   anteriores(animalId: number): Observable<AtendimentoAnterior[]> {
     return this.http.get<AtendimentoAnterior[]>(`${this.api}/animais/${animalId}/atendimentos-anteriores`);
   }
+  /** RF-04 e RF-23: últimos atendimentos, dias desde o primeiro e sugestão de tipo. */
+  resumoAbertura(animalId: number): Observable<ResumoAbertura> { return this.http.get<ResumoAbertura>(`${this.api}/animais/${animalId}/resumo-abertura`); }
   equipe(clinicaId: string): Observable<OpcoesEquipe> { return this.http.get<OpcoesEquipe>(`${this.api}/equipe`, { params: { clinicaId } }); }
 
   // ---- RF-21 e RF-22 ----

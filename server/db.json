@@ -12,9 +12,10 @@
       "nascimentoEstimado": true,
       "pelagem": "Caramelo",
       "consentimento": {
-        "tcle": true,
+        "tcle": false,
         "pesquisa": true,
-        "ensino": true
+        "ensino": true,
+        "tcleDeclarado": true
       },
       "proximoRetorno": "2027-06-22",
       "responsavelId": 1,
@@ -37,9 +38,10 @@
       "nascimentoEstimado": true,
       "pelagem": "Tricolor",
       "consentimento": {
-        "tcle": true,
+        "tcle": false,
         "pesquisa": true,
-        "ensino": false
+        "ensino": false,
+        "tcleDeclarado": true
       },
       "proximoRetorno": null,
       "responsavelId": 1,
@@ -62,9 +64,10 @@
       "nascimentoEstimado": true,
       "pelagem": "Caramelo",
       "consentimento": {
-        "tcle": true,
+        "tcle": false,
         "pesquisa": true,
-        "ensino": true
+        "ensino": true,
+        "tcleDeclarado": true
       },
       "proximoRetorno": null,
       "responsavelId": 2,
@@ -87,9 +90,10 @@
       "nascimentoEstimado": false,
       "pelagem": "Cinza",
       "consentimento": {
-        "tcle": true,
+        "tcle": false,
         "pesquisa": true,
-        "ensino": true
+        "ensino": true,
+        "tcleDeclarado": true
       },
       "proximoRetorno": null,
       "responsavelId": 3,
@@ -112,9 +116,10 @@
       "nascimentoEstimado": true,
       "pelagem": "Branco",
       "consentimento": {
-        "tcle": true,
+        "tcle": false,
         "pesquisa": true,
-        "ensino": true
+        "ensino": true,
+        "tcleDeclarado": true
       },
       "proximoRetorno": null,
       "responsavelId": 3,
@@ -137,9 +142,10 @@
       "nascimentoEstimado": false,
       "pelagem": "Chocolate",
       "consentimento": {
-        "tcle": true,
+        "tcle": false,
         "pesquisa": true,
-        "ensino": true
+        "ensino": true,
+        "tcleDeclarado": true
       },
       "proximoRetorno": null,
       "responsavelId": 4,
@@ -162,9 +168,10 @@
       "nascimentoEstimado": false,
       "pelagem": "Tricolor",
       "consentimento": {
-        "tcle": true,
+        "tcle": false,
         "pesquisa": true,
-        "ensino": true
+        "ensino": true,
+        "tcleDeclarado": true
       },
       "proximoRetorno": null,
       "responsavelId": 5,
@@ -187,9 +194,10 @@
       "nascimentoEstimado": false,
       "pelagem": "Creme",
       "consentimento": {
-        "tcle": true,
+        "tcle": false,
         "pesquisa": true,
-        "ensino": true
+        "ensino": true,
+        "tcleDeclarado": true
       },
       "proximoRetorno": null,
       "responsavelId": 6,
@@ -212,9 +220,10 @@
       "nascimentoEstimado": true,
       "pelagem": "Preto",
       "consentimento": {
-        "tcle": true,
+        "tcle": false,
         "pesquisa": true,
-        "ensino": true
+        "ensino": true,
+        "tcleDeclarado": true
       },
       "proximoRetorno": null,
       "responsavelId": 6,
@@ -237,9 +246,10 @@
       "nascimentoEstimado": false,
       "pelagem": "Preto e fogo",
       "consentimento": {
-        "tcle": true,
+        "tcle": false,
         "pesquisa": true,
-        "ensino": true
+        "ensino": true,
+        "tcleDeclarado": true
       },
       "proximoRetorno": "2027-06-15",
       "responsavelId": 7,
@@ -262,9 +272,10 @@
       "nascimentoEstimado": true,
       "pelagem": "Branco e marrom",
       "consentimento": {
-        "tcle": true,
+        "tcle": false,
         "pesquisa": true,
-        "ensino": true
+        "ensino": true,
+        "tcleDeclarado": true
       },
       "proximoRetorno": null,
       "responsavelId": 8,
@@ -287,9 +298,10 @@
       "nascimentoEstimado": true,
       "pelagem": "Cinza",
       "consentimento": {
-        "tcle": true,
+        "tcle": false,
         "pesquisa": true,
-        "ensino": true
+        "ensino": true,
+        "tcleDeclarado": true
       },
       "proximoRetorno": "2027-06-09",
       "responsavelId": 9,
@@ -312,9 +324,10 @@
       "nascimentoEstimado": true,
       "pelagem": "Preto",
       "consentimento": {
-        "tcle": true,
+        "tcle": false,
         "pesquisa": true,
-        "ensino": true
+        "ensino": true,
+        "tcleDeclarado": true
       },
       "proximoRetorno": "2027-06-13",
       "responsavelId": 10,
@@ -329,7 +342,7 @@
       "prontuario": "LDA-P-000331",
       "cadastro": "2027-05-10",
       "responsavelId": 11,
-      "nome": "Amora1x",
+      "nome": "Amorax",
       "especieId": 2,
       "especieDescricao": "",
       "racaId": 10,
@@ -339,9 +352,10 @@
       "nascimentoEstimado": true,
       "pelagem": "Rajado",
       "consentimento": {
-        "tcle": true,
+        "tcle": false,
         "pesquisa": true,
-        "ensino": true
+        "ensino": true,
+        "tcleDeclarado": true
       },
       "proximoRetorno": "2026-12-10",
       "fotoId": null,
@@ -365,9 +379,10 @@
       "nascimentoEstimado": false,
       "pelagem": "Branco",
       "consentimento": {
-        "tcle": true,
+        "tcle": false,
         "pesquisa": true,
-        "ensino": true
+        "ensino": true,
+        "tcleDeclarado": true
       },
       "proximoRetorno": null,
       "fotoId": "87cf48af-1671-41dc-826c-bc1691fdc9d9",
@@ -389,9 +404,10 @@
       "nascimentoEstimado": true,
       "pelagem": "Cinza",
       "consentimento": {
-        "tcle": true,
+        "tcle": false,
         "pesquisa": true,
-        "ensino": true
+        "ensino": true,
+        "tcleDeclarado": true
       },
       "proximoRetorno": null,
       "responsavelId": 13,
@@ -2215,7 +2231,8 @@
     },
     "ajustesPlanilha": "2026-12-07",
     "migracoes": {
-      "sistemasAnamnese9": true
+      "sistemasAnamnese9": true,
+      "tcleComArquivo": true
     }
   },
   "clinicas": [
@@ -3078,7 +3095,25 @@
       "Compareceu",
       "Faltou",
       "Cancelado"
-    ]
+    ],
+    "limitesPlausiveis": {
+      "fc": {
+        "min": 10,
+        "max": 1000
+      },
+      "fr": {
+        "min": 1,
+        "max": 500
+      },
+      "temp": {
+        "min": 15,
+        "max": 45
+      },
+      "tpc": {
+        "min": 0,
+        "max": 20
+      }
+    }
   },
   "especies": [
     {

@@ -16,6 +16,10 @@ const DOMINIOS = {
   ],
   // RF-10, RF-11 e RF-12: motivos para "não foi possível avaliar" (proposta do analista, Pendências do requisito)
   motivosNaoAvaliado: ['Animal agressivo', 'Dor', 'Risco para o animal', 'Falta de equipamento', 'Outro'],
+  // RNF-14: limites do que é possível medir (erro de digitação), não a faixa normal da espécie. Largos para caber de ave a bovino.
+  limitesPlausiveis: {
+    fc: { min: 10, max: 1000 }, fr: { min: 1, max: 500 }, temp: { min: 15, max: 45 }, tpc: { min: 0, max: 20 },
+  },
   // RF-54: vínculo dos outros responsáveis do animal
   vinculosResponsavel: ['Tutor', 'Familiar', 'Cuidador', 'ONG ou prefeitura', 'Outro'],
   // RF-12 e RF-42: estado nutricional ↔ ECC (cães e gatos). Outras espécies não têm correspondência automática.

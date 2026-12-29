@@ -27,6 +27,7 @@
       </mat-card>
 
       @if (editando()) { <app-responsaveis-animal [animalId]="+id()!" (principalTrocado)="form.controls.responsavel.setValue($event)" /> }
+      @else { <app-responsaveis-animal (outrosAlterados)="outrosResponsaveis = $event" /> }
 
       <mat-card>
         <mat-card-header><mat-card-title>Identificação do paciente</mat-card-title></mat-card-header>
@@ -100,11 +101,14 @@
 
       <mat-card>
         <mat-card-header>
-          <mat-card-title>Consentimento do responsável</mat-card-title>
-          <mat-card-subtitle>Termo de consentimento livre e esclarecido (TCLE).</mat-card-subtitle>
+          <mat-card-title>Autorização de uso dos dados</mat-card-title>
+          <mat-card-subtitle>O caso só entra na pesquisa e no ensino com a autorização e o TCLE assinado.</mat-card-subtitle>
         </mat-card-header>
         <mat-card-content class="consent">
-          <mat-checkbox formControlName="tcle">TCLE assinado</mat-checkbox>
+          <!-- RF-29: o termo é registrado no atendimento, com data, versão e arquivo; aqui só aparece a situação -->
+          <p class="tcle" [class.ok]="consentimento()?.tcle"><mat-icon>{{ consentimento()?.tcle ? 'verified' : 'info' }}</mat-icon>
+            <span>@if (consentimento()?.tcle) { TCLE registrado, com o termo anexado no atendimento. }
+              @else { @if (consentimento()?.tcleDeclarado) { TCLE marcado antes como assinado, mas sem o arquivo. } Registre o termo assinado no atendimento, na aba Termo e relato. }</span></p>
           <mat-checkbox formControlName="pesquisa">Autoriza uso dos dados em pesquisa</mat-checkbox>
           <mat-checkbox formControlName="ensino">Autoriza uso dos dados em ensino</mat-checkbox>
         </mat-card-content>

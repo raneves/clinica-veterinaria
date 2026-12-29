@@ -15,6 +15,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ExamesAbertosComponent } from './exames-abertos/exames-abertos.component';
+import { AuthService } from '../../core/auth/auth.service';
 import { DominioService } from '../../core/api/dominio.service';
 import { FichaService } from '../../core/api/ficha.service';
 import { AtendimentoService, ExameService, PrescricaoService, VacinaService } from '../../core/api/prontuario.services';
@@ -64,6 +65,10 @@ export class FichaAnimalComponent {
     exame: inject(ExameService), vacina: inject(VacinaService),
   };
 
+  private readonly auth = inject(AuthService);
+  protected readonly ehVeterinario = computed(() => ['professor', 'rt'].includes(this.auth.perfil() ?? ''));
+  protected readonly ehAluno = computed(() => this.auth.perfil() === 'aluno');
+
   readonly especie = nomeEspecie;
   readonly sexo = sexoRotulo;
 
@@ -102,6 +107,9 @@ export class FichaAnimalComponent {
   asAtendimento(e: EventoLinhaDoTempo): Atendimento { return e.ref as Atendimento; }
   asPrescricao(e: EventoLinhaDoTempo): Prescricao { return e.ref as Prescricao; }
   posologia(p: Prescricao): string { return [p.dose, p.via, p.frequencia, p.duracao].filter(Boolean).join(' · ') || '—'; }
+
+  /** Número do atendimento da prescrição (vazio se ele é de outra clínica e não está na ficha). */
+  protected numeroDoAtendimento(p: Prescricao): string { return this.estado().dados?.atendimentos.find(a => a.id === p.atendimentoId)?.numero ?? ''; }
 
   /** RF-04 e RF-23: abre o atendimento (ou o retorno) pelo diálogo de abertura e vai para a tela dele. */
   abrirAtendimento(tipo?: TipoAtendimento): void {

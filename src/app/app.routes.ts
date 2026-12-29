@@ -14,15 +14,15 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       { path: 'inicio', title: 'Início', loadComponent: () => import('./pages/inicio/inicio.component').then(m => m.InicioComponent) },
-      { path: 'pacientes', title: 'Buscar paciente', loadComponent: () => import('./pages/busca-paciente/busca-paciente.component').then(m => m.BuscaPacienteComponent) },
+      { path: 'pacientes', title: 'Buscar paciente', canActivate: [perfilGuard(...perfisDe('/pacientes'))], loadComponent: () => import('./pages/busca-paciente/busca-paciente.component').then(m => m.BuscaPacienteComponent) },
 
-      { path: 'responsaveis', title: 'Responsáveis', loadComponent: () => import('./pages/responsaveis/responsaveis.component').then(m => m.ResponsaveisComponent) },
-      { path: 'responsaveis/novo', title: 'Novo responsável', loadComponent: () => import('./pages/responsaveis/responsavel-form/responsavel-form.component').then(m => m.ResponsavelFormComponent) },
-      { path: 'responsaveis/:id/editar', title: 'Editar responsável', loadComponent: () => import('./pages/responsaveis/responsavel-form/responsavel-form.component').then(m => m.ResponsavelFormComponent) },
+      { path: 'responsaveis', title: 'Responsáveis', canActivate: [perfilGuard(...perfisDe('/responsaveis'))], loadComponent: () => import('./pages/responsaveis/responsaveis.component').then(m => m.ResponsaveisComponent) },
+      { path: 'responsaveis/novo', title: 'Novo responsável', canActivate: [perfilGuard(...perfisDe('/responsaveis'))], loadComponent: () => import('./pages/responsaveis/responsavel-form/responsavel-form.component').then(m => m.ResponsavelFormComponent) },
+      { path: 'responsaveis/:id/editar', title: 'Editar responsável', canActivate: [perfilGuard(...perfisDe('/responsaveis'))], loadComponent: () => import('./pages/responsaveis/responsavel-form/responsavel-form.component').then(m => m.ResponsavelFormComponent) },
 
-      { path: 'animais', title: 'Pacientes', data: { modo: 'gestao' }, loadComponent: () => import('./pages/pacientes/pacientes.component').then(m => m.PacientesComponent) },
-      { path: 'animais/novo', title: 'Novo paciente', loadComponent: () => import('./pages/pacientes/paciente-form/paciente-form.component').then(m => m.PacienteFormComponent) },
-      { path: 'animais/:id/editar', title: 'Editar paciente', loadComponent: () => import('./pages/pacientes/paciente-form/paciente-form.component').then(m => m.PacienteFormComponent) },
+      { path: 'animais', title: 'Pacientes', data: { modo: 'gestao' }, canActivate: [perfilGuard(...perfisDe('/animais'))], loadComponent: () => import('./pages/pacientes/pacientes.component').then(m => m.PacientesComponent) },
+      { path: 'animais/novo', title: 'Novo paciente', canActivate: [perfilGuard(...perfisDe('/animais'))], loadComponent: () => import('./pages/pacientes/paciente-form/paciente-form.component').then(m => m.PacienteFormComponent) },
+      { path: 'animais/:id/editar', title: 'Editar paciente', canActivate: [perfilGuard(...perfisDe('/animais'))], loadComponent: () => import('./pages/pacientes/paciente-form/paciente-form.component').then(m => m.PacienteFormComponent) },
 
       { path: 'responsavel-tecnico', title: 'Responsável técnico', canActivate: [perfilGuard(...perfisDe('/responsavel-tecnico'))], loadComponent: () => import('./pages/responsavel-tecnico/responsavel-tecnico.component').then(m => m.ResponsavelTecnicoComponent) },
 
@@ -44,22 +44,22 @@ export const routes: Routes = [
       { path: 'minha-conta', title: 'Minha conta', loadComponent: () => import('./pages/minha-conta/minha-conta.component').then(m => m.MinhaContaComponent) },
 
       // Atendimentos. `novo` vem antes de `:numero` para não ser lido como número de atendimento.
-      { path: 'atendimentos', pathMatch: 'full', title: 'Atendimentos', data: { modo: 'todos' }, loadComponent: () => import('./pages/atendimentos/atendimentos.component').then(m => m.AtendimentosComponent) },
-      { path: 'atendimentos/novo', title: 'Abrir atendimento', data: { modo: 'atendimento' }, loadComponent: () => import('./pages/pacientes/pacientes.component').then(m => m.PacientesComponent) },
-      { path: 'atendimentos/:numero', title: 'Atendimento', loadComponent: () => import('./pages/atendimento/atendimento.component').then(m => m.AtendimentoComponent) },
-      { path: 'receituarios/:id', title: 'Receituário', loadComponent: () => import('./pages/atendimento/receituario/receituario.component').then(m => m.ReceituarioComponent) },
-      { path: 'meus-atendimentos', title: 'Meus atendimentos', data: { modo: 'meus' }, loadComponent: () => import('./pages/atendimentos/atendimentos.component').then(m => m.AtendimentosComponent) },
-      { path: 'revisao', pathMatch: 'full', title: 'Fila de revisão', data: { modo: 'revisao' }, loadComponent: () => import('./pages/atendimentos/atendimentos.component').then(m => m.AtendimentosComponent) },
-      { path: 'revisao/proximo', title: 'Revisar próximo', canActivate: [revisarProximoGuard], children: [] },
-      { path: 'retornos', title: 'Retornos', loadComponent: () => import('./pages/retornos/retornos.component').then(m => m.RetornosComponent) },
+      { path: 'atendimentos', pathMatch: 'full', title: 'Atendimentos', data: { modo: 'todos' }, canActivate: [perfilGuard(...perfisDe('/atendimentos'))], loadComponent: () => import('./pages/atendimentos/atendimentos.component').then(m => m.AtendimentosComponent) },
+      { path: 'atendimentos/novo', title: 'Abrir atendimento', data: { modo: 'atendimento' }, canActivate: [perfilGuard(...perfisDe('/atendimentos/novo'))], loadComponent: () => import('./pages/pacientes/pacientes.component').then(m => m.PacientesComponent) },
+      { path: 'atendimentos/:numero', title: 'Atendimento', canActivate: [perfilGuard(...perfisDe('/ficha-animal'))], loadComponent: () => import('./pages/atendimento/atendimento.component').then(m => m.AtendimentoComponent) },
+      { path: 'receituarios/:id', title: 'Receituário', canActivate: [perfilGuard(...perfisDe('/receituarios'))], loadComponent: () => import('./pages/atendimento/receituario/receituario.component').then(m => m.ReceituarioComponent) },
+      { path: 'meus-atendimentos', title: 'Meus atendimentos', data: { modo: 'meus' }, canActivate: [perfilGuard(...perfisDe('/ficha-animal'))], loadComponent: () => import('./pages/atendimentos/atendimentos.component').then(m => m.AtendimentosComponent) },
+      { path: 'revisao', pathMatch: 'full', title: 'Fila de revisão', data: { modo: 'revisao' }, canActivate: [perfilGuard(...perfisDe('/revisao'))], loadComponent: () => import('./pages/atendimentos/atendimentos.component').then(m => m.AtendimentosComponent) },
+      { path: 'revisao/proximo', title: 'Revisar próximo', canActivate: [perfilGuard(...perfisDe('/revisao')), revisarProximoGuard], children: [] },
+      { path: 'retornos', title: 'Retornos', canActivate: [perfilGuard(...perfisDe('/retornos'))], loadComponent: () => import('./pages/retornos/retornos.component').then(m => m.RetornosComponent) },
       // Relatórios (RF-32 a RF-38): a API confere de novo o perfil e as clínicas do usuário
       { path: 'portfolio', title: 'Portfólio', canActivate: [perfilGuard(...perfisDe('/portfolio'))], loadComponent: () => import('./pages/portfolio/portfolio.component').then(m => m.PortfolioComponent) },
       { path: 'indicadores', title: 'Indicadores', canActivate: [perfilGuard(...perfisDe('/indicadores'))], loadComponent: () => import('./pages/indicadores/indicadores.component').then(m => m.IndicadoresComponent) },
       { path: 'gestao-docente', title: 'Gestão docente', canActivate: [perfilGuard(...perfisDe('/gestao-docente'))], loadComponent: () => import('./pages/gestao-docente/gestao-docente.component').then(m => m.GestaoDocenteComponent) },
-      { path: 'administracao/unificar', title: 'Pedir unificação', loadComponent: () => import('./pages/unificar-cadastro/unificar-cadastro.component').then(m => m.UnificarCadastroComponent) },
+      { path: 'administracao/unificar', title: 'Pedir unificação', canActivate: [perfilGuard(...perfisDe('/administracao/unificar'))], loadComponent: () => import('./pages/unificar-cadastro/unificar-cadastro.component').then(m => m.UnificarCadastroComponent) },
 
-      { path: 'ficha-animal', pathMatch: 'full', title: 'Ficha do animal', data: { modo: 'ficha' }, loadComponent: () => import('./pages/pacientes/pacientes.component').then(m => m.PacientesComponent) },
-      { path: 'ficha-animal/:id', title: 'Ficha do animal', loadComponent: () => import('./pages/ficha-animal/ficha-animal.component').then(m => m.FichaAnimalComponent) },
+      { path: 'ficha-animal', pathMatch: 'full', title: 'Ficha do animal', data: { modo: 'ficha' }, canActivate: [perfilGuard(...perfisDe('/ficha-animal'))], loadComponent: () => import('./pages/pacientes/pacientes.component').then(m => m.PacientesComponent) },
+      { path: 'ficha-animal/:id', title: 'Ficha do animal', canActivate: [perfilGuard(...perfisDe('/ficha-animal'))], loadComponent: () => import('./pages/ficha-animal/ficha-animal.component').then(m => m.FichaAnimalComponent) },
     ],
   },
   // Endereço desconhecido volta para a página inicial.

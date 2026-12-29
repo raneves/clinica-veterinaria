@@ -55,7 +55,7 @@
         <table mat-table [dataSource]="d.atendimentos">
           <ng-container matColumnDef="data"><th mat-header-cell *matHeaderCellDef>Data</th><td mat-cell *matCellDef="let a" class="num">{{ a.data | date: 'dd/MM/yyyy' }}</td></ng-container>
           <ng-container matColumnDef="numero"><th mat-header-cell *matHeaderCellDef>Atendimento</th>
-            <td mat-cell *matCellDef="let a"><a class="num" [routerLink]="['/atendimentos', a.numero]">{{ a.numero }}</a><span class="cell-sub">{{ a.tipo }}</span></td></ng-container>
+            <td mat-cell *matCellDef="let a">@if (verProntuario()) { <a class="num" [routerLink]="['/atendimentos', a.numero]">{{ a.numero }}</a> } @else { <span class="num">{{ a.numero }}</span> }<span class="cell-sub">{{ a.tipo }}</span></td></ng-container>
           <ng-container matColumnDef="paciente"><th mat-header-cell *matHeaderCellDef>Paciente</th><td mat-cell *matCellDef="let a">{{ a.paciente }}<span class="cell-sub">{{ a.especie }}</span></td></ng-container>
           <ng-container matColumnDef="diagnostico"><th mat-header-cell *matHeaderCellDef>Diagnóstico</th><td mat-cell *matCellDef="let a">{{ a.diagnostico }}</td></ng-container>
           <ng-container matColumnDef="professor"><th mat-header-cell *matHeaderCellDef>Professor</th><td mat-cell *matCellDef="let a">{{ a.professores }}</td></ng-container>

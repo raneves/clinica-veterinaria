@@ -101,3 +101,14 @@
     }
   </ul>
 }
+
+<!-- RF-16: histórico da prescrição (quem redigiu, alterou e assinou, quando e o quê) -->
+@if (eventos().length) {
+  <details class="historico-presc"><summary>Histórico da prescrição ({{ eventos().length }})</summary>
+    <ol>
+      @for (e of eventos(); track e.id) {
+        <li><span class="num">{{ e.dataHora | date: 'dd/MM/yyyy HH:mm' }}</span> · <b>{{ e.acao }}</b> · {{ e.usuario.nome }}@if (resumo(e); as r) { <span class="muted"> · {{ r }}</span> }</li>
+      }
+    </ol>
+  </details>
+}

@@ -4,6 +4,7 @@ import { Observable, forkJoin, map, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Animal, Responsavel, ResponsavelTecnico, UsuarioResumo } from '../models/clinica.models';
 import { AuthService } from '../auth/auth.service';
+import { podeVerProntuario } from '../auth/acesso';
 import { nomeEspecie } from '../util/animal.util';
 import {
   AgendaHojeRow, AtendimentoDia, Barra, FilaRevisaoRow, Indicador, InicioDados, ItemRevisao, MeuAtendimento,
@@ -18,7 +19,10 @@ export class InicioService {
   private readonly api = environment.apiUrl;
   private readonly auth = inject(AuthService);
 
-  /** Carrega só o que o perfil usa. A coordenação não busca responsáveis (só dados agregados). */
+  /**
+   * Carrega só o que o perfil usa. Pacientes e responsáveis só para quem acessa prontuário: no modo demonstração, coordenação e
+   * pesquisador veem a tela dos outros perfis sem as listas nominais.
+   */
   carregar(perfil: Perfil): Observable<InicioDados> {
     const get = <T>(recurso: string, params: Record<string, string> = {}) => this.http.get<T>(`${this.api}/${recurso}`, { params });
     const vazio = <T>(): Observable<T[]> => of([]);
@@ -27,11 +31,11 @@ export class InicioService {
     return forkJoin({
       saudacao: get<PerfilInfo>(`perfis/${perfil}`),
       indicadores: get<Indicador[]>('indicadores', { perfil, _sort: 'ordem' }),
-      catalogo: perfil === 'coord' ? of(null) : this.catalogo(),
+      catalogo: usa('recepcao', 'aluno', 'professor') && podeVerProntuario(this.auth.perfil()) ? this.catalogo() : of(null),
       agenda: usa('recepcao', 'professor') ? get<AgendaHojeRow[]>('agendaHoje', { _sort: 'hora' }) : vazio<AgendaHojeRow>(),
       retornos: usa('recepcao', 'aluno', 'professor') ? get<RetornoRow[]>('retornos') : vazio<RetornoRow>(),
       fila: perfil === 'professor' ? get<FilaRevisaoRow[]>('filaRevisao', { _sort: 'enviadoHaMin' }) : vazio<FilaRevisaoRow>(),
-      emRevisao: perfil === 'professor' ? get<{ numero: string; animalId: number }[]>('atendimentos', { status: 'Em revisão' }) : vazio<{ numero: string; animalId: number }>(),
+      emRevisao: perfil === 'professor' && podeVerProntuario(this.auth.perfil()) ? get<{ numero: string; animalId: number }[]>('atendimentos', { status: 'Em revisão' }) : vazio<{ numero: string; animalId: number }>(),
       meus: perfil === 'aluno' ? get<MeuAtendimentoRow[]>('meusAtendimentos') : vazio<MeuAtendimentoRow>(),
       portfolio: perfil === 'aluno' ? get<Barra[]>('portfolio') : vazio<Barra>(),
       especiesMes: perfil === 'coord' ? get<Barra[]>('especiesMes') : vazio<Barra>(),

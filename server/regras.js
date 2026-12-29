@@ -76,6 +76,16 @@ function registrar(server, router, { usuarios }) {
       if (pelagem && pelagem.racaIds?.length && raca && !pelagem.racaIds.includes(raca.id)) {
         return recusar(res, 422, `A pelagem ${pelagem.nome} não está cadastrada para a raça ${raca.nome}.`, ['pelagem']);
       }
+      // RF-54: no cadastro novo já podem vir outros responsáveis; depois, a inclusão tem rota própria (/animais/:id/responsaveis)
+      if (req.method === 'POST') {
+        const vinculos = db.dominios?.vinculosResponsavel ?? [];
+        const outros = (Array.isArray(corpo.outrosResponsaveis) ? corpo.outrosResponsaveis : []).map((o) => ({ responsavelId: Number(o?.responsavelId), vinculo: String(o?.vinculo ?? '').trim() }));
+        if (outros.some((o) => !db.responsaveis.some((r) => r.id === o.responsavelId && r.ativo !== false))) return recusar(res, 422, 'Responsável não encontrado.', ['outrosResponsaveis']);
+        if (outros.some((o) => !vinculos.includes(o.vinculo))) return recusar(res, 422, 'Escolha o vínculo de cada responsável.', ['outrosResponsaveis']);
+        if (outros.some((o) => o.responsavelId === Number(corpo.responsavelId))) return recusar(res, 422, 'O responsável principal não pode estar também na lista dos outros responsáveis.', ['outrosResponsaveis']);
+        corpo.outrosResponsaveis = outros.filter((o, i) => outros.findIndex((x) => x.responsavelId === o.responsavelId) === i);
+        corpo.historicoPrincipal = [];
+      }
       // foto do animal (opcional)
       const foto = normalizarReferencia(db, corpo.fotoId, 'foto');
       if (foto.erro) return recusar(res, 422, foto.erro, ['fotoId']);
@@ -120,7 +130,7 @@ function registrar(server, router, { usuarios }) {
   // ---- integridade na exclusão ----
   server.delete(/^\/responsaveis\/(\d+)$/, (req, res, next) => {
     const id = Number(req.params[0]);
-    const n = estado().animais.filter((a) => a.responsavelId === id).length;
+    const n = estado().animais.filter((a) => a.responsavelId === id || (a.outrosResponsaveis ?? []).some((o) => o.responsavelId === id)).length;
     if (n) return recusar(res, 409, `Este responsável tem ${n} ${n === 1 ? 'paciente cadastrado' : 'pacientes cadastrados'}. Exclua ou transfira os pacientes antes.`);
     next();
   });

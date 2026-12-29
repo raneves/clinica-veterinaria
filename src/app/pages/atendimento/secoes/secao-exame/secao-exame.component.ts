@@ -35,7 +35,8 @@ export class SecaoExameComponent {
   protected readonly sinais = SINAIS;
   protected readonly naoAvaliado = NAO_AVALIADO;
   private readonly destroyRef = inject(DestroyRef);
-  private readonly ligarAutosave = criarAutosave(this.store, 'exame', () => this.form(), () => this.parcial(), this.destroyRef);
+  private readonly ligarAutosave = criarAutosave(this.store, 'exame', () => this.form(),
+    () => (this.form()?.get('sinaisVitais')?.invalid ? null : this.parcial()), this.destroyRef);
   protected readonly form = signal<FormGroup | null>(null);
   protected readonly d = signal<DominiosClinicos>(null as unknown as DominiosClinicos);
   protected readonly salvando = signal(false);
@@ -60,7 +61,7 @@ export class SecaoExameComponent {
     const naGrupo = (x?: NaoAvaliado) => this.fb.group({ ativo: [!!x], motivo: [x?.motivo ?? ''], justificativa: [x?.justificativa ?? ''] });
     const f = this.fb.group({
       sinaisVitais: this.fb.group({
-        ...Object.fromEntries(SINAIS.map(s => [s.campo, [sv[s.campo] ?? null, Validators.min(0)]])),
+        ...Object.fromEntries(SINAIS.map(s => [s.campo, [sv[s.campo] ?? null, [Validators.min(this.limite(s.campo).min), Validators.max(this.limite(s.campo).max)]]])),
         ...Object.fromEntries(SINAIS.map(s => [`na_${s.campo}`, naGrupo(sv.naoAvaliado?.[s.campo])])),
       }),
       parametros: this.fb.group({
@@ -77,6 +78,9 @@ export class SecaoExameComponent {
     this.form.set(f);
     this.valor.set(f.getRawValue() as never);
   }
+
+  /** RNF-14: menor e maior valor possível do sinal (erro de digitação). Não é a faixa normal da espécie, que só destaca. */
+  protected limite(campo: string): { min: number; max: number } { return this.d().limitesPlausiveis?.[campo] ?? { min: 0, max: 9999 }; }
 
   protected classe(codigo: string, campo: string) {
     const v = this.valor().sinaisVitais?.[campo as keyof SinaisVitais];
@@ -139,9 +143,9 @@ export class SecaoExameComponent {
     const f = this.form();
     if (!f) return;
     // Salva como rascunho mesmo incompleto: parâmetros e sistemas são cobrados ao enviar à revisão (pendências).
-    // Só impede valor inválido nos sinais vitais (negativo).
+    // Só impede valor impossível nos sinais vitais (RNF-14).
     const sv = f.get('sinaisVitais')!;
-    if (sv.invalid) { sv.markAllAsTouched(); this.store.aviso('Confira os sinais vitais: o valor não pode ser negativo.'); return; }
+    if (sv.invalid) { sv.markAllAsTouched(); this.store.aviso('Confira os sinais vitais: há um valor fora do que é possível medir.'); return; }
     const p = this.parcial()!;
     const faltam = this.d().parametrosClinicos.filter(x => !p.exameFisico!.parametros![x.campo]).length
       + this.d().sistemasExame.filter(n => { const x = p.exameFisico!.sistemas![n]; return !x?.situacao || (x.situacao === 'Alterado' && !String(x.descricao ?? '').trim()) || (x.situacao === 'Não avaliado' && !this.valorMotivoOk(x.motivo, x.descricao)); }).length

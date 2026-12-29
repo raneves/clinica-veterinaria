@@ -9,6 +9,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { environment } from '../environments/environment';
 import { AuthService, ConfigPublica } from './core/auth/auth.service';
+import { perfisDe } from './core/auth/acesso';
 import { AtendimentoClinicoService } from './core/api/atendimento-clinico.service';
 import { Notificacao } from './core/models/atendimento.models';
 import { Perfil } from './core/models/inicio.models';
@@ -36,20 +37,20 @@ export class App {
     { rotulo: 'Início', icone: 'home', rota: '/inicio' },
     {
       rotulo: 'Atendimento', icone: 'medical_services', itens: [
-        { rotulo: 'Buscar paciente', icone: 'search', rota: '/pacientes' },
+        { rotulo: 'Buscar paciente', icone: 'search', rota: '/pacientes', perfis: perfisDe('/pacientes') },
         { rotulo: 'Abrir atendimento', icone: 'add_circle', rota: '/atendimentos/novo', perfis: ['recepcao', 'aluno', 'professor', 'admin'] },
         { rotulo: 'Atendimentos', icone: 'list_alt', rota: '/atendimentos', perfis: ['recepcao', 'professor', 'admin'] },
         { rotulo: 'Meus atendimentos', icone: 'assignment_ind', rota: '/meus-atendimentos', perfis: ['aluno'] },
         { rotulo: 'Fila de revisão', icone: 'rate_review', rota: '/revisao', perfis: ['professor', 'admin'] },
-        { rotulo: 'Agenda', icone: 'calendar_month', rota: '/agenda', perfis: ['recepcao', 'professor', 'admin', 'coord', 'rt'] },
+        { rotulo: 'Agenda', icone: 'calendar_month', rota: '/agenda', perfis: perfisDe('/agenda') },
         { rotulo: 'Retornos', icone: 'event_repeat', rota: '/retornos', perfis: ['recepcao', 'professor', 'admin'] },
-        { rotulo: 'Ficha do animal', icone: 'assignment', rota: '/ficha-animal' },
+        { rotulo: 'Ficha do animal', icone: 'assignment', rota: '/ficha-animal', perfis: perfisDe('/ficha-animal') },
       ],
     },
     {
       rotulo: 'Cadastros', icone: 'folder_shared', itens: [
-        { rotulo: 'Responsáveis', icone: 'groups', rota: '/responsaveis' },
-        { rotulo: 'Pacientes', icone: 'pets', rota: '/animais' },
+        { rotulo: 'Responsáveis', icone: 'groups', rota: '/responsaveis', perfis: perfisDe('/responsaveis') },
+        { rotulo: 'Pacientes', icone: 'pets', rota: '/animais', perfis: perfisDe('/animais') },
         { rotulo: 'Responsável técnico', icone: 'workspace_premium', rota: '/responsavel-tecnico', perfis: ['rt', 'admin', 'coord'] },
       ],
     },

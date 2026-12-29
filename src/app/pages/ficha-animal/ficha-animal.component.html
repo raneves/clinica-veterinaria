@@ -58,6 +58,7 @@
       </dl>
     </mat-card>
     <app-exames-abertos [animalId]="animal.id" />
+    @if (ehAluno() && !atendimentos.length) { <p class="muted">Você vê o histórico dos pacientes que atende. Este paciente ainda não tem atendimento seu.</p> }
 
     <!-- Resumo -->
     <div class="stats">
@@ -243,8 +244,7 @@
         <mat-tab>
           <ng-template mat-tab-label>Prescrições <span class="pv-count">{{ prescricoes.length }}</span></ng-template>
           <div class="tab-body">
-            <div class="tab-head"><span class="muted">Medicamentos prescritos ao paciente.</span>
-              <button mat-flat-button (click)="novo('prescricao')"><mat-icon>add</mat-icon>Nova prescrição</button></div>
+            <div class="tab-head"><span class="muted">Medicamentos prescritos ao paciente. Para prescrever, abra o atendimento e use a aba Prescrição.</span></div>
             @if (prescricoes.length) {
               <div class="pv-table-wrap">
                 <table mat-table [dataSource]="prescricoes">
@@ -259,8 +259,13 @@
                     <td mat-cell *matCellDef="let p">@if (p.desfecho) { <app-status-badge [texto]="p.desfecho" /> } @else { — }</td></ng-container>
                   <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
                     <td mat-cell *matCellDef="let p"><div class="pv-acoes">
-                      <button mat-icon-button class="pv-acao editar" (click)="editar('prescricao', p)" matTooltip="Editar" [attr.aria-label]="'Editar ' + p.medicamento"><mat-icon>edit</mat-icon></button>
-                      <button mat-icon-button class="pv-acao excluir" (click)="excluir('prescricao', p, 'a prescrição de ' + p.medicamento)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + p.medicamento"><mat-icon>delete_outline</mat-icon></button>
+                      <!-- RF-16: a prescrição é feita e alterada no atendimento; as antigas, sem atendimento, só professor ou RT corrige -->
+                      @if (p.atendimentoId) {
+                        @if (numeroDoAtendimento(p); as n) { <a mat-icon-button class="pv-acao abrir" [routerLink]="['/atendimentos', n]" matTooltip="Abrir o atendimento" [attr.aria-label]="'Abrir o atendimento da prescrição de ' + p.medicamento"><mat-icon>open_in_new</mat-icon></a> }
+                      } @else if (ehVeterinario()) {
+                        <button mat-icon-button class="pv-acao editar" (click)="editar('prescricao', p)" matTooltip="Editar" [attr.aria-label]="'Editar ' + p.medicamento"><mat-icon>edit</mat-icon></button>
+                        <button mat-icon-button class="pv-acao excluir" (click)="excluir('prescricao', p, 'a prescrição de ' + p.medicamento)" matTooltip="Excluir" [attr.aria-label]="'Excluir ' + p.medicamento"><mat-icon>delete_outline</mat-icon></button>
+                      }
                     </div></td></ng-container>
                   <tr mat-header-row *matHeaderRowDef="colunasPrescricao"></tr>
                   <tr mat-row *matRowDef="let row; columns: colunasPrescricao"></tr>

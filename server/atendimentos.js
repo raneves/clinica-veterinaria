@@ -25,6 +25,12 @@ const crmvTexto = (u) => (u?.crmv ? `CRMV-${u.crmv.uf} ${u.crmv.numero}` : '');
 const ehVeterinario = (u) => temPerfil(u, PERFIS_COM_CRMV) && crmvAtivo(u);
 const pessoa = (u) => ({ id: u.id, nome: u.nome, crmv: crmvTexto(u) || null });
 
+// RNF-14: rótulos usados nas mensagens que indicam o campo
+const SINAIS = { fc: ['FC', 'bpm'], fr: ['FR', 'mpm'], temp: ['Temperatura', '°C'], tpc: ['TPC', 's'] };
+const CAMPOS_QUEIXA = { tempoEvolucao: 'tempo de evolução', tipoEvolucao: 'tipo de evolução', tratamentoPrevio: 'tratamento prévio', respostaTratamento: 'resposta ao tratamento' };
+const CAMPOS_MANEJO = { comportamento: 'comportamento', alimentacao: 'alimentação', ambiente: 'ambiente', acessoRua: 'acesso à rua' };
+const CAMPOS_SAUDE = { doencasAnteriores: 'doenças anteriores', medicacaoContinua: 'medicação contínua', demaisQueixas: 'demais queixas' };
+
 /** Cria as coleções novas e completa os atendimentos antigos (chamado antes de o json-server criar as rotas). */
 function semear(db) {
   let mudou = false;
@@ -97,6 +103,17 @@ function registrar(server, router, { usuarios }) {
     return { equipe: { alunos, professores } };
   }
 
+  /** RNF-14: sinais vitais fora do que é possível medir (erro de digitação). Faixa normal da espécie só destaca, não bloqueia (RF-10). */
+  function sinaisImpossiveis(sinais) {
+    const limites = estado().dominios?.limitesPlausiveis ?? {};
+    const br = (n) => String(n).replace('.', ',');
+    return Object.entries(SINAIS).flatMap(([campo, [rotulo, unidade]]) => {
+      const v = sinais?.[campo], l = limites[campo];
+      if (v === null || v === undefined || v === '' || !l) return [];
+      return typeof v === 'number' && v >= l.min && v <= l.max ? [] : [{ campo, texto: `${rotulo}: ${br(v)} ${unidade} não é um valor possível (use de ${br(l.min)} a ${br(l.max)}).` }];
+    });
+  }
+
   /** O que falta para enviar à revisão ou validar. */
   function pendencias(a, db, paraValidar) {
     const p = [];
@@ -104,24 +121,29 @@ function registrar(server, router, { usuarios }) {
     if (!db.pesagens.some((x) => x.atendimentoId === a.id)) p.push({ secao: 'peso', texto: 'Registrar o peso do atendimento.' });
     const an = a.anamnese ?? {};
     if (!preenchido(a.queixaPrincipal)) p.push({ secao: 'anamnese', texto: 'Queixa principal.' });
-    const faltaA = ['tempoEvolucao', 'tipoEvolucao', 'tratamentoPrevio', 'respostaTratamento'].filter((c) => !preenchido(an.queixa?.[c]));
-    if (faltaA.length) p.push({ secao: 'anamnese', texto: 'Anamnese A (evolução da queixa) incompleta.' });
+    const nomes = (campos, faltam) => faltam.map((c) => campos[c]).join(', ');
+    const faltaA = Object.keys(CAMPOS_QUEIXA).filter((c) => !preenchido(an.queixa?.[c]));
+    if (faltaA.length) p.push({ secao: 'anamnese', texto: `Anamnese A, evolução da queixa: ${nomes(CAMPOS_QUEIXA, faltaA)}.` });
     const m = an.manejo ?? {};
-    const faltaB = ['comportamento', 'alimentacao', 'ambiente', 'acessoRua'].filter((c) => !preenchido(m[c]));
+    const faltaB = Object.keys(CAMPOS_MANEJO).filter((c) => !preenchido(m[c])).map((c) => CAMPOS_MANEJO[c]);
     const vacOk = ['Não vacinado', 'Não sabe informar'].includes(m.vacinacao?.situacao) || (m.vacinacao?.itens ?? []).some((v) => preenchido(v.produto) && preenchido(v.data));
     const vermOk = ['Não vermifugado', 'Não sabe informar'].includes(m.vermifugacao?.situacao) || (m.vermifugacao?.itens ?? []).some((v) => preenchido(v.produto) && preenchido(v.data));
-    if (faltaB.length || !vacOk || !vermOk) p.push({ secao: 'anamnese', texto: 'Anamnese B (manejo, vacinação e vermifugação com data e produto) incompleta.' });
+    if (!vacOk) faltaB.push('vacinação (produto e data)');
+    if (!vermOk) faltaB.push('vermifugação (produto e data)');
+    if (faltaB.length) p.push({ secao: 'anamnese', texto: `Anamnese B, manejo geral: ${faltaB.join(', ')}.` });
     const s = an.saude ?? {};
-    if (['doencasAnteriores', 'medicacaoContinua', 'demaisQueixas'].some((c) => !preenchido(s[c]))) p.push({ secao: 'anamnese', texto: 'Anamnese C (saúde progressiva) incompleta.' });
+    const faltaC = Object.keys(CAMPOS_SAUDE).filter((c) => !preenchido(s[c]));
+    if (faltaC.length) p.push({ secao: 'anamnese', texto: `Anamnese C: ${nomes(CAMPOS_SAUDE, faltaC)}.` });
     const sist = an.sistemas ?? {};
     const faltaD = (dom.sistemasAnamnese ?? []).filter((n) => !sist[n]?.situacao || (sist[n].situacao === 'Sim' && !preenchido(sist[n].descricao)));
-    if (faltaD.length) p.push({ secao: 'anamnese', texto: `Anamnese D: ${faltaD.length} sistema(s) sem resposta.` });
+    if (faltaD.length) p.push({ secao: 'anamnese', texto: `Anamnese D, sistemas sem resposta: ${faltaD.map((n) => n.toLowerCase()).join(', ')}.` });
 
     // "não foi possível avaliar" conta como preenchido quando traz o motivo (e o texto, se o motivo for "Outro") — RNF-14
     const motivoOk = (x) => preenchido(x?.motivo) && (x.motivo !== 'Outro' || preenchido(x.justificativa));
     const sv = a.sinaisVitais ?? {};
     const faltaSv = ['fc', 'fr', 'temp', 'tpc'].filter((c) => typeof sv[c] !== 'number' && !motivoOk(sv.naoAvaliado?.[c]));
-    if (faltaSv.length) p.push({ secao: 'exame', texto: 'Sinais vitais (FC, FR, temperatura e TPC): informe o valor ou "não foi possível avaliar" com o motivo.' });
+    if (faltaSv.length) p.push({ secao: 'exame', texto: `Sinais vitais: ${faltaSv.map((c) => SINAIS[c][0]).join(', ')}. Informe o valor ou "não foi possível avaliar" com o motivo.` });
+    for (const x of sinaisImpossiveis(sv)) p.push({ secao: 'exame', texto: x.texto });
     const ef = a.exameFisico ?? {};
     const faltaPar = (dom.parametrosClinicos ?? []).filter((x) => !(preenchido(ef.parametros?.[x.campo]) && (ef.parametros[x.campo] !== NAO_AVALIADO || motivoOk(ef.naoAvaliado?.[x.campo]))));
     if (faltaPar.length) p.push({ secao: 'exame', texto: `Parâmetros: ${faltaPar.map((x) => x.rotulo.toLowerCase()).join(', ')}.` });
@@ -132,7 +154,7 @@ function registrar(server, router, { usuarios }) {
       if (x.situacao === 'Não avaliado') return !motivoOk({ motivo: x.motivo, justificativa: x.descricao });
       return false;
     });
-    if (faltaSis.length) p.push({ secao: 'exame', texto: `Avaliação por sistemas: ${faltaSis.length} sistema(s) sem avaliação.` });
+    if (faltaSis.length) p.push({ secao: 'exame', texto: `Avaliação por sistemas, sem avaliação: ${faltaSis.map((n) => n.toLowerCase()).join(', ')}.` });
     // RF-12: com autorização de pesquisa, o escore corporal (ECC) é obrigatório
     const animalA = db.animais.find((x) => x.id === a.animalId);
     if (animalA?.consentimento?.tcle && animalA.consentimento.pesquisa && !(db.pesagens.some((x) => x.atendimentoId === a.id && x.escoreCorporal))) {
@@ -298,6 +320,24 @@ function registrar(server, router, { usuarios }) {
       }));
   });
 
+  /**
+   * RF-04 e RF-23: o que a recepção vê ao abrir o atendimento, para decidir entre retorno e nova consulta: últimos atendimentos,
+   * dias desde o primeiro (informativo) e a sugestão, pelo prazo de retorno da clínica contado da consulta de origem.
+   */
+  server.get(/^\/animais\/(\d+)\/resumo-abertura$/, (req, res) => {
+    const animalId = Number(req.params[0]);
+    const hoje = hojeIso();
+    const retornoDiasMaximo = prazoRetorno(req.clinicaId);
+    const lista = estado().atendimentos.filter((a) => a.animalId === animalId).sort((a, b) => b.data.localeCompare(a.data) || b.id - a.id);
+    const primeiro = lista.at(-1);
+    const temOrigem = lista.some((a) => a.tipo !== 'Retorno' && diasEntre(a.data, hoje) <= retornoDiasMaximo);
+    res.json({
+      total: lista.length, retornoDiasMaximo, sugestao: !lista.length ? 'Primeira consulta' : temOrigem ? 'Retorno' : 'Nova consulta',
+      primeiro: primeiro ? { data: primeiro.data, dias: Math.max(0, diasEntre(primeiro.data, hoje)) } : null,
+      ultimos: lista.slice(0, 3).map((a) => ({ id: a.id, numero: a.numero, data: a.data, tipo: a.tipo, diagnostico: a.diagnostico, status: a.status, dias: Math.max(0, diasEntre(a.data, hoje)) })),
+    });
+  });
+
   /** RF-28: retornos previstos e os não realizados, com o telefone do responsável. */
   server.get('/retornos-previstos', (req, res) => {
     const db = estado();
@@ -386,7 +426,12 @@ function registrar(server, router, { usuarios }) {
     if (!a) return recusar(res, 404, 'Atendimento não encontrado.');
     if (a.status === 'Validado') return recusar(res, 409, 'Atendimento validado não pode ser alterado. Registre um adendo.');
     if (a.status === 'Em revisão' && !ehVeterinario(req.usuario)) return recusar(res, 409, 'O atendimento está em revisão pelo professor. Aguarde a devolução para alterar.');
-    const c = req.body ?? {};
+    // a recepção (e o administrador) altera só a queixa principal e a equipe; o registro clínico é do aluno, professor ou RT
+    const corpo = req.body ?? {};
+    const c = temPerfil(req.usuario, PERFIS_CLINICOS) ? corpo : Object.fromEntries(['queixaPrincipal', 'equipe'].filter((k) => corpo[k] !== undefined).map((k) => [k, corpo[k]]));
+    // só os sinais alterados agora: valor antigo já gravado não impede salvar as outras seções (aparece nas pendências)
+    const impossiveis = sinaisImpossiveis(c.sinaisVitais).filter((x) => c.sinaisVitais[x.campo] !== a.sinaisVitais?.[x.campo]);
+    if (impossiveis.length) return recusar(res, 422, impossiveis.map((x) => x.texto).join(' '), { campos: impossiveis.map((x) => x.campo) });
     let equipe = a.equipe;
     if (c.equipe && JSON.stringify(c.equipe) !== JSON.stringify(a.equipe)) {
       const eq = montarEquipe(c.equipe);
@@ -427,6 +472,7 @@ function registrar(server, router, { usuarios }) {
   const link = (a) => `/atendimentos/${a.numero}`;
 
   acao('enviar-revisao', (req, res, a) => {
+    if (!temPerfil(req.usuario, PERFIS_CLINICOS)) return recusar(res, 403, 'Só aluno, professor ou médico-veterinário envia o atendimento à revisão.');
     if (!['Em andamento', 'Devolvido'].includes(a.status)) return recusar(res, 409, `Atendimento ${a.status.toLowerCase()} não pode ser enviado à revisão.`);
     const p = pendencias(a, estado(), false);
     if (p.length) return recusar(res, 422, 'Complete o atendimento antes de enviar à revisão.', { pendencias: p });
@@ -519,9 +565,15 @@ function registrar(server, router, { usuarios }) {
     const atual = m[1] ? db.prescricoes.find((p) => p.id === Number(m[1])) : null;
     if (m[1] && !atual) return recusar(res, 404, 'Item de prescrição não encontrado.');
     const atendimentoId = Number(req.body?.atendimentoId ?? atual?.atendimentoId) || null;
-    if (!atendimentoId) return next(); // prescrição antiga, sem atendimento: regra anterior
+    if (!atendimentoId) {
+      // RF-16: toda prescrição nasce num atendimento. As antigas, sem atendimento, só o professor ou RT corrige.
+      if (req.method === 'POST') return recusar(res, 422, 'A prescrição é feita dentro do atendimento. Abra o atendimento do paciente e use a aba Prescrição.', { campos: ['atendimentoId'] });
+      if (!ehVeterinario(req.usuario)) return recusar(res, 403, 'Só professor ou médico-veterinário com CRMV altera uma prescrição antiga.');
+      return next();
+    }
     const a = db.atendimentos.find((x) => x.id === atendimentoId);
     if (!a) return recusar(res, 422, 'Atendimento não encontrado.');
+    if (a.clinicaId !== req.clinicaId) return recusar(res, 403, 'Este atendimento é de outra clínica.');
     if (a.status === 'Validado') return recusar(res, 409, 'Atendimento validado: a prescrição não pode mais ser alterada.');
     if (a.status === 'Em revisão' && !ehVeterinario(req.usuario)) return recusar(res, 409, 'O atendimento está em revisão pelo professor.');
     if (req.method === 'DELETE') {

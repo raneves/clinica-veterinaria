@@ -16,6 +16,7 @@ import { catchError, combineLatest, debounceTime, of, startWith, switchMap } fro
 import { ArquivoService } from '../../core/api/arquivo.service';
 import { RequisitosService } from '../../core/api/requisitos.service';
 import { AuthService } from '../../core/auth/auth.service';
+import { podeVerProntuario } from '../../core/auth/acesso';
 import { CasoRelato } from '../../core/models/requisitos.models';
 import { mensagemDeErro } from '../../core/util/http-error';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
@@ -38,6 +39,8 @@ export class PesquisaComponent {
   protected readonly autorizado = signal('');
   protected readonly tcle = signal('');
   protected readonly baixando = signal(false);
+  /** Coordenação e pesquisador veem a lista, mas não abrem prontuário nem o termo assinado (RNF-04). */
+  protected readonly verProntuario = computed(() => podeVerProntuario(this.auth.perfil()));
   protected readonly podeExportar = computed(() => ['pesquisador', 'coord', 'rt', 'admin'].includes(this.auth.perfil() ?? ''));
 
   protected readonly dados = toSignal(combineLatest([toObservable(this.q), toObservable(this.marcado), toObservable(this.autorizado), toObservable(this.tcle)]).pipe(

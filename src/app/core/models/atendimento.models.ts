@@ -131,6 +131,12 @@ export interface AtendimentoAnterior {
   dias: number; elegivel: boolean; ultimoPesoKg: number | null;
 }
 
+/** RF-04 e RF-23: resumo mostrado ao abrir o atendimento (GET /animais/:id/resumo-abertura). */
+export interface ResumoAbertura {
+  total: number; retornoDiasMaximo: number; sugestao: TipoAtendimento; primeiro: { data: DataIso; dias: number } | null;
+  ultimos: { id: number; numero: string; data: DataIso; tipo: string; diagnostico: string; status: StatusAtendimento; dias: number }[];
+}
+
 export interface NovoAtendimentoClinico {
   animalId: number; clinicaId: string; tipo: TipoAtendimento; atendimentoOrigemId?: number | null; queixaPrincipal: string;
   equipe: { alunos: number[]; professores: number[] }; origemResponsavel?: string; origemOutro?: string;
@@ -176,4 +182,6 @@ export interface DominiosClinicos {
   adesoes: string[]; gravidades: string[]; desfechosCaso: string[]; origens: string[]; ufs: string[];
   motivosNaoAvaliado: string[]; vinculosResponsavel: string[]; tabelaEcc: { estado: string; min: number; max: number }[];
   situacoesExame: string[]; situacoesAgenda: string[];
+  /** RNF-14: menor e maior valor possível de cada sinal vital. */
+  limitesPlausiveis?: Record<string, { min: number; max: number }>;
 }

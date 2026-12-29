@@ -43,3 +43,16 @@ mat-card-header {
   display: flex;
   flex-direction: column;
 }
+
+.tcle {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 13.5px;
+  color: var(--pv-text-muted);
+}
+
+.tcle.ok mat-icon {
+  color: var(--pv-success-fg, var(--pv-primary-600));
+}

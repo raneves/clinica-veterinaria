@@ -21,13 +21,15 @@ function registrar(server, router) {
     const dt = digitos(q);
     const resultados = responsaveis.flatMap((r) => {
       const doResponsavel = animais.filter((a) => a.responsavelId === r.id);
+      // RF-03 e RF-54: quem não é o principal também acha o animal, com o vínculo indicado
+      const vinculados = animais.flatMap((a) => { const o = (a.outrosResponsaveis ?? []).find((x) => x.responsavelId === r.id); return o ? [{ ...a, vinculo: o.vinculo }] : []; });
       const porNome = (escopo === 'all' || escopo === 'responsavel') && norm(r.nome).includes(nt);
       const porTel = (escopo === 'all' || escopo === 'tel') && dt.length >= 4 && digitos(r.telefone).includes(dt);
       const porCpf = (escopo === 'all' || escopo === 'cpf') && dt.length >= 4 && digitos(r.cpf).includes(dt);
       const porAnimal = doResponsavel.filter((a) => (escopo === 'all' || escopo === 'pet') && norm(a.nome).includes(nt));
       if (!porNome && !porTel && !porCpf && !porAnimal.length) return [];
 
-      const lista = (porNome || porTel || porCpf ? doResponsavel : porAnimal).map((a) => ({ ...a, ultimoAtendimento: ultimoAtendimento(atendimentos, a.id) }));
+      const lista = (porNome || porTel || porCpf ? [...doResponsavel, ...vinculados] : porAnimal).map((a) => ({ ...a, ultimoAtendimento: ultimoAtendimento(atendimentos, a.id) }));
       const datas = doResponsavel.map((a) => ultimoAtendimento(atendimentos, a.id)?.data).filter(Boolean).sort();
       const duplicadoCom = responsaveis
         .filter((o) => o.id !== r.id && digitos(o.telefone) === digitos(r.telefone))

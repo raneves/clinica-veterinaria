@@ -16,7 +16,8 @@ export interface Responsavel {
 }
 export type NovoResponsavel = Omit<Responsavel, 'id'>;
 
-export interface Consentimento { tcle: boolean; pesquisa: boolean; ensino: boolean; }
+/** `tcle` só é verdadeiro com o termo anexado num atendimento (RF-29); `tcleDeclarado`: marcação antiga, sem arquivo. */
+export interface Consentimento { tcle: boolean; pesquisa: boolean; ensino: boolean; tcleDeclarado?: boolean; }
 
 export type SexoAnimal = 'M' | 'F';
 
@@ -49,6 +50,8 @@ export type NovoAtendimento = Omit<Atendimento, 'id' | 'numero'> & Partial<Pick<
 export interface Prescricao {
   id: number; animalId: number; data: DataIso; medicamento: string; principioAtivo: string; dose: string;
   via: string; frequencia: string; duracao: string; receita: string; desfecho: string;
+  /** Atendimento da prescrição (RF-16); as antigas não têm. */
+  atendimentoId?: number | null;
 }
 export type NovaPrescricao = Omit<Prescricao, 'id'>;
 /** Resultado de exame anexado (RF-50): PDF ou imagem guardados na API. */

@@ -43,7 +43,7 @@ export class ItemAgendaDialogComponent {
   protected readonly opcoes = toSignal(this.busca.valueChanges.pipe(
     debounceTime(250), distinctUntilChanged(),
     switchMap(v => (typeof v === 'string' && v.trim().length >= 2 ? this.pacientes.buscar(v.trim(), 'all') : of([]))),
-    switchMap(r => of(r.flatMap(x => x.animais.map(a => ({ animalId: a.id, rotulo: `${a.nome} · ${a.especieDescricao || a.especie} · ${x.responsavel.nome}` } as Opcao))).slice(0, 15))),
+    switchMap(r => of(r.flatMap(x => x.animais.filter(a => !a.vinculo || !r.some(y => y.animais.some(b => b.id === a.id && !b.vinculo))).map(a => ({ animalId: a.id, rotulo: `${a.nome} · ${a.especieDescricao || a.especie} · ${x.responsavel.nome}` } as Opcao))).slice(0, 15))),
   ), { initialValue: [] as Opcao[] });
 
   protected mostrar = (o: Opcao | string | null): string => (typeof o === 'string' ? o : (o?.rotulo ?? ''));

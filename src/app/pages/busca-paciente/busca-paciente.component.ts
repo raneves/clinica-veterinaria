@@ -69,7 +69,7 @@ export class BuscaPacienteComponent {
   readonly resultados = computed(() => this.estado().resultados);
   readonly carregando = computed(() => this.estado().carregando);
   readonly erro = computed(() => this.estado().erro);
-  readonly totalAnimais = computed(() => this.resultados().reduce((s, r) => s + r.animais.length, 0));
+  readonly totalAnimais = computed(() => new Set(this.resultados().flatMap(r => r.animais.map(a => a.id))).size);
 
   /** Um aviso por telefone repetido (RF-03), incluindo cadastros que não apareceram nos resultados. */
   readonly gruposDuplicados = computed(() => {

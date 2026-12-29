@@ -20,7 +20,7 @@ O símbolo da Unopar fica em `public/img/marca/unopar-simbolo.png` e é usado no
 Requer Node 22.22.3+ (ou 24.15+/26).
 
 ## Telas e menu
-`/login` (T01) → `/inicio` (T02, por perfil). O menu lateral é montado por perfil (`src/app/app.ts`) e agrupa: **Atendimento** (buscar paciente, abrir atendimento, atendimentos, meus atendimentos, fila de revisão, retornos, ficha do animal), **Cadastros** (responsáveis, pacientes, responsável técnico), **Acompanhamento** (meu portfólio / produção por aluno, indicadores, gestão docente) e **Administração** (usuários, clínicas, catálogo de medicamentos, listas e faixas). O acesso a cada rota é conferido por `perfilGuard`; o menu só mostra o que o perfil pode abrir. **Minha conta** (menu do usuário): dados pessoais, foto, troca de senha e clínicas/perfis.
+`/login` (T01) → `/inicio` (T02, por perfil). O menu lateral é montado por perfil (`src/app/app.ts`) e agrupa: **Atendimento** (buscar paciente, abrir atendimento, atendimentos, meus atendimentos, fila de revisão, retornos, ficha do animal), **Cadastros** (responsáveis, pacientes, responsável técnico), **Acompanhamento** (meu portfólio / produção por aluno, indicadores, gestão docente) e **Administração** (usuários, clínicas, catálogo de medicamentos, listas e faixas). O acesso a cada rota é conferido por `perfilGuard` (`core/auth/acesso.ts`) e, na API, por `server/permissoes.js`; o menu só mostra o que o perfil pode abrir. **Minha conta** (menu do usuário): dados pessoais, foto, troca de senha e clínicas/perfis.
 
 | Módulo | Rotas | O que faz |
 |---|---|---|
@@ -82,6 +82,7 @@ Datas em ISO (`yyyy-MM-dd`); a tela formata em `dd/MM/yyyy`.
 server/                    API do json-server (módulos Node, carregados por server.js):
                            server.js (auth, sessão, rotas gerais) · clinica-ativa.js (X-Clinica) · regras.js + validadores.js (validação/integridade)
                            atendimentos.js · dados-clinicos.js · sinais.js · pacientes.js (busca) · usuarios.js · catalogos.js · relatorios.js
+                           permissoes.js (quem lê e altera cada recurso) · captura.js (corpo da resposta para auditoria e históricos)
                            arquivos.js (uploads) · texto.js (normalização de texto) · users.json · db.json
 src/styles                 design system na identidade visual Unopar (tokens, tema Material, ajustes do Material, componentes)
 src/app/core/api           CrudService (base REST) + services (Responsavel, Animal, prontuário, Ficha, Inicio, Busca, Dominio, Cep)
@@ -137,3 +138,12 @@ Para apontar para o Spring Boot, troque `apiUrl` em `src/environments/environmen
 - **Pesquisa e relatos** (`/pesquisa`): casos marcados para relato, TCLE, exportação anonimizada (CSV/JSON/dicionário).
 - **Atendimento**: "não foi possível avaliar", rascunho automático, retorno programado, aba "Termo e relato", solicitação e validação de exames, orientações ao responsável na receita.
 - **Backup** (RNF-08): `npm run backup` (cópia diária, 30 dias). **Catálogo por CSV** (RNF-18): `npm run catalogo -- arquivo.csv`.
+
+## Permissões, auditoria e abertura do atendimento (ajustes de 28/12/2026)
+
+- **Permissões na API** (RNF-04, `server/permissoes.js`): aluno vê os próprios atendimentos e o histórico dos animais que atende (só leitura); recepção, professor e RT, os da clínica ativa; coordenação e pesquisador, só indicadores e base anonimizada. Coleção fora da lista `ESCRITA` não é alterada pela API. Mudou um acesso, ajuste também `core/auth/acesso.ts`.
+- **Auditoria** (RNF-05): registra também as leituras (ficha, atendimento, receituário, exame e TCLE) e os valores antes/depois das rotas genéricas do json-server.
+- **Prescrição** (RF-16): só dentro do atendimento; a aba Prescrição mostra o histórico (criou, alterou, assinou, excluiu).
+- **TCLE** (RF-29): vale só com o termo anexado (aba Termo e relato). Na primeira execução, as marcações antigas sem arquivo viram `tcleDeclarado` e saem da pesquisa até o termo ser anexado.
+- **Sinais vitais** (RNF-14): limites do que é possível medir em `db.json` > `dominios.limitesPlausiveis`. Não são a faixa normal da espécie.
+- **Abertura do atendimento** (RF-04, RF-23, RF-54, RF-55): últimos atendimentos, dias desde o primeiro, sugestão de tipo, exames em aberto e inclusão de outro responsável.

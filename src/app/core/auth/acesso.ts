@@ -1,9 +1,13 @@
 import { Perfil } from '../models/inicio.models';
 
+/** Quem acessa prontuário e dados do responsável (RNF-04). Coordenação e pesquisador trabalham só com indicadores e base anonimizada. */
+const PRONTUARIO = ['recepcao', 'aluno', 'professor', 'rt', 'admin'] as const satisfies readonly Perfil[];
+
 /**
  * Quem pode abrir cada tela.
  * - Rotas com `perfilGuard` (app.routes.ts) leem daqui: mudou aqui, muda a proteção da rota.
- * - As outras entradas seguem o menu lateral: a rota não é bloqueada, mas só esses perfis chegam a ela pela interface.
+ * - `/meus-atendimentos` aparece no menu só para o aluno; a rota abre para quem acessa prontuário (no modo demonstração outros perfis a abrem).
+ * - A API confere de novo cada recurso (`server/permissoes.js`): mudou um, confira o outro.
  * Tela fora deste mapa é aberta a todos os perfis logados.
  */
 export const ACESSO = {
@@ -11,7 +15,13 @@ export const ACESSO = {
   '/usuarios': ['admin'],
   '/medicamentos': ['admin'],
   '/clinicas': ['admin'],
-  '/agenda': ['recepcao', 'professor', 'admin', 'coord', 'rt'],
+  '/responsaveis': PRONTUARIO,
+  '/animais': PRONTUARIO,
+  '/pacientes': PRONTUARIO,
+  '/ficha-animal': PRONTUARIO,
+  '/receituarios': PRONTUARIO,
+  '/administracao/unificar': PRONTUARIO,
+  '/agenda': ['recepcao', 'professor', 'admin', 'rt'],
   '/pesquisa': ['professor', 'rt', 'coord', 'pesquisador', 'admin'],
   '/auditoria': ['admin'],
   '/avisos': ['admin'],
@@ -19,9 +29,10 @@ export const ACESSO = {
   '/portfolio': ['aluno', 'coord', 'professor', 'rt', 'admin'],
   '/indicadores': ['coord', 'pesquisador', 'rt', 'admin'],
   '/gestao-docente': ['coord', 'rt', 'admin'],
-  // somente pelo menu (sem perfilGuard)
+  // antes de '/atendimentos': `podeAcessar` usa a primeira entrada que casa com o caminho
+  '/atendimentos/novo': ['recepcao', 'aluno', 'professor', 'admin'],
   '/atendimentos': ['recepcao', 'professor', 'admin'],
-  '/meus-atendimentos': ['aluno'],
+  '/meus-atendimentos': ['aluno'], // menu; a rota usa os perfis de '/ficha-animal'
   '/revisao': ['professor', 'admin'],
   '/retornos': ['recepcao', 'professor', 'admin'],
 } as const satisfies Record<string, readonly Perfil[]>;
@@ -30,6 +41,9 @@ export type RotaRestrita = keyof typeof ACESSO;
 
 /** Perfis da rota, para `perfilGuard(...perfisDe('/usuarios'))`. */
 export const perfisDe = (rota: RotaRestrita): Perfil[] => [...ACESSO[rota]];
+
+/** O perfil abre um atendimento ou a ficha de um paciente? (links em relatórios e na pesquisa) */
+export const podeVerProntuario = (perfil: Perfil | null | undefined): boolean => podeAcessar(perfil, '/ficha-animal');
 
 /** O perfil pode abrir a rota? Considera só o caminho (sem parâmetros) e o primeiro trecho para subtelas (/usuarios/novo). */
 export function podeAcessar(perfil: Perfil | null | undefined, rota: string): boolean {

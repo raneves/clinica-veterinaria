@@ -2,9 +2,26 @@
 <h2 mat-dialog-title>Abrir atendimento</h2>
 <form [formGroup]="form" (ngSubmit)="abrir()" novalidate>
   <mat-dialog-content>
-    <p class="sub"><b>{{ dados.animal.nome }}</b> · prontuário {{ dados.animal.prontuario }} · responsável {{ dados.responsavel.nome }}<br>
+    <p class="sub"><b>{{ dados.animal.nome }}</b> · prontuário {{ dados.animal.prontuario }} · responsável {{ responsavel().nome }}<br>
       O número do atendimento, a data e a hora são gerados pelo sistema e não podem ser alterados.</p>
     @if (erro()) { <div class="pv-erro-form" role="alert">{{ erro() }}</div> }
+
+    <!-- RF-04 e RF-23: últimos atendimentos e dias decorridos, para decidir entre retorno e nova consulta -->
+    @if (resumo(); as r) {
+      <section class="anteriores" aria-label="Últimos atendimentos">
+        @if (r.primeiro; as p) {
+          <p class="resumo"><b>{{ r.total }}</b> {{ r.total === 1 ? 'atendimento' : 'atendimentos' }} · primeiro em {{ p.data | date: 'dd/MM/yyyy' }}, há <b>{{ p.dias }}</b> {{ p.dias === 1 ? 'dia' : 'dias' }}
+            · sugestão: <b>{{ r.sugestao }}</b></p>
+          <ul>
+            @for (a of r.ultimos; track a.id) {
+              <li><span class="num">{{ a.data | date: 'dd/MM/yyyy' }}</span><span>{{ a.tipo }} · {{ a.diagnostico || 'sem diagnóstico' }}<span class="cell-sub num">{{ a.numero }} · há {{ a.dias }} {{ a.dias === 1 ? 'dia' : 'dias' }}</span></span>
+                <app-status-badge [texto]="a.status" /></li>
+            }
+          </ul>
+        } @else { <p class="resumo">Primeiro atendimento deste paciente.</p> }
+      </section>
+    }
+    <app-exames-abertos [animalId]="dados.animal.id" [comLink]="false" />
 
     <div class="bloco">
       <span class="rotulo">Tipo de atendimento *</span>
@@ -28,7 +45,7 @@
         @if (form.controls.atendimentoOrigemId.hasError('required')) { <mat-error>Escolha o atendimento de origem</mat-error> }
       </mat-form-field>
       @if (origemEscolhida(); as o) {
-        <div class="aviso info"><mat-icon>history</mat-icon><span>Último peso na origem: <b>{{ o.ultimoPesoKg ?? '—' }} kg</b>. A prescrição anterior aparece na aba Retorno do atendimento.</span></div>
+        <div class="aviso info"><mat-icon>history</mat-icon><span>Último peso na origem: <b>{{ o.ultimoPesoKg === null ? '—' : (o.ultimoPesoKg | number: '1.2-2' : 'pt-BR') + ' kg' }}</b>. A prescrição anterior aparece na aba Retorno do atendimento.</span></div>
       }
     }
 
@@ -75,7 +92,12 @@
       <input #seletor type="file" multiple accept="application/pdf,image/*" hidden (change)="escolherArquivos($event)">
     </div>
 
-    @if (perguntarOrigem) {
+    <!-- RF-54: incluir outro responsável ou trocar o principal sem sair da abertura -->
+    <details class="responsaveis"><summary>Responsáveis pelo paciente: incluir outro ou trocar o principal</summary>
+      <app-responsaveis-animal [animalId]="dados.animal.id" (principalTrocado)="responsavel.set($event)" />
+    </details>
+
+    @if (perguntarOrigem()) {
       <div class="pv-dialog-grid">
         <mat-form-field>
           <mat-label>Como o responsável conheceu a clínica?</mat-label>

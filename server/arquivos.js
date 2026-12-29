@@ -5,6 +5,7 @@
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const { PRONTUARIO } = require('./permissoes');
 
 const PASTA = path.join(__dirname, 'uploads');
 const MB = 1024 * 1024;
@@ -93,6 +94,8 @@ function registrar(server, router) {
     if (!UUID.test(id)) return recusar(res, 404, 'Arquivo não encontrado.');
     const meta = (router.db.getState().arquivos ?? []).find((a) => a.id === id);
     const caminho = meta && path.join(PASTA, meta.arquivo);
+    // resultado de exame e TCLE identificam o paciente e o responsável: só quem acessa o prontuário (RNF-04)
+    if (meta && ['exame', 'tcle'].includes(meta.categoria) && !req.usuario.perfis.some((p) => PRONTUARIO.includes(p.perfil))) return recusar(res, 403, 'Seu perfil não tem acesso a este arquivo.');
     if (!meta || !caminho.startsWith(PASTA + path.sep) || !fs.existsSync(caminho)) return recusar(res, 404, 'Arquivo não encontrado.');
     res.setHeader('Content-Type', meta.tipo);
     res.setHeader('Content-Disposition', `inline; filename*=UTF-8''${encodeURIComponent(meta.nome)}`);

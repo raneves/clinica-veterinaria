@@ -1,9 +1,11 @@
 // Abertura do atendimento (RF-04 a RF-07 e RF-23): tipo, origem do retorno, equipe, queixa principal e,
 // no primeiro atendimento do responsável, como ele conheceu a clínica. Número, data e hora vêm da API.
+// Mostra os últimos atendimentos, os dias desde o primeiro e os exames em aberto (RF-04, RF-23, RF-55) e permite incluir outro
+// responsável (RF-54).
 // RF-50: já na abertura, a recepção pode anexar resultados de exames trazidos pelo responsável (PDF ou imagem).
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { DatePipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -18,9 +20,12 @@ import { ArquivoService, tamanhoLegivel } from '../../../core/api/arquivo.servic
 import { ExameService } from '../../../core/api/prontuario.services';
 import { AtendimentoClinicoService } from '../../../core/api/atendimento-clinico.service';
 import { AuthService } from '../../../core/auth/auth.service';
-import { AtendimentoAnterior, AtendimentoClinico, OpcoesEquipe, TipoAtendimento } from '../../../core/models/atendimento.models';
+import { AtendimentoAnterior, AtendimentoClinico, OpcoesEquipe, ResumoAbertura, TipoAtendimento } from '../../../core/models/atendimento.models';
 import { Animal, Responsavel } from '../../../core/models/clinica.models';
 import { mensagemDeErro, mensagemDeFalha } from '../../../core/util/http-error';
+import { StatusBadgeComponent } from '../../../shared/status-badge/status-badge.component';
+import { ExamesAbertosComponent } from '../../ficha-animal/exames-abertos/exames-abertos.component';
+import { ResponsaveisAnimalComponent } from '../../pacientes/responsaveis-animal/responsaveis-animal.component';
 
 export interface DadosAbrirAtendimento { animal: Animal; responsavel: Responsavel; tipo?: TipoAtendimento; }
 /** Atendimento aberto; `avisoAnexos` explica se os resultados escolhidos na abertura não puderam ser anexados. */
@@ -29,8 +34,8 @@ export type ResultadoAbertura = AtendimentoClinico & { avisoAnexos?: string };
 @Component({
   selector: 'app-abrir-atendimento',
   imports: [
-    DatePipe, ReactiveFormsModule, MatDialogModule, MatButtonModule, MatButtonToggleModule, MatFormFieldModule, MatIconModule,
-    MatInputModule, MatProgressBarModule, MatSelectModule,
+    DatePipe, DecimalPipe, ReactiveFormsModule, MatDialogModule, MatButtonModule, MatButtonToggleModule, MatFormFieldModule, MatIconModule,
+    MatInputModule, MatProgressBarModule, MatSelectModule, StatusBadgeComponent, ExamesAbertosComponent, ResponsaveisAnimalComponent,
   ],
   templateUrl: './abrir-atendimento.dialog.html',
   styleUrl: './abrir-atendimento.dialog.css',
@@ -50,13 +55,18 @@ export class AbrirAtendimentoDialog {
   protected readonly tamanho = tamanhoLegivel;
 
   protected readonly tipos: TipoAtendimento[] = ['Primeira consulta', 'Retorno', 'Nova consulta'];
-  protected readonly perguntarOrigem = !this.dados.responsavel.origem;
+  /** Principal atual: muda se a recepção trocar o principal aqui mesmo (RF-54). */
+  protected readonly responsavel = signal(this.dados.responsavel);
+  protected readonly perguntarOrigem = computed(() => !this.responsavel().origem);
   protected readonly salvando = signal(false);
   protected readonly erro = signal('');
   protected readonly carregando = signal(true);
   protected readonly equipe = signal<OpcoesEquipe>({ alunos: [], professores: [] });
   protected readonly anteriores = signal<AtendimentoAnterior[]>([]);
-  protected readonly prazo = signal(30);
+  /** RF-04 e RF-23: últimos atendimentos, dias desde o primeiro e sugestão de tipo. */
+  protected readonly resumo = signal<ResumoAbertura | null>(null);
+  /** Prazo de retorno da clínica ativa. */
+  protected readonly prazo = computed(() => this.resumo()?.retornoDiasMaximo ?? 30);
   protected readonly dominios = toSignal(this.service.dominios$.pipe(catchError(() => of(null))), { initialValue: null });
 
   protected readonly form = this.fb.nonNullable.group({
@@ -77,18 +87,20 @@ export class AbrirAtendimentoDialog {
     forkJoin({
       equipe: this.service.equipe(clinicaId),
       anteriores: this.service.anteriores(this.dados.animal.id),
-      config: this.service.config$,
+      resumo: this.service.resumoAbertura(this.dados.animal.id),
     }).subscribe({
-      next: ({ equipe, anteriores, config }) => {
+      next: ({ equipe, anteriores, resumo }) => {
         this.equipe.set(equipe);
         this.anteriores.set(anteriores);
-        this.prazo.set(config.retornoDiasMaximo);
+        this.resumo.set(resumo);
         // quem abre já entra na equipe: aluno como aluno, professor como professor
         const eu = this.auth.usuario()?.id;
         if (eu && equipe.professores.some(p => p.id === eu)) this.form.controls.professores.setValue([eu]);
         if (eu && equipe.alunos.some(p => p.id === eu)) this.form.controls.alunos.setValue([eu]);
+        // sem tipo definido por quem abriu, começa pela sugestão (a recepção decide)
+        if (!this.dados.tipo && this.form.controls.tipo.pristine) this.form.controls.tipo.setValue(resumo.sugestao);
         const elegivel = anteriores.find(a => a.elegivel);
-        if (this.dados.tipo === 'Retorno' && elegivel) this.form.controls.atendimentoOrigemId.setValue(elegivel.id);
+        if (this.form.controls.tipo.value === 'Retorno' && elegivel) this.form.controls.atendimentoOrigemId.setValue(elegivel.id);
         this.carregando.set(false);
       },
       error: e => { this.erro.set(mensagemDeErro(e, 'Não foi possível carregar a equipe e os atendimentos anteriores.')); this.carregando.set(false); },
@@ -120,7 +132,7 @@ export class AbrirAtendimentoDialog {
     this.service.abrir({
       animalId: this.dados.animal.id, clinicaId: this.auth.clinica()?.id ?? '', tipo: v.tipo, atendimentoOrigemId: v.atendimentoOrigemId,
       queixaPrincipal: v.queixaPrincipal.trim(), equipe: { alunos: v.alunos, professores: v.professores },
-      origemResponsavel: this.perguntarOrigem ? v.origemResponsavel : undefined, origemOutro: v.origemOutro.trim(),
+      origemResponsavel: this.perguntarOrigem() ? v.origemResponsavel : undefined, origemOutro: v.origemOutro.trim(),
     }).subscribe({
       next: a => (this.arquivos().length ? this.anexar(a, v.exameNome.trim()) : this.ref.close(a)),
       error: e => { this.salvando.set(false); this.erro.set(mensagemDeErro(e)); },

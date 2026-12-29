@@ -15,6 +15,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { RelatorioService } from '../../core/api/relatorio.service';
 import { AuthService } from '../../core/auth/auth.service';
+import { podeVerProntuario } from '../../core/auth/acesso';
 import { AlunoOpcao, FiltroRelatorio, RelatorioAluno } from '../../core/models/relatorio.models';
 import { mensagemDeErro } from '../../core/util/http-error';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
@@ -38,6 +39,8 @@ interface Estado { erro: string | null; dados: RelatorioAluno | null; }
 export class PortfolioComponent {
   private readonly service = inject(RelatorioService);
   private readonly auth = inject(AuthService);
+  /** Coordenação consulta a produção, mas não abre o prontuário (RNF-04). */
+  protected readonly verProntuario = computed(() => podeVerProntuario(this.auth.perfil()));
   protected readonly ehAluno = computed(() => this.auth.perfil() === 'aluno');
   protected readonly colunas = ['data', 'numero', 'paciente', 'diagnostico', 'professor', 'situacao'];
   protected readonly filtro = signal<FiltroRelatorio>(FILTRO_INICIAL);
