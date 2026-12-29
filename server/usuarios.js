@@ -12,7 +12,7 @@ const norm = semAcento;
 
 const ehAdmin = (u) => !!u && u.ativo !== false && u.perfis.some((p) => p.perfil === 'admin');
 /** Visão completa (sem a senha). */
-const completo = (u) => { const { senha, ...resto } = u; return { ...resto, perfil: u.perfis[0]?.perfil ?? null }; };
+const completo = (u) => { const { senha, falhasLogin, ...resto } = u; return { ...resto, perfil: u.perfis[0]?.perfil ?? null }; };
 /** Visão mínima para quem não é administrador (ex.: tela do RT precisa do nome e do CRMV). */
 const minimo = (u) => ({ id: u.id, nome: u.nome, ativo: u.ativo !== false, crmv: u.crmv ?? null, perfil: u.perfis[0]?.perfil ?? null, fotoId: u.fotoId ?? null });
 
@@ -101,6 +101,7 @@ function registrar(server, router, { usuarios, salvar, senhaMinima }) {
       if (q && ![u.nome, u.login, u.email].some((v) => norm(v).includes(q))) return false;
       if (req.query.ativo === 'true' && u.ativo === false) return false;
       if (req.query.ativo === 'false' && u.ativo !== false) return false;
+      if (req.query.bloqueado === 'true' && !u.bloqueadoEm) return false;
       if (req.query.perfil && !u.perfis.some((p) => p.perfil === req.query.perfil)) return false;
       if (req.query.comCrmv === 'true' && !(u.ativo !== false && u.crmv?.situacao === 'ATIVO')) return false;
       return true;
@@ -124,7 +125,7 @@ function registrar(server, router, { usuarios, salvar, senhaMinima }) {
   server.post('/usuarios', exigirAdmin, (req, res) => {
     const r = validar(req.body ?? {}, null);
     if (r.erro) return enviar(res, r.erro);
-    const novo = { id: Math.max(0, ...usuarios.map((u) => u.id)) + 1, ...r.dados, ativo: true, desativadoEm: null, motivoDesativacao: null };
+    const novo = { id: Math.max(0, ...usuarios.map((u) => u.id)) + 1, ...r.dados, ativo: true, desativadoEm: null, motivoDesativacao: null, falhasLogin: 0, bloqueadoEm: null };
     usuarios.push(novo);
     salvar();
     res.status(201).json(completo(novo));
@@ -164,10 +165,20 @@ function registrar(server, router, { usuarios, salvar, senhaMinima }) {
     res.json(completo(u));
   });
 
+  // bloqueio por tentativas de login (RNF-04): só o administrador libera; trocar a senha ou reativar não desbloqueia
+  server.post('/usuarios/:id/desbloquear', exigirAdmin, (req, res) => {
+    const u = usuarios.find((x) => x.id === Number(req.params.id));
+    if (!u) return res.status(404).json({ message: 'Usuário não encontrado.' });
+    if (!u.bloqueadoEm) return res.status(409).json({ message: 'Este usuário não está bloqueado.' });
+    u.falhasLogin = 0; u.bloqueadoEm = null;
+    salvar();
+    res.json(completo(u));
+  });
+
   // ---- minha conta: cada usuário altera os próprios dados de contato e a própria senha ----
   const CAMPOS_CONTATO = ['cep', 'logradouro', 'numero', 'complemento', 'bairro', 'municipio', 'uf'];
   const minhaConta = (u) => {
-    const { senha, ativo, desativadoEm, motivoDesativacao, ...resto } = u;
+    const { senha, ativo, desativadoEm, motivoDesativacao, falhasLogin, bloqueadoEm, ...resto } = u;
     const base = { telefone: '', fotoId: null, ...Object.fromEntries(CAMPOS_CONTATO.map((c) => [c, ''])) };
     return { ...base, ...resto };
   };

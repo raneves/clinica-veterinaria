@@ -52,7 +52,7 @@ Quem atua em mais de uma clínica troca de clínica pelo seletor da barra superi
 
 (Mock de desenvolvimento: senha em texto puro, não usar em produção.) Os 7 perfis são os do RF-40 v1.1.
 
-**Regras de login (servidor, `server/server.js`):** bloqueio após N tentativas erradas, sessão que expira após N minutos sem uso
+**Regras de login (servidor, `server/server.js`):** 3 tentativas erradas são toleradas e a 4ª bloqueia o usuário até o administrador desbloquear (tela Usuários; se o próprio administrador for bloqueado, pare a API e rode `npm run desbloquear -- login`), sessão que expira após N minutos sem uso
 (o token é renovado a cada requisição) e escolha da clínica. Limites e textos da tela de login: `server/db.json` → `config`.
 Recuperação de senha: link de uso único; em desenvolvimento a API devolve o link (`config.ambiente`).
 Para esconder o seletor "Ver a tela como" na tela inicial: `modoDemo: false` em `src/environments/environment.ts`.

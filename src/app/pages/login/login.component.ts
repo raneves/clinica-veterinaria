@@ -20,7 +20,7 @@ import { MarcaInstituicaoComponent } from '../../shared/marca-instituicao/marca-
 
 type ErroLogin =
   | { tipo: 'credenciais'; restantes: number | null }
-  | { tipo: 'bloqueado'; minutos: number }
+  | { tipo: 'bloqueado' }
   | { tipo: 'rede' }
   | { tipo: 'sem-clinica' };
 
@@ -86,7 +86,7 @@ export class LoginComponent {
       },
       error: (e: HttpErrorResponse) => {
         this.carregando.set(false);
-        if (e.status === 423) this.erro.set({ tipo: 'bloqueado', minutos: e.error?.bloqueadoAteMin ?? this.config()?.seguranca.bloqueioMinutos ?? 0 });
+        if (e.status === 423) this.erro.set({ tipo: 'bloqueado' });
         else if (e.status === 401) this.erro.set({ tipo: 'credenciais', restantes: e.error?.tentativasRestantes ?? null });
         else this.erro.set({ tipo: 'rede' });
         if (e.status === 401 || e.status === 423) this.form.controls.senha.reset('');

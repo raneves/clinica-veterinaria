@@ -196,6 +196,15 @@ export class UsuarioFormComponent {
     }).pipe(filter(Boolean)).subscribe(() => this.recarregarUsuario(u.id, 'Usuário inativado.'));
   }
 
+  desbloquear(u: UsuarioSistema): void {
+    this.dialogos.confirmar({ titulo: 'Desbloquear usuário', mensagem: `${u.nome} volta a poder entrar com a mesma senha. Se a pessoa esqueceu a senha, defina uma nova em Editar.`, confirmar: 'Desbloquear' }).pipe(
+      filter(Boolean), switchMap(() => this.service.desbloquear(u.id)),
+    ).subscribe({
+      next: () => this.recarregarUsuario(u.id, 'Usuário desbloqueado.'),
+      error: e => this.snack.open(mensagemDeErro(e), 'Fechar', { duration: 6000 }),
+    });
+  }
+
   reativar(u: UsuarioSistema): void {
     this.dialogos.confirmar({ titulo: 'Reativar usuário', mensagem: `${u.nome} volta a poder acessar o sistema com o mesmo login e senha.`, confirmar: 'Reativar' }).pipe(
       filter(Boolean), switchMap(() => this.service.reativar(u.id)),

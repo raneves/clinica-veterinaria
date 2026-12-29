@@ -130,6 +130,7 @@
                       <div class="item-lista" [class.resolvido]="c.resolvido">
                         <mat-icon>{{ c.resolvido ? 'task_alt' : 'rate_review' }}</mat-icon>
                         <span><b>{{ rotuloSecao(c.secao) }}</b> · {{ c.texto }}<span class="cell-sub">{{ c.autor.nome }} · {{ c.dataHora | date: 'dd/MM/yyyy HH:mm' }}@if (c.resolvido) { · resolvido }</span></span>
+                        @if (!c.resolvido && podeResolver()) { <button mat-button type="button" (click)="resolver(c)">Marcar como resolvido</button> }
                       </div>
                     } @empty { <p class="muted">Nenhum comentário.</p> }
                   </section>

@@ -19,7 +19,7 @@ import { Observable, filter, switchMap } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { listaDeAtendimentos } from '../../core/auth/acesso';
 import { AtendimentoClinicoService } from '../../core/api/atendimento-clinico.service';
-import { AtendimentoClinico, Pendencia, Secao } from '../../core/models/atendimento.models';
+import { AtendimentoClinico, Comentario, Pendencia, Secao } from '../../core/models/atendimento.models';
 import { nomeEspecie, sexoRotulo, idadeCurta } from '../../core/util/animal.util';
 import { mensagemDeErro } from '../../core/util/http-error';
 import { DialogosService } from '../../shared/dialogs/dialogos.service';
@@ -164,6 +164,12 @@ export class AtendimentoComponent {
       next: a => { this.store.aplicar(a); this.formComentario.reset({ secao: v.secao, texto: '' }); this.store.aviso('Comentário registrado.'); },
       error: e => this.store.erro(e),
     });
+  }
+
+  /** Na lista da aba Revisão dá para resolver qualquer comentário: "Geral" e "Abertura" não têm aba própria. */
+  protected readonly podeResolver = computed(() => !this.store.validado() && (this.store.ehClinico() || this.store.perfil() === 'recepcao'));
+  protected resolver(c: Comentario): void {
+    this.service.resolverComentario(this.store.atendimento()!.id, c).subscribe({ next: a => this.store.aplicar(a), error: e => this.store.erro(e) });
   }
 
   // ---- RF-22: adendo em atendimento validado ----

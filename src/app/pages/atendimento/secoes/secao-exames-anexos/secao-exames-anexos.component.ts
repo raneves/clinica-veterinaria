@@ -25,12 +25,13 @@ import { mensagemDeFalha } from '../../../../core/util/http-error';
 import { AnexosExameComponent } from '../../../../shared/anexos-exame/anexos-exame.component';
 import { StatusBadgeComponent } from '../../../../shared/status-badge/status-badge.component';
 import { AtendimentoStore } from '../../atendimento.store';
+import { NotasSecaoComponent } from '../notas-secao/notas-secao.component';
 import { semAcento } from '../../../../core/util/texto';
 
 
 @Component({
   selector: 'app-secao-exames-anexos',
-  imports: [DatePipe, ReactiveFormsModule, MatAutocompleteModule, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, MatProgressBarModule, MatSelectModule, MatTooltipModule, AnexosExameComponent, StatusBadgeComponent],
+  imports: [DatePipe, ReactiveFormsModule, MatAutocompleteModule, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, MatProgressBarModule, MatSelectModule, MatTooltipModule, AnexosExameComponent, NotasSecaoComponent, StatusBadgeComponent],
   templateUrl: './secao-exames-anexos.component.html',
   styleUrls: ['../secoes.css', './secao-exames-anexos.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,

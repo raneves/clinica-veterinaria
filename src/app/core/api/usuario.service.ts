@@ -21,6 +21,11 @@ export class UsuarioService extends CrudService<UsuarioSistema, NovoUsuario> {
     return this.cliente.post<UsuarioSistema>(`${this.api}/usuarios/${id}/reativar`, {});
   }
 
+  /** Libera quem foi bloqueado por tentativas de login (RNF-04). */
+  desbloquear(id: number): Observable<UsuarioSistema> {
+    return this.cliente.post<UsuarioSistema>(`${this.api}/usuarios/${id}/desbloquear`, {});
+  }
+
   clinicas(): Observable<Clinica[]> { return this.cliente.get<Clinica[]>(`${this.api}/clinicas`); }
   turmas(): Observable<Turma[]> { return this.cliente.get<Turma[]>(`${this.api}/turmas`); }
 

@@ -28,7 +28,9 @@
     "desativadoEm": null,
     "motivoDesativacao": null,
     "cpf": "",
-    "vinculoAluno": null
+    "vinculoAluno": null,
+    "falhasLogin": 0,
+    "bloqueadoEm": null
   },
   {
     "id": 2,
@@ -46,7 +48,9 @@
     "desativadoEm": null,
     "motivoDesativacao": null,
     "cpf": "",
-    "vinculoAluno": null
+    "vinculoAluno": null,
+    "falhasLogin": 0,
+    "bloqueadoEm": null
   },
   {
     "id": 3,
@@ -67,7 +71,9 @@
     "vinculoAluno": {
       "turmaId": 1,
       "semestreCurso": 7
-    }
+    },
+    "falhasLogin": 0,
+    "bloqueadoEm": null
   },
   {
     "id": 4,
@@ -98,7 +104,9 @@
     "desativadoEm": null,
     "motivoDesativacao": null,
     "cpf": "",
-    "vinculoAluno": null
+    "vinculoAluno": null,
+    "falhasLogin": 0,
+    "bloqueadoEm": null
   },
   {
     "id": 5,
@@ -121,7 +129,9 @@
     "desativadoEm": null,
     "motivoDesativacao": null,
     "cpf": "",
-    "vinculoAluno": null
+    "vinculoAluno": null,
+    "falhasLogin": 0,
+    "bloqueadoEm": null
   },
   {
     "id": 6,
@@ -139,7 +149,9 @@
     "desativadoEm": null,
     "motivoDesativacao": null,
     "cpf": "",
-    "vinculoAluno": null
+    "vinculoAluno": null,
+    "falhasLogin": 0,
+    "bloqueadoEm": null
   },
   {
     "id": 7,
@@ -174,6 +186,8 @@
     "complemento": "",
     "bairro": "",
     "municipio": "",
-    "fotoId": "1fe902a9-b546-429e-b364-90902cebf2b3"
+    "fotoId": "1fe902a9-b546-429e-b364-90902cebf2b3",
+    "falhasLogin": 0,
+    "bloqueadoEm": null
   }
 ]

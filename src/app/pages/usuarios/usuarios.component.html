@@ -17,6 +17,7 @@
           <mat-label>Situação</mat-label>
           <mat-select [value]="situacao()" (selectionChange)="situacao.set($event.value); mudarFiltro()">
             <mat-option value="ativos">Ativos</mat-option>
+            <mat-option value="bloqueados">Bloqueados</mat-option>
             <mat-option value="inativos">Inativos</mat-option>
             <mat-option value="todos">Todos</mat-option>
           </mat-select>
@@ -53,12 +54,15 @@
               @if (u.crmv) { <span class="num">CRMV-{{ u.crmv.uf }} {{ u.crmv.numero }}</span>@if (u.crmv.situacao !== 'ATIVO') { <span class="cell-sub">{{ u.crmv.situacao }}</span> } } @else { — }</td></ng-container>
           <ng-container matColumnDef="situacao"><th mat-header-cell *matHeaderCellDef>Situação</th>
             <td mat-cell *matCellDef="let u">
-              @if (u.ativo) { <app-status-badge texto="Ativo" tom="success" /> }
+              @if (u.ativo && u.bloqueadoEm) { <app-status-badge texto="Bloqueado" tom="danger" matTooltip="Excesso de tentativas de login" />
+                <span class="cell-sub">desde {{ u.bloqueadoEm | date: 'dd/MM/yyyy HH:mm' }}</span> }
+              @else if (u.ativo) { <app-status-badge texto="Ativo" tom="success" /> }
               @else { <app-status-badge texto="Inativo" tom="neutral" [matTooltip]="u.motivoDesativacao ?? ''" />
                 <span class="cell-sub">desde {{ u.desativadoEm | date: 'dd/MM/yyyy' }}</span> }</td></ng-container>
           <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef><span class="sr-only">Ações</span></th>
             <td mat-cell *matCellDef="let u"><div class="pv-acoes">
               <a mat-icon-button class="pv-acao editar" [routerLink]="['/usuarios', u.id, 'editar']" matTooltip="Editar" [attr.aria-label]="'Editar ' + u.nome"><mat-icon>edit</mat-icon></a>
+              @if (u.bloqueadoEm) { <button mat-icon-button class="pv-acao reativar" (click)="desbloquear(u)" matTooltip="Desbloquear" [attr.aria-label]="'Desbloquear ' + u.nome"><mat-icon>lock_open</mat-icon></button> }
               @if (u.ativo) { <button mat-icon-button class="pv-acao desativar" (click)="inativar(u)" matTooltip="Inativar" [attr.aria-label]="'Inativar ' + u.nome"><mat-icon>person_off</mat-icon></button> }
               @else { <button mat-icon-button class="pv-acao reativar" (click)="reativar(u)" matTooltip="Reativar" [attr.aria-label]="'Reativar ' + u.nome"><mat-icon>person_add_alt</mat-icon></button> }
             </div></td></ng-container>

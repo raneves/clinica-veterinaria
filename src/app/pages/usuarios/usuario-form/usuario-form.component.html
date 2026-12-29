@@ -10,15 +10,19 @@
     <div class="colunas">
 
       @if (usuario(); as u) {
-        <mat-card class="situacao" [class.inativo]="!u.ativo">
+        <mat-card class="situacao" [class.inativo]="!u.ativo || !!u.bloqueadoEm">
           <div class="situacao-corpo">
             <div>
-              <app-status-badge [texto]="u.ativo ? 'Ativo' : 'Inativo'" [tom]="u.ativo ? 'success' : 'neutral'" />
+              <app-status-badge [texto]="!u.ativo ? 'Inativo' : u.bloqueadoEm ? 'Bloqueado' : 'Ativo'" [tom]="!u.ativo ? 'neutral' : u.bloqueadoEm ? 'danger' : 'success'" />
               @if (!u.ativo) { <span class="muted">Inativo desde {{ u.desativadoEm | date: 'dd/MM/yyyy' }}. Motivo: {{ u.motivoDesativacao }}</span> }
+              @else if (u.bloqueadoEm) { <span class="muted">Bloqueado em {{ u.bloqueadoEm | date: 'dd/MM/yyyy HH:mm' }} por excesso de tentativas de login.</span> }
               @else { <span class="muted">Este usuário pode acessar o sistema.</span> }
             </div>
+            <div class="pv-acoes">
+            @if (u.bloqueadoEm) { <button mat-flat-button type="button" (click)="desbloquear(u)"><mat-icon>lock_open</mat-icon>Desbloquear usuário</button> }
             @if (u.ativo) { <button mat-stroked-button type="button" (click)="inativar(u)"><mat-icon>person_off</mat-icon>Inativar usuário</button> }
             @else { <button mat-flat-button type="button" (click)="reativar(u)"><mat-icon>person_add_alt</mat-icon>Reativar usuário</button> }
+            </div>
           </div>
         </mat-card>
       }

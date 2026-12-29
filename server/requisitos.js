@@ -916,6 +916,8 @@ function registrar(server, router, { usuarios }) {
     if (req.method === 'GET' && !req.path.match(/^\/(mensagens|agenda)\/\d+$/)) return next();
     return recusar(res, 405, 'Use as ações específicas desta área.');
   });
+
+  return { auditar }; // usado pelo login (server.js) para registrar o bloqueio
 }
 
 module.exports = { semear, registrar };

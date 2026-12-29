@@ -10,7 +10,7 @@ export interface Clinica { id: string; nome: string; endereco: string; perfil?: 
 export interface LoginResposta { token: string; usuario: Usuario; clinicas: Clinica[]; }
 export interface ConfigPublica {
   produto: { nome: string; titulo: string; descricao: string; destaques: { icone: string; texto: string }[]; rodape: string };
-  seguranca: { sessaoMinutos: number; maxTentativas: number; bloqueioMinutos: number; senhaMinima: number; recuperacaoMinutos: number };
+  seguranca: { sessaoMinutos: number; maxTentativas: number; senhaMinima: number; recuperacaoMinutos: number };
   sso: { habilitado: boolean; url: string };
 }
 interface Sessao extends LoginResposta { clinicaId: string; }

@@ -39,10 +39,10 @@
                 @switch (e.tipo) {
                   @case ('credenciais') {
                     <span>Usuário ou senha incorretos. Confira e tente de novo.
-                      @if (e.restantes !== null) { Restam {{ e.restantes }} {{ e.restantes === 1 ? 'tentativa' : 'tentativas' }}. }
-                      Depois de {{ seg?.maxTentativas }} tentativas, o acesso fica bloqueado por {{ seg?.bloqueioMinutos }} minutos.</span>
+                      @if (e.restantes === 0) { <b>Se errar de novo, o usuário será bloqueado</b> e só o administrador poderá desbloquear. }
+                      @else if (e.restantes !== null) { {{ e.restantes === 1 ? 'Resta 1 tentativa' : 'Restam ' + e.restantes + ' tentativas' }}. Depois disso, um novo erro bloqueia o usuário. }</span>
                   }
-                  @case ('bloqueado') { <span>Acesso bloqueado por excesso de tentativas. Tente de novo em cerca de {{ e.minutos }} {{ e.minutos === 1 ? 'minuto' : 'minutos' }}.</span> }
+                  @case ('bloqueado') { <span>Usuário bloqueado por excesso de tentativas. Peça ao administrador do sistema para desbloquear.</span> }
                   @case ('sem-clinica') { <span>Seu usuário não está vinculado a nenhuma clínica. Procure o administrador.</span> }
                   @default { <span>Não foi possível conectar à API. Verifique se ela está rodando e tente de novo.</span> }
                 }

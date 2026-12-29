@@ -10,6 +10,8 @@ export interface VinculoAluno { turmaId: number; semestreCurso: number; }
 export interface UsuarioSistema {
   id: number; nome: string; login: string; email: string; cpf: string;
   ativo: boolean; desativadoEm: string | null; motivoDesativacao: string | null;
+  /** Data e hora do bloqueio por tentativas de login; `null` = não bloqueado. Só o administrador desbloqueia. */
+  bloqueadoEm: string | null;
   perfis: PerfilNaClinica[]; crmv: CrmvUsuario | null; vinculoAluno: VinculoAluno | null;
   /** Foto (opcional): id do arquivo na API; aparece na barra superior. */
   fotoId: string | null;

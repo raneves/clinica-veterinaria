@@ -17,8 +17,7 @@ const CONFIG: ConfigPublica = {
   },
   seguranca: {
     sessaoMinutos: 30,
-    maxTentativas: 5,
-    bloqueioMinutos: 15,
+    maxTentativas: 3,
     senhaMinima: 8,
     recuperacaoMinutos: 30,
   },
@@ -69,5 +68,19 @@ describe('LoginComponent', () => {
     fixture.componentInstance.entrar();
     http.expectNone(`${environment.apiUrl}/auth/login`);
     expect(fixture.componentInstance.form.touched).toBe(true);
+  });
+
+  it('avisa na última tentativa e manda procurar o administrador quando bloqueia', () => {
+    http.expectOne(`${environment.apiUrl}/auth/config`).flush(CONFIG);
+    const errar = (status: number, corpo: object) => {
+      fixture.componentInstance.form.patchValue({ usuario: 'ana', senha: 'errada' });
+      fixture.componentInstance.entrar();
+      http.expectOne(`${environment.apiUrl}/auth/login`).flush(corpo, { status, statusText: 'Erro' });
+      fixture.detectChanges();
+      return el().querySelector('.notice.warn')?.textContent ?? '';
+    };
+    expect(errar(401, { tentativasRestantes: 2 })).toContain('Restam 2 tentativas');
+    expect(errar(401, { tentativasRestantes: 0 })).toContain('Se errar de novo, o usuário será bloqueado');
+    expect(errar(423, {})).toContain('Peça ao administrador');
   });
 });

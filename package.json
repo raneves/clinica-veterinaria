@@ -11,6 +11,7 @@
     "dev": "concurrently -n api,web -c yellow,cyan \"npm:api\" \"npm:start\"",
     "api:watch": "node --watch server/server.js",
     "backup": "node server/backup.js",
+    "desbloquear": "node server/desbloquear.js",
     "catalogo": "node server/atualizar-catalogo.js"
   },
   "private": true,

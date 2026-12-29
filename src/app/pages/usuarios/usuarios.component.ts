@@ -25,7 +25,7 @@ import { AvatarComponent } from '../../shared/avatar/avatar.component';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { StatusBadgeComponent } from '../../shared/status-badge/status-badge.component';
 
-type FiltroSituacao = 'ativos' | 'inativos' | 'todos';
+type FiltroSituacao = 'ativos' | 'bloqueados' | 'inativos' | 'todos';
 
 @Component({
   selector: 'app-usuarios',
@@ -52,7 +52,8 @@ export class UsuariosComponent {
 
   private filtros(): Record<string, string> {
     const f: Record<string, string> = {};
-    if (this.situacao() !== 'todos') f['ativo'] = String(this.situacao() === 'ativos');
+    if (this.situacao() === 'bloqueados') f['bloqueado'] = 'true';
+    else if (this.situacao() !== 'todos') f['ativo'] = String(this.situacao() === 'ativos');
     if (this.perfil()) f['perfil'] = this.perfil();
     return f;
   }
@@ -76,6 +77,15 @@ export class UsuariosComponent {
       confirmar: 'Inativar',
       salvar: v => this.service.desativar(u.id, String(v['motivo'])),
     }).pipe(filter(Boolean)).subscribe(() => { this.snack.open('Usuário inativado.', 'Fechar', { duration: 3000 }); this.lista.recarregar(); });
+  }
+
+  desbloquear(u: UsuarioSistema): void {
+    this.dialogos.confirmar({ titulo: 'Desbloquear usuário', mensagem: `${u.nome} volta a poder entrar com a mesma senha. Se a pessoa esqueceu a senha, defina uma nova em Editar.`, confirmar: 'Desbloquear' }).pipe(
+      filter(Boolean), switchMap(() => this.service.desbloquear(u.id)),
+    ).subscribe({
+      next: () => { this.snack.open('Usuário desbloqueado.', 'Fechar', { duration: 3000 }); this.lista.recarregar(); },
+      error: e => this.snack.open(mensagemDeErro(e), 'Fechar', { duration: 6000 }),
+    });
   }
 
   reativar(u: UsuarioSistema): void {
