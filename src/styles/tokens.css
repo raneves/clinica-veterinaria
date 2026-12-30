@@ -1,4 +1,4 @@
-/* Design tokens do Prontuário Vet, na identidade visual Unopar (azul-marinho, vermelho e amarelo). Use sempre var(--pv-*) nos componentes. */
+/* Design tokens do Prontuário Veterinário, na identidade visual Unopar (azul-marinho, vermelho e amarelo). Use sempre var(--pv-*) nos componentes. */
 :root {
   /* marca: azul-marinho Unopar (#0A3B7D = 600) */
   --pv-primary-50: #eef3fa;

@@ -9,7 +9,7 @@ import { LoginComponent } from './login.component';
 
 const CONFIG: ConfigPublica = {
   produto: {
-    nome: 'Prontuário Vet',
+    nome: 'Prontuário Veterinário',
     titulo: 'Título',
     descricao: 'Descrição',
     destaques: [],
@@ -49,7 +49,7 @@ describe('LoginComponent', () => {
     expect(logo.querySelector('app-marca-instituicao img')?.getAttribute('src')).toBe(
       SIMBOLO_INSTITUICAO.src,
     );
-    expect(logo.textContent).toContain('Prontuário Vet');
+    expect(logo.textContent).toContain('Prontuário Veterinário');
   });
 
   it('mantém o símbolo e avisa quando a API está fora do ar', () => {

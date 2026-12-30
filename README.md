@@ -1,4 +1,4 @@
-# Prontuário Vet
+# Prontuário Veterinário
 
 Angular 22 + Angular Material + json-server (API mock com autenticação). Todos os dados vêm da API.
 

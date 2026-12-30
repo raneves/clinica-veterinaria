@@ -2195,7 +2195,7 @@
  ],
  "config": {
   "produto": {
-   "nome": "Prontuário Vet",
+   "nome": "Prontuário Veterinário",
    "titulo": "Prontuário eletrônico da Clínica-Escola Veterinária",
    "descricao": "Registro de atendimentos, prescrições e retornos, com revisão do professor e histórico completo de cada animal.",
    "destaques": [

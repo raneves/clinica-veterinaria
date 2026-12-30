@@ -3,7 +3,7 @@ import { Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import { environment } from '../../environments/environment';
 
-/** Título da aba: "Início · Prontuário Vet". */
+/** Título da aba: "Início · Prontuário Veterinário". */
 @Injectable({ providedIn: 'root' })
 export class AppTitleStrategy extends TitleStrategy {
   private readonly title = inject(Title);
